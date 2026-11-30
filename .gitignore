@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+# Evaluation artifacts from local runs land in results/<version>/models/ and are
+# committed only by the publication workflow, after verification.
+.pytest_cache/

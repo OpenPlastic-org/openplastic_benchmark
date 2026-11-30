@@ -1,0 +1,71 @@
+# OpenPlastic benchmark configuration.
+#
+# Everything here is FROZEN for a published protocol version. Changing a temperature
+# grid, a tolerance, a macro group or a scoring weight means publishing a new
+# protocol_version, so that historical leaderboard entries stay comparable.
+
+dataset_version: v1.0
+protocol_version: v1.0
+
+# ---------------------------------------------------------------- prediction task
+task:
+  name: temperature_recommendation
+  n_recommendations: 3
+  # Candidate temperatures a model may return. 10 C spacing: at 5 C the three
+  # recommendations come out adjacent (e.g. 45/50/55), which is one answer dressed
+  # as three, and measured top-3 accuracy falls sharply.
+  temperature_grid: [20, 30, 40, 50, 60, 70, 80, 90]
+  temperature_min: 20.0
+  temperature_max: 90.0
+  require_distinct: true
+
+# ------------------------------------------------------------------- evaluation
+evaluation:
+  # A recommendation is correct when it lands within this many degrees of the
+  # reported best temperature. Half the grid spacing: the right candidate was named.
+  tolerance_c: 5.0
+  secondary_tolerance_c: 10.0
+  split: cross_paper
+  group_by: paper_id
+  n_repeats: 3
+  n_folds: 5
+  # Out-of-fold predictions are pooled within a repeat, metrics are computed on the
+  # pooled predictions, and the per-repeat metrics are then averaged across repeats.
+  aggregation: pool_within_repeat_then_average
+
+# Macro groups. Frozen after inspecting the v1.0 distribution; every group holds at
+# least 60 records from at least 30 independent papers.
+macro_groups:
+  - {name: low,       min: -1000.0, max: 30.0,   inclusive: upper}
+  - {name: moderate,  min: 30.0,    max: 50.0,   inclusive: upper}
+  - {name: high,      min: 50.0,    max: 70.0,   inclusive: upper}
+  - {name: very_high, min: 70.0,    max: 1000.0, inclusive: upper}
+
+# ---------------------------------------------------------------------- scoring
+# 60% on the natural distribution, 40% on balance across temperature groups;
+# 50% in total on getting it right with a single experiment.
+score:
+  name: OpenPlastic Score
+  scale: 100
+  weights:
+    micro_top1: 0.30
+    micro_top2: 0.15
+    micro_top3: 0.15
+    macro_top1: 0.20
+    macro_top2: 0.10
+    macro_top3: 0.10
+
+# ------------------------------------------------------------------ constraints
+limits:
+  train_seconds_per_fold: 1800
+  predict_seconds_per_fold: 600
+  max_memory_mb: 8192
+
+leaderboard:
+  # Ties broken left to right; the final key is deterministic and model-independent.
+  tie_break: [openplastic_score, micro_top1, macro_top1, top1_mae, submission_name]
+  descending_metrics: [openplastic_score, micro_top1, micro_top2, micro_top3,
+                       macro_top1, macro_top2, macro_top3, acc_within_10c_top1,
+                       acc_within_10c_top3, pairwise_accuracy]
+  ascending_metrics: [top1_mae, top1_rmse, macro_top1_mae, top2_min_mae,
+                      top3_min_mae, train_seconds, predict_seconds, peak_memory_mb]

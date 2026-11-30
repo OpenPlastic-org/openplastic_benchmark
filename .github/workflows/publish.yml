@@ -1,0 +1,75 @@
+# Rebuild and commit the leaderboard from evaluation artifacts.
+#
+# This is the only workflow with write access, and it never executes a submission:
+# it reads result JSON, re-checks each file, and regenerates the leaderboard. Keeping
+# model execution (evaluate.yml, read-only) separate from publication is the point —
+# a malicious submission cannot reach a token, and cannot write its own score.
+name: Publish leaderboard
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Run id of the evaluate workflow whose artifact to publish'
+        required: false
+        default: ''
+      dataset_version:
+        description: 'Dataset version'
+        required: true
+        default: 'v1.0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-leaderboard
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Rebuild and commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Download evaluation artifact
+        if: github.event.inputs.run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          name: evaluation-${{ github.event.inputs.dataset_version }}
+          path: results/${{ github.event.inputs.dataset_version }}/models/
+
+      # Result files arrive from an untrusted job, so check their shape and recompute
+      # the score before any of it is published.
+      - name: Verify artifacts
+        run: |
+          python tools/verify_results.py \
+            --version "${{ github.event.inputs.dataset_version }}"
+
+      - name: Rebuild leaderboard and statistics
+        run: |
+          python tools/make_statistics.py --version "${{ github.event.inputs.dataset_version }}"
+          python tools/make_leaderboard.py --version "${{ github.event.inputs.dataset_version }}"
+
+      - name: Self-test against the published files
+        run: python -m pytest tests/ -q
+
+      - name: Commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/
+          if git diff --staged --quiet; then
+            echo "leaderboard unchanged"
+          else
+            git commit -m "Update leaderboard (${{ github.event.inputs.dataset_version }})"
+            git push
+          fi

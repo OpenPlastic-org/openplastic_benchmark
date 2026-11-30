@@ -1,0 +1,40 @@
+{
+  "dataset_version": "v1.0",
+  "generated_utc": "2026-11-30T10:23:25Z",
+  "source": {
+    "name": "PlasticDB",
+    "release": "2026.48",
+    "url": "https://v2.plasticdb.org",
+    "licence": "CC BY 4.0",
+    "citation": "Gambarini V, Pantos O, Kingsbury JM, Weaver L, Handley KM, Lear G (2022). PlasticDB: a database of microorganisms and proteins linked to plastic biodegradation. Database, 2022:baac008.",
+    "builder_repo_commit": "368a27f9118debaae98d6547be801a20a1efa8e3"
+  },
+  "counts": {
+    "optimal_records": 899,
+    "pairwise_records": 12427,
+    "papers_optimal": 300,
+    "papers_pairs": 240,
+    "papers_union": 387,
+    "papers_in_both": 153,
+    "enzymes": 1456,
+    "polymers": 22
+  },
+  "files": {
+    "optimal_temperature.jsonl": {
+      "sha256": "35bc0cca6c5ba9fe7e8769f910d81081a2eeab3e76bd273ed5f74e6d9c8756b5",
+      "bytes": 1370786
+    },
+    "temperature_pairs.jsonl": {
+      "sha256": "77ae835edf15e67ef8d1160e7043b6e27eec9e4cad742ef3d9090a45db381265",
+      "bytes": 18745314
+    },
+    "feature_schema.json": {
+      "sha256": "5306a724239fc8522a51e9ef0550d6959d3a18d0e0146c960fc87347423e9ea3",
+      "bytes": 22932
+    },
+    "../../features/enzyme_embeddings.parquet": {
+      "sha256": "715f7a636c40bb1fe89520048f4bc4936c4034128f3a5952ff2d8fb492befa81",
+      "bytes": 285329
+    }
+  }
+}

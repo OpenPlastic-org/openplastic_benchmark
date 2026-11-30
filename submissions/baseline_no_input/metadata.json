@@ -1,0 +1,12 @@
+{
+  "name": "Baseline-NoInput",
+  "version": "1.0.0",
+  "author": "OpenPlastic benchmark",
+  "affiliation": "OpenPlastic",
+  "description": "Ignores all inputs. Returns the three grid temperatures that cover the most training labels, chosen greedily so the recommendations spread out rather than cluster.",
+  "external_data": [],
+  "pretrained_models": [],
+  "github_url": null,
+  "publication_url": null,
+  "license": "MIT"
+}

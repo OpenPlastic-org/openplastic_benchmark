@@ -1,0 +1,1 @@
+rank,submission_id,submission_name,model_version,author,affiliation,dataset_version,protocol_version,evaluated_utc,openplastic_score,micro_top1,micro_top2,micro_top3,macro_top1,macro_top2,macro_top3,top1_mae,top1_rmse,macro_top1_mae,top2_min_mae,top3_min_mae,acc_within_10c_top1,acc_within_10c_top3,pairwise_accuracy,train_seconds,predict_seconds,peak_memory_mb

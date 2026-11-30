@@ -1,0 +1,79 @@
+# Structural checks on a pull request. Runs on `pull_request`, NOT
+# `pull_request_target`, so a fork's code never gets a token or repository secrets.
+#
+# This job touches submitted code only through a short smoke test on synthetic
+# fixtures. The real evaluation is a separate, manually dispatched workflow.
+name: Validate submission
+
+on:
+  pull_request:
+    paths:
+      - 'submissions/**'
+      - 'benchmark/**'
+      - 'tests/**'
+
+permissions:
+  contents: read          # no write, no packages, no id-token
+
+concurrency:
+  group: validate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  benchmark-tests:
+    name: Benchmark self-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run tests
+        run: python -m pytest tests/ -q
+
+  validate-submission:
+    name: Validate changed submissions
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Find changed submissions
+        id: changed
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          dirs=$(git diff --name-only "$base" HEAD -- submissions/ \
+                 | cut -d/ -f1,2 | sort -u | grep -v '^submissions/template$' || true)
+          echo "dirs<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$dirs" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+          echo "Changed: ${dirs:-none}"
+
+      - name: Install submission dependencies
+        if: steps.changed.outputs.dirs != ''
+        run: |
+          for d in ${{ steps.changed.outputs.dirs }}; do
+            [ -f "$d/requirements.txt" ] && pip install -r "$d/requirements.txt" || true
+          done
+
+      # Synthetic fixtures only: structure, metadata, interface and output format.
+      # No benchmark label is read, so a malformed submission fails here rather than
+      # consuming an evaluation slot.
+      - name: Validate
+        if: steps.changed.outputs.dirs != ''
+        run: |
+          for d in ${{ steps.changed.outputs.dirs }}; do
+            echo "::group::$d"
+            python tools/validate_submission.py --model "$d"
+            echo "::endgroup::"
+          done

@@ -1,0 +1,7 @@
+# Benchmark harness. Deliberately small: a participant should be able to run the
+# evaluator without a heavyweight environment.
+numpy>=1.24
+pandas>=2.0
+pyarrow>=12.0
+PyYAML>=6.0
+pytest>=7.0

@@ -1,0 +1,2 @@
+# Dependencies beyond the benchmark's own requirements.txt, one per line, pinned.
+# Leave empty if the standard library and the base environment are enough.

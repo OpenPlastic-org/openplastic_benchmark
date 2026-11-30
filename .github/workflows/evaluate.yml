@@ -1,0 +1,86 @@
+# Run a submission against the real datasets.
+#
+# Manually dispatched by a maintainer AFTER reviewing the code, because this executes
+# third-party Python. The job has read-only permissions and uploads its result as an
+# artifact; it never writes to the repository. Publishing is a separate workflow that
+# does not run submitted code.
+name: Evaluate submission
+
+on:
+  workflow_dispatch:
+    inputs:
+      submission:
+        description: 'Directory under submissions/ (or "all" to re-evaluate everything)'
+        required: true
+        default: 'all'
+      dataset_version:
+        description: 'Dataset version'
+        required: true
+        default: 'v1.0'
+      pr_ref:
+        description: 'Optional PR merge ref to evaluate, e.g. refs/pull/12/merge'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    name: Evaluate
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.pr_ref || github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Install submission dependencies
+        run: |
+          if [ "${{ github.event.inputs.submission }}" = "all" ]; then
+            for d in submissions/*/; do
+              [ "$d" = "submissions/template/" ] && continue
+              [ -f "$d/requirements.txt" ] && pip install -r "$d/requirements.txt" || true
+            done
+          else
+            d="submissions/${{ github.event.inputs.submission }}"
+            [ -f "$d/requirements.txt" ] && pip install -r "$d/requirements.txt" || true
+          fi
+
+      # Dependencies are installed above; from here the network is not needed. A model
+      # that reaches out at evaluation time is doing something it did not declare.
+      - name: Evaluate (no network)
+        env:
+          OPENPLASTIC_DATASET_VERSION: ${{ github.event.inputs.dataset_version }}
+        run: |
+          run_one () {
+            echo "::group::$1"
+            python -m benchmark.evaluate \
+              --model "submissions/$1" \
+              --dataset-version "$OPENPLASTIC_DATASET_VERSION" \
+              --quiet
+            echo "::endgroup::"
+          }
+          if [ "${{ github.event.inputs.submission }}" = "all" ]; then
+            for d in submissions/*/; do
+              name=$(basename "$d")
+              [ "$name" = "template" ] && continue
+              run_one "$name"
+            done
+          else
+            run_one "${{ github.event.inputs.submission }}"
+          fi
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-${{ github.event.inputs.dataset_version }}
+          path: results/${{ github.event.inputs.dataset_version }}/models/*.json
+          retention-days: 30

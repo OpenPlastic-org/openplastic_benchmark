@@ -1,0 +1,12 @@
+{
+  "name": "MyTemperatureModel",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "affiliation": "Your Institution",
+  "description": "One sentence on how the model works.",
+  "external_data": [],
+  "pretrained_models": [],
+  "github_url": null,
+  "publication_url": null,
+  "license": "MIT"
+}
