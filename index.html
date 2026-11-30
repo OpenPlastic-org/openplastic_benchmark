@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#163f32">
+<meta name="description" content="OpenPlastic Benchmark — an open leaderboard for recommending enzymatic plastic-degradation temperatures.">
+<title>OpenPlastic Benchmark</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><path d='M18 3 31 10.5v15L18 33 5 25.5v-15Z M5 10.5 18 18l13-7.5M18 18v15' fill='none' stroke='%23183e32' stroke-width='2'/></svg>">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Libre+Caslon+Display&display=swap');
+:root{--paper:#f8f8f0;--card:#fdfdf7;--green:#183e32;--muted:#667269;--line:#d9ded2;--lime:#d7e8a6;--leaf:#75924e;--warm:#f3efe0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--green);font-family:'DM Sans',Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1180px,calc(100% - 56px));margin-inline:auto}
+a{color:inherit}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:84px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:650;letter-spacing:-.6px;text-decoration:none}
+.brand svg{width:28px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8}
+.brand-dot{color:var(--leaf)}
+.top nav{display:flex;gap:18px;font-size:13px}
+.top nav a:hover{text-decoration:underline}
+.hero{padding-block:44px 28px;max-width:760px}
+.eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 14px;font-size:11px;font-weight:600;letter-spacing:1.3px;color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 4px rgba(117,146,78,.18)}
+h1{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(32px,5vw,54px);line-height:1.05;letter-spacing:-1.2px;margin:0 0 16px}
+h1 em{font-style:italic;color:var(--leaf)}
+.lede{font-size:17px;margin:0 0 18px;max-width:64ch}
+.caveat{background:var(--warm);border-left:3px solid var(--leaf);padding:13px 17px;font-size:13.5px;margin:0;max-width:74ch}
+section{padding-block:34px;border-top:1px solid var(--line)}
+h2{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:27px;letter-spacing:-.5px;margin:0 0 6px}
+.sub{font-size:13.5px;color:var(--muted);margin:0 0 20px;max-width:72ch}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;font-size:13px}
+select{font:inherit;font-size:13px;padding:7px 30px 7px 10px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--green);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:10px 13px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);font-weight:650;position:sticky;top:0;background:var(--card)}
+th.l,td.l{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.top1{background:var(--warm)}
+tbody tr.det td{background:var(--paper);white-space:normal}
+.rank{font-variant-numeric:tabular-nums;color:var(--muted);width:48px}
+.rank.gold{color:var(--leaf);font-weight:700}
+.mname{font-weight:600}
+.mname button{all:unset;cursor:pointer;font-weight:600;border-bottom:1px dotted var(--muted)}
+.mmeta{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}
+.score{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+td.num{font-variant-numeric:tabular-nums}
+.sorted{color:var(--green);background:var(--lime)}
+.empty{padding:44px 20px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:4px}
+.empty strong{display:block;color:var(--green);font-size:16px;margin-bottom:6px}
+.empty code{background:var(--warm);padding:2px 6px;border-radius:2px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:15px}
+.stat b{display:block;font-size:24px;font-weight:650;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--muted)}
+.detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;padding:6px 0 4px;font-size:12.5px}
+.detail h4{margin:0 0 7px;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.detail dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px}
+.detail dt{color:var(--muted)}
+.detail dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.bars{display:flex;flex-direction:column;gap:5px}
+.bar{display:grid;grid-template-columns:76px 1fr 44px;align-items:center;gap:8px}
+.bar i{display:block;height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--leaf)}
+.bar span{color:var(--muted)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.prose{max-width:76ch;font-size:14px}
+.prose code{background:var(--warm);padding:1px 5px;border-radius:2px;font-size:12.5px}
+.prose ul{padding-left:19px}.prose li{margin-bottom:6px}
+.formula{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:13px 15px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;overflow-x:auto}
+footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.err{background:#fdf1ee;border-left:3px solid #c0533a;padding:13px 17px;font-size:13.5px;color:#8a3324}
+@media(max-width:720px){.wrap{width:calc(100% - 32px)}header.top{height:auto;padding-block:14px}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3 31 10.5v15L18 33 5 25.5v-15Z M5 10.5 18 18l13-7.5M18 18v15"/></svg>OpenPlastic<span class="brand-dot">.</span></a>
+  <nav>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#data">Data</a>
+    <a href="#method">Method</a>
+    <a href="CONTRIBUTING.md">Submit a model</a>
+    <a href="https://github.com/OpenPlastic-org/openplastic_benchmark">GitHub ↗</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <p class="eyebrow"><span class="dot"></span> <span id="eyebrow">OPEN BENCHMARK</span></p>
+    <h1>Which temperatures<br>should I <em>try?</em></h1>
+    <p class="lede">Given an enzyme, a polymer and the known assay conditions, a model
+      recommends <strong>three temperatures</strong>. It scores well when one of them is
+      the temperature the original study reported as best.</p>
+    <p class="caveat"><strong>The target is the reported best temperature, not the true
+      physical optimum.</strong> 93% of reported optima land on a multiple of 5&nbsp;°C and
+      only 9% of published sweeps bracket a peak, so the labels carry about ±5&nbsp;°C of
+      irreducible noise. A top model predicts what experienced researchers chose and found
+      to work — a useful thing, but not a measurement.</p>
+  </div>
+
+  <section class="wrap" id="leaderboard">
+    <h2>Leaderboard</h2>
+    <p class="sub" id="lb-sub">Loading…</p>
+    <div class="controls" id="lb-controls" hidden>
+      <label for="metric">Rank by</label>
+      <select id="metric"></select>
+      <span id="lb-count" style="color:var(--muted)"></span>
+    </div>
+    <div id="lb-body"></div>
+  </section>
+
+  <section class="wrap" id="data">
+    <h2>The data</h2>
+    <p class="sub" id="data-sub">Real published experiments from PlasticDB. Nothing synthetic.</p>
+    <div class="cards" id="stats"></div>
+    <div id="groups" style="margin-top:22px"></div>
+  </section>
+
+  <section class="wrap" id="method">
+    <h2>How scoring works</h2>
+    <div class="prose">
+      <p>Three repeated splits × five folds — <strong>15 train/test evaluations</strong> —
+        grouped by paper. The splits are fixed and identical for every model. A
+        recommendation counts as correct when it is <strong>within 5&nbsp;°C</strong> of the
+        target, half the spacing of the 10&nbsp;°C candidate grid.</p>
+      <div class="formula" id="formula"></div>
+      <p id="weights-note" class="sub" style="margin-top:10px"></p>
+      <ul>
+        <li><strong>Micro</strong> accuracy weighs every record equally, so it follows the
+          natural distribution — which is dominated by 40–60&nbsp;°C.</li>
+        <li><strong>Macro</strong> accuracy averages the four temperature groups equally. A
+          model that always recommends 40/50/60&nbsp;°C does respectably on micro and badly
+          on macro, and the cold and very hot cases are often the interesting ones.</li>
+        <li>MAE, runtime and pairwise accuracy are reported but excluded from the score.</li>
+      </ul>
+      <p><strong>Both datasets are split jointly.</strong> 153 of the 387 papers appear in
+        both files, so splitting them independently would put a paper's pairwise
+        comparisons in training while the optimum those comparisons produced sat in the
+        test fold. The evaluator asserts this on every fold rather than assuming it.</p>
+      <p class="caveat" id="caveat"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>OpenPlastic Benchmark<span class="brand-dot">.</span> Code MIT · Data CC BY 4.0, from
+    <a href="https://v2.plasticdb.org">PlasticDB</a></span>
+  <span id="generated"></span>
+</footer>
+
+<script>
+const DATASET = new URLSearchParams(location.search).get('dataset') || 'v1.0';
+const pct = v => (v == null || Number.isNaN(v)) ? '—' : (v * 100).toFixed(1) + '%';
+const deg = v => (v == null || Number.isNaN(v)) ? '—' : v.toFixed(2);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => (
+  {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Percentages for accuracies, degrees for errors, seconds for timings.
+function fmt(metric, v) {
+  if (v == null || Number.isNaN(v)) return '—';
+  if (/mae|rmse/.test(metric)) return deg(v) + ' °C';
+  if (/seconds/.test(metric)) return v.toFixed(1) + ' s';
+  if (metric === 'openplastic_score') return v.toFixed(2);
+  return pct(v);
+}
+
+const COLUMNS = ['openplastic_score', 'micro_top1', 'micro_top2', 'micro_top3',
+                 'macro_top1', 'macro_top2', 'macro_top3', 'top1_mae'];
+
+function sortRows(rows, metric, direction) {
+  return rows.slice().sort((a, b) => {
+    const x = a[metric], y = b[metric];
+    const xm = x == null || Number.isNaN(x), ym = y == null || Number.isNaN(y);
+    if (xm && ym) return a.submission_name.localeCompare(b.submission_name);
+    if (xm) return 1;
+    if (ym) return -1;
+    if (x !== y) return direction === 'asc' ? x - y : y - x;
+    return a.submission_name.localeCompare(b.submission_name);
+  });
+}
+
+function detailRow(e, lb) {
+  const groups = e.macro_top1_per_group || {};
+  const byPoly = e.by_polymer || {};
+  const byGroup = e.by_temperature_group || {};
+  const bars = o => Object.entries(o).sort((a, b) => b[1].n - a[1].n).slice(0, 6)
+    .map(([k, v]) => `<div class="bar"><span>${esc(k)}</span>
+      <i><b style="width:${(v.top3 * 100).toFixed(1)}%"></b></i>
+      <em>${pct(v.top3)}</em></div>`).join('') || '<span style="color:var(--muted)">—</span>';
+  const ext = (e.external_data || []).length
+    ? (e.external_data || []).map(esc).join('; ') : 'none declared';
+  const pre = (e.pretrained_models || []).length
+    ? (e.pretrained_models || []).map(esc).join('; ') : 'none declared';
+  return `<tr class="det"><td colspan="${COLUMNS.length + 2}"><div class="detail">
+    <div><h4>Top-3 by temperature group</h4><div class="bars">${bars(byGroup)}</div></div>
+    <div><h4>Top-3 by polymer</h4><div class="bars">${bars(byPoly)}</div></div>
+    <div><h4>Other metrics</h4><dl>
+      <dt>Top-1 within 10 °C</dt><dd>${pct(e.acc_within_10c_top1)}</dd>
+      <dt>Top-3 within 10 °C</dt><dd>${pct(e.acc_within_10c_top3)}</dd>
+      <dt>Top-3 min MAE</dt><dd>${deg(e.top3_min_mae)} °C</dd>
+      <dt>Macro top-1 MAE</dt><dd>${deg(e.macro_top1_mae)} °C</dd>
+      <dt>Pairwise acc.</dt><dd>${e.pairwise_accuracy != null ? pct(e.pairwise_accuracy) : 'not implemented'}</dd>
+      <dt>Train / predict</dt><dd>${deg(e.train_seconds)} s / ${deg(e.predict_seconds)} s</dd>
+    </dl></div>
+    <div><h4>Provenance</h4><dl>
+      <dt>Version</dt><dd>${esc(e.model_version)}</dd>
+      <dt>Evaluated</dt><dd>${esc((e.evaluated_utc || '').slice(0, 10))}</dd>
+      <dt>Protocol</dt><dd>${esc(e.protocol_version)}</dd>
+      <dt>Evaluations</dt><dd>${esc(e.evaluations_run)}</dd>
+      <dt>Licence</dt><dd>${esc(e.license)}</dd>
+    </dl>
+    <p style="margin:9px 0 0;color:var(--muted)"><strong>External data:</strong> ${ext}<br>
+      <strong>Pretrained:</strong> ${pre}</p>
+    ${e.github_url ? `<p style="margin:6px 0 0"><a href="${esc(e.github_url)}">Source ↗</a></p>` : ''}
+    </div></div></td></tr>`;
+}
+
+function renderTable(lb, metric) {
+  const dir = (lb.metric_direction || {})[metric] || 'desc';
+  const rows = sortRows(lb.overall, metric, dir);
+  const labels = lb.metric_labels || {};
+  const head = COLUMNS.map(c =>
+    `<th class="${c === metric ? 'sorted' : ''}">${esc(labels[c] || c)}</th>`).join('');
+  const body = rows.map((e, i) => `
+    <tr class="${i === 0 ? 'top1' : ''}">
+      <td class="rank ${i === 0 ? 'gold' : ''}">${i + 1}</td>
+      <td class="l mname"><button data-id="${esc(e.submission_id)}">${esc(e.submission_name)}</button>
+        <span class="mmeta">${esc(e.author || '')}${e.affiliation ? ' · ' + esc(e.affiliation) : ''}</span></td>
+      ${COLUMNS.map(c => `<td class="num ${c === metric ? 'sorted' : ''} ${c === 'openplastic_score' ? 'score' : ''}">${fmt(c, e[c])}</td>`).join('')}
+    </tr>`).join('');
+  document.getElementById('lb-body').innerHTML =
+    `<div class="table-scroll"><table><thead><tr><th class="rank">#</th>
+      <th class="l">Model</th>${head}</tr></thead><tbody>${body}</tbody></table></div>
+     <p class="sub" style="margin-top:12px">Click a model name for per-group and
+      per-polymer detail, declared external data and provenance.</p>`;
+
+  document.querySelectorAll('.mname button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tr = btn.closest('tr');
+      if (tr.nextElementSibling?.classList.contains('det')) {
+        tr.nextElementSibling.remove();
+        return;
+      }
+      const e = lb.overall.find(x => x.submission_id === btn.dataset.id);
+      tr.insertAdjacentHTML('afterend', detailRow(e, lb));
+    });
+  });
+}
+
+function renderEmpty() {
+  document.getElementById('lb-body').innerHTML = `<div class="empty">
+    <strong>No models evaluated yet</strong>
+    The benchmark is ready and the datasets are published — this fills in as submissions
+    are evaluated.<br><br>
+    Run one yourself:<br>
+    <code>python -m benchmark.evaluate --model submissions/baseline_plastic_only</code><br>
+    <code>python tools/make_leaderboard.py</code>
+  </div>`;
+}
+
+function renderStats(st) {
+  if (!st) return;
+  const c = st.counts;
+  const cards = [
+    [c.optimal_temperature_records.toLocaleString(), 'optimal-temperature records'],
+    [c.pairwise_comparison_records.toLocaleString(), 'pairwise comparisons'],
+    [c.unique_papers_total, 'papers'],
+    [c.unique_enzymes.toLocaleString(), 'enzymes'],
+    [c.polymer_types, 'polymers'],
+    [c.papers_in_both_datasets, 'papers in both datasets'],
+  ];
+  document.getElementById('stats').innerHTML = cards
+    .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+
+  const g = st.macro_groups || {};
+  const total = c.optimal_temperature_records;
+  document.getElementById('groups').innerHTML = `
+    <h4 style="font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 9px">
+      Macro temperature groups</h4>
+    <div class="bars" style="max-width:620px">${Object.entries(g).map(([name, v]) =>
+      `<div class="bar" style="grid-template-columns:92px 1fr 128px">
+        <span>${esc(name)}</span>
+        <i><b style="width:${(v.n_records / total * 100).toFixed(1)}%"></b></i>
+        <em>${v.n_records} rec · ${v.n_papers} papers</em></div>`).join('')}</div>
+    <p class="sub" style="margin-top:12px">${esc(st.note_on_counts || '')}</p>`;
+}
+
+async function main() {
+  try {
+    const lb = await (await fetch(`results/${DATASET}/leaderboard.json`, {cache: 'no-cache'})).json();
+    document.getElementById('eyebrow').textContent =
+      `OPEN BENCHMARK · DATASET ${lb.dataset_version.toUpperCase()} · PROTOCOL ${lb.protocol_version.toUpperCase()}`;
+    document.getElementById('formula').textContent = lb.score_definition.formula;
+    const w = lb.score_definition.weights;
+    document.getElementById('weights-note').textContent =
+      `Weights: ${Object.entries(w).map(([k, v]) => `${k} ${v}`).join(', ')}. ` +
+      `60% on the natural distribution, 40% on balance across temperature groups, ` +
+      `50% in total on getting it right with a single experiment.`;
+    document.getElementById('caveat').textContent = lb.caveat;
+    document.getElementById('generated').textContent =
+      `Leaderboard generated ${lb.generated_utc}`;
+
+    const sub = document.getElementById('lb-sub');
+    if (!lb.overall.length) {
+      sub.textContent = 'Dataset and evaluator are published; no models have been evaluated yet.';
+      renderEmpty();
+    } else {
+      sub.textContent = `Whole papers held out, ${lb.evaluation_protocol.n_repeats} splits × ` +
+        `${lb.evaluation_protocol.n_folds} folds, correct within ` +
+        `${lb.evaluation_protocol.tolerance_c} °C.`;
+      document.getElementById('lb-count').textContent =
+        `${lb.n_models} model${lb.n_models === 1 ? '' : 's'}`;
+      const sel = document.getElementById('metric');
+      sel.innerHTML = Object.keys(lb.metric_labels || {})
+        .filter(m => lb.overall.some(e => e[m] != null))
+        .map(m => `<option value="${m}">${esc(lb.metric_labels[m])}</option>`).join('');
+      sel.value = 'openplastic_score';
+      sel.addEventListener('change', () => renderTable(lb, sel.value));
+      document.getElementById('lb-controls').hidden = false;
+      renderTable(lb, 'openplastic_score');
+    }
+
+    try {
+      renderStats(await (await fetch(`results/${DATASET}/statistics.json`, {cache: 'no-cache'})).json());
+    } catch { /* statistics are optional */ }
+  } catch (err) {
+    document.getElementById('lb-sub').textContent = '';
+    document.getElementById('lb-body').innerHTML =
+      `<p class="err"><strong>Could not load the leaderboard.</strong> ${esc(err.message)}.
+       If you opened this file directly from disk, serve the folder over HTTP instead —
+       browsers block fetch on <code>file://</code> URLs:
+       <code>python -m http.server</code></p>`;
+  }
+}
+main();
+</script>
+</body>
+</html>

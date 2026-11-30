@@ -137,6 +137,43 @@ Macro accuracy exists because the distribution is lopsided. A model that always
 recommends 40/50/60 °C does respectably on micro accuracy and badly on macro — and the
 cold and very hot cases are often the interesting ones.
 
+## The leaderboard page
+
+`index.html` at the repository root renders the leaderboard, dataset statistics and the
+scoring method, reading `results/<version>/leaderboard.json` over a relative path — no
+build step, no backend, and no dependency on an external host.
+
+Enable it once, under **Settings → Pages**:
+
+| Setting | Value |
+|---|---|
+| Source | **Deploy from a branch** |
+| Branch | `main` |
+| Folder | **`/ (root)`** |
+
+"Deploy from a branch" is deliberate: it needs no Actions workflow and no write
+permission on `GITHUB_TOKEN`, so it works even where an organisation policy restricts
+workflow permissions. The site then appears at
+`https://openplastic-org.github.io/openplastic_benchmark/`, and updates whenever the
+leaderboard is committed.
+
+`.nojekyll` is present so GitHub serves the files as they are rather than running them
+through Jekyll, which would skip paths beginning with an underscore.
+
+To preview locally — the page fetches JSON, so it must be served over HTTP rather than
+opened from disk:
+
+```bash
+python -m http.server 8742
+```
+
+Another site can consume the same data cross-origin; `raw.githubusercontent.com` sends
+`access-control-allow-origin: *` with a five-minute cache:
+
+```
+https://raw.githubusercontent.com/OpenPlastic-org/openplastic_benchmark/main/results/v1.0/leaderboard.json
+```
+
 ## Repository layout
 
 ```
@@ -147,6 +184,7 @@ benchmark/        dataset loading, splitting, metrics, scoring, validation, eval
 submissions/      template, baselines, and submitted models
 results/v1.0/     leaderboards, dataset statistics, per-model results and predictions
 tools/            dataset export, split generation, leaderboard, verification
+index.html        the leaderboard page served by GitHub Pages
 tests/            32 tests, including leakage and metric correctness
 ```
 

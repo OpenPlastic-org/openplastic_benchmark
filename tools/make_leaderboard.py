@@ -117,6 +117,23 @@ def main() -> int:
             "macro_groups": config["macro_groups"],
         },
         "tie_break": config["leaderboard"]["tie_break"],
+        # Direction per metric, so a viewer can sort without hardcoding which way is better.
+        "metric_direction": {
+            **{m: "desc" for m in config["leaderboard"]["descending_metrics"]},
+            **{m: "asc" for m in config["leaderboard"]["ascending_metrics"]},
+        },
+        "metric_labels": {
+            "openplastic_score": "OpenPlastic Score", "micro_top1": "Micro top-1",
+            "micro_top2": "Micro top-2", "micro_top3": "Micro top-3",
+            "macro_top1": "Macro top-1", "macro_top2": "Macro top-2",
+            "macro_top3": "Macro top-3", "top1_mae": "Top-1 MAE",
+            "macro_top1_mae": "Macro top-1 MAE", "top1_rmse": "Top-1 RMSE",
+            "top2_min_mae": "Top-2 min MAE", "top3_min_mae": "Top-3 min MAE",
+            "acc_within_10c_top1": "Top-1 within 10 C",
+            "acc_within_10c_top3": "Top-3 within 10 C",
+            "pairwise_accuracy": "Pairwise accuracy (diagnostic)",
+            "train_seconds": "Train time", "predict_seconds": "Predict time",
+        },
         "caveat": ("All benchmark data is public. These results show performance under a "
                    "declared protocol; they are not blind-test results."),
         "n_models": len(entries),
