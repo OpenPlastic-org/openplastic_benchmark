@@ -11,12 +11,17 @@ on:
       - 'submissions/**'
       - 'benchmark/**'
       - 'tests/**'
+  push:
+    branches: [main]
+    paths:
+      - 'benchmark/**'
+      - 'tests/**'
 
 permissions:
   contents: read          # no write, no packages, no id-token
 
 concurrency:
-  group: validate-${{ github.event.pull_request.number }}
+  group: validate-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -36,6 +41,7 @@ jobs:
 
   validate-submission:
     name: Validate changed submissions
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

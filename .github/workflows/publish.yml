@@ -1,35 +1,35 @@
-# Rebuild and commit the leaderboard from evaluation artifacts.
+# Rebuild the leaderboard from the result files already committed.
 #
-# This is the only workflow with write access, and it never executes a submission:
-# it reads result JSON, re-checks each file, and regenerates the leaderboard. Keeping
-# model execution (evaluate.yml, read-only) separate from publication is the point —
-# a malicious submission cannot reach a token, and cannot write its own score.
-name: Publish leaderboard
+# The normal path is automatic: evaluate.yml publishes when a submission lands on main.
+# This workflow exists for the cases where nothing needs re-evaluating but the published
+# files do need regenerating — a change to the leaderboard format, a corrected metric
+# label, or a manual repair.
+#
+# It runs no submitted code.
+name: Rebuild leaderboard
 
 on:
   workflow_dispatch:
     inputs:
-      run_id:
-        description: 'Run id of the evaluate workflow whose artifact to publish'
-        required: false
-        default: ''
       dataset_version:
         description: 'Dataset version'
         required: true
         default: 'v1.0'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: publish-leaderboard
+  group: evaluate-and-publish    # shared with evaluate.yml so commits cannot race
   cancel-in-progress: false
 
 jobs:
-  publish:
+  rebuild:
     name: Rebuild and commit
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,28 +38,15 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
 
-      - name: Download evaluation artifact
-        if: github.event.inputs.run_id != ''
-        uses: actions/download-artifact@v4
-        with:
-          run-id: ${{ github.event.inputs.run_id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          name: evaluation-${{ github.event.inputs.dataset_version }}
-          path: results/${{ github.event.inputs.dataset_version }}/models/
+      - name: Verify committed results
+        run: python tools/verify_results.py --version "${{ github.event.inputs.dataset_version }}"
 
-      # Result files arrive from an untrusted job, so check their shape and recompute
-      # the score before any of it is published.
-      - name: Verify artifacts
-        run: |
-          python tools/verify_results.py \
-            --version "${{ github.event.inputs.dataset_version }}"
-
-      - name: Rebuild leaderboard and statistics
+      - name: Rebuild
         run: |
           python tools/make_statistics.py --version "${{ github.event.inputs.dataset_version }}"
           python tools/make_leaderboard.py --version "${{ github.event.inputs.dataset_version }}"
 
-      - name: Self-test against the published files
+      - name: Self-test
         run: python -m pytest tests/ -q
 
       - name: Commit
@@ -70,6 +57,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "leaderboard unchanged"
           else
-            git commit -m "Update leaderboard (${{ github.event.inputs.dataset_version }})"
+            git commit -m "Rebuild leaderboard (${{ github.event.inputs.dataset_version }})"
             git push
           fi

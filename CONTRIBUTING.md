@@ -73,9 +73,20 @@ worth more than a larger unexplained one.
 
 ## 4. Check it locally
 
+Set up an environment once — the system Python almost certainly lacks the dependencies:
+
 ```bash
-python tools/validate_submission.py --model submissions/my_model   # synthetic fixtures
-python -m benchmark.evaluate --model submissions/my_model          # the real protocol
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+```
+
+Then:
+
+```bash
+.venv/bin/python tools/validate_submission.py --model submissions/my_model
+```
+
+```bash
+.venv/bin/python -m benchmark.evaluate --model submissions/my_model
 ```
 
 The first is what CI runs on your pull request and uses no real labels. The second is
@@ -84,7 +95,7 @@ the official evaluation and takes a few minutes for a light model.
 Useful while iterating:
 
 ```bash
-python -m benchmark.evaluate --model submissions/my_model --limit-folds 2
+.venv/bin/python -m benchmark.evaluate --model submissions/my_model --limit-folds 2
 ```
 
 Scores from a partial run are **not** comparable with the leaderboard and are rejected
@@ -100,13 +111,23 @@ expect it to be good or bad at.
 
 Then:
 
-1. CI validates structure and output format against synthetic fixtures.
-2. A maintainer reviews the code — it will be executed, so it is read first.
-3. A maintainer dispatches the evaluation workflow, which runs the real protocol.
-4. A separate publication workflow verifies the result and rebuilds the leaderboard.
+1. **CI validates automatically.** `validate.yml` runs the benchmark self-tests and
+   checks your submission's structure, metadata and output format against synthetic
+   fixtures. No real labels, read-only, no secrets.
+2. **A maintainer reviews the code.** It will be executed, so it gets read first. This
+   review is the security gate.
+3. **Merging triggers everything else.** Once your PR lands on `main`, `evaluate.yml`
+   runs the full 15-fold protocol on your submission and publishes the result.
+4. **The leaderboard updates by itself**, usually within a few minutes, and the site
+   picks it up shortly after.
 
-Evaluation and publication are deliberately separate: the job that runs your code has
-read-only permissions and no secrets, and cannot write its own score.
+Only your submission is evaluated. Results already published for other models are left
+untouched and keep their scores.
+
+Two jobs do that work, and the split matters: the job that runs your code has
+`contents: read` and no stored git credentials, while the job that commits the
+leaderboard has write access but never executes a submission. A model therefore cannot
+reach a token, and cannot write its own score.
 
 ## What makes a good submission
 

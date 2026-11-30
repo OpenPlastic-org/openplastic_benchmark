@@ -45,14 +45,18 @@ found to work. That is a useful thing to predict. It is not a measurement.
 ## Quick start
 
 ```bash
-git clone https://github.com/<owner>/openplastic-benchmark.git
-cd openplastic-benchmark
-pip install -r requirements.txt
-python -m pytest tests/ -q
+git clone https://github.com/OpenPlastic-org/openplastic_benchmark.git
+cd openplastic_benchmark
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m pytest tests/ -q
 ```
 
+A virtual environment is worth the extra line: the system Python on macOS and most
+Linux distributions has none of these packages, and `python -m benchmark.evaluate` will
+fail with `ModuleNotFoundError: No module named 'yaml'`.
+
 ```bash
-python -m benchmark.evaluate --model submissions/baseline_plastic_only
+.venv/bin/python -m benchmark.evaluate --model submissions/baseline_plastic_only
 ```
 
 Build your own by copying
@@ -172,6 +176,26 @@ Another site can consume the same data cross-origin; `raw.githubusercontent.com`
 ```
 https://raw.githubusercontent.com/OpenPlastic-org/openplastic_benchmark/main/results/v1.0/leaderboard.json
 ```
+
+## How a submission gets evaluated
+
+Open a pull request adding a directory under `submissions/`. CI validates its structure
+against synthetic fixtures; a maintainer reads the code, because it will be executed;
+and **merging to `main` triggers evaluation and publication automatically**. Only the
+changed submission is re-run — everything already on the board keeps its score.
+
+The work is split across two jobs deliberately. Evaluation runs with `contents: read`
+and no git credentials on disk, so third-party code never shares an environment with a
+token that could push. Publication has write access but runs no submitted code, and
+re-verifies every result file — recomputing the score rather than trusting it — before
+committing.
+
+| Workflow | Trigger | Runs submitted code | Permissions |
+|---|---|---|---|
+| `validate.yml` | pull request, push to main | fixtures only | read |
+| `evaluate.yml` → job `evaluate` | push to main under `submissions/**`, or manual | **yes** | read |
+| `evaluate.yml` → job `publish` | after the above | no | write |
+| `publish.yml` | manual | no | write |
 
 ## Repository layout
 

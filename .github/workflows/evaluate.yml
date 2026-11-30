@@ -1,39 +1,64 @@
-# Run a submission against the real datasets.
+# Evaluate submissions and publish the result.
 #
-# Manually dispatched by a maintainer AFTER reviewing the code, because this executes
-# third-party Python. The job has read-only permissions and uploads its result as an
-# artifact; it never writes to the repository. Publishing is a separate workflow that
-# does not run submitted code.
-name: Evaluate submission
+# Runs automatically when a submission lands on main — that is, once a maintainer has
+# reviewed and merged the pull request. The merge IS the security gate: nothing here
+# executes code that a human has not approved.
+#
+# Two jobs on purpose:
+#
+#   evaluate  runs the submitted model.  contents: read, persist-credentials: false,
+#             so no push token exists in the environment while third-party code runs.
+#   publish   commits the leaderboard.   contents: write, but runs no submitted code.
+#
+# Collapsing these into one job would hand a write-capable token to the very code the
+# benchmark treats as untrusted.
+#
+# Only changed submissions are evaluated. Existing result files are left untouched and
+# are picked up again when the leaderboard is rebuilt, so old entries keep their scores.
+name: Evaluate and publish
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'submissions/**'
   workflow_dispatch:
     inputs:
       submission:
-        description: 'Directory under submissions/ (or "all" to re-evaluate everything)'
+        description: 'Submission directory, or "all" to re-evaluate everything'
         required: true
         default: 'all'
       dataset_version:
         description: 'Dataset version'
         required: true
         default: 'v1.0'
-      pr_ref:
-        description: 'Optional PR merge ref to evaluate, e.g. refs/pull/12/merge'
-        required: false
-        default: ''
 
 permissions:
   contents: read
 
+# Serialised: two merges in quick succession must not race to commit the leaderboard.
+concurrency:
+  group: evaluate-and-publish
+  cancel-in-progress: false
+
+env:
+  DATASET_VERSION: ${{ github.event.inputs.dataset_version || 'v1.0' }}
+
 jobs:
   evaluate:
-    name: Evaluate
+    name: Evaluate (untrusted code, no credentials)
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    permissions:
+      contents: read
+    outputs:
+      evaluated: ${{ steps.run.outputs.evaluated }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.inputs.pr_ref || github.ref }}
+          fetch-depth: 2
+          # Leave no git credentials on disk for submitted code to find.
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
@@ -42,42 +67,123 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Decide what to evaluate
+        id: pick
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ github.event.inputs.submission }}" = "all" ]; then
+              dirs=$(find submissions -mindepth 1 -maxdepth 1 -type d | sort)
+            else
+              dirs="submissions/${{ github.event.inputs.submission }}"
+            fi
+          else
+            before="${{ github.event.before }}"
+            if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ]; then
+              before=$(git rev-parse HEAD~1)
+            fi
+            dirs=$(git diff --name-only "$before" "${{ github.sha }}" -- submissions/ \
+                   | cut -d/ -f1,2 | sort -u || true)
+          fi
+          # Drop anything that no longer exists (a deleted submission shows up in a diff).
+          kept=""
+          for d in $dirs; do
+            [ -d "$d" ] && kept="$kept $d"
+          done
+          echo "dirs=$(echo $kept)" >> "$GITHUB_OUTPUT"
+          echo "Will evaluate:${kept:- nothing}"
+
       - name: Install submission dependencies
+        if: steps.pick.outputs.dirs != ''
         run: |
-          if [ "${{ github.event.inputs.submission }}" = "all" ]; then
-            for d in submissions/*/; do
-              [ -f "$d/requirements.txt" ] && pip install -r "$d/requirements.txt" || true
-            done
-          else
-            d="submissions/${{ github.event.inputs.submission }}"
+          for d in ${{ steps.pick.outputs.dirs }}; do
             [ -f "$d/requirements.txt" ] && pip install -r "$d/requirements.txt" || true
-          fi
+          done
 
-      # Dependencies are installed above; from here the network is not needed. A model
-      # that reaches out at evaluation time is doing something it did not declare.
-      - name: Evaluate (no network)
-        env:
-          OPENPLASTIC_DATASET_VERSION: ${{ github.event.inputs.dataset_version }}
+      - name: Validate before running
+        if: steps.pick.outputs.dirs != ''
         run: |
-          run_one () {
-            echo "::group::$1"
-            python -m benchmark.evaluate \
-              --model "submissions/$1" \
-              --dataset-version "$OPENPLASTIC_DATASET_VERSION" \
-              --quiet
-            echo "::endgroup::"
-          }
-          if [ "${{ github.event.inputs.submission }}" = "all" ]; then
-            for d in submissions/*/; do
-              run_one "$(basename "$d")"
-            done
-          else
-            run_one "${{ github.event.inputs.submission }}"
-          fi
+          for d in ${{ steps.pick.outputs.dirs }}; do
+            python tools/validate_submission.py --model "$d"
+          done
 
-      - name: Upload results
+      - name: Evaluate
+        id: run
+        if: steps.pick.outputs.dirs != ''
+        run: |
+          set -euo pipefail
+          names=""
+          for d in ${{ steps.pick.outputs.dirs }}; do
+            name=$(basename "$d")
+            echo "::group::$name"
+            python -m benchmark.evaluate \
+              --model "$d" --dataset-version "$DATASET_VERSION" --quiet
+            echo "::endgroup::"
+            names="$names $name"
+          done
+          echo "evaluated=$(echo $names)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload new results
+        if: steps.pick.outputs.dirs != ''
         uses: actions/upload-artifact@v4
         with:
-          name: evaluation-${{ github.event.inputs.dataset_version }}
-          path: results/${{ github.event.inputs.dataset_version }}/models/*.json
+          name: results-${{ github.run_id }}
+          path: results/${{ github.event.inputs.dataset_version || 'v1.0' }}/models/*.json
           retention-days: 30
+          if-no-files-found: error
+
+  publish:
+    name: Publish leaderboard (trusted, no submitted code)
+    needs: evaluate
+    if: needs.evaluate.outputs.evaluated != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # Overlays the new result files onto the ones already committed. Results for
+      # submissions that were not re-evaluated stay exactly as they are.
+      - name: Collect new results
+        uses: actions/download-artifact@v4
+        with:
+          name: results-${{ github.run_id }}
+          path: results/${{ github.event.inputs.dataset_version || 'v1.0' }}/models/
+
+      # These files came out of a job that ran untrusted code, so nothing in them is
+      # taken on trust: shape, protocol and the score are all re-checked here.
+      - name: Verify every result file
+        run: python tools/verify_results.py --version "$DATASET_VERSION"
+
+      - name: Rebuild statistics and leaderboard
+        run: |
+          python tools/make_statistics.py --version "$DATASET_VERSION"
+          python tools/make_leaderboard.py --version "$DATASET_VERSION"
+
+      - name: Self-test against the published files
+        run: python -m pytest tests/ -q
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/
+          if git diff --staged --quiet; then
+            echo "leaderboard unchanged"
+            exit 0
+          fi
+          git commit -m "Evaluate${{ needs.evaluate.outputs.evaluated && format(' {0}', needs.evaluate.outputs.evaluated) || '' }} and update leaderboard"
+          # Another run may have landed while this one was evaluating.
+          git pull --rebase origin main
+          git push origin HEAD:main
