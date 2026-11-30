@@ -1,0 +1,92 @@
+[
+  {
+    "retained_id": "openplastic_comparison_a8ca39bcf0b963e7d3f393238d328f99558268340f34331e20c1f1bd5138ad28",
+    "removed_occurrence": {
+      "source": "openplastic_v1.0",
+      "file": "temperature_pairs.jsonl",
+      "line": 6536,
+      "source_id": "pair_006536"
+    },
+    "reason": "Identical full payload (OpenPlastic row id excluded only)."
+  },
+  {
+    "retained_id": "openplastic_comparison_1660285b43814b738b18495027456c983580194c2af6bf619b8961a37caee7b9",
+    "removed_occurrence": {
+      "source": "openplastic_v1.0",
+      "file": "temperature_pairs.jsonl",
+      "line": 6538,
+      "source_id": "pair_006538"
+    },
+    "reason": "Identical full payload (OpenPlastic row id excluded only)."
+  },
+  {
+    "retained_id": "openplastic_comparison_077851d3d5b039850eeeddf7045e47dd67b56a1ddf414d27e683511e3fc93a3b",
+    "removed_occurrence": {
+      "source": "openplastic_v1.0",
+      "file": "temperature_pairs.jsonl",
+      "line": 7731,
+      "source_id": "pair_007731"
+    },
+    "reason": "Identical full payload (OpenPlastic row id excluded only)."
+  },
+  {
+    "retained_id": "openplastic_comparison_66201ce6cf074750feaa07f1f31aff53715f21756414754dcec640ab927d7553",
+    "removed_occurrence": {
+      "source": "openplastic_v1.0",
+      "file": "temperature_pairs.jsonl",
+      "line": 7732,
+      "source_id": "pair_007732"
+    },
+    "reason": "Identical full payload (OpenPlastic row id excluded only)."
+  },
+  {
+    "retained_id": "openplastic_comparison_754b348f0de81b85f8b066ce2480acb5f04fa27c4a3da4d69e1d64c197e56734",
+    "removed_occurrence": {
+      "source": "openplastic_v1.0",
+      "file": "temperature_pairs.jsonl",
+      "line": 7869,
+      "source_id": "pair_007869"
+    },
+    "reason": "Identical full payload (OpenPlastic row id excluded only)."
+  },
+  {
+    "retained_id": "openplastic_comparison_8347cf77973050eef8d58dc2b745d385577247d81e23189ab58ec725f3c5de26",
+    "removed_occurrence": {
+      "source": "openplastic_v1.0",
+      "file": "temperature_pairs.jsonl",
+      "line": 7870,
+      "source_id": "pair_007870"
+    },
+    "reason": "Identical full payload (OpenPlastic row id excluded only)."
+  },
+  {
+    "retained_id": "openplastic_comparison_e05208b4a084af895e8a6f569606786b5dd5314b83e8bb4ad3709f837ebe1895",
+    "removed_occurrence": {
+      "source": "openplastic_v1.0",
+      "file": "temperature_pairs.jsonl",
+      "line": 7941,
+      "source_id": "pair_007941"
+    },
+    "reason": "Identical full payload (OpenPlastic row id excluded only)."
+  },
+  {
+    "retained_id": "openplastic_comparison_47cffddc40c94d35af9542a4e7dd4ea677894abbf053adfc3e65c9ffd4c87980",
+    "removed_occurrence": {
+      "source": "openplastic_v1.0",
+      "file": "temperature_pairs.jsonl",
+      "line": 8054,
+      "source_id": "pair_008054"
+    },
+    "reason": "Identical full payload (OpenPlastic row id excluded only)."
+  },
+  {
+    "retained_id": "openplastic_comparison_88fd38f7a1cd39ba0e0944df4590f8aff05f32b3cbc3fb59d12281eab03250e4",
+    "removed_occurrence": {
+      "source": "openplastic_v1.0",
+      "file": "temperature_pairs.jsonl",
+      "line": 11556,
+      "source_id": "pair_011556"
+    },
+    "reason": "Identical full payload (OpenPlastic row id excluded only)."
+  }
+]

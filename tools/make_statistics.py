@@ -91,6 +91,11 @@ def main() -> int:
             "enzyme_polymer_combinations": len(
                 {(r.get("enzyme_id"), r.get("polymer")) for r in opt}),
         },
+        "supplementary_evidence": {
+            "pazy_assays": data.metadata.get("counts", {}).get("pazy_supplementary_assays", 0),
+            "combined_records": data.metadata.get("counts", {}).get("combined_evidence_records"),
+            "included_in_scoring": False,
+        },
         "note_on_counts": (
             "A pairwise record is one comparison, not one experiment: a sweep over five "
             "temperatures yields ten comparisons from a single experiment. Compare "

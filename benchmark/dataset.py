@@ -66,7 +66,7 @@ def read_jsonl(path: Path) -> Iterator[dict[str, Any]]:
                 raise ValueError(f"{path.name} line {n}: {exc}") from exc
 
 
-def load_dataset(version: str = "v1.0", root: Path | None = None) -> Dataset:
+def load_dataset(version: str = "v1.0.1", root: Path | None = None) -> Dataset:
     base = (root or ROOT) / "dataset" / version
     if not base.exists():
         raise FileNotFoundError(f"no dataset version at {base}")

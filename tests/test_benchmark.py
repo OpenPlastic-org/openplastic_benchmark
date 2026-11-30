@@ -243,15 +243,16 @@ def test_prediction_validation_rejects_bad_answers(bad):
 
 # -------------------------------------------------------- published artefacts
 
-def test_published_results_are_consistent_with_their_metrics():
+@pytest.mark.parametrize("version", ["v1.0", "v1.0.1"])
+def test_published_results_are_consistent_with_their_metrics(version):
     """Guards against a leaderboard that drifts from the result files behind it."""
-    lb_path = ROOT / "results" / "v1.0" / "leaderboard.json"
+    lb_path = ROOT / "results" / version / "leaderboard.json"
     if not lb_path.exists():
         pytest.skip("no leaderboard published yet")
     lb = json.loads(lb_path.read_text())
     w = CONFIG["score"]["weights"]
     for entry in lb["overall"]:
-        detail = json.loads((ROOT / "results" / "v1.0" / "models" /
+        detail = json.loads((ROOT / "results" / version / "models" /
                              f"{entry['submission_id']}.json").read_text())
         m = detail["metrics"]
         assert entry["openplastic_score"] == pytest.approx(m["openplastic_score"])
@@ -260,12 +261,13 @@ def test_published_results_are_consistent_with_their_metrics():
     assert scores == sorted(scores, reverse=True)
 
 
-def test_every_published_model_ran_the_full_protocol():
-    lb_path = ROOT / "results" / "v1.0" / "leaderboard.json"
+@pytest.mark.parametrize("version", ["v1.0", "v1.0.1"])
+def test_every_published_model_ran_the_full_protocol(version):
+    lb_path = ROOT / "results" / version / "leaderboard.json"
     if not lb_path.exists():
         pytest.skip("no leaderboard published yet")
     expected = CONFIG["evaluation"]["n_repeats"] * CONFIG["evaluation"]["n_folds"]
     for entry in json.loads(lb_path.read_text())["overall"]:
-        detail = json.loads((ROOT / "results" / "v1.0" / "models" /
+        detail = json.loads((ROOT / "results" / version / "models" /
                              f"{entry['submission_id']}.json").read_text())
         assert detail["evaluation"]["evaluations_run"] == expected

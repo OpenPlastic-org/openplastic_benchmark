@@ -13,13 +13,13 @@ Everything is public: the data, the splits, the evaluator, the submitted models 
 results. No server, no database, no paid infrastructure — GitHub repositories, Actions
 and Pages only.
 
-## Current leaderboard (dataset v1.0, protocol v1.0)
+## Current leaderboard (dataset v1.0.1, protocol v1.0)
 
-No models have been evaluated yet. The table fills in as submissions are
-evaluated and published.
+The v1.0.1 leaderboard is regenerated from evaluations on the v1.0.1 scored files.
+Historical [v1.0 results](results/v1.0/leaderboard.json) remain available.
 
-Machine-readable: [`results/v1.0/leaderboard.json`](results/v1.0/leaderboard.json),
-[`leaderboard.csv`](results/v1.0/leaderboard.csv).
+Machine-readable: [`results/v1.0.1/leaderboard.json`](results/v1.0.1/leaderboard.json),
+[`leaderboard.csv`](results/v1.0.1/leaderboard.csv).
 
 Read it with the baseline in mind. `Baseline-PlasticOnly` uses nothing but the polymer
 and still reaches about 71% at three trials, because the labels concentrate in 40-60 C.
@@ -75,24 +75,33 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) to submit.
 
 ## The data
 
+v1.0.1 adds **1,489 supplementary PAZY assays** and removes nine exact duplicate
+OpenPlastic comparisons. The [combined evidence file](dataset/v1.0.1/combined.jsonl)
+contains **14,806 records**. PAZY assays are excluded from benchmark training and
+scoring because their assay temperatures are not validated optimum or preference
+labels. **6,251 PAZY overlap records** were archived using shared DOI and polymer
+family, as documented in the [data audit](dataset/pazy_openplastic_candidate/README.md).
+See the [v1.0.1 release notes](dataset/v1.0.1/README.md) for provenance and downloads.
+
+
 | File | Records | Papers | One record is |
 |---|---:|---:|---|
-| [`optimal_temperature.jsonl`](dataset/v1.0/) | 899 | 300 | a reported best temperature for one setting |
-| [`temperature_pairs.jsonl`](dataset/v1.0/) | 12,427 | 240 | "at this setting, T1 beat T2" |
+| [`optimal_temperature.jsonl`](dataset/v1.0.1/) | 899 | 300 | a reported best temperature for one setting |
+| [`temperature_pairs.jsonl`](dataset/v1.0.1/) | 12,418 | 240 | "at this setting, T1 beat T2" |
 
 Derived from [PlasticDB](https://v2.plasticdb.org) release 2026.48 (CC BY 4.0). Every
 record is a real published experiment. Missing values are `null` and are never filled
 with zero. Sequence embeddings ship separately in
 [`features/enzyme_embeddings.parquet`](features/), keyed by `enzyme_id`.
 
-[`dataset/v1.0/feature_schema.json`](dataset/v1.0/feature_schema.json) documents every
+[`dataset/v1.0.1/feature_schema.json`](dataset/v1.0.1/feature_schema.json) documents every
 field: type, unit, provenance, completeness, and whether it is known before an
 experiment runs.
 
 Two things about the pairwise file:
 
 - A comparison is **not** an optimum. A sweep over five temperatures yields ten
-  comparisons from one experiment: 12,427 comparisons come from 1,588 experiments.
+  comparisons from one experiment: 12,418 comparisons come from 1,588 experiments.
 - 79% of the sweeps behind them tested only two temperatures. Such a pair is decent
   evidence of a preference and poor evidence of an optimum.
 
@@ -100,7 +109,7 @@ Two things about the pairwise file:
 
 Three repeated splits × five folds = **15 train/test evaluations**, grouped by
 `paper_id`. The splits are fixed in
-[`splits/v1.0/cross_paper.json`](splits/v1.0/cross_paper.json) and identical for every
+[`splits/v1.0.1/cross_paper.json`](splits/v1.0.1/cross_paper.json) and identical for every
 model.
 
 **Both datasets are split jointly.** 153 of the 387 papers contribute to both files. If
@@ -174,7 +183,7 @@ Another site can consume the same data cross-origin; `raw.githubusercontent.com`
 `access-control-allow-origin: *` with a five-minute cache:
 
 ```
-https://raw.githubusercontent.com/OpenPlastic-org/openplastic_benchmark/main/results/v1.0/leaderboard.json
+https://raw.githubusercontent.com/OpenPlastic-org/openplastic_benchmark/main/results/v1.0.1/leaderboard.json
 ```
 
 ## How a submission gets evaluated
@@ -200,12 +209,12 @@ committing.
 ## Repository layout
 
 ```
-dataset/v1.0/     JSONL records, feature schema, provenance and checksums
+dataset/v1.0.1/     JSONL records, feature schema, provenance and checksums
 features/         precomputed enzyme embeddings, keyed by enzyme_id
-splits/v1.0/      the frozen cross-validation folds
+splits/v1.0.1/      the frozen cross-validation folds
 benchmark/        dataset loading, splitting, metrics, scoring, validation, evaluator
 submissions/      the reference baseline (copy it to start) and submitted models
-results/v1.0/     leaderboards, dataset statistics, per-model results and predictions
+results/v1.0.1/     leaderboards, dataset statistics, per-model results and predictions
 tools/            dataset export, split generation, leaderboard, verification
 index.html        the leaderboard page served by GitHub Pages
 tests/            32 tests, including leakage and metric correctness
@@ -232,7 +241,8 @@ Past results stay in place so historical rankings remain readable.
 
 ## Licence
 
-Code: MIT. Data: CC BY 4.0, inherited from PlasticDB —
+Code: MIT. OpenPlastic data: CC BY 4.0, inherited from PlasticDB. The supplied
+PAZY export has no licence declaration; no combined licence is asserted —
 
 > Gambarini V, Pantos O, Kingsbury JM, Weaver L, Handley KM, Lear G (2022). PlasticDB: a
 > database of microorganisms and proteins linked to plastic biodegradation. *Database*,

@@ -1,0 +1,11 @@
+{
+  "result": "passed",
+  "input_occurrences_accounted_for": 21066,
+  "combined_records": 14806,
+  "archived_records": 6251,
+  "checks": [
+    "Complete provenance count",
+    "Unique IDs across combined and archive",
+    "No flagged PAZY overlap remains when removal enabled"
+  ]
+}

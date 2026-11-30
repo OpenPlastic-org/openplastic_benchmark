@@ -4,7 +4,7 @@
 # grid, a tolerance, a macro group or a scoring weight means publishing a new
 # protocol_version, so that historical leaderboard entries stay comparable.
 
-dataset_version: v1.0
+dataset_version: v1.0.1
 protocol_version: v1.0
 
 # ---------------------------------------------------------------- prediction task

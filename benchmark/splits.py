@@ -50,7 +50,7 @@ def build_splits(papers: set[str], n_repeats: int = 3, n_folds: int = 5,
     return out
 
 
-def load_splits(version: str = "v1.0", name: str = "cross_paper",
+def load_splits(version: str = "v1.0.1", name: str = "cross_paper",
                 root: Path | None = None) -> dict[str, Any]:
     path = (root or ROOT) / "splits" / version / f"{name}.json"
     if not path.exists():

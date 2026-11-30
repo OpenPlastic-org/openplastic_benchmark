@@ -141,7 +141,7 @@ The headroom is in:
   40% of the score sits there.
 - **First-trial accuracy.** Half the weight is on top-1, and the best model so far is
   right 46% of the time.
-- **The pairwise data.** 12,427 comparisons against 899 labels. Nothing has yet turned
+- **The pairwise data.** 12,418 comparisons against 899 labels. Nothing has yet turned
   that volume into a clear gain — in the upstream work an ensemble with a pairwise model
   moved top-3 by less than a point. There is room for a better idea.
 

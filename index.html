@@ -115,6 +115,8 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
 
   <section class="wrap" id="data">
     <h2>The data</h2>
+    <p class="sub"><a href="?dataset=v1.0.1">v1.0.1</a> · <a href="?dataset=v1.0">v1.0 archive</a></p>
+    <p class="sub" id="data-downloads"></p>
     <p class="sub" id="data-sub">Real published experiments from PlasticDB. Nothing synthetic.</p>
     <div class="cards" id="stats"></div>
     <div id="groups" style="margin-top:22px"></div>
@@ -147,13 +149,13 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
 </main>
 
 <footer class="wrap">
-  <span>OpenPlastic Benchmark<span class="brand-dot">.</span> Code MIT · Data CC BY 4.0, from
-    <a href="https://v2.plasticdb.org">PlasticDB</a></span>
+  <span>OpenPlastic Benchmark<span class="brand-dot">.</span> Code MIT · OpenPlastic data CC BY 4.0, from
+    <a href="https://v2.plasticdb.org">PlasticDB</a>. PAZY licence unspecified.</span>
   <span id="generated"></span>
 </footer>
 
 <script>
-const DATASET = new URLSearchParams(location.search).get('dataset') || 'v1.0';
+const DATASET = new URLSearchParams(location.search).get('dataset') || 'v1.0.1';
 const pct = v => (v == null || Number.isNaN(v)) ? '—' : (v * 100).toFixed(1) + '%';
 const deg = v => (v == null || Number.isNaN(v)) ? '—' : v.toFixed(2);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => (
@@ -265,6 +267,15 @@ function renderEmpty() {
 function renderStats(st) {
   if (!st) return;
   const c = st.counts;
+  const supplement = st.supplementary_evidence || {};
+  document.getElementById('data-sub').textContent = supplement.pazy_assays
+    ? `Scored benchmark: PlasticDB labels. Plus ${supplement.pazy_assays.toLocaleString()} PAZY assays as supplementary evidence, excluded from scoring. Shared paper/polymer PAZY overlaps were archived.`
+    : 'Real published experiments from PlasticDB. Nothing synthetic.';
+  document.getElementById('data-downloads').innerHTML =
+    `<a href="dataset/${encodeURIComponent(DATASET)}/README.md">Dataset documentation</a> · ` +
+    `<a href="dataset/${encodeURIComponent(DATASET)}/optimal_temperature.jsonl">Optimum labels</a> · ` +
+    `<a href="dataset/${encodeURIComponent(DATASET)}/temperature_pairs.jsonl">Temperature comparisons</a>` +
+    (supplement.pazy_assays ? ` · <a href="dataset/${encodeURIComponent(DATASET)}/pazy_assays.jsonl">PAZY assays</a> · <a href="dataset/${encodeURIComponent(DATASET)}/combined.jsonl">Combined evidence</a> · <a href="dataset/pazy_openplastic_candidate/README.md">Overlap audit</a>` : '');
   const cards = [
     [c.optimal_temperature_records.toLocaleString(), 'optimal-temperature records'],
     [c.pairwise_comparison_records.toLocaleString(), 'pairwise comparisons'],
@@ -273,6 +284,7 @@ function renderStats(st) {
     [c.polymer_types, 'polymers'],
     [c.papers_in_both_datasets, 'papers in both datasets'],
   ];
+  if (supplement.pazy_assays) cards.push([supplement.pazy_assays.toLocaleString(), 'PAZY assays · supplementary'], [supplement.combined_records.toLocaleString(), 'combined evidence records']);
   document.getElementById('stats').innerHTML = cards
     .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
 

@@ -1,0 +1,52 @@
+{
+  "status": "pending_user_approval",
+  "input_counts": {
+    "pazy_protein_reference_entries": 639,
+    "pazy_assays": 7740,
+    "optimal_temperature.jsonl": 899,
+    "temperature_pairs.jsonl": 12427
+  },
+  "output_counts": {
+    "openplastic_optimum": 899,
+    "openplastic_comparison": 12418,
+    "pazy_assay": 1489
+  },
+  "combined_records": 14806,
+  "overlap_policy": "archive_pazy_shared_doi_polymer",
+  "overlap_records_archived": 6251,
+  "exact_duplicate_occurrences_removed": 9,
+  "cross_source_duplicates_confirmed": 0,
+  "paper_coverage": {
+    "openplastic_only": 267,
+    "pazy_only": 81,
+    "shared": 120
+  },
+  "shared_paper_polymer_review_groups": 102,
+  "pazy_records_in_review_groups": 6251,
+  "pazy_missing_temperature": 319,
+  "pazy_missing_ph": 493,
+  "pazy_substrates": {
+    "PLA": 433,
+    "PHA": 340,
+    "PET": 5253,
+    "PUR": 265,
+    "PA": 773,
+    "PC": 87,
+    "PBAT": 124,
+    "NR": 124,
+    "PBS": 195,
+    "PEF": 146
+  },
+  "source_checksums": {
+    "/Users/cola/Downloads/pazy_polymer_assays (5).json": "7829d4bc546dac87c8dc5af71e999462bf5cc7c4606686c09f3f58aacc7c57e4",
+    "dataset/v1.0/optimal_temperature.jsonl": "35bc0cca6c5ba9fe7e8769f910d81081a2eeab3e76bd273ed5f74e6d9c8756b5",
+    "dataset/v1.0/temperature_pairs.jsonl": "77ae835edf15e67ef8d1160e7043b6e27eec9e4cad742ef3d9090a45db381265"
+  },
+  "limitations": [
+    "Cross-source assay identity cannot be confirmed: PAZY lacks enzyme sequences and a mapping to OpenPlastic enzyme IDs.",
+    "Shared DOI and polymer family is not proof of a duplicate. Matching PAZY records are archived by user-requested overlap policy; distinct assays may be excluded.",
+    "PAZY assay temperatures are not optimum labels. No new benchmark labels, splits or embeddings were inferred.",
+    "PAZY licence is not specified in the supplied export; no combined licence is asserted.",
+    "This union contains heterogeneous evidence, not independent experiments or a drop-in benchmark release."
+  ]
+}

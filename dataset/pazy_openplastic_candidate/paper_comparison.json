@@ -1,0 +1,2810 @@
+[
+  {
+    "doi": "10.1002/(sici)1097-0290(19991105)65:3<363::aid-bit15>3.0.co;2-1",
+    "pazy_records": 0,
+    "openplastic_records": 4,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/1616-5195(200101)1:1<25::aid-mabi25>3.0.co;2-3",
+    "pazy_records": 4,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1002/2211-5463.12053",
+    "pazy_records": 0,
+    "openplastic_records": 63,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/advs.202500859",
+    "pazy_records": 0,
+    "openplastic_records": 11,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/anie.202203061",
+    "pazy_records": 41,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1002/anie.202218390",
+    "pazy_records": 0,
+    "openplastic_records": 10,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/anie.202313633",
+    "pazy_records": 0,
+    "openplastic_records": 33,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/anie.202404492",
+    "pazy_records": 4,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1002/anie.202414842",
+    "pazy_records": 38,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1002/anie.202511131",
+    "pazy_records": 0,
+    "openplastic_records": 26,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/anie.202525215",
+    "pazy_records": 1,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1002/anie.6159643",
+    "pazy_records": 24,
+    "openplastic_records": 3,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1002/anie.8993497",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/biot.201400620",
+    "pazy_records": 45,
+    "openplastic_records": 130,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1002/biot.202300723",
+    "pazy_records": 6,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1002/biot.202400053",
+    "pazy_records": 0,
+    "openplastic_records": 4,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/bit.22139",
+    "pazy_records": 4,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1002/bit.25874",
+    "pazy_records": 16,
+    "openplastic_records": 3,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1002/bit.25941",
+    "pazy_records": 2,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1002/bit.26372",
+    "pazy_records": 8,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1002/bit.27984",
+    "pazy_records": 0,
+    "openplastic_records": 6,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/bit.28523",
+    "pazy_records": 0,
+    "openplastic_records": 5,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/btpr.610",
+    "pazy_records": 1,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1002/cbic.201800097",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/cbic.202300373",
+    "pazy_records": 0,
+    "openplastic_records": 23,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/cbic.202400084",
+    "pazy_records": 0,
+    "openplastic_records": 38,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/cctc.202400765",
+    "pazy_records": 22,
+    "openplastic_records": 3,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1002/cctc.202500364",
+    "pazy_records": 6,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1002/cssc.202100243",
+    "pazy_records": 5,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1002/cssc.202101062",
+    "pazy_records": 92,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1002/cssc.202101932",
+    "pazy_records": 0,
+    "openplastic_records": 16,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/cssc.202202277",
+    "pazy_records": 128,
+    "openplastic_records": 12,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1002/cssc.202402614",
+    "pazy_records": 0,
+    "openplastic_records": 8,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/cssc.202500944",
+    "pazy_records": 38,
+    "openplastic_records": 4,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1002/cssc.202501775",
+    "pazy_records": 0,
+    "openplastic_records": 192,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/cssc.202501789",
+    "pazy_records": 0,
+    "openplastic_records": 219,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/cssc.71217",
+    "pazy_records": 0,
+    "openplastic_records": 74,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/elsc.202100105",
+    "pazy_records": 0,
+    "openplastic_records": 91,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/marc.200500410",
+    "pazy_records": 14,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1002/mbo3.1001",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/mbo3.3",
+    "pazy_records": 9,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1002/mbo3.70144",
+    "pazy_records": 0,
+    "openplastic_records": 9,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/pol.20250254",
+    "pazy_records": 0,
+    "openplastic_records": 54,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/pola.20684",
+    "pazy_records": 10,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1002/pola.22952",
+    "pazy_records": 3,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1002/pro.4470",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/pro.4500",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/pro.4757",
+    "pazy_records": 0,
+    "openplastic_records": 20,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/pro.70305",
+    "pazy_records": 97,
+    "openplastic_records": 8,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1002/smll.202504376",
+    "pazy_records": 0,
+    "openplastic_records": 3,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1002/smll.75670",
+    "pazy_records": 0,
+    "openplastic_records": 20,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s00203-004-0684-2",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s00253-004-1853-6",
+    "pazy_records": 6,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1007/s00253-005-1936-z",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s00253-008-1477-3",
+    "pazy_records": 18,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1007/s00253-008-1754-1",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s00253-008-1842-2",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s00253-010-2555-x",
+    "pazy_records": 1,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1007/s00253-011-3096-7",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s00253-011-3527-5",
+    "pazy_records": 0,
+    "openplastic_records": 7,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s00253-011-3781-6",
+    "pazy_records": 7,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1007/s00253-012-4188-8",
+    "pazy_records": 5,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1007/s00253-012-4595-x",
+    "pazy_records": 4,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1007/s00253-013-5454-0",
+    "pazy_records": 5,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1007/s00253-014-5860-y",
+    "pazy_records": 1,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1007/s00253-014-5885-2",
+    "pazy_records": 0,
+    "openplastic_records": 12,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s00253-014-6038-3",
+    "pazy_records": 5,
+    "openplastic_records": 5,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1007/s00253-015-6780-1",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s00253-015-7031-1",
+    "pazy_records": 8,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1007/s00253-016-7992-8",
+    "pazy_records": 14,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1007/s00253-018-9153-8",
+    "pazy_records": 0,
+    "openplastic_records": 9,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s00253-018-9374-x",
+    "pazy_records": 0,
+    "openplastic_records": 6,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s00253-020-10700-1",
+    "pazy_records": 0,
+    "openplastic_records": 3,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s00253-023-12816-6",
+    "pazy_records": 0,
+    "openplastic_records": 12,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s00253-024-13144-z",
+    "pazy_records": 0,
+    "openplastic_records": 10,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s00253-026-14056-w",
+    "pazy_records": 12,
+    "openplastic_records": 4,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1007/s002890050484",
+    "pazy_records": 30,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1007/s00449-022-02690-3",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s00449-025-03230-5",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s10126-025-10477-2",
+    "pazy_records": 0,
+    "openplastic_records": 38,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s10295-017-1942-z",
+    "pazy_records": 0,
+    "openplastic_records": 4,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s10532-025-10141-5",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s11274-010-0361-3",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s11274-021-03197-x",
+    "pazy_records": 0,
+    "openplastic_records": 22,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s12010-020-03358-y",
+    "pazy_records": 0,
+    "openplastic_records": 3,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s12033-023-00916-7",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s12257-013-0189-4",
+    "pazy_records": 2,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1007/s13205-016-0477-8",
+    "pazy_records": 0,
+    "openplastic_records": 5,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s13205-023-03555-6",
+    "pazy_records": 46,
+    "openplastic_records": 7,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1007/s13205-023-03557-4",
+    "pazy_records": 0,
+    "openplastic_records": 26,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s13205-024-04041-3",
+    "pazy_records": 0,
+    "openplastic_records": 16,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s13205-024-04079-3",
+    "pazy_records": 0,
+    "openplastic_records": 4,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1007/s44307-026-00104-z",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/0003-9861(91)90572-z",
+    "pazy_records": 20,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1016/j.bbagen.2015.08.009",
+    "pazy_records": 1,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.bbrc.2024.150833",
+    "pazy_records": 2,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.bej.2023.108985",
+    "pazy_records": 5,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1016/j.biortech.2011.09.035",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.biortech.2022.128026",
+    "pazy_records": 0,
+    "openplastic_records": 47,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.biortech.2023.129884",
+    "pazy_records": 0,
+    "openplastic_records": 13,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.biortech.2023.129908",
+    "pazy_records": 0,
+    "openplastic_records": 29,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.biortech.2024.130739",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.biortech.2024.130929",
+    "pazy_records": 0,
+    "openplastic_records": 36,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.biortech.2024.131984",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.biortech.2025.132897",
+    "pazy_records": 0,
+    "openplastic_records": 3,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.biortech.2025.133186",
+    "pazy_records": 0,
+    "openplastic_records": 94,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.biortech.2026.133982",
+    "pazy_records": 0,
+    "openplastic_records": 4,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.biortech.2026.134174",
+    "pazy_records": 0,
+    "openplastic_records": 4,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.biortech.2026.135279",
+    "pazy_records": 0,
+    "openplastic_records": 6,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.biortech.2026.135286",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.biortech.2026.135398",
+    "pazy_records": 0,
+    "openplastic_records": 71,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.biortech.2026.135499",
+    "pazy_records": 0,
+    "openplastic_records": 21,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.biortech.2026.135530",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.biortech.2026.135764",
+    "pazy_records": 0,
+    "openplastic_records": 8,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.cattod.2024.114659",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.checat.2022.11.004",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.checat.2025.101418",
+    "pazy_records": 121,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1016/j.checir.2026.100169",
+    "pazy_records": 28,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1016/j.chemosphere.2021.131172",
+    "pazy_records": 0,
+    "openplastic_records": 21,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.colsurfb.2025.115408",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.csbj.2021.12.042",
+    "pazy_records": 0,
+    "openplastic_records": 8,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.csbj.2025.11.017",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ecoenv.2024.116540",
+    "pazy_records": 0,
+    "openplastic_records": 8,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ecoenv.2026.119971",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.eng.2026.02.008",
+    "pazy_records": 12,
+    "openplastic_records": 53,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.engmic.2022.100020",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.envint.2025.109708",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.envres.2022.113472",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.envres.2024.118468",
+    "pazy_records": 0,
+    "openplastic_records": 11,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.envres.2026.123883",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.enzmictec.2010.09.011",
+    "pazy_records": 6,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1016/j.enzmictec.2020.109656",
+    "pazy_records": 0,
+    "openplastic_records": 16,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.enzmictec.2020.109715",
+    "pazy_records": 6,
+    "openplastic_records": 81,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.enzmictec.2021.109937",
+    "pazy_records": 0,
+    "openplastic_records": 3,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.enzmictec.2022.110004",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.enzmictec.2024.110476",
+    "pazy_records": 0,
+    "openplastic_records": 26,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.enzmictec.2024.110562",
+    "pazy_records": 0,
+    "openplastic_records": 21,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.enzmictec.2025.110767",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.enzmictec.2025.110788",
+    "pazy_records": 1,
+    "openplastic_records": 4,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.enzmictec.2026.110971",
+    "pazy_records": 0,
+    "openplastic_records": 3,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.eti.2023.103273",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.eti.2025.104587",
+    "pazy_records": 29,
+    "openplastic_records": 4,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.ibiod.2012.03.001",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ibiod.2024.105910",
+    "pazy_records": 87,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2017.06.118",
+    "pazy_records": 0,
+    "openplastic_records": 3,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2019.12.105",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2020.07.261",
+    "pazy_records": 0,
+    "openplastic_records": 4,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2021.02.026",
+    "pazy_records": 0,
+    "openplastic_records": 22,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2021.03.058",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2022.10.022",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2023.127656",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2024.129538",
+    "pazy_records": 6,
+    "openplastic_records": 6,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2024.130284",
+    "pazy_records": 0,
+    "openplastic_records": 8,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2024.131916",
+    "pazy_records": 2,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2024.136479",
+    "pazy_records": 0,
+    "openplastic_records": 6,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2024.137732",
+    "pazy_records": 21,
+    "openplastic_records": 17,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2025.140482",
+    "pazy_records": 0,
+    "openplastic_records": 25,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2025.141492",
+    "pazy_records": 0,
+    "openplastic_records": 7,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2025.144410",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2025.145862",
+    "pazy_records": 0,
+    "openplastic_records": 330,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2025.146581",
+    "pazy_records": 13,
+    "openplastic_records": 5,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2025.147822",
+    "pazy_records": 0,
+    "openplastic_records": 31,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2025.148892",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2026.150252",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2026.152381",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2026.153331",
+    "pazy_records": 25,
+    "openplastic_records": 21,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.ijbiomac.2026.153549",
+    "pazy_records": 6,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.isci.2025.114173",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.isci.2025.114621",
+    "pazy_records": 0,
+    "openplastic_records": 42,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jbiosc.2013.09.002",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jbiosc.2015.03.006",
+    "pazy_records": 8,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.jbiotec.2009.07.008",
+    "pazy_records": 7,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1016/j.jbiotec.2016.02.006",
+    "pazy_records": 12,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1016/j.jbiotec.2021.05.006",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jbiotec.2025.04.005",
+    "pazy_records": 0,
+    "openplastic_records": 7,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jclepro.2025.145624",
+    "pazy_records": 4,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.jenvman.2025.124288",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2021.126075",
+    "pazy_records": 8,
+    "openplastic_records": 4,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2022.128267",
+    "pazy_records": 14,
+    "openplastic_records": 13,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2022.128900",
+    "pazy_records": 7,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2022.129406",
+    "pazy_records": 0,
+    "openplastic_records": 11,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2022.129517",
+    "pazy_records": 0,
+    "openplastic_records": 25,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2022.129656",
+    "pazy_records": 0,
+    "openplastic_records": 7,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2023.130776",
+    "pazy_records": 0,
+    "openplastic_records": 12,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2023.131386",
+    "pazy_records": 0,
+    "openplastic_records": 429,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2023.131574",
+    "pazy_records": 23,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2023.132297",
+    "pazy_records": 0,
+    "openplastic_records": 11,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2023.132632",
+    "pazy_records": 0,
+    "openplastic_records": 34,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2024.134493",
+    "pazy_records": 23,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2024.134532",
+    "pazy_records": 44,
+    "openplastic_records": 24,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2024.134887",
+    "pazy_records": 0,
+    "openplastic_records": 7,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2024.135895",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2024.136159",
+    "pazy_records": 44,
+    "openplastic_records": 4,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2024.136389",
+    "pazy_records": 0,
+    "openplastic_records": 75,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2024.136540",
+    "pazy_records": 0,
+    "openplastic_records": 108,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2025.137837",
+    "pazy_records": 0,
+    "openplastic_records": 119,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2025.138330",
+    "pazy_records": 19,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2025.138789",
+    "pazy_records": 0,
+    "openplastic_records": 22,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2025.139699",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2025.140581",
+    "pazy_records": 0,
+    "openplastic_records": 45,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2026.141130",
+    "pazy_records": 0,
+    "openplastic_records": 34,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2026.141149",
+    "pazy_records": 0,
+    "openplastic_records": 5,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2026.141400",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2026.141698",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2026.141843",
+    "pazy_records": 0,
+    "openplastic_records": 17,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2026.141883",
+    "pazy_records": 0,
+    "openplastic_records": 118,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2026.142617",
+    "pazy_records": 0,
+    "openplastic_records": 3,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2026.144035",
+    "pazy_records": 0,
+    "openplastic_records": 203,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.jhazmat.2026.144073",
+    "pazy_records": 0,
+    "openplastic_records": 47,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.marpolbul.2020.111950",
+    "pazy_records": 0,
+    "openplastic_records": 10,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.marpolbul.2025.118494",
+    "pazy_records": 0,
+    "openplastic_records": 16,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.marpolbul.2025.119177",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.marpolbul.2026.120052",
+    "pazy_records": 0,
+    "openplastic_records": 16,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.mcat.2025.115688",
+    "pazy_records": 0,
+    "openplastic_records": 87,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.mcat.2026.116074",
+    "pazy_records": 8,
+    "openplastic_records": 88,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.micron.2024.103722",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.nbt.2015.11.004",
+    "pazy_records": 12,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1016/j.nbt.2022.02.006",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.pep.2018.10.008",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.pep.2022.106077",
+    "pazy_records": 1,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.pep.2025.106801",
+    "pazy_records": 0,
+    "openplastic_records": 17,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.polymdegradstab.2015.01.025",
+    "pazy_records": 12,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.polymdegradstab.2016.10.012",
+    "pazy_records": 57,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.polymdegradstab.2017.01.006",
+    "pazy_records": 4,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1016/j.polymdegradstab.2018.06.002",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.polymdegradstab.2021.109481",
+    "pazy_records": 9,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1016/j.polymdegradstab.2022.109868",
+    "pazy_records": 43,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1016/j.polymdegradstab.2023.110446",
+    "pazy_records": 27,
+    "openplastic_records": 5,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.procbio.2015.07.005",
+    "pazy_records": 4,
+    "openplastic_records": 47,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.procbio.2015.08.013",
+    "pazy_records": 0,
+    "openplastic_records": 17,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.procbio.2016.07.023",
+    "pazy_records": 64,
+    "openplastic_records": 3,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/j.scitotenv.2019.136138",
+    "pazy_records": 0,
+    "openplastic_records": 5,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.scitotenv.2024.170527",
+    "pazy_records": 0,
+    "openplastic_records": 39,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.scitotenv.2025.179066",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.synbio.2025.10.001",
+    "pazy_records": 0,
+    "openplastic_records": 8,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.tibtech.2025.07.008",
+    "pazy_records": 0,
+    "openplastic_records": 14,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.tibtech.2026.03.012",
+    "pazy_records": 0,
+    "openplastic_records": 12,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.wasman.2022.03.003",
+    "pazy_records": 0,
+    "openplastic_records": 47,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/j.wasman.2025.115266",
+    "pazy_records": 0,
+    "openplastic_records": 3,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1016/s0141-8130(99)00046-x",
+    "pazy_records": 24,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1016/s0922-338x(99)89001-1",
+    "pazy_records": 1,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1016/s0964-8305(01)00042-7",
+    "pazy_records": 1,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1016/s0964-8305(98)00067-5",
+    "pazy_records": 1,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1016/s0964-8305(98)00068-7",
+    "pazy_records": 2,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1016/s1389-1723(00)87663-x",
+    "pazy_records": 3,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1016/s1389-1723(02)80022-6",
+    "pazy_records": 1,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1021/acs.biochem.2c00323",
+    "pazy_records": 0,
+    "openplastic_records": 24,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acs.biochem.7b01189",
+    "pazy_records": 16,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1021/acs.biomac.6b00223",
+    "pazy_records": 41,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1021/acs.est.4c01495",
+    "pazy_records": 45,
+    "openplastic_records": 3,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1021/acs.est.4c07279",
+    "pazy_records": 28,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1021/acs.est.5b04346",
+    "pazy_records": 2,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1021/acs.est.6b06060",
+    "pazy_records": 0,
+    "openplastic_records": 31,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acs.est.8b04252",
+    "pazy_records": 49,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1021/acs.jafc.8b05038",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acsami.4c12187",
+    "pazy_records": 0,
+    "openplastic_records": 5,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acsami.5c15692",
+    "pazy_records": 0,
+    "openplastic_records": 20,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acscatal.0c05126",
+    "pazy_records": 24,
+    "openplastic_records": 7,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1021/acscatal.1c01204",
+    "pazy_records": 23,
+    "openplastic_records": 4,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1021/acscatal.2c02275",
+    "pazy_records": 14,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1021/acscatal.2c03772",
+    "pazy_records": 0,
+    "openplastic_records": 13,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acscatal.3c02922",
+    "pazy_records": 0,
+    "openplastic_records": 85,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acscatal.4c04321",
+    "pazy_records": 0,
+    "openplastic_records": 12,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acscatal.5c01062",
+    "pazy_records": 2,
+    "openplastic_records": 38,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1021/acscatal.5c03460",
+    "pazy_records": 1084,
+    "openplastic_records": 383,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1021/acscatal.9b00568",
+    "pazy_records": 53,
+    "openplastic_records": 19,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1021/acsestengg.5c00272",
+    "pazy_records": 0,
+    "openplastic_records": 4,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acsomega.4c04843",
+    "pazy_records": 1,
+    "openplastic_records": 3,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1021/acsomega.4c05142",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acsomega.6c00584",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acssuschemeng.4c00060",
+    "pazy_records": 8,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1021/acssuschemeng.4c00915",
+    "pazy_records": 74,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1021/acssuschemeng.4c09388",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acssuschemeng.5c00737",
+    "pazy_records": 0,
+    "openplastic_records": 4,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acssuschemeng.5c13215",
+    "pazy_records": 0,
+    "openplastic_records": 10,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acssuschemeng.6c03808",
+    "pazy_records": 0,
+    "openplastic_records": 110,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acssynbio.5c00209",
+    "pazy_records": 0,
+    "openplastic_records": 20,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acssynbio.5c00682",
+    "pazy_records": 0,
+    "openplastic_records": 200,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acssynbio.5c00745",
+    "pazy_records": 0,
+    "openplastic_records": 3,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acssynbio.6c00085",
+    "pazy_records": 0,
+    "openplastic_records": 16,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/acssynbio.6c00242",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/bm049395v",
+    "pazy_records": 10,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1021/bm049582t",
+    "pazy_records": 29,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1021/bm0496110",
+    "pazy_records": 5,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1021/la701523e",
+    "pazy_records": 0,
+    "openplastic_records": 3,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1021/ma200949p",
+    "pazy_records": 5,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1021/ma9005318",
+    "pazy_records": 112,
+    "openplastic_records": 3,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1023/a:1010120128048",
+    "pazy_records": 2,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1023/a:1015245710406",
+    "pazy_records": 49,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1023/a:1020450326301",
+    "pazy_records": 13,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1023/b:bile.0000045657.93818.18",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1038/s41467-017-02255-z",
+    "pazy_records": 1,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1038/s41467-022-34908-z",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1038/s41467-022-35237-x",
+    "pazy_records": 2129,
+    "openplastic_records": 2604,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1038/s41467-023-37374-3",
+    "pazy_records": 0,
+    "openplastic_records": 4,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1038/s41467-023-37415-x",
+    "pazy_records": 0,
+    "openplastic_records": 14,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1038/s41467-023-39929-w",
+    "pazy_records": 0,
+    "openplastic_records": 19,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1038/s41467-023-40233-w",
+    "pazy_records": 169,
+    "openplastic_records": 144,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1038/s41467-024-45523-5",
+    "pazy_records": 200,
+    "openplastic_records": 141,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1038/s41467-025-61599-z",
+    "pazy_records": 110,
+    "openplastic_records": 246,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1038/s41467-026-70868-4",
+    "pazy_records": 0,
+    "openplastic_records": 14,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1038/s41467-026-78471-3",
+    "pazy_records": 0,
+    "openplastic_records": 3074,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1038/s41586-020-2149-4",
+    "pazy_records": 8,
+    "openplastic_records": 14,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1038/s41586-022-04599-z",
+    "pazy_records": 26,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1038/s41586-024-07709-1",
+    "pazy_records": 9,
+    "openplastic_records": 6,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1038/s41586-024-07891-2",
+    "pazy_records": 83,
+    "openplastic_records": 3,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1038/s41586-026-11192-1",
+    "pazy_records": 0,
+    "openplastic_records": 37,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1038/s41598-019-52379-z",
+    "pazy_records": 128,
+    "openplastic_records": 22,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1038/s41598-020-79031-5",
+    "pazy_records": 0,
+    "openplastic_records": 3,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1038/s41598-023-27780-4",
+    "pazy_records": 0,
+    "openplastic_records": 27,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1038/s41598-024-64938-0",
+    "pazy_records": 0,
+    "openplastic_records": 264,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1038/s41598-025-14331-2",
+    "pazy_records": 2,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1038/s41598-026-59639-9",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1038/s41929-021-00616-y",
+    "pazy_records": 4,
+    "openplastic_records": 57,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1038/s41929-022-00821-3",
+    "pazy_records": 5,
+    "openplastic_records": 53,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1038/s42003-023-04413-0",
+    "pazy_records": 0,
+    "openplastic_records": 7,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1038/s42003-023-05470-1",
+    "pazy_records": 0,
+    "openplastic_records": 16,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1038/s42003-024-06414-z",
+    "pazy_records": 0,
+    "openplastic_records": 3,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1038/s42003-025-08364-6",
+    "pazy_records": 0,
+    "openplastic_records": 32,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1038/s42004-023-00998-z",
+    "pazy_records": 5,
+    "openplastic_records": 12,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1038/s44458-026-00047-5",
+    "pazy_records": 0,
+    "openplastic_records": 8,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1039/d3ra01708g",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1039/d4gc01662a",
+    "pazy_records": 24,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1039/d4su00722k",
+    "pazy_records": 12,
+    "openplastic_records": 11,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1039/d5gc03560k",
+    "pazy_records": 14,
+    "openplastic_records": 18,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1039/d6cb00122j",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1039/d6gc05675j",
+    "pazy_records": 209,
+    "openplastic_records": 134,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1073/pnas.2026452118",
+    "pazy_records": 0,
+    "openplastic_records": 22,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1074/jbc.m101106200",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1074/jbc.m109.041285",
+    "pazy_records": 3,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1074/jbc.m608119200",
+    "pazy_records": 49,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1080/09168451.2016.1263147",
+    "pazy_records": 4,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1080/09593330.2025.2553868",
+    "pazy_records": 0,
+    "openplastic_records": 25,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1080/10242420802323433",
+    "pazy_records": 8,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1080/10826068.2017.1365245",
+    "pazy_records": 0,
+    "openplastic_records": 7,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1080/10934529.2026.2741655",
+    "pazy_records": 0,
+    "openplastic_records": 20,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1093/ismejo/wraf068",
+    "pazy_records": 31,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1093/jambio/lxaf224",
+    "pazy_records": 0,
+    "openplastic_records": 4,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1093/lambio/ovaf025",
+    "pazy_records": 0,
+    "openplastic_records": 4,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1093/protein/gzab022",
+    "pazy_records": 0,
+    "openplastic_records": 17,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1099/mic.0.27655-0",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1111/1462-2920.16512",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1111/1462-2920.16516",
+    "pazy_records": 14,
+    "openplastic_records": 32,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1111/1751-7915.14362",
+    "pazy_records": 6,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1111/1751-7915.70432",
+    "pazy_records": 20,
+    "openplastic_records": 19,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1111/febs.16736",
+    "pazy_records": 0,
+    "openplastic_records": 18,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1111/febs.16924",
+    "pazy_records": 2,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1111/febs.70478",
+    "pazy_records": 18,
+    "openplastic_records": 18,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1111/febs.70734",
+    "pazy_records": 12,
+    "openplastic_records": 15,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1111/j.1432-1033.1977.tb11904.x",
+    "pazy_records": 22,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1111/j.1574-6968.1996.tb08433.x",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1111/j.1574-6968.2000.tb09056.x",
+    "pazy_records": 1,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1111/j.1574-6968.2002.tb11137.x",
+    "pazy_records": 22,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1111/j.1574-6968.2006.00448.x",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1111/j.1574-6968.2008.01109.x",
+    "pazy_records": 30,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1111/mmi.12391",
+    "pazy_records": 7,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1126/science.aad6359",
+    "pazy_records": 36,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1126/science.adp5637",
+    "pazy_records": 142,
+    "openplastic_records": 113,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1128/aem.00275-15",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1128/aem.00337-10",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1128/aem.00521-11",
+    "pazy_records": 1,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1128/aem.00632-23",
+    "pazy_records": 0,
+    "openplastic_records": 23,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1128/aem.00721-17",
+    "pazy_records": 20,
+    "openplastic_records": 3,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1128/aem.00777-07",
+    "pazy_records": 14,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1128/aem.00833-25",
+    "pazy_records": 0,
+    "openplastic_records": 14,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1128/aem.01001-08",
+    "pazy_records": 2,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1128/aem.01056-14",
+    "pazy_records": 68,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1128/aem.01099-12",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1128/aem.01136-25",
+    "pazy_records": 6,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1128/aem.01265-20",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1128/aem.01271-14",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1128/aem.01448-16",
+    "pazy_records": 2,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1128/aem.01477-23",
+    "pazy_records": 20,
+    "openplastic_records": 4,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1128/aem.01502-14",
+    "pazy_records": 32,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1128/aem.01698-25",
+    "pazy_records": 8,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1128/aem.01704-22",
+    "pazy_records": 9,
+    "openplastic_records": 3,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1128/aem.01842-21",
+    "pazy_records": 10,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1128/aem.02145-07",
+    "pazy_records": 3,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1128/aem.02194-13",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1128/aem.02562-24",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1128/aem.02641-16",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1128/aem.02773-17",
+    "pazy_records": 5,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1128/aem.03396-13",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1128/aem.04269-14",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1128/aem.06069-11",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1128/aem.06725-11",
+    "pazy_records": 1,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1128/aem.59.11.3978-3980.1993",
+    "pazy_records": 9,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1128/aem.63.12.4844-4852.1997",
+    "pazy_records": 11,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1128/aem.64.1.62-67.1998",
+    "pazy_records": 14,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1128/aem.64.4.1366-1371.1998",
+    "pazy_records": 22,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1128/aem.65.1.189-197.1999",
+    "pazy_records": 2,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1128/aem.67.1.345-353.2001",
+    "pazy_records": 57,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1128/aem.69.5.2498-2504.2003",
+    "pazy_records": 9,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1128/aem.70.12.7388-7395.2004",
+    "pazy_records": 46,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1128/aem.71.11.7548-7550.2005",
+    "pazy_records": 6,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1128/jb.171.6.3181-3186.1989",
+    "pazy_records": 3,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1128/jb.174.24.7948-7953.1992",
+    "pazy_records": 5,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1128/jb.177.3.596-607.1995",
+    "pazy_records": 0,
+    "openplastic_records": 4,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1128/jb.183.1.94-100.2001",
+    "pazy_records": 22,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1128/jb.185.12.3485-3490.2003",
+    "pazy_records": 2,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1128/jb.186.21.7243-7253.2004",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1128/jb.187.15.5129-5135.2005",
+    "pazy_records": 3,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.1128/jb.187.20.6982-6990.2005",
+    "pazy_records": 31,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1128/spectrum.00976-21",
+    "pazy_records": 3,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1128/spectrum.02177-25",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1139/w11-083",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1186/s13568-014-0044-9",
+    "pazy_records": 6,
+    "openplastic_records": 5,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1186/s13568-017-0448-4",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1186/s13568-022-01352-7",
+    "pazy_records": 0,
+    "openplastic_records": 24,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1186/s13568-022-01474-y",
+    "pazy_records": 0,
+    "openplastic_records": 4,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1186/s40643-023-00648-1",
+    "pazy_records": 0,
+    "openplastic_records": 68,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1264/jsme2.me19086",
+    "pazy_records": 12,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.13345/j.cjb.210031",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.13345/j.cjb.210036",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.13345/j.cjb.220819",
+    "pazy_records": 0,
+    "openplastic_records": 17,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.13345/j.cjb.240100",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1371/journal.pone.0071699",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1371/journal.pone.0232698",
+    "pazy_records": 0,
+    "openplastic_records": 40,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.1371/journal.pone.0327637",
+    "pazy_records": 6,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.1556/abiol.59.2008.4.9",
+    "pazy_records": 0,
+    "openplastic_records": 10,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.17957/ijab/15.0023",
+    "pazy_records": 0,
+    "openplastic_records": 22,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.2306/scienceasia1513-1874.2003.29.297",
+    "pazy_records": 31,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.23184/jsisp.vol.4.no.1.03",
+    "pazy_records": 0,
+    "openplastic_records": 23,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.2323/jgam.2019.01.003",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.2323/jgam.45.247",
+    "pazy_records": 0,
+    "openplastic_records": 7,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.2323/jgam.55.459",
+    "pazy_records": 26,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.2323/jgam.60.13",
+    "pazy_records": 80,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.3109/10242422.2012.644435",
+    "pazy_records": 2,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.3389/fbioe.2022.835847",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3389/fbioe.2022.854298",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3389/fbioe.2022.865787",
+    "pazy_records": 38,
+    "openplastic_records": 3,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.3389/fbioe.2022.930140",
+    "pazy_records": 13,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.3389/fbioe.2024.1349010",
+    "pazy_records": 11,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.3389/fbioe.2024.1520680",
+    "pazy_records": 0,
+    "openplastic_records": 5,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3389/fbioe.2026.1936157",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3389/fmicb.2019.02548",
+    "pazy_records": 0,
+    "openplastic_records": 4,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3389/fmicb.2020.00114",
+    "pazy_records": 3,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.3389/fmicb.2021.803896",
+    "pazy_records": 8,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.3389/fmicb.2022.1005415",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3389/fmicb.2023.1170880",
+    "pazy_records": 26,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.3389/fmicb.2024.1378082",
+    "pazy_records": 3,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.3389/fmicb.2026.1870101",
+    "pazy_records": 1,
+    "openplastic_records": 5,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.3389/fsysb.2026.1914536",
+    "pazy_records": 0,
+    "openplastic_records": 12,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3390/biology15070540",
+    "pazy_records": 3,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.3390/biom15060888",
+    "pazy_records": 0,
+    "openplastic_records": 3,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3390/catal13020340",
+    "pazy_records": 15,
+    "openplastic_records": 1,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.3390/catal7110318",
+    "pazy_records": 48,
+    "openplastic_records": 8,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.3390/ijms23105612",
+    "pazy_records": 1,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.3390/ijms24032780",
+    "pazy_records": 0,
+    "openplastic_records": 8,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3390/ijms24054501",
+    "pazy_records": 0,
+    "openplastic_records": 3,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3390/ijms242317071",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3390/ijms25158120",
+    "pazy_records": 14,
+    "openplastic_records": 15,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.3390/microorganisms10122324",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3390/microorganisms12010138",
+    "pazy_records": 8,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.3390/microorganisms13051121",
+    "pazy_records": 0,
+    "openplastic_records": 2,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3390/microorganisms14102332",
+    "pazy_records": 0,
+    "openplastic_records": 18,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3390/molecules28083528",
+    "pazy_records": 0,
+    "openplastic_records": 6,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3390/molecules29061338",
+    "pazy_records": 0,
+    "openplastic_records": 76,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3390/polym13223884",
+    "pazy_records": 0,
+    "openplastic_records": 14,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3390/polym14193978",
+    "pazy_records": 0,
+    "openplastic_records": 13,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3390/polym14235127",
+    "pazy_records": 0,
+    "openplastic_records": 1,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3390/polym15071779",
+    "pazy_records": 1,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.3390/polym16141994",
+    "pazy_records": 0,
+    "openplastic_records": 13,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3390/polym17060763",
+    "pazy_records": 0,
+    "openplastic_records": 9,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.3390/polym4010617",
+    "pazy_records": 2,
+    "openplastic_records": 0,
+    "coverage": "pazy_only"
+  },
+  {
+    "doi": "10.3390/polym9020065",
+    "pazy_records": 22,
+    "openplastic_records": 2,
+    "coverage": "shared"
+  },
+  {
+    "doi": "10.4014/jmb.2109.09005",
+    "pazy_records": 0,
+    "openplastic_records": 11,
+    "coverage": "openplastic_only"
+  },
+  {
+    "doi": "10.4014/jmb.2408.08051",
+    "pazy_records": 0,
+    "openplastic_records": 62,
+    "coverage": "openplastic_only"
+  }
+]

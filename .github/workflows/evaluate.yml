@@ -31,7 +31,7 @@ on:
       dataset_version:
         description: 'Dataset version'
         required: true
-        default: 'v1.0'
+        default: 'v1.0.1'
 
 permissions:
   contents: read
@@ -42,7 +42,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DATASET_VERSION: ${{ github.event.inputs.dataset_version || 'v1.0' }}
+  DATASET_VERSION: ${{ github.event.inputs.dataset_version || 'v1.0.1' }}
 
 jobs:
   evaluate:
@@ -128,7 +128,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: results-${{ github.run_id }}
-          path: results/${{ github.event.inputs.dataset_version || 'v1.0' }}/models/*.json
+          path: results/${{ github.event.inputs.dataset_version || 'v1.0.1' }}/models/*.json
           retention-days: 30
           if-no-files-found: error
 
@@ -158,7 +158,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: results-${{ github.run_id }}
-          path: results/${{ github.event.inputs.dataset_version || 'v1.0' }}/models/
+          path: results/${{ github.event.inputs.dataset_version || 'v1.0.1' }}/models/
 
       # These files came out of a job that ran untrusted code, so nothing in them is
       # taken on trust: shape, protocol and the score are all re-checked here.
