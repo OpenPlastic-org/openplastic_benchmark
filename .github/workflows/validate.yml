@@ -53,7 +53,7 @@ jobs:
         run: |
           base="${{ github.event.pull_request.base.sha }}"
           dirs=$(git diff --name-only "$base" HEAD -- submissions/ \
-                 | cut -d/ -f1,2 | sort -u | grep -v '^submissions/template$' || true)
+                 | cut -d/ -f1,2 | sort -u || true)
           echo "dirs<<EOF" >> "$GITHUB_OUTPUT"
           echo "$dirs" >> "$GITHUB_OUTPUT"
           echo "EOF" >> "$GITHUB_OUTPUT"

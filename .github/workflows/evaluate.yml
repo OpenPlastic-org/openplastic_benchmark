@@ -46,7 +46,6 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.submission }}" = "all" ]; then
             for d in submissions/*/; do
-              [ "$d" = "submissions/template/" ] && continue
               [ -f "$d/requirements.txt" ] && pip install -r "$d/requirements.txt" || true
             done
           else
@@ -70,9 +69,7 @@ jobs:
           }
           if [ "${{ github.event.inputs.submission }}" = "all" ]; then
             for d in submissions/*/; do
-              name=$(basename "$d")
-              [ "$name" = "template" ] && continue
-              run_one "$name"
+              run_one "$(basename "$d")"
             done
           else
             run_one "${{ github.event.inputs.submission }}"

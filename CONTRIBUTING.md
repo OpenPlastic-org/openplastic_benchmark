@@ -1,10 +1,14 @@
 # Submitting a model
 
-## 1. Copy the template
+## 1. Copy the baseline
 
 ```bash
-cp -r submissions/template submissions/my_model
+cp -r submissions/baseline_plastic_only submissions/my_model
 ```
+
+Start from `baseline_plastic_only` rather than an empty skeleton: it is a complete
+working submission that scores on the leaderboard, so you can run it first, change one
+thing, and watch the number move.
 
 Fill in `model.py`, `metadata.json`, `requirements.txt` and `README.md`. The directory
 name becomes your submission id, so use lowercase with underscores.
@@ -106,8 +110,9 @@ read-only permissions and no secrets, and cannot write its own score.
 
 ## What makes a good submission
 
-Beating `Baseline-PlasticOnly` is the bar, and it is lower than it looks: recommending
-three common temperatures and ignoring the input already reaches 71% at three trials.
+Beating `Baseline-PlasticOnly` is the bar, and it is lower than it looks: using nothing
+but the polymer already reaches about 71% at three trials, because the labels concentrate
+in 40-60 C.
 The headroom is in:
 
 - **Macro accuracy.** The dataset is dominated by 40–60 °C. Models that handle the cold

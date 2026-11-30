@@ -15,18 +15,16 @@ and Pages only.
 
 ## Current leaderboard (dataset v1.0, protocol v1.0)
 
-| Rank | Model | Score | Micro top-1 | Micro top-3 | Macro top-1 | Macro top-3 | Top-1 MAE |
-|---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | OpenPlastic-RegKernel | **58.04** | 0.458 | 0.838 | 0.390 | 0.761 | 8.46 °C |
-| 2 | Baseline-PlasticOnly | 41.62 | 0.306 | 0.717 | 0.235 | 0.541 | 13.65 °C |
-| 3 | Baseline-NoInput | 39.36 | 0.301 | 0.710 | 0.194 | 0.447 | 13.51 °C |
+No models have been evaluated yet. The table fills in as submissions are
+evaluated and published.
 
 Machine-readable: [`results/v1.0/leaderboard.json`](results/v1.0/leaderboard.json),
 [`leaderboard.csv`](results/v1.0/leaderboard.csv).
 
-Read it with the baselines in mind. Recommending the three commonest temperatures and
-ignoring every input already reaches 71% at three trials; the gap that a model has to
-earn is the one above that line, and the macro columns are where it shows most.
+Read it with the baseline in mind. `Baseline-PlasticOnly` uses nothing but the polymer
+and still reaches about 71% at three trials, because the labels concentrate in 40-60 C.
+The gap a model has to earn is the one above that line, and the macro columns are where
+it shows most.
 
 ## What the target is, and is not
 
@@ -57,8 +55,9 @@ python -m pytest tests/ -q
 python -m benchmark.evaluate --model submissions/baseline_plastic_only
 ```
 
-Build your own by copying [`submissions/template/`](submissions/template/) and filling
-in two functions:
+Build your own by copying
+[`submissions/baseline_plastic_only/`](submissions/baseline_plastic_only/) — a complete
+working submission, not an empty skeleton — and changing two functions:
 
 ```python
 def train(optimal_data, pairwise_data):
@@ -181,7 +180,7 @@ dataset/v1.0/     JSONL records, feature schema, provenance and checksums
 features/         precomputed enzyme embeddings, keyed by enzyme_id
 splits/v1.0/      the frozen cross-validation folds
 benchmark/        dataset loading, splitting, metrics, scoring, validation, evaluator
-submissions/      template, baselines, and submitted models
+submissions/      the reference baseline (copy it to start) and submitted models
 results/v1.0/     leaderboards, dataset statistics, per-model results and predictions
 tools/            dataset export, split generation, leaderboard, verification
 index.html        the leaderboard page served by GitHub Pages
