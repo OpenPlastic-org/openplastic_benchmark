@@ -1,0 +1,12 @@
+{
+  "name": "OpenPlastic-CoverageEnsemble-v2",
+  "version": "2.0.0",
+  "author": "OpenPlastic",
+  "affiliation": "OpenPlastic",
+  "description": "Coverage ensemble v2: the v1 outcome-mask/coverage machinery on a shared dense design matrix (one-hot categories, median-imputed numerics with missing indicators), extended with a candidate-cover kind and comparison-derived pseudo-labels in the forward-selected candidate pool; per-record feature cache halves train time.",
+  "external_data": [],
+  "pretrained_models": ["ESM-2 (facebook/esm2_t12_35M_UR50D), upstream feature components supplied by the benchmark; no additional weights loaded."],
+  "github_url": "https://github.com/OpenPlastic-org/openplastic_benchmark",
+  "publication_url": null,
+  "license": "MIT"
+}

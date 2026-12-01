@@ -1,0 +1,2239 @@
+{
+  "submission": {
+    "directory": "openplastic_coverage_ensemble_v1_0_1",
+    "name": "OpenPlastic-CoverageEnsemble-v1.0.1",
+    "version": "1.0.1",
+    "author": "OpenPlastic",
+    "affiliation": "OpenPlastic",
+    "description": "Coverage ensemble for dataset v1.0.1: dense one-hot/median-impute candidate pool with boosted-tree, forest, coverage, regression-KDE, ordinal and tail-weighted knowledge-featured ordinal kinds plus quantile distributions; mixture weights are optimized inside train() by coordinate ascent on paper-disjoint inner out-of-fold predictions under the official utility.",
+    "github_url": "https://github.com/OpenPlastic-org/openplastic_benchmark",
+    "publication_url": null,
+    "license": "MIT",
+    "external_data": [
+      "Curated microbiology table of thermophilic/psychrophilic genus and phylum names and thermophile species epithets (textbook knowledge; contains no benchmark labels and does not overlap the scored data)."
+    ],
+    "pretrained_models": [
+      "ESM-2 (facebook/esm2_t12_35M_UR50D), upstream feature components supplied by the benchmark; no additional weights loaded."
+    ],
+    "implements_score_temperature": false
+  },
+  "evaluation": {
+    "dataset_version": "v1.1",
+    "protocol_version": "v1.0",
+    "split": "cross_paper",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "evaluations_run": 1,
+    "tolerance_c": 5.0,
+    "evaluated_utc": "2026-12-01T18:00:15Z",
+    "evaluator_commit": "effc29a574324e3aa5082989b9fb84cdc133e35f",
+    "dataset_sha256": null,
+    "python": "3.9.6",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "status": "completed"
+  },
+  "metrics": {
+    "micro_top1": 0.414966,
+    "micro_top1_sd": 0.0,
+    "macro_top1": 0.391738,
+    "macro_top1_sd": 0.0,
+    "micro_top2": 0.687075,
+    "micro_top2_sd": 0.0,
+    "macro_top2": 0.674095,
+    "macro_top2_sd": 0.0,
+    "micro_top3": 0.816327,
+    "micro_top3_sd": 0.0,
+    "macro_top3": 0.836884,
+    "macro_top3_sd": 0.0,
+    "top1_mae": 9.714286,
+    "top1_mae_sd": 0.0,
+    "top1_rmse": 13.053657,
+    "top1_rmse_sd": 0.0,
+    "macro_top1_mae": 9.556249,
+    "macro_top1_mae_sd": 0.0,
+    "top2_min_mae": 5.496599,
+    "top2_min_mae_sd": 0.0,
+    "top3_min_mae": 3.455782,
+    "top3_min_mae_sd": 0.0,
+    "acc_within_10c_top1": 0.70068,
+    "acc_within_10c_top1_sd": 0.0,
+    "acc_within_10c_top3": 0.931973,
+    "acc_within_10c_top3_sd": 0.0,
+    "openplastic_score": 57.9446,
+    "n_samples_per_repeat": 147,
+    "train_seconds": 38.278,
+    "predict_seconds": 5.301,
+    "peak_memory_mb": 833.2
+  },
+  "per_repeat": [
+    {
+      "micro_top1": 0.41496598639455784,
+      "macro_top1": 0.3917384026781444,
+      "macro_top1_per_group": {
+        "low": 0.5333333333333333,
+        "moderate": 0.34146341463414637,
+        "high": 0.39215686274509803,
+        "very_high": 0.3
+      },
+      "micro_top2": 0.6870748299319728,
+      "macro_top2": 0.6740953291885861,
+      "macro_top2_per_group": {
+        "low": 0.6444444444444445,
+        "moderate": 0.8048780487804879,
+        "high": 0.6470588235294118,
+        "very_high": 0.6
+      },
+      "micro_top3": 0.8163265306122449,
+      "macro_top3": 0.8368842659014826,
+      "macro_top3_per_group": {
+        "low": 0.8,
+        "moderate": 0.9024390243902439,
+        "high": 0.7450980392156863,
+        "very_high": 0.9
+      },
+      "top1_mae": 9.714285714285714,
+      "top1_rmse": 13.053656927607431,
+      "macro_top1_mae": 9.556249003666508,
+      "top2_min_mae": 5.496598639455782,
+      "top3_min_mae": 3.45578231292517,
+      "acc_within_10c_top1": 0.7006802721088435,
+      "acc_within_10c_top3": 0.9319727891156463,
+      "n_samples": 147,
+      "repeat": 0
+    }
+  ],
+  "breakdown": {
+    "by_polymer": {
+      "PBAT": {
+        "n": 19,
+        "top1": 0.9473684210526315,
+        "top3": 1.0,
+        "top1_mae": 1.0526315789473684
+      },
+      "PCL": {
+        "n": 11,
+        "top1": 0.2727272727272727,
+        "top3": 0.5454545454545454,
+        "top1_mae": 12.636363636363637
+      },
+      "PET": {
+        "n": 65,
+        "top1": 0.4307692307692308,
+        "top3": 0.8615384615384616,
+        "top1_mae": 8.584615384615384
+      },
+      "PHB": {
+        "n": 14,
+        "top1": 0.35714285714285715,
+        "top3": 0.7142857142857143,
+        "top1_mae": 13.0
+      },
+      "other": {
+        "n": 10,
+        "top1": 0.0,
+        "top3": 0.8,
+        "top1_mae": 15.7
+      }
+    },
+    "by_label_source": {
+      "A_reported": {
+        "n": 96,
+        "top1": 0.3229166666666667,
+        "top3": 0.7916666666666666,
+        "top1_mae": 11.0625
+      },
+      "B_sweep": {
+        "n": 51,
+        "top1": 0.5882352941176471,
+        "top3": 0.8627450980392157,
+        "top1_mae": 7.176470588235294
+      }
+    },
+    "by_temperature_group": {
+      "high": {
+        "n": 51,
+        "top1": 0.39215686274509803,
+        "top3": 0.7450980392156863,
+        "top1_mae": 11.901960784313726
+      },
+      "low": {
+        "n": 45,
+        "top1": 0.5333333333333333,
+        "top3": 0.8,
+        "top1_mae": 8.28888888888889
+      },
+      "moderate": {
+        "n": 41,
+        "top1": 0.34146341463414637,
+        "top3": 0.9024390243902439,
+        "top1_mae": 8.634146341463415
+      },
+      "very_high": {
+        "n": 10,
+        "top1": 0.3,
+        "top3": 0.9,
+        "top1_mae": 9.4
+      }
+    }
+  },
+  "predictions": [
+    {
+      "id": "optimal_000004",
+      "paper_id": "paper_0007",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 70.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000005",
+      "paper_id": "paper_0007",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 55.0,
+      "pred": [
+        40.0,
+        30.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000015",
+      "paper_id": "paper_0109",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PHB",
+      "label_source": "A_reported",
+      "y_true": 70.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000017",
+      "paper_id": "paper_0118",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "other",
+      "label_source": "A_reported",
+      "y_true": 60.0,
+      "pred": [
+        80.0,
+        90.0,
+        70.0
+      ]
+    },
+    {
+      "id": "optimal_000018",
+      "paper_id": "paper_0118",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "other",
+      "label_source": "A_reported",
+      "y_true": 80.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000019",
+      "paper_id": "paper_0118",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "other",
+      "label_source": "A_reported",
+      "y_true": 60.0,
+      "pred": [
+        80.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000020",
+      "paper_id": "paper_0118",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "other",
+      "label_source": "A_reported",
+      "y_true": 80.0,
+      "pred": [
+        70.0,
+        60.0,
+        80.0
+      ]
+    },
+    {
+      "id": "optimal_000030",
+      "paper_id": "paper_0153",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PLA",
+      "label_source": "A_reported",
+      "y_true": 50.0,
+      "pred": [
+        40.0,
+        30.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000031",
+      "paper_id": "paper_0156",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PHB",
+      "label_source": "A_reported",
+      "y_true": 61.5,
+      "pred": [
+        40.0,
+        60.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000032",
+      "paper_id": "paper_0156",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PHB",
+      "label_source": "A_reported",
+      "y_true": 54.5,
+      "pred": [
+        40.0,
+        30.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000033",
+      "paper_id": "paper_0156",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PHB",
+      "label_source": "A_reported",
+      "y_true": 50.0,
+      "pred": [
+        40.0,
+        30.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000034",
+      "paper_id": "paper_0156",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PHB",
+      "label_source": "A_reported",
+      "y_true": 51.0,
+      "pred": [
+        40.0,
+        50.0,
+        30.0
+      ]
+    },
+    {
+      "id": "optimal_000035",
+      "paper_id": "paper_0161",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBSA",
+      "label_source": "A_reported",
+      "y_true": 40.0,
+      "pred": [
+        30.0,
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "id": "optimal_000036",
+      "paper_id": "paper_0161",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBS",
+      "label_source": "A_reported",
+      "y_true": 40.0,
+      "pred": [
+        30.0,
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "id": "optimal_000037",
+      "paper_id": "paper_0161",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PCL",
+      "label_source": "A_reported",
+      "y_true": 40.0,
+      "pred": [
+        30.0,
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "id": "optimal_000038",
+      "paper_id": "paper_0161",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBSA",
+      "label_source": "A_reported",
+      "y_true": 40.0,
+      "pred": [
+        50.0,
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000039",
+      "paper_id": "paper_0161",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBS",
+      "label_source": "A_reported",
+      "y_true": 40.0,
+      "pred": [
+        50.0,
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000040",
+      "paper_id": "paper_0161",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PCL",
+      "label_source": "A_reported",
+      "y_true": 40.0,
+      "pred": [
+        50.0,
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000049",
+      "paper_id": "paper_0208",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PCL",
+      "label_source": "A_reported",
+      "y_true": 25.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000058",
+      "paper_id": "paper_0223",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 80.0,
+      "pred": [
+        70.0,
+        80.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000060",
+      "paper_id": "paper_0228",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "other",
+      "label_source": "A_reported",
+      "y_true": 37.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000065",
+      "paper_id": "paper_0257",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 70.0,
+      "pred": [
+        60.0,
+        70.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000066",
+      "paper_id": "paper_0257",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000067",
+      "paper_id": "paper_0257",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 50.0,
+      "pred": [
+        60.0,
+        70.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000068",
+      "paper_id": "paper_0258",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "A_reported",
+      "y_true": 70.0,
+      "pred": [
+        60.0,
+        50.0,
+        70.0
+      ]
+    },
+    {
+      "id": "optimal_000069",
+      "paper_id": "paper_0258",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "A_reported",
+      "y_true": 60.0,
+      "pred": [
+        60.0,
+        50.0,
+        70.0
+      ]
+    },
+    {
+      "id": "optimal_000070",
+      "paper_id": "paper_0258",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "A_reported",
+      "y_true": 65.0,
+      "pred": [
+        60.0,
+        50.0,
+        70.0
+      ]
+    },
+    {
+      "id": "optimal_000071",
+      "paper_id": "paper_0258",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "A_reported",
+      "y_true": 60.0,
+      "pred": [
+        60.0,
+        50.0,
+        70.0
+      ]
+    },
+    {
+      "id": "optimal_000115",
+      "paper_id": "paper_0261",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PU",
+      "label_source": "A_reported",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000116",
+      "paper_id": "paper_0261",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PU",
+      "label_source": "A_reported",
+      "y_true": 30.0,
+      "pred": [
+        50.0,
+        30.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000117",
+      "paper_id": "paper_0261",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PU",
+      "label_source": "A_reported",
+      "y_true": 30.0,
+      "pred": [
+        50.0,
+        30.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000118",
+      "paper_id": "paper_0261",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PU",
+      "label_source": "A_reported",
+      "y_true": 30.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000122",
+      "paper_id": "paper_0279",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PHB",
+      "label_source": "A_reported",
+      "y_true": 45.0,
+      "pred": [
+        50.0,
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000132",
+      "paper_id": "paper_0305",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PCL",
+      "label_source": "A_reported",
+      "y_true": 40.0,
+      "pred": [
+        40.0,
+        50.0,
+        30.0
+      ]
+    },
+    {
+      "id": "optimal_000137",
+      "paper_id": "paper_0329",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PHB",
+      "label_source": "A_reported",
+      "y_true": 55.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000138",
+      "paper_id": "paper_0330",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBS",
+      "label_source": "A_reported",
+      "y_true": 50.0,
+      "pred": [
+        40.0,
+        30.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000139",
+      "paper_id": "paper_0331",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBSA",
+      "label_source": "A_reported",
+      "y_true": 40.0,
+      "pred": [
+        40.0,
+        50.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000140",
+      "paper_id": "paper_0340",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 40.0,
+      "pred": [
+        60.0,
+        50.0,
+        70.0
+      ]
+    },
+    {
+      "id": "optimal_000141",
+      "paper_id": "paper_0340",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 55.0,
+      "pred": [
+        60.0,
+        50.0,
+        70.0
+      ]
+    },
+    {
+      "id": "optimal_000142",
+      "paper_id": "paper_0340",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 45.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000148",
+      "paper_id": "paper_0363",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 34.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000149",
+      "paper_id": "paper_0363",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 37.0,
+      "pred": [
+        40.0,
+        30.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000161",
+      "paper_id": "paper_0396",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 55.0,
+      "pred": [
+        70.0,
+        60.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000162",
+      "paper_id": "paper_0396",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 65.0,
+      "pred": [
+        60.0,
+        70.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000163",
+      "paper_id": "paper_0401",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "other",
+      "label_source": "A_reported",
+      "y_true": 80.0,
+      "pred": [
+        70.0,
+        80.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000164",
+      "paper_id": "paper_0402",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PU",
+      "label_source": "A_reported",
+      "y_true": 30.0,
+      "pred": [
+        40.0,
+        30.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000196",
+      "paper_id": "paper_0509",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "NR",
+      "label_source": "A_reported",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        50.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000197",
+      "paper_id": "paper_0509",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "NR",
+      "label_source": "A_reported",
+      "y_true": 35.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000198",
+      "paper_id": "paper_0509",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "NR",
+      "label_source": "A_reported",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000207",
+      "paper_id": "paper_0157",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PHB",
+      "label_source": "A_reported",
+      "y_true": 30.0,
+      "pred": [
+        60.0,
+        80.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000217",
+      "paper_id": "paper_0573",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PHB",
+      "label_source": "A_reported",
+      "y_true": 60.0,
+      "pred": [
+        40.0,
+        50.0,
+        30.0
+      ]
+    },
+    {
+      "id": "optimal_000218",
+      "paper_id": "paper_0573",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PHB",
+      "label_source": "A_reported",
+      "y_true": 65.0,
+      "pred": [
+        40.0,
+        50.0,
+        30.0
+      ]
+    },
+    {
+      "id": "optimal_000231",
+      "paper_id": "paper_0658",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 55.0,
+      "pred": [
+        60.0,
+        70.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000232",
+      "paper_id": "paper_0658",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 55.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000233",
+      "paper_id": "paper_0658",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 55.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000242",
+      "paper_id": "paper_0326",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "A_reported",
+      "y_true": 65.0,
+      "pred": [
+        60.0,
+        50.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000246",
+      "paper_id": "paper_0690",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PHB",
+      "label_source": "A_reported",
+      "y_true": 50.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000248",
+      "paper_id": "paper_0722",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 60.0,
+      "pred": [
+        60.0,
+        50.0,
+        70.0
+      ]
+    },
+    {
+      "id": "optimal_000251",
+      "paper_id": "paper_0733",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 50.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000254",
+      "paper_id": "paper_0745",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PLA",
+      "label_source": "A_reported",
+      "y_true": 40.0,
+      "pred": [
+        50.0,
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000285",
+      "paper_id": "paper_1018",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 60.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000302",
+      "paper_id": "paper_1079",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 25.0,
+      "pred": [
+        40.0,
+        50.0,
+        30.0
+      ]
+    },
+    {
+      "id": "optimal_000303",
+      "paper_id": "paper_1079",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 25.0,
+      "pred": [
+        40.0,
+        50.0,
+        30.0
+      ]
+    },
+    {
+      "id": "optimal_000304",
+      "paper_id": "paper_1079",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 25.0,
+      "pred": [
+        40.0,
+        30.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000308",
+      "paper_id": "paper_1106",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 60.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000309",
+      "paper_id": "paper_1115",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBS",
+      "label_source": "A_reported",
+      "y_true": 23.0,
+      "pred": [
+        50.0,
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000310",
+      "paper_id": "paper_1115",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PCL",
+      "label_source": "A_reported",
+      "y_true": 23.0,
+      "pred": [
+        50.0,
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000312",
+      "paper_id": "paper_1119",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 40.0,
+      "pred": [
+        70.0,
+        60.0,
+        80.0
+      ]
+    },
+    {
+      "id": "optimal_000350",
+      "paper_id": "paper_1311",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "other",
+      "label_source": "A_reported",
+      "y_true": 55.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000351",
+      "paper_id": "paper_1311",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "other",
+      "label_source": "A_reported",
+      "y_true": 35.0,
+      "pred": [
+        50.0,
+        40.0,
+        30.0
+      ]
+    },
+    {
+      "id": "optimal_000366",
+      "paper_id": "paper_1338",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PHB",
+      "label_source": "A_reported",
+      "y_true": 45.0,
+      "pred": [
+        40.0,
+        50.0,
+        30.0
+      ]
+    },
+    {
+      "id": "optimal_000367",
+      "paper_id": "paper_1353",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 40.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000376",
+      "paper_id": "paper_1393",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PCL",
+      "label_source": "A_reported",
+      "y_true": 45.0,
+      "pred": [
+        40.0,
+        30.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000389",
+      "paper_id": "paper_1416",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000404",
+      "paper_id": "paper_1431",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 60.0,
+      "pred": [
+        40.0,
+        50.0,
+        30.0
+      ]
+    },
+    {
+      "id": "optimal_000405",
+      "paper_id": "paper_1431",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 60.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000406",
+      "paper_id": "paper_1432",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 72.0,
+      "pred": [
+        80.0,
+        70.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000407",
+      "paper_id": "paper_1432",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 72.0,
+      "pred": [
+        70.0,
+        60.0,
+        80.0
+      ]
+    },
+    {
+      "id": "optimal_000413",
+      "paper_id": "paper_1437",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PU",
+      "label_source": "A_reported",
+      "y_true": 15.0,
+      "pred": [
+        30.0,
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "id": "optimal_000414",
+      "paper_id": "paper_1437",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PU",
+      "label_source": "A_reported",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "id": "optimal_000422",
+      "paper_id": "paper_1452",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PCL",
+      "label_source": "A_reported",
+      "y_true": 30.0,
+      "pred": [
+        50.0,
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000423",
+      "paper_id": "paper_1452",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PCL",
+      "label_source": "A_reported",
+      "y_true": 30.0,
+      "pred": [
+        40.0,
+        50.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000424",
+      "paper_id": "paper_1452",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "Impranil",
+      "label_source": "A_reported",
+      "y_true": 30.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000425",
+      "paper_id": "paper_1452",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PCL",
+      "label_source": "A_reported",
+      "y_true": 30.0,
+      "pred": [
+        40.0,
+        30.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000426",
+      "paper_id": "paper_1452",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PCL",
+      "label_source": "A_reported",
+      "y_true": 30.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000440",
+      "paper_id": "paper_0618",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 40.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000441",
+      "paper_id": "paper_0223",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 50.0,
+      "pred": [
+        50.0,
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000461",
+      "paper_id": "paper_1568",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PHB",
+      "label_source": "A_reported",
+      "y_true": 40.0,
+      "pred": [
+        40.0,
+        50.0,
+        30.0
+      ]
+    },
+    {
+      "id": "optimal_000471",
+      "paper_id": "paper_1601",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 60.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000472",
+      "paper_id": "paper_1601",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 60.0,
+      "pred": [
+        50.0,
+        40.0,
+        30.0
+      ]
+    },
+    {
+      "id": "optimal_000473",
+      "paper_id": "paper_1601",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 50.0,
+      "pred": [
+        40.0,
+        50.0,
+        30.0
+      ]
+    },
+    {
+      "id": "optimal_000474",
+      "paper_id": "paper_1601",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 60.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000475",
+      "paper_id": "paper_1601",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 60.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000476",
+      "paper_id": "paper_1601",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 65.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000477",
+      "paper_id": "paper_1601",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 65.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000492",
+      "paper_id": "paper_1616",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "A_reported",
+      "y_true": 40.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000495",
+      "paper_id": "paper_1018",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 40.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000496",
+      "paper_id": "paper_1018",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 60.0,
+      "pred": [
+        50.0,
+        60.0,
+        40.0
+      ]
+    },
+    {
+      "id": "optimal_000501",
+      "paper_id": "paper_1038",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 80.0,
+      "pred": [
+        70.0,
+        60.0,
+        80.0
+      ]
+    },
+    {
+      "id": "optimal_000502",
+      "paper_id": "paper_1038",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 80.0,
+      "pred": [
+        70.0,
+        60.0,
+        80.0
+      ]
+    },
+    {
+      "id": "optimal_000512",
+      "paper_id": "paper_1060",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        40.0,
+        50.0,
+        30.0
+      ]
+    },
+    {
+      "id": "optimal_000529",
+      "paper_id": "paper_1103",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 60.0,
+      "pred": [
+        60.0,
+        70.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000530",
+      "paper_id": "paper_1103",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 60.0,
+      "pred": [
+        60.0,
+        70.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000531",
+      "paper_id": "paper_1115",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PCL",
+      "label_source": "B_sweep",
+      "y_true": 28.0,
+      "pred": [
+        50.0,
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000532",
+      "paper_id": "paper_1119",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 40.0,
+      "pred": [
+        60.0,
+        80.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000538",
+      "paper_id": "paper_1251",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000559",
+      "paper_id": "paper_1314",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 65.0,
+      "pred": [
+        60.0,
+        50.0,
+        70.0
+      ]
+    },
+    {
+      "id": "optimal_000560",
+      "paper_id": "paper_1314",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 65.0,
+      "pred": [
+        70.0,
+        60.0,
+        80.0
+      ]
+    },
+    {
+      "id": "optimal_000561",
+      "paper_id": "paper_1314",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 60.0,
+      "pred": [
+        60.0,
+        50.0,
+        70.0
+      ]
+    },
+    {
+      "id": "optimal_000562",
+      "paper_id": "paper_1353",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 40.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000566",
+      "paper_id": "paper_1361",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "id": "optimal_000567",
+      "paper_id": "paper_1361",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "id": "optimal_000568",
+      "paper_id": "paper_1361",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "id": "optimal_000569",
+      "paper_id": "paper_1361",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "id": "optimal_000570",
+      "paper_id": "paper_1361",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "id": "optimal_000571",
+      "paper_id": "paper_1361",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "id": "optimal_000572",
+      "paper_id": "paper_1365",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "Impranil",
+      "label_source": "B_sweep",
+      "y_true": 28.0,
+      "pred": [
+        30.0,
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "id": "optimal_000585",
+      "paper_id": "paper_1404",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PP",
+      "label_source": "B_sweep",
+      "y_true": 60.0,
+      "pred": [
+        30.0,
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "id": "optimal_000586",
+      "paper_id": "paper_1404",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PP",
+      "label_source": "B_sweep",
+      "y_true": 60.0,
+      "pred": [
+        30.0,
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "id": "optimal_000587",
+      "paper_id": "paper_1404",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PP",
+      "label_source": "B_sweep",
+      "y_true": 60.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000588",
+      "paper_id": "paper_1404",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PP",
+      "label_source": "B_sweep",
+      "y_true": 60.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000609",
+      "paper_id": "paper_1432",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 72.0,
+      "pred": [
+        70.0,
+        80.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000610",
+      "paper_id": "paper_1432",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 72.0,
+      "pred": [
+        70.0,
+        60.0,
+        80.0
+      ]
+    },
+    {
+      "id": "optimal_000701",
+      "paper_id": "paper_1601",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 60.0,
+      "pred": [
+        60.0,
+        50.0,
+        70.0
+      ]
+    },
+    {
+      "id": "optimal_000702",
+      "paper_id": "paper_1601",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 50.0,
+      "pred": [
+        50.0,
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000703",
+      "paper_id": "paper_1601",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 50.0,
+      "pred": [
+        50.0,
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000704",
+      "paper_id": "paper_1601",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 60.0,
+      "pred": [
+        50.0,
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000705",
+      "paper_id": "paper_1601",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 65.0,
+      "pred": [
+        40.0,
+        50.0,
+        30.0
+      ]
+    },
+    {
+      "id": "optimal_000712",
+      "paper_id": "paper_1607",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000715",
+      "paper_id": "paper_1616",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 40.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000723",
+      "paper_id": "paper_0177",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PLA",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        50.0,
+        60.0,
+        30.0
+      ]
+    },
+    {
+      "id": "optimal_000825",
+      "paper_id": "paper_0341",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 65.0,
+      "pred": [
+        60.0,
+        50.0,
+        70.0
+      ]
+    },
+    {
+      "id": "optimal_000832",
+      "paper_id": "paper_0416",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PLLA",
+      "label_source": "B_sweep",
+      "y_true": 43.0,
+      "pred": [
+        30.0,
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "id": "optimal_000869",
+      "paper_id": "paper_0646",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "other",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        40.0,
+        50.0,
+        30.0
+      ]
+    },
+    {
+      "id": "optimal_000870",
+      "paper_id": "paper_0646",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "other",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        40.0,
+        50.0,
+        30.0
+      ]
+    },
+    {
+      "id": "optimal_000871",
+      "paper_id": "paper_0658",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 60.0,
+      "pred": [
+        60.0,
+        50.0,
+        70.0
+      ]
+    },
+    {
+      "id": "optimal_000874",
+      "paper_id": "paper_0722",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PET",
+      "label_source": "B_sweep",
+      "y_true": 60.0,
+      "pred": [
+        60.0,
+        50.0,
+        70.0
+      ]
+    },
+    {
+      "id": "optimal_000877",
+      "paper_id": "paper_0745",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PLA",
+      "label_source": "B_sweep",
+      "y_true": 40.0,
+      "pred": [
+        50.0,
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "id": "optimal_000879",
+      "paper_id": "paper_0074",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PHB",
+      "label_source": "B_sweep",
+      "y_true": 45.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000880",
+      "paper_id": "paper_0791",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "id": "optimal_000881",
+      "paper_id": "paper_0791",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000882",
+      "paper_id": "paper_0791",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000883",
+      "paper_id": "paper_0791",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000884",
+      "paper_id": "paper_0791",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000885",
+      "paper_id": "paper_0791",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "id": "optimal_000886",
+      "paper_id": "paper_0791",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "id": "optimal_000887",
+      "paper_id": "paper_0791",
+      "repeat": 0,
+      "fold": 0,
+      "polymer": "PBAT",
+      "label_source": "B_sweep",
+      "y_true": 30.0,
+      "pred": [
+        30.0,
+        40.0,
+        50.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "OpenPlastic-CoverageEnsemble-Inner4",
+  "version": "1.0.1",
+  "author": "OpenPlastic",
+  "affiliation": "OpenPlastic",
+  "description": "CoverageEnsemble-v1.0.1 algorithm with a 4-fold paper-grouped inner cross-validation for policy selection (champion uses 3): each inner candidate is trained on 75% of training papers (closer to the deployed full fit) and the mixture-weight optimization pools 4 out-of-fold blocks instead of 3. Same candidate pool, features, policy stages, scoring semantics and seed as OpenPlastic-CoverageEnsemble-v1.0.1.",
+  "external_data": [
+    "Curated microbiology table of thermophilic/psychrophilic genus and phylum names and thermophile species epithets (textbook knowledge; contains no benchmark labels and does not overlap the scored data)."
+  ],
+  "pretrained_models": [
+    "ESM-2 (facebook/esm2_t12_35M_UR50D), upstream feature components supplied by the benchmark; no additional weights loaded."
+  ],
+  "github_url": "https://github.com/OpenPlastic-org/openplastic_benchmark",
+  "publication_url": null,
+  "license": "MIT"
+}

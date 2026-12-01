@@ -1,0 +1,1939 @@
+{
+ "optima": [
+  {
+   "protein_id": 37,
+   "doi": "10.1002/cssc.202101062",
+   "n_temps": 5,
+   "t_star": 80.0,
+   "temps": [
+    40.0,
+    50.0,
+    55.0,
+    80.0,
+    85.0
+   ],
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "n_temps": 7,
+   "t_star": 60.0,
+   "temps": [
+    40.0,
+    60.0,
+    65.0,
+    70.0,
+    75.0,
+    80.0,
+    85.0
+   ],
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 172,
+   "doi": "10.1002/cssc.202101062",
+   "n_temps": 6,
+   "t_star": 65.0,
+   "temps": [
+    40.0,
+    65.0,
+    70.0,
+    75.0,
+    80.0,
+    85.0
+   ],
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 173,
+   "doi": "10.1002/cssc.202101062",
+   "n_temps": 5,
+   "t_star": 80.0,
+   "temps": [
+    50.0,
+    55.0,
+    60.0,
+    80.0,
+    85.0
+   ],
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 174,
+   "doi": "10.1002/cssc.202101062",
+   "n_temps": 4,
+   "t_star": 55.0,
+   "temps": [
+    45.0,
+    50.0,
+    55.0,
+    60.0
+   ],
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 175,
+   "doi": "10.1002/cssc.202101062",
+   "n_temps": 4,
+   "t_star": 50.0,
+   "temps": [
+    45.0,
+    50.0,
+    55.0,
+    60.0
+   ],
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 176,
+   "doi": "10.1002/cssc.202101062",
+   "n_temps": 4,
+   "t_star": 55.0,
+   "temps": [
+    45.0,
+    50.0,
+    55.0,
+    60.0
+   ],
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 16,
+   "doi": "10.1002/cssc.202500944",
+   "n_temps": 3,
+   "t_star": 50.0,
+   "temps": [
+    50.0,
+    80.0,
+    90.0
+   ],
+   "metric": "conversion_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 16,
+   "doi": "10.1021/acssuschemeng.4c00915",
+   "n_temps": 5,
+   "t_star": 65.0,
+   "temps": [
+    40.0,
+    50.0,
+    60.0,
+    65.0,
+    70.0
+   ],
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 12,
+   "doi": "10.1007/s00253-016-7992-8",
+   "n_temps": 3,
+   "t_star": 65.0,
+   "temps": [
+    50.0,
+    65.0,
+    80.0
+   ],
+   "metric": "product_amount",
+   "unit": "mol product/mol PpEst"
+  },
+  {
+   "protein_id": 233,
+   "doi": "10.1016/j.jhazmat.2024.134493",
+   "n_temps": 3,
+   "t_star": 30.0,
+   "temps": [
+    30.0,
+    45.0,
+    55.0
+   ],
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 497,
+   "doi": "10.1016/j.jhazmat.2025.138330",
+   "n_temps": 5,
+   "t_star": 30.0,
+   "temps": [
+    10.0,
+    20.0,
+    30.0,
+    35.0,
+    40.0
+   ],
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 58,
+   "doi": "10.1016/j.polymdegradstab.2022.109868",
+   "n_temps": 6,
+   "t_star": 35.0,
+   "temps": [
+    25.0,
+    30.0,
+    35.0,
+    40.0,
+    45.0,
+    50.0
+   ],
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 1,
+   "doi": "10.1126/science.aad6359",
+   "n_temps": 6,
+   "t_star": 30.0,
+   "temps": [
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    40.0,
+    45.0
+   ],
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "n_temps": 13,
+   "t_star": 55.0,
+   "temps": [
+    30.0,
+    35.0,
+    37.0,
+    40.0,
+    45.0,
+    50.0,
+    55.0,
+    60.0,
+    65.0,
+    70.0,
+    75.0,
+    80.0,
+    85.0
+   ],
+   "metric": "relative_activity",
+   "unit": "%"
+  }
+ ],
+ "pairs": [
+  {
+   "protein_id": 19,
+   "doi": "10.3390/catal7110318",
+   "t_hi": 65.0,
+   "t_lo": 50.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 37,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 50.0,
+   "t_lo": 40.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 37,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 55.0,
+   "t_lo": 40.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 37,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 80.0,
+   "t_lo": 40.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 37,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 85.0,
+   "t_lo": 40.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 37,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 55.0,
+   "t_lo": 50.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 37,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 80.0,
+   "t_lo": 50.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 37,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 85.0,
+   "t_lo": 50.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 37,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 80.0,
+   "t_lo": 55.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 37,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 85.0,
+   "t_lo": 55.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 37,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 80.0,
+   "t_lo": 85.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 60.0,
+   "t_lo": 40.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 65.0,
+   "t_lo": 40.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 40.0,
+   "t_lo": 70.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 40.0,
+   "t_lo": 75.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 40.0,
+   "t_lo": 80.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 40.0,
+   "t_lo": 85.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 60.0,
+   "t_lo": 65.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 60.0,
+   "t_lo": 70.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 60.0,
+   "t_lo": 75.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 60.0,
+   "t_lo": 80.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 60.0,
+   "t_lo": 85.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 65.0,
+   "t_lo": 70.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 65.0,
+   "t_lo": 75.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 65.0,
+   "t_lo": 80.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 65.0,
+   "t_lo": 85.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 70.0,
+   "t_lo": 75.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 80.0,
+   "t_lo": 75.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 171,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 85.0,
+   "t_lo": 75.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 172,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 65.0,
+   "t_lo": 40.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 172,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 70.0,
+   "t_lo": 40.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 172,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 75.0,
+   "t_lo": 40.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 172,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 80.0,
+   "t_lo": 40.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 172,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 85.0,
+   "t_lo": 40.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 172,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 65.0,
+   "t_lo": 70.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 172,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 65.0,
+   "t_lo": 75.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 172,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 65.0,
+   "t_lo": 80.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 172,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 65.0,
+   "t_lo": 85.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 172,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 70.0,
+   "t_lo": 75.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 172,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 70.0,
+   "t_lo": 80.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 172,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 70.0,
+   "t_lo": 85.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 173,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 55.0,
+   "t_lo": 50.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 173,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 60.0,
+   "t_lo": 50.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 173,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 80.0,
+   "t_lo": 50.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 173,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 85.0,
+   "t_lo": 50.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 173,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 60.0,
+   "t_lo": 55.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 173,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 80.0,
+   "t_lo": 55.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 173,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 85.0,
+   "t_lo": 55.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 173,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 80.0,
+   "t_lo": 60.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 173,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 85.0,
+   "t_lo": 60.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 173,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 80.0,
+   "t_lo": 85.0,
+   "metric": "product_release_rate",
+   "unit": "mM/h"
+  },
+  {
+   "protein_id": 174,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 50.0,
+   "t_lo": 45.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 174,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 55.0,
+   "t_lo": 45.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 174,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 60.0,
+   "t_lo": 45.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 174,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 55.0,
+   "t_lo": 50.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 174,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 50.0,
+   "t_lo": 60.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 174,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 55.0,
+   "t_lo": 60.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 175,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 50.0,
+   "t_lo": 45.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 175,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 55.0,
+   "t_lo": 45.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 175,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 45.0,
+   "t_lo": 60.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 175,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 50.0,
+   "t_lo": 55.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 175,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 50.0,
+   "t_lo": 60.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 175,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 55.0,
+   "t_lo": 60.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 176,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 50.0,
+   "t_lo": 45.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 176,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 55.0,
+   "t_lo": 45.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 176,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 60.0,
+   "t_lo": 45.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 176,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 55.0,
+   "t_lo": 50.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 176,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 50.0,
+   "t_lo": 60.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 176,
+   "doi": "10.1002/cssc.202101062",
+   "t_hi": 55.0,
+   "t_lo": 60.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 16,
+   "doi": "10.1002/cssc.202500944",
+   "t_hi": 50.0,
+   "t_lo": 80.0,
+   "metric": "conversion_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 16,
+   "doi": "10.1002/cssc.202500944",
+   "t_hi": 50.0,
+   "t_lo": 90.0,
+   "metric": "conversion_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 16,
+   "doi": "10.1002/cssc.202500944",
+   "t_hi": 80.0,
+   "t_lo": 90.0,
+   "metric": "conversion_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 16,
+   "doi": "10.1021/acssuschemeng.4c00915",
+   "t_hi": 50.0,
+   "t_lo": 40.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 16,
+   "doi": "10.1021/acssuschemeng.4c00915",
+   "t_hi": 60.0,
+   "t_lo": 40.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 16,
+   "doi": "10.1021/acssuschemeng.4c00915",
+   "t_hi": 65.0,
+   "t_lo": 40.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 16,
+   "doi": "10.1021/acssuschemeng.4c00915",
+   "t_hi": 70.0,
+   "t_lo": 40.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 16,
+   "doi": "10.1021/acssuschemeng.4c00915",
+   "t_hi": 60.0,
+   "t_lo": 50.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 16,
+   "doi": "10.1021/acssuschemeng.4c00915",
+   "t_hi": 65.0,
+   "t_lo": 50.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 16,
+   "doi": "10.1021/acssuschemeng.4c00915",
+   "t_hi": 70.0,
+   "t_lo": 50.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 16,
+   "doi": "10.1021/acssuschemeng.4c00915",
+   "t_hi": 65.0,
+   "t_lo": 60.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 16,
+   "doi": "10.1021/acssuschemeng.4c00915",
+   "t_hi": 60.0,
+   "t_lo": 70.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 16,
+   "doi": "10.1021/acssuschemeng.4c00915",
+   "t_hi": 65.0,
+   "t_lo": 70.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 12,
+   "doi": "10.1007/s00253-016-7992-8",
+   "t_hi": 65.0,
+   "t_lo": 50.0,
+   "metric": "product_amount",
+   "unit": "mol product/mol PpEst"
+  },
+  {
+   "protein_id": 12,
+   "doi": "10.1007/s00253-016-7992-8",
+   "t_hi": 80.0,
+   "t_lo": 50.0,
+   "metric": "product_amount",
+   "unit": "mol product/mol PpEst"
+  },
+  {
+   "protein_id": 12,
+   "doi": "10.1007/s00253-016-7992-8",
+   "t_hi": 65.0,
+   "t_lo": 80.0,
+   "metric": "product_amount",
+   "unit": "mol product/mol PpEst"
+  },
+  {
+   "protein_id": 344,
+   "doi": "10.1016/j.checat.2025.101418",
+   "t_hi": 75.0,
+   "t_lo": 65.0,
+   "metric": "specific_activity",
+   "unit": "mol L1 equivalents/mol enzyme/h"
+  },
+  {
+   "protein_id": 346,
+   "doi": "10.1016/j.checat.2025.101418",
+   "t_hi": 75.0,
+   "t_lo": 65.0,
+   "metric": "specific_activity",
+   "unit": "mol L1 equivalents/mol enzyme/h"
+  },
+  {
+   "protein_id": 348,
+   "doi": "10.1016/j.checat.2025.101418",
+   "t_hi": 65.0,
+   "t_lo": 75.0,
+   "metric": "specific_activity",
+   "unit": "mol L1 equivalents/mol enzyme/h"
+  },
+  {
+   "protein_id": 361,
+   "doi": "10.1016/j.checat.2025.101418",
+   "t_hi": 75.0,
+   "t_lo": 65.0,
+   "metric": "specific_activity",
+   "unit": "mol L1 equivalents/mol enzyme/h"
+  },
+  {
+   "protein_id": 362,
+   "doi": "10.1016/j.checat.2025.101418",
+   "t_hi": 75.0,
+   "t_lo": 65.0,
+   "metric": "specific_activity",
+   "unit": "mol L1 equivalents/mol enzyme/h"
+  },
+  {
+   "protein_id": 233,
+   "doi": "10.1016/j.jhazmat.2024.134493",
+   "t_hi": 30.0,
+   "t_lo": 45.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 233,
+   "doi": "10.1016/j.jhazmat.2024.134493",
+   "t_hi": 30.0,
+   "t_lo": 55.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 233,
+   "doi": "10.1016/j.jhazmat.2024.134493",
+   "t_hi": 45.0,
+   "t_lo": 55.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 497,
+   "doi": "10.1016/j.jhazmat.2025.138330",
+   "t_hi": 20.0,
+   "t_lo": 10.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 497,
+   "doi": "10.1016/j.jhazmat.2025.138330",
+   "t_hi": 30.0,
+   "t_lo": 10.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 497,
+   "doi": "10.1016/j.jhazmat.2025.138330",
+   "t_hi": 35.0,
+   "t_lo": 10.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 497,
+   "doi": "10.1016/j.jhazmat.2025.138330",
+   "t_hi": 40.0,
+   "t_lo": 10.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 497,
+   "doi": "10.1016/j.jhazmat.2025.138330",
+   "t_hi": 30.0,
+   "t_lo": 20.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 497,
+   "doi": "10.1016/j.jhazmat.2025.138330",
+   "t_hi": 35.0,
+   "t_lo": 20.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 497,
+   "doi": "10.1016/j.jhazmat.2025.138330",
+   "t_hi": 40.0,
+   "t_lo": 20.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 497,
+   "doi": "10.1016/j.jhazmat.2025.138330",
+   "t_hi": 30.0,
+   "t_lo": 35.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 497,
+   "doi": "10.1016/j.jhazmat.2025.138330",
+   "t_hi": 30.0,
+   "t_lo": 40.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 497,
+   "doi": "10.1016/j.jhazmat.2025.138330",
+   "t_hi": 40.0,
+   "t_lo": 35.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 44,
+   "doi": "10.3390/catal7110318",
+   "t_hi": 65.0,
+   "t_lo": 50.0,
+   "metric": "mass_loss_percent",
+   "unit": "%"
+  },
+  {
+   "protein_id": 58,
+   "doi": "10.1016/j.polymdegradstab.2022.109868",
+   "t_hi": 30.0,
+   "t_lo": 25.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 58,
+   "doi": "10.1016/j.polymdegradstab.2022.109868",
+   "t_hi": 35.0,
+   "t_lo": 25.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 58,
+   "doi": "10.1016/j.polymdegradstab.2022.109868",
+   "t_hi": 40.0,
+   "t_lo": 25.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 58,
+   "doi": "10.1016/j.polymdegradstab.2022.109868",
+   "t_hi": 25.0,
+   "t_lo": 45.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 58,
+   "doi": "10.1016/j.polymdegradstab.2022.109868",
+   "t_hi": 25.0,
+   "t_lo": 50.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 58,
+   "doi": "10.1016/j.polymdegradstab.2022.109868",
+   "t_hi": 35.0,
+   "t_lo": 30.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 58,
+   "doi": "10.1016/j.polymdegradstab.2022.109868",
+   "t_hi": 30.0,
+   "t_lo": 40.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 58,
+   "doi": "10.1016/j.polymdegradstab.2022.109868",
+   "t_hi": 30.0,
+   "t_lo": 45.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 58,
+   "doi": "10.1016/j.polymdegradstab.2022.109868",
+   "t_hi": 30.0,
+   "t_lo": 50.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 58,
+   "doi": "10.1016/j.polymdegradstab.2022.109868",
+   "t_hi": 35.0,
+   "t_lo": 40.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 58,
+   "doi": "10.1016/j.polymdegradstab.2022.109868",
+   "t_hi": 35.0,
+   "t_lo": 45.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 58,
+   "doi": "10.1016/j.polymdegradstab.2022.109868",
+   "t_hi": 35.0,
+   "t_lo": 50.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 58,
+   "doi": "10.1016/j.polymdegradstab.2022.109868",
+   "t_hi": 40.0,
+   "t_lo": 45.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 58,
+   "doi": "10.1016/j.polymdegradstab.2022.109868",
+   "t_hi": 40.0,
+   "t_lo": 50.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 58,
+   "doi": "10.1016/j.polymdegradstab.2022.109868",
+   "t_hi": 45.0,
+   "t_lo": 50.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 1,
+   "doi": "10.1126/science.aad6359",
+   "t_hi": 25.0,
+   "t_lo": 20.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 1,
+   "doi": "10.1126/science.aad6359",
+   "t_hi": 30.0,
+   "t_lo": 20.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 1,
+   "doi": "10.1126/science.aad6359",
+   "t_hi": 35.0,
+   "t_lo": 20.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 1,
+   "doi": "10.1126/science.aad6359",
+   "t_hi": 40.0,
+   "t_lo": 20.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 1,
+   "doi": "10.1126/science.aad6359",
+   "t_hi": 45.0,
+   "t_lo": 20.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 1,
+   "doi": "10.1126/science.aad6359",
+   "t_hi": 30.0,
+   "t_lo": 25.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 1,
+   "doi": "10.1126/science.aad6359",
+   "t_hi": 35.0,
+   "t_lo": 25.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 1,
+   "doi": "10.1126/science.aad6359",
+   "t_hi": 40.0,
+   "t_lo": 25.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 1,
+   "doi": "10.1126/science.aad6359",
+   "t_hi": 45.0,
+   "t_lo": 25.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 1,
+   "doi": "10.1126/science.aad6359",
+   "t_hi": 30.0,
+   "t_lo": 35.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 1,
+   "doi": "10.1126/science.aad6359",
+   "t_hi": 30.0,
+   "t_lo": 40.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 1,
+   "doi": "10.1126/science.aad6359",
+   "t_hi": 30.0,
+   "t_lo": 45.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 1,
+   "doi": "10.1126/science.aad6359",
+   "t_hi": 40.0,
+   "t_lo": 35.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 1,
+   "doi": "10.1126/science.aad6359",
+   "t_hi": 35.0,
+   "t_lo": 45.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 1,
+   "doi": "10.1126/science.aad6359",
+   "t_hi": 40.0,
+   "t_lo": 45.0,
+   "metric": "product_concentration",
+   "unit": "mM"
+  },
+  {
+   "protein_id": 200,
+   "doi": "10.1111/1751-7915.14362",
+   "t_hi": 40.0,
+   "t_lo": 50.0,
+   "metric": "absorbance",
+   "unit": "\u0394OD580 min^-1"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 35.0,
+   "t_lo": 30.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 37.0,
+   "t_lo": 30.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 40.0,
+   "t_lo": 30.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 45.0,
+   "t_lo": 30.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 50.0,
+   "t_lo": 30.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 55.0,
+   "t_lo": 30.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 60.0,
+   "t_lo": 30.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 65.0,
+   "t_lo": 30.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 70.0,
+   "t_lo": 30.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 75.0,
+   "t_lo": 30.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 30.0,
+   "t_lo": 80.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 30.0,
+   "t_lo": 85.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 35.0,
+   "t_lo": 37.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 40.0,
+   "t_lo": 35.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 45.0,
+   "t_lo": 35.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 50.0,
+   "t_lo": 35.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 55.0,
+   "t_lo": 35.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 60.0,
+   "t_lo": 35.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 65.0,
+   "t_lo": 35.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 35.0,
+   "t_lo": 70.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 35.0,
+   "t_lo": 75.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 35.0,
+   "t_lo": 80.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 35.0,
+   "t_lo": 85.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 40.0,
+   "t_lo": 37.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 45.0,
+   "t_lo": 37.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 50.0,
+   "t_lo": 37.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 55.0,
+   "t_lo": 37.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 60.0,
+   "t_lo": 37.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 65.0,
+   "t_lo": 37.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 37.0,
+   "t_lo": 70.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 37.0,
+   "t_lo": 75.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 37.0,
+   "t_lo": 80.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 37.0,
+   "t_lo": 85.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 45.0,
+   "t_lo": 40.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 50.0,
+   "t_lo": 40.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 55.0,
+   "t_lo": 40.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 60.0,
+   "t_lo": 40.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 65.0,
+   "t_lo": 40.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 40.0,
+   "t_lo": 70.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 40.0,
+   "t_lo": 75.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 40.0,
+   "t_lo": 80.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 40.0,
+   "t_lo": 85.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 50.0,
+   "t_lo": 45.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 55.0,
+   "t_lo": 45.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 60.0,
+   "t_lo": 45.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 45.0,
+   "t_lo": 65.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 45.0,
+   "t_lo": 70.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 45.0,
+   "t_lo": 75.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 45.0,
+   "t_lo": 80.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 45.0,
+   "t_lo": 85.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 55.0,
+   "t_lo": 50.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 60.0,
+   "t_lo": 50.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 50.0,
+   "t_lo": 65.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 50.0,
+   "t_lo": 70.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 50.0,
+   "t_lo": 75.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 50.0,
+   "t_lo": 80.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 50.0,
+   "t_lo": 85.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 55.0,
+   "t_lo": 60.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 55.0,
+   "t_lo": 65.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 55.0,
+   "t_lo": 70.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 55.0,
+   "t_lo": 75.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 55.0,
+   "t_lo": 80.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 55.0,
+   "t_lo": 85.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 60.0,
+   "t_lo": 65.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 60.0,
+   "t_lo": 70.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 60.0,
+   "t_lo": 75.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 60.0,
+   "t_lo": 80.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 60.0,
+   "t_lo": 85.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 65.0,
+   "t_lo": 70.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 65.0,
+   "t_lo": 75.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 65.0,
+   "t_lo": 80.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 65.0,
+   "t_lo": 85.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 70.0,
+   "t_lo": 75.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 70.0,
+   "t_lo": 80.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 70.0,
+   "t_lo": 85.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 75.0,
+   "t_lo": 80.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 72,
+   "doi": "10.1128/aem.67.1.345-353.2001",
+   "t_hi": 75.0,
+   "t_lo": 85.0,
+   "metric": "relative_activity",
+   "unit": "%"
+  },
+  {
+   "protein_id": 32,
+   "doi": "10.3390/polym4010617",
+   "t_hi": 50.0,
+   "t_lo": 37.0,
+   "metric": "contact_angle",
+   "unit": "\u00b0"
+  }
+ ]
+}

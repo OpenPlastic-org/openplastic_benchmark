@@ -1,0 +1,17 @@
+{
+  "name": "OpenPlastic-CoverageEnsemble-PAZy-Inner4",
+  "version": "1.0.0",
+  "author": "OpenPlastic",
+  "affiliation": "OpenPlastic",
+  "description": "Config D of the PAZy integration study: CoverageEnsemble-v1.0.1 with both study modifications - 4-fold paper-grouped inner policy cross-validation (config B) and auxiliary supervision from the dataset's supplementary PAZY assays (config C): multi-temperature activity-series peaks become weighted pseudo-optimum rows and series preferences enter the ordinal midpoint supervision, DOI-filtered to the current training partition at every scope.",
+  "external_data": [
+    "Curated microbiology table of thermophilic/psychrophilic genus and phylum names and thermophile species epithets (textbook knowledge; contains no benchmark labels and does not overlap the scored data).",
+    "dataset v1.0.1 supplementary PAZY assays (pazy_assays.jsonl) - in-repository supplementary data, not an external source; used as auxiliary training supervision after DOI-filtering to training papers. PAZY assay temperatures are never read as optima; only multi-temperature activity series produce labels."
+  ],
+  "pretrained_models": [
+    "ESM-2 (facebook/esm2_t12_35M_UR50D), upstream feature components supplied by the benchmark; no additional weights loaded."
+  ],
+  "github_url": "https://github.com/OpenPlastic-org/openplastic_benchmark",
+  "publication_url": null,
+  "license": "MIT"
+}

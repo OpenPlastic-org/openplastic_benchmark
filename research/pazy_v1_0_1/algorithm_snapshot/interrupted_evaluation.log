@@ -1,0 +1,47 @@
+/Users/cola/GitHub/openplastic_benchmark/submissions/openplastic_coverage_ensemble/model.py:190: RuntimeWarning: divide by zero encountered in matmul
+  return float(np.average(hit @ np.array([.5, .25, .25]), weights=weights(y)))
+/Users/cola/GitHub/openplastic_benchmark/submissions/openplastic_coverage_ensemble/model.py:190: RuntimeWarning: overflow encountered in matmul
+  return float(np.average(hit @ np.array([.5, .25, .25]), weights=weights(y)))
+/Users/cola/GitHub/openplastic_benchmark/submissions/openplastic_coverage_ensemble/model.py:190: RuntimeWarning: invalid value encountered in matmul
+  return float(np.average(hit @ np.array([.5, .25, .25]), weights=weights(y)))
+  inner selection: [(('reg_rmse', 8.0), 3), (('reg_mae', 12.0), 1)] inner score: 60.36
+  repeat 0 fold 0:  752 train / 147 test optimal,  11323 train pairs
+/Users/cola/GitHub/openplastic_benchmark/submissions/openplastic_coverage_ensemble/model.py:190: RuntimeWarning: divide by zero encountered in matmul
+  return float(np.average(hit @ np.array([.5, .25, .25]), weights=weights(y)))
+/Users/cola/GitHub/openplastic_benchmark/submissions/openplastic_coverage_ensemble/model.py:190: RuntimeWarning: overflow encountered in matmul
+  return float(np.average(hit @ np.array([.5, .25, .25]), weights=weights(y)))
+/Users/cola/GitHub/openplastic_benchmark/submissions/openplastic_coverage_ensemble/model.py:190: RuntimeWarning: invalid value encountered in matmul
+  return float(np.average(hit @ np.array([.5, .25, .25]), weights=weights(y)))
+  inner selection: [(('reg_mae', 12.0), 3), (('ordinal', 8.0), 1)] inner score: 59.34
+  repeat 0 fold 1:  716 train / 183 test optimal,  10839 train pairs
+/Users/cola/GitHub/openplastic_benchmark/submissions/openplastic_coverage_ensemble/model.py:190: RuntimeWarning: divide by zero encountered in matmul
+  return float(np.average(hit @ np.array([.5, .25, .25]), weights=weights(y)))
+/Users/cola/GitHub/openplastic_benchmark/submissions/openplastic_coverage_ensemble/model.py:190: RuntimeWarning: overflow encountered in matmul
+  return float(np.average(hit @ np.array([.5, .25, .25]), weights=weights(y)))
+/Users/cola/GitHub/openplastic_benchmark/submissions/openplastic_coverage_ensemble/model.py:190: RuntimeWarning: invalid value encountered in matmul
+  return float(np.average(hit @ np.array([.5, .25, .25]), weights=weights(y)))
+  inner selection: [(('reg_mae', 8.0), 1), (('boost15', 8.0), 2), (('reg_rmse', 8.0), 1)] inner score: 57.15
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Users/cola/GitHub/openplastic_benchmark/benchmark/evaluate.py", line 249, in <module>
+    raise SystemExit(main())
+  File "/Users/cola/GitHub/openplastic_benchmark/benchmark/evaluate.py", line 221, in main
+    result = evaluate_model(model_dir, version, split, config,
+  File "/Users/cola/GitHub/openplastic_benchmark/benchmark/evaluate.py", line 88, in evaluate_model
+    model = module.train(training_view(train_opt), training_view(train_pair))
+  File "/Users/cola/GitHub/openplastic_benchmark/submissions/openplastic_coverage_ensemble/model.py", line 237, in train
+    trained[kind] = fit(rows, pairwise_data, kind)
+  File "/Users/cola/GitHub/openplastic_benchmark/submissions/openplastic_coverage_ensemble/model.py", line 92, in fit
+    clf.fit(z, outcome(y), sample_weight=w, categorical_feature=enc[1])
+  File "/Users/cola/GitHub/openplastic_benchmark/.venv/lib/python3.9/site-packages/lightgbm/sklearn.py", line 1560, in fit
+    super().fit(
+  File "/Users/cola/GitHub/openplastic_benchmark/.venv/lib/python3.9/site-packages/lightgbm/sklearn.py", line 1049, in fit
+    self._Booster = train(
+  File "/Users/cola/GitHub/openplastic_benchmark/.venv/lib/python3.9/site-packages/lightgbm/engine.py", line 322, in train
+    booster.update(fobj=fobj)
+  File "/Users/cola/GitHub/openplastic_benchmark/.venv/lib/python3.9/site-packages/lightgbm/basic.py", line 4155, in update
+    _LIB.LGBM_BoosterUpdateOneIter(
+KeyboardInterrupt

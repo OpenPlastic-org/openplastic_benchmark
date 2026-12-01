@@ -1,0 +1,38 @@
+  inner selection: [(('reg_rmse', 8.0), 3), (('reg_mae', 12.0), 1)] inner score: 60.36
+  repeat 0 fold 0:  752 train / 147 test optimal,  11323 train pairs
+  inner selection: [(('reg_mae', 12.0), 3), (('ordinal', 8.0), 1)] inner score: 59.34
+  repeat 0 fold 1:  716 train / 183 test optimal,  10839 train pairs
+  inner selection: [(('reg_mae', 8.0), 1), (('boost15', 8.0), 2), (('reg_rmse', 8.0), 1)] inner score: 57.15
+  repeat 0 fold 2:  681 train / 218 test optimal,   7556 train pairs
+  inner selection: [(('reg_rmse', 4.0), 1), (('reg_mae', 4.0), 1), (('boost15', 8.0), 1), (('reg_rmse', 8.0), 1)] inner score: 59.96
+  repeat 0 fold 3:  693 train / 206 test optimal,   8687 train pairs
+  inner selection: [(('reg_mae', 12.0), 2), (('ordinal', 8.0), 2), (('forest', 8.0), 1)] inner score: 59.72
+  repeat 0 fold 4:  754 train / 145 test optimal,  11267 train pairs
+  inner selection: [(('forest', 8.0), 1), (('reg_rmse', 8.0), 1), (('ordinal', 8.0), 1), (('extra2', 8.0), 1), (('reg_mae', 12.0), 1)] inner score: 62.01
+  repeat 1 fold 0:  697 train / 202 test optimal,  10793 train pairs
+  inner selection: [(('reg_rmse', 12.0), 1), (('ordinal', 8.0), 2), (('reg_rmse', 4.0), 1)] inner score: 60.22
+  repeat 1 fold 1:  767 train / 132 test optimal,   7908 train pairs
+  inner selection: [(('reg_mae', 8.0), 1), (('forest', 8.0), 1), (('reg_rmse', 8.0), 1)] inner score: 60.92
+  repeat 1 fold 2:  735 train / 164 test optimal,  10711 train pairs
+  inner selection: [(('ordinal', 8.0), 1), (('reg_mae', 12.0), 1)] inner score: 59.5
+  repeat 1 fold 3:  641 train / 258 test optimal,   8893 train pairs
+  inner selection: [(('forest', 8.0), 1), (('reg_mae', 12.0), 1)] inner score: 60.48
+  repeat 1 fold 4:  756 train / 143 test optimal,  11367 train pairs
+  inner selection: [(('reg_rmse', 8.0), 1), (('boost15', 8.0), 1), (('reg_mae', 12.0), 1)] inner score: 60.72
+  repeat 2 fold 0:  745 train / 154 test optimal,  11455 train pairs
+  inner selection: [(('reg_mae', 8.0), 1), (('extra5', 8.0), 2), (('ordinal', 8.0), 2)] inner score: 58.46
+  repeat 2 fold 1:  770 train / 129 test optimal,  11259 train pairs
+  inner selection: [(('reg_mae', 8.0), 1), (('reg_rmse', 12.0), 1), (('reg_mae', 12.0), 1), (('forest', 8.0), 1), (('reg_rmse', 8.0), 1)] inner score: 59.71
+  repeat 2 fold 2:  717 train / 182 test optimal,   7606 train pairs
+  inner selection: [(('reg_rmse', 4.0), 1), (('reg_mae', 4.0), 1), (('reg_rmse', 12.0), 1), (('reg_mae', 8.0), 1), (('reg_mae', 12.0), 1)] inner score: 62.17
+  repeat 2 fold 3:  648 train / 251 test optimal,   8513 train pairs
+  inner selection: [(('ordinal', 8.0), 1), (('extra5', 8.0), 1), (('reg_mae', 12.0), 1)] inner score: 56.71
+  repeat 2 fold 4:  716 train / 183 test optimal,  10839 train pairs
+
+OpenPlastic-CoverageEnsemble  (v1.0.1, cross_paper, 15 evaluations)
+  OpenPlastic Score   59.51
+  micro top-1/2/3     0.462 / 0.706 / 0.841
+  macro top-1/2/3     0.411 / 0.644 / 0.781
+  top-1 MAE / RMSE    8.39 / 11.54 C
+  train / predict     42.5s / 20.3s
+  -> results/v1.0.1/models/openplastic_coverage_ensemble.json

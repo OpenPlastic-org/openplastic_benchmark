@@ -1,0 +1,12 @@
+{
+  "name": "OpenPlastic-CoverageEnsemble",
+  "version": "1.0.0",
+  "author": "OpenPlastic",
+  "affiliation": "OpenPlastic",
+  "description": "Paper-validated ensemble of outcome-distribution trees, regression densities and weak ordinal pairwise supervision; recommends three temperatures by marginal coverage under the benchmark tolerance.",
+  "external_data": [],
+  "pretrained_models": ["ESM-2 (facebook/esm2_t12_35M_UR50D), upstream feature components supplied by the benchmark; no additional weights loaded."],
+  "github_url": "https://github.com/OpenPlastic-org/openplastic_benchmark",
+  "publication_url": null,
+  "license": "MIT"
+}
