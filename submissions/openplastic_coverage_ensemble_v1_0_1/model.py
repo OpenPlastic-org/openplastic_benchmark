@@ -1,4 +1,4 @@
-"""Coverage ensemble for dataset v1.0.1 (OpenPlastic-CoverageEnsemble-v1.0.1).
+"""Coverage ensemble for dataset v1.0.1 (OpenPlastic-CoverageEnsemble).
 
 Built on the previous coverage-ensemble generation (official 60.29 on this dataset):
 

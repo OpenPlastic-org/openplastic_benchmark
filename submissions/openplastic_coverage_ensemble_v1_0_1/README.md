@@ -1,4 +1,4 @@
-# OpenPlastic-CoverageEnsemble-v1.0.1
+# OpenPlastic-CoverageEnsemble
 
 Coverage ensemble for dataset v1.0.1 (protocol v1.0). It extends the previous
 coverage-ensemble generation (official 60.29 on this dataset; published champion
