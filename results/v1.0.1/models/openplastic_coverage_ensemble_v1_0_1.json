@@ -5,7 +5,7 @@
     "version": "1.0.1",
     "author": "OpenPlastic",
     "affiliation": "OpenPlastic",
-    "description": "Coverage ensemble v3: v2's dense-matrix candidate pool extended with a tail-weighted knowledge-featured ordinal kind and quantile-regression distributions; mixture weights are optimized inside train() by coordinate ascent on paper-disjoint inner out-of-fold predictions under the official utility.",
+    "description": "Coverage ensemble for dataset v1.0.1: dense one-hot/median-impute candidate pool with boosted-tree, forest, coverage, regression-KDE, ordinal and tail-weighted knowledge-featured ordinal kinds plus quantile distributions; mixture weights are optimized inside train() by coordinate ascent on paper-disjoint inner out-of-fold predictions under the official utility.",
     "github_url": "https://github.com/OpenPlastic-org/openplastic_benchmark",
     "publication_url": null,
     "license": "MIT",
@@ -25,11 +25,11 @@
     "n_folds": 5,
     "evaluations_run": 15,
     "tolerance_c": 5.0,
-    "evaluated_utc": "2026-12-01T09:00:30Z",
-    "evaluator_commit": "0132a459eb5c4facb2e8b22c257d3c2f70acc32f",
+    "evaluated_utc": "2026-12-01T10:03:02Z",
+    "evaluator_commit": "543ce1f424fbe8423e7d2e913a432f1ae973ff33",
     "dataset_sha256": "f3528375d2235d5d4981a315f3e24b2094eca7129e74ad943f10968eb83c920e",
     "python": "3.11.18",
-    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
     "status": "completed"
   },
   "metrics": {
@@ -61,9 +61,9 @@
     "acc_within_10c_top3_sd": 0.003146,
     "openplastic_score": 59.9563,
     "n_samples_per_repeat": 899,
-    "train_seconds": 33.212,
-    "predict_seconds": 11.647,
-    "peak_memory_mb": 702.8
+    "train_seconds": 43.311,
+    "predict_seconds": 18.69,
+    "peak_memory_mb": 707.9
   },
   "per_repeat": [
     {
