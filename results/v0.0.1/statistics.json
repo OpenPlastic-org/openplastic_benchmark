@@ -1,0 +1,419 @@
+{
+  "dataset_version": "v0.0.1",
+  "generated_utc": "2026-12-01T23:10:29Z",
+  "counts": {
+    "optimal_temperature_records": 925,
+    "pairwise_comparison_records": 12803,
+    "independent_experiments_optimal": 733,
+    "independent_experiments_pairwise": 1648,
+    "unique_papers_total": 394,
+    "unique_papers_optimal": 305,
+    "unique_papers_pairwise": 250,
+    "papers_in_both_datasets": 161,
+    "unique_enzymes": 1456,
+    "polymer_types": 25,
+    "enzyme_polymer_combinations": 559
+  },
+  "supplementary_evidence": {
+    "pazy_assays": 1489,
+    "combined_records": null,
+    "included_in_scoring": false
+  },
+  "note_on_counts": "A pairwise record is one comparison, not one experiment: a sweep over five temperatures yields ten comparisons from a single experiment. Compare independent_experiments_* rather than record counts when judging how much evidence the datasets hold.",
+  "temperature_distribution": {
+    "min": 4.4,
+    "max": 90.0,
+    "mean": 51.39,
+    "median": 50.0,
+    "histogram_10c": {
+      "0": 1,
+      "20": 27,
+      "30": 101,
+      "40": 217,
+      "50": 157,
+      "60": 285,
+      "70": 80,
+      "80": 53,
+      "90": 4
+    }
+  },
+  "macro_groups": {
+    "low": {
+      "range": "(-1000.0, 30.0]",
+      "n_records": 125,
+      "share": 0.1351,
+      "n_papers": 69,
+      "n_enzymes": 80
+    },
+    "moderate": {
+      "range": "(30.0, 50.0]",
+      "n_records": 370,
+      "share": 0.4,
+      "n_papers": 170,
+      "n_enzymes": 225
+    },
+    "high": {
+      "range": "(50.0, 70.0]",
+      "n_records": 365,
+      "share": 0.3946,
+      "n_papers": 107,
+      "n_enzymes": 230
+    },
+    "very_high": {
+      "range": "(70.0, 1000.0]",
+      "n_records": 65,
+      "share": 0.0703,
+      "n_papers": 31,
+      "n_enzymes": 43
+    }
+  },
+  "polymer_distribution": {
+    "optimal": {
+      "PET": 596,
+      "PCL": 47,
+      "other": 46,
+      "PBAT": 40,
+      "PHB": 39,
+      "PLA": 35,
+      "PU": 22,
+      "Nylon 6": 13,
+      "Impranil": 12,
+      "PBSA": 10,
+      "PBS": 10,
+      "Nylon oligomer": 10,
+      "NR": 8,
+      "PHO": 7,
+      "LDPE": 6,
+      "null": 4,
+      "PP": 4,
+      "PVC": 3,
+      "PHBV": 2,
+      "Nylon 66": 2,
+      "PLLA": 2,
+      "PC": 2,
+      "PEF": 2,
+      "PS": 1,
+      "PE": 1,
+      "PA": 1
+    },
+    "pairwise": {
+      "PET": 10979,
+      "other": 325,
+      "PU": 225,
+      "PLA": 187,
+      "PBAT": 176,
+      "PHB": 141,
+      "Nylon 6": 138,
+      "Nylon oligomer": 125,
+      "PCL": 106,
+      "PBSA": 63,
+      "Nylon 66": 56,
+      "PBS": 42,
+      "null": 42,
+      "PEF": 36,
+      "Impranil": 32,
+      "PA": 29,
+      "PC": 21,
+      "PLLA": 20,
+      "PVC": 16,
+      "PP": 12,
+      "LDPE": 12,
+      "PE": 6,
+      "PLA Blend": 6,
+      "NR": 5,
+      "PBAT-Blend": 3
+    }
+  },
+  "label_source_distribution": {
+    "A_reported": 494,
+    "B_sweep": 405,
+    "C_pazy_series": 26
+  },
+  "feature_completeness": {
+    "optimal": {
+      "actor_type": 0.9719,
+      "crystallinity": 0.2897,
+      "domain": 0.6086,
+      "enzyme_preparation": 0.9243,
+      "esm_delta_norm": 0.9243,
+      "esm_dpc0": 0.9243,
+      "esm_dpc1": 0.9243,
+      "esm_dpc2": 0.9243,
+      "esm_dpc3": 0.9243,
+      "esm_pc0": 0.9243,
+      "esm_pc1": 0.9243,
+      "esm_pc10": 0.9243,
+      "esm_pc11": 0.9243,
+      "esm_pc12": 0.9243,
+      "esm_pc13": 0.9243,
+      "esm_pc14": 0.9243,
+      "esm_pc15": 0.9243,
+      "esm_pc2": 0.9243,
+      "esm_pc3": 0.9243,
+      "esm_pc4": 0.9243,
+      "esm_pc5": 0.9243,
+      "esm_pc6": 0.9243,
+      "esm_pc7": 0.9243,
+      "esm_pc8": 0.9243,
+      "esm_pc9": 0.9243,
+      "experimental_system": 0.9719,
+      "family": 0.9243,
+      "genus": 0.4865,
+      "log_time_h": 0.7914,
+      "measurement_type": 0.9719,
+      "method_category": 0.9719,
+      "n_mutations": 0.9243,
+      "ph": 0.8335,
+      "phylum": 0.5103,
+      "plastic": 0.9676,
+      "seq_len": 0.9243,
+      "substrate_form": 0.9665,
+      "thermo_lineage": 0.6097,
+      "tm_filled": 0.9243,
+      "tm_known": 0.9719,
+      "tm_parent": 0.6216,
+      "tm_self": 0.5178
+    },
+    "pairwise": {
+      "actor_type": 0.9699,
+      "crystallinity": 0.6405,
+      "domain": 0.4366,
+      "enzyme_preparation": 0.9407,
+      "esm_delta_norm": 0.9407,
+      "esm_dpc0": 0.9407,
+      "esm_dpc1": 0.9407,
+      "esm_dpc2": 0.9407,
+      "esm_dpc3": 0.9407,
+      "esm_pc0": 0.9407,
+      "esm_pc1": 0.9407,
+      "esm_pc10": 0.9407,
+      "esm_pc11": 0.9407,
+      "esm_pc12": 0.9407,
+      "esm_pc13": 0.9407,
+      "esm_pc14": 0.9407,
+      "esm_pc15": 0.9407,
+      "esm_pc2": 0.9407,
+      "esm_pc3": 0.9407,
+      "esm_pc4": 0.9407,
+      "esm_pc5": 0.9407,
+      "esm_pc6": 0.9407,
+      "esm_pc7": 0.9407,
+      "esm_pc8": 0.9407,
+      "esm_pc9": 0.9407,
+      "experimental_system": 0.9699,
+      "family": 0.9407,
+      "genus": 0.3302,
+      "log_time_h": 0.922,
+      "measurement_type": 0.9699,
+      "method_category": 0.9699,
+      "n_mutations": 0.9407,
+      "ph": 0.9055,
+      "phylum": 0.359,
+      "plastic": 0.9666,
+      "seq_len": 0.9407,
+      "substrate_form": 0.9699,
+      "thermo_lineage": 0.4383,
+      "tm_filled": 0.9407,
+      "tm_known": 0.9699,
+      "tm_parent": 0.7737,
+      "tm_self": 0.7029
+    }
+  },
+  "folds": [
+    {
+      "repeat": 0,
+      "fold": 0,
+      "test_papers": 79,
+      "test_optimal_records": 202,
+      "test_pairwise_records": 1827,
+      "test_records_per_macro_group": {
+        "high": 99,
+        "low": 27,
+        "moderate": 67,
+        "very_high": 9
+      }
+    },
+    {
+      "repeat": 0,
+      "fold": 1,
+      "test_papers": 79,
+      "test_optimal_records": 150,
+      "test_pairwise_records": 1227,
+      "test_records_per_macro_group": {
+        "high": 51,
+        "low": 29,
+        "moderate": 66,
+        "very_high": 4
+      }
+    },
+    {
+      "repeat": 0,
+      "fold": 2,
+      "test_papers": 79,
+      "test_optimal_records": 156,
+      "test_pairwise_records": 1558,
+      "test_records_per_macro_group": {
+        "high": 64,
+        "low": 22,
+        "moderate": 50,
+        "very_high": 20
+      }
+    },
+    {
+      "repeat": 0,
+      "fold": 3,
+      "test_papers": 79,
+      "test_optimal_records": 271,
+      "test_pairwise_records": 6756,
+      "test_records_per_macro_group": {
+        "high": 98,
+        "low": 32,
+        "moderate": 122,
+        "very_high": 19
+      }
+    },
+    {
+      "repeat": 0,
+      "fold": 4,
+      "test_papers": 78,
+      "test_optimal_records": 146,
+      "test_pairwise_records": 1435,
+      "test_records_per_macro_group": {
+        "high": 53,
+        "low": 15,
+        "moderate": 65,
+        "very_high": 13
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 0,
+      "test_papers": 79,
+      "test_optimal_records": 271,
+      "test_pairwise_records": 3575,
+      "test_records_per_macro_group": {
+        "high": 134,
+        "low": 22,
+        "moderate": 104,
+        "very_high": 11
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 1,
+      "test_papers": 79,
+      "test_optimal_records": 198,
+      "test_pairwise_records": 2268,
+      "test_records_per_macro_group": {
+        "high": 73,
+        "low": 23,
+        "moderate": 86,
+        "very_high": 16
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 2,
+      "test_papers": 79,
+      "test_optimal_records": 157,
+      "test_pairwise_records": 4481,
+      "test_records_per_macro_group": {
+        "high": 58,
+        "low": 21,
+        "moderate": 61,
+        "very_high": 17
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 3,
+      "test_papers": 79,
+      "test_optimal_records": 128,
+      "test_pairwise_records": 861,
+      "test_records_per_macro_group": {
+        "high": 33,
+        "low": 25,
+        "moderate": 59,
+        "very_high": 11
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 4,
+      "test_papers": 78,
+      "test_optimal_records": 171,
+      "test_pairwise_records": 1618,
+      "test_records_per_macro_group": {
+        "high": 67,
+        "low": 34,
+        "moderate": 60,
+        "very_high": 10
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 0,
+      "test_papers": 79,
+      "test_optimal_records": 146,
+      "test_pairwise_records": 3906,
+      "test_records_per_macro_group": {
+        "high": 63,
+        "low": 28,
+        "moderate": 40,
+        "very_high": 15
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 1,
+      "test_papers": 79,
+      "test_optimal_records": 111,
+      "test_pairwise_records": 1064,
+      "test_records_per_macro_group": {
+        "high": 21,
+        "low": 22,
+        "moderate": 56,
+        "very_high": 12
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 2,
+      "test_papers": 79,
+      "test_optimal_records": 141,
+      "test_pairwise_records": 922,
+      "test_records_per_macro_group": {
+        "high": 43,
+        "low": 15,
+        "moderate": 71,
+        "very_high": 12
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 3,
+      "test_papers": 79,
+      "test_optimal_records": 348,
+      "test_pairwise_records": 5230,
+      "test_records_per_macro_group": {
+        "high": 153,
+        "low": 37,
+        "moderate": 145,
+        "very_high": 13
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 4,
+      "test_papers": 78,
+      "test_optimal_records": 179,
+      "test_pairwise_records": 1681,
+      "test_records_per_macro_group": {
+        "high": 85,
+        "low": 23,
+        "moderate": 58,
+        "very_high": 13
+      }
+    }
+  ]
+}
