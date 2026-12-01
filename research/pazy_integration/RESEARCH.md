@@ -149,17 +149,26 @@ Submissions: `openplastic_coverage_ensemble_inner4` (B, one-line change +
 `n_splits=min(4, …)`), `openplastic_coverage_ensemble_pazy_inner4` (D = B + C).
 Both structurally validated. Official runs queued.
 
-## Dataset release v1.1 (user-commissioned follow-up)
+## Dataset release v1.0.1 — PAZy-extended corpus (renamed from v1.1)
 
 The champion model is unchanged; the dataset gains the validated PAZY series labels
 (PlasticDB-derived corpus + PAZY). Built with `tools/extract_pazy_labels.py` →
-`tools/build_v1_1.py`, following the `merge_pazy.py` → `build_v1_0_1.py` pattern:
+`tools/build_v1_0_1_pazy.py`, following the `merge_pazy.py` → `build_v1_0_1.py` pattern:
 
-- `dataset/v1.1/optimal_temperature.jsonl`: 903 = 899 published (content-identical)
+> **Naming note (maintainer decision, 2026-12-01):** this release was initially built
+> and CI-dispatched as `v1.1`, then renamed to **`v1.0.1`** at the maintainer's request.
+> The pre-PAZy v1.0.1 release moved verbatim to `dataset/v1.0.1-prepazy` (data, splits
+> and published CI results; per-model result files untouched, aggregates re-stamped
+> with the official tools, 3/3 `verify_results` ok). The old leaderboard is served at
+> `?dataset=v1.0.1-prepazy`; the live `v1.0.1` leaderboard is the PAZy-extended corpus.
+> The first CI dispatch (run 46709918845, `dataset_version=v1.1`) was cancelled before
+> publishing and re-dispatched as `v1.0.1`.
+
+- `dataset/v1.0.1/optimal_temperature.jsonl`: 903 = 899 published (content-identical)
   + **4 attachable PAZY series optima** (`C_pazy_series`; papers 0289/0405/0570/1417,
   peaks 65/50/30/30 °C from ≥3-temperature series). The other 11 series optima sit in
   PAZY-only papers (no benchmark paper_id) and stay supplementary.
-- `dataset/v1.1/temperature_pairs.jsonl`: 12,444 = 12,418 + **26 attachable series
+- `dataset/v1.0.1/temperature_pairs.jsonl`: 12,444 = 12,418 + **26 attachable series
   comparisons**, `comparison_weight = 1/n` per series (the benchmark's own
   per-experiment normalization convention).
 - `pazy_assays.jsonl` unchanged; `combined.jsonl` extended with provenance records;
@@ -175,9 +184,9 @@ The champion model is unchanged; the dataset gains the validated PAZY series lab
 Publication flow: smoke tests pass for all three published submissions on v1.1
 (champion 57.94, RegKernel 53.44, baseline 41.24 on fold 0); pytest 50/50; push the
 dataset release, dispatch `evaluate.yml` with `submission=all`,
-`dataset_version=v1.1` (CI runs the official 3×5 evaluations on Linux/py3.11 and the
-publish job verifies + rebuilds the v1.1 leaderboard), then flip the website default
-to v1.1 (old leaderboard stays at `?dataset=v1.0.1`).
+`dataset_version=v1.0.1` (CI runs the official 3×5 evaluations on Linux/py3.11 and the
+publish job verifies + rebuilds the v1.1 leaderboard), the website default already points at `v1.0.1` and now serves the
+PAZy-extended leaderboard; the old one stays at `?dataset=v1.0.1-prepazy`).
 
 ## Conclusion (final — all four official runs complete)
 
