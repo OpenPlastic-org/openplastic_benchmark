@@ -1,6 +1,7 @@
-"""Build v1.1 from published v1.0.1 plus the extracted PAZY series labels.
+"""Build dataset v1.0.1 (PAZy-extended) from the archived pre-PAZy release.
 
-v1.1 = PlasticDB-derived v1.0.1 corpus + validated PAZY activity-series labels:
+v1.0.1 = PlasticDB-derived pre-PAZy v1.0.1 corpus (archived at
+dataset/v1.0.1-prepazy) + validated PAZY activity-series labels:
   - optimal_temperature.jsonl: 899 published optima (byte-content identical) + the
     4 PAZY series optima whose DOI belongs to a benchmark paper (label_source
     C_pazy_series; peaks of >=3-temperature activity series, never single assay
@@ -15,7 +16,7 @@ The paper set is unchanged, so the cross_paper splits are regenerated
 deterministically and must equal the v1.0.1 assignment (asserted by make_splits
 comparison in the release procedure). Protocol v1.0 is untouched.
 
-    python tools/build_v1_1.py
+    python tools/build_v1_0_1_pazy.py
 """
 import json
 from pathlib import Path
@@ -25,9 +26,9 @@ from datetime import datetime, timezone
 from merge_pazy import sha, write_json, write_lines
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "dataset/v1.0.1"
 CAND = ROOT / "dataset/pazy_openplastic_candidate"
-OUT = ROOT / "dataset/v1.1"
+OUT = ROOT / "dataset/v1.0.1"
+SRC = ROOT / "dataset/v1.0.1-prepazy"
 
 
 def build():
@@ -85,7 +86,7 @@ def build():
     assert all(r["experiment_id"] not in {x["experiment_id"] for x in src_opt} for r in opt_rows)
 
     if OUT.exists():
-        raise SystemExit("v1.1 already exists; published dataset versions must not be overwritten")
+        raise SystemExit("v1.0.1 already exists; published dataset versions must not be overwritten")
     OUT.mkdir()
 
     write_lines(OUT / "optimal_temperature.jsonl", src_opt + opt_rows)
@@ -102,7 +103,7 @@ def build():
                 "id": "pazy_lbl_" + r["id"], "record_type": "pazy_series_optimum",
                 "doi_normalized": r["doi"],
                 "polymer_family_for_review": r["polymer"],
-                "provenance": {"derived_by": "tools/build_v1_1.py",
+                "provenance": {"derived_by": "tools/build_v1_0_1_pazy.py",
                                "extraction": src["provenance"]},
                 "data": r,
             }) + "\n")
@@ -111,7 +112,7 @@ def build():
                 "id": "pazy_lbl_" + r["id"], "record_type": "pazy_series_comparison",
                 "doi_normalized": r["doi"],
                 "polymer_family_for_review": r["polymer"],
-                "provenance": {"derived_by": "tools/build_v1_1.py",
+                "provenance": {"derived_by": "tools/build_v1_0_1_pazy.py",
                                "extraction": src["provenance"]},
                 "data": r,
             }) + "\n")
@@ -127,7 +128,7 @@ def build():
 
     old = json.loads((SRC / "metadata.json").read_text())
     meta = {
-        "dataset_version": "v1.1",
+        "dataset_version": "v1.0.1",
         "protocol_version": old["protocol_version"],
         "created_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "task": old.get("task"),
@@ -140,7 +141,8 @@ def build():
             "series under one metric and unit (label_source C_pazy_series); single "
             "assay temperatures are never interpreted as optima. The scored-optimum "
             "paper set is unchanged from v1.0.1, so cross_paper fold assignments are "
-            "inherited verbatim. Derived by tools/build_v1_1.py from "
+            "inherited verbatim. Supersedes the pre-PAZy release archived at "
+        "dataset/v1.0.1-prepazy. Derived by tools/build_v1_0_1_pazy.py from "
             "tools/extract_pazy_labels.py output."),
         "counts": {
             "optimal_temperature": len(all_opt), "temperature_pairs": len(all_pairs),
@@ -158,7 +160,7 @@ def build():
         meta["licence"] = dict(old["licence"])
     write_json(OUT / "metadata.json", meta)
 
-    print(f"v1.1 built: {len(all_opt)} optima (899 + {len(opt_rows)}), "
+    print(f"v1.0.1 (PAZy-extended) built: {len(all_opt)} optima (899 + {len(opt_rows)}), "
           f"{len(all_pairs)} pairs (12,418 + {len(pair_rows)})")
 
 

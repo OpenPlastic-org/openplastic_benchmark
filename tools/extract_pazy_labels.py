@@ -14,9 +14,9 @@ assayed at >= 2 distinct temperatures under one (metric_type, unit):
 Single assay temperatures are never interpreted as optima. Replicate values at the
 same temperature are averaged. Only records whose `doi_normalized` matches a
 benchmark paper are attachable (they need a paper_id/paper_year); the rest stay
-supplementary. Output is a deterministic JSON file consumed by build_v1_1.py.
+supplementary. Output is a deterministic JSON file consumed by build_v1_0_1_pazy.py.
 
-    python tools/extract_pazy_labels.py --optimal dataset/v1.0.1/optimal_temperature.jsonl \
+    python tools/extract_pazy_labels.py --optimal dataset/v1.0.1-prepazy/optimal_temperature.jsonl \
         --pazy dataset/v1.0.1/pazy_assays.jsonl --out dataset/pazy_openplastic_candidate/pazy_series_labels.json
 """
 from __future__ import annotations
@@ -123,7 +123,8 @@ def extract(optimal, pazy):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--optimal", default=str(ROOT / "dataset/v1.0.1/optimal_temperature.jsonl"))
+    ap.add_argument("--optimal", default=str(ROOT / "dataset/v1.0.1-prepazy/optimal_temperature.jsonl"),
+                    help="benchmark optima used for the paper lookup (pre-PAZy release)")
     ap.add_argument("--pazy", default=str(ROOT / "dataset/v1.0.1/pazy_assays.jsonl"))
     ap.add_argument("--out", default=str(ROOT / "dataset/pazy_openplastic_candidate/pazy_series_labels.json"))
     ap.add_argument("--fill-polymer", action="store_true",

@@ -243,7 +243,7 @@ def test_prediction_validation_rejects_bad_answers(bad):
 
 # -------------------------------------------------------- published artefacts
 
-@pytest.mark.parametrize("version", ["v1.0", "v1.0.1"])
+@pytest.mark.parametrize("version", ["v1.0", "v1.0.1", "v1.0.1-prepazy"])
 def test_published_results_are_consistent_with_their_metrics(version):
     """Guards against a leaderboard that drifts from the result files behind it."""
     lb_path = ROOT / "results" / version / "leaderboard.json"
@@ -261,7 +261,7 @@ def test_published_results_are_consistent_with_their_metrics(version):
     assert scores == sorted(scores, reverse=True)
 
 
-@pytest.mark.parametrize("version", ["v1.0", "v1.0.1"])
+@pytest.mark.parametrize("version", ["v1.0", "v1.0.1", "v1.0.1-prepazy"])
 def test_every_published_model_ran_the_full_protocol(version):
     lb_path = ROOT / "results" / version / "leaderboard.json"
     if not lb_path.exists():
