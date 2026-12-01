@@ -1,8 +1,9 @@
 {
   "dataset_version": "v1.0.1",
   "protocol_version": "v1.0",
-  "generated_utc": "2026-11-30T15:15:12.496573+00:00",
-  "source": {
+  "created_utc": "2026-12-01T18:08:53Z",
+  "task": null,
+  "sources": {
     "name": "PlasticDB",
     "release": "2026.48",
     "url": "https://v2.plasticdb.org",
@@ -10,67 +11,43 @@
     "citation": "Gambarini V, Pantos O, Kingsbury JM, Weaver L, Handley KM, Lear G (2022). PlasticDB: a database of microorganisms and proteins linked to plastic biodegradation. Database, 2022:baac008.",
     "builder_repo_commit": "368a27f9118debaae98d6547be801a20a1efa8e3"
   },
-  "supplementary_source": {
-    "name": "PAZY",
-    "schema_version": "4.2",
-    "licence": null,
-    "usage": "Supplementary evidence only; excluded from training and scoring by the benchmark loader."
-  },
+  "description": "PlasticDB release 2026.48-derived optimum and comparison labels (the pre-PAZy v1.0.1 release, archived at dataset/v1.0.1-prepazy) extended with validated PAZY activity-series labels: 4 series optima and 26 series comparisons whose doi_normalized belongs to a benchmark paper. PAZY series optima are activity peaks of >=3-temperature series under one metric and unit (label_source C_pazy_series); single assay temperatures are never interpreted as optima. The scored-optimum paper set is unchanged, so cross_paper fold assignments equal the archived release's. Derived by tools/build_v1_0_1_pazy.py from tools/extract_pazy_labels.py output. Protocol v1.0 unchanged.",
   "counts": {
-    "optimal_records": 899,
-    "pairwise_records": 12418,
-    "papers_optimal": 300,
-    "papers_pairs": 240,
-    "papers_union": 387,
-    "papers_in_both": 153,
-    "enzymes": 1456,
-    "polymers": 22,
-    "pazy_supplementary_assays": 1489,
-    "combined_evidence_records": 14806
-  },
-  "changes": {
-    "exact_comparison_duplicates_removed": 9,
-    "pazy_overlap_assays_archived": 6251,
-    "overlap_policy": "archive_pazy_shared_doi_polymer",
-    "new_pazy_benchmark_labels": 0
+    "optimal_temperature": 903,
+    "temperature_pairs": 12444,
+    "pazy_assays_supplementary": 1489,
+    "pazy_series_optima_added": 4,
+    "pazy_series_comparisons_added": 26
   },
   "provenance": {
-    "candidate_manifest_sha256": "7175fc3b2c3c12fd530d5829484af8689c3ebfd26f00badd8c7a69f5295e97de",
-    "audit_directory": "../pazy_openplastic_candidate",
-    "input_checksums": {
-      "/Users/cola/Downloads/pazy_polymer_assays (5).json": "7829d4bc546dac87c8dc5af71e999462bf5cc7c4606686c09f3f58aacc7c57e4",
-      "dataset/v1.0/optimal_temperature.jsonl": "35bc0cca6c5ba9fe7e8769f910d81081a2eeab3e76bd273ed5f74e6d9c8756b5",
-      "dataset/v1.0/temperature_pairs.jsonl": "77ae835edf15e67ef8d1160e7043b6e27eec9e4cad742ef3d9090a45db381265"
-    }
+    "base": "dataset/v1.0.1 (frozen)",
+    "extraction": "tools/extract_pazy_labels.py",
+    "labels": "dataset/pazy_openplastic_candidate/pazy_series_labels.json"
   },
   "files": {
     "README.md": {
-      "sha256": "b3edecec3823716c1c711377af4158cdb06d83c993d94190b40a0fe00db37563",
-      "bytes": 2102
+      "sha256": "345905a5e2c2977133d5534aa117f30d3e004cec6846f315612d60ce32beb8c4",
+      "bytes": 2966
     },
     "combined.jsonl": {
-      "sha256": "211961964c45b1c6dee24555256f68c967ddd5a2b5ef2cce5599666cfa16339e",
-      "bytes": 29266576
+      "sha256": "4713ba5a3954d256d7548cce3e058f9b6635c84cf937442776f481aa1c98308b",
+      "bytes": 29299469
     },
     "feature_schema.json": {
-      "sha256": "19b624562860abbd228f16992701bd561bae81aab35d21703418bddb4c948896",
-      "bytes": 22933
+      "sha256": "3c61625652ba6cf5989a03d19e14304cb4d8dcef42a4c387198a375d8e0c10dd",
+      "bytes": 22960
     },
     "optimal_temperature.jsonl": {
-      "sha256": "f3528375d2235d5d4981a315f3e24b2094eca7129e74ad943f10968eb83c920e",
-      "bytes": 1370786
+      "sha256": "a706315e7c981a57550d0d52bc89537b2d2eda72198ffc87b2d855a82d78f3c6",
+      "bytes": 1372212
     },
     "pazy_assays.jsonl": {
       "sha256": "314298d9c9129d207d33e8efda0c7ffc93a96ff55aae98e58e140fbab00fe7dd",
       "bytes": 4649635
     },
     "temperature_pairs.jsonl": {
-      "sha256": "6d6b6c5fec0cd4d60369683f706302a9caccc1df5dfe9846c2596b3d59e3e8e8",
-      "bytes": 18731538
-    },
-    "../../features/enzyme_embeddings.parquet": {
-      "sha256": "715f7a636c40bb1fe89520048f4bc4936c4034128f3a5952ff2d8fb492befa81",
-      "bytes": 285329
+      "sha256": "b95bc04ffb9279808100d485c3f9c378f19bc7390191a6cf51895d7ce65a9f89",
+      "bytes": 18740286
     }
   }
 }

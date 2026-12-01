@@ -8,8 +8,8 @@
       "description": "Whether the tested agent is a wild-type enzyme, an engineered variant, or a whole organism.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9956,
-      "completeness_pairs": 0.9979,
+      "completeness_optimal": 1.0,
+      "completeness_pairs": 1.0,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py",
       "allowed_values": [
         "organism",
@@ -23,8 +23,8 @@
       "description": "Cell-free purified enzyme versus a whole living organism.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9956,
-      "completeness_pairs": 0.9979,
+      "completeness_optimal": 1.0,
+      "completeness_pairs": 1.0,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py",
       "allowed_values": [
         "cell_free_enzyme",
@@ -37,8 +37,8 @@
       "description": "How the enzyme was prepared (purified, crude extract, immobilised, ...).",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py",
       "allowed_values": [
         "crude_extract",
@@ -54,8 +54,8 @@
       "description": "Parent protein group; rare groups are collapsed into 'other'.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py",
       "allowed_values": [
         "1060",
@@ -100,8 +100,8 @@
       "description": "Polymer abbreviation; rare polymers are collapsed into 'other'.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9911,
-      "completeness_pairs": 0.9945,
+      "completeness_optimal": 0.9956,
+      "completeness_pairs": 0.9966,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py",
       "allowed_values": [
         "Impranil",
@@ -136,8 +136,8 @@
       "description": "Physical form of the polymer substrate (film, powder, emulsion, ...).",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.99,
-      "completeness_pairs": 0.9978,
+      "completeness_optimal": 0.9944,
+      "completeness_pairs": 0.9999,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py",
       "allowed_values": [
         "amorphous_film",
@@ -157,8 +157,8 @@
       "description": "Assay family used to measure degradation.",
       "missing_value": null,
       "available_before_experiment": false,
-      "completeness_optimal": 0.9956,
-      "completeness_pairs": 0.9979,
+      "completeness_optimal": 1.0,
+      "completeness_pairs": 1.0,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py",
       "allowed_values": [
         "chemical_analysis",
@@ -181,8 +181,8 @@
       "description": "The specific readout recorded.",
       "missing_value": null,
       "available_before_experiment": false,
-      "completeness_optimal": 0.9956,
-      "completeness_pairs": 0.9979,
+      "completeness_optimal": 1.0,
+      "completeness_pairs": 1.0,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py",
       "allowed_values": [
         "activity_detected",
@@ -204,8 +204,8 @@
       "description": "Taxonomic domain of the source organism.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.6235,
-      "completeness_pairs": 0.4492,
+      "completeness_optimal": 0.6263,
+      "completeness_pairs": 0.4502,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py",
       "allowed_values": [
         "Archaea",
@@ -219,8 +219,8 @@
       "description": "Taxonomic phylum of the source organism.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.5227,
-      "completeness_pairs": 0.3693,
+      "completeness_optimal": 0.525,
+      "completeness_pairs": 0.3701,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py",
       "allowed_values": [
         "Actinomycetota",
@@ -244,8 +244,8 @@
       "description": "Taxonomic genus of the source organism; rare genera collapsed into 'other'.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.4983,
-      "completeness_pairs": 0.3398,
+      "completeness_optimal": 0.5006,
+      "completeness_pairs": 0.3405,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py",
       "allowed_values": [
         "Acinetobacter",
@@ -304,8 +304,8 @@
       "description": "Assay pH.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.8538,
-      "completeness_pairs": 0.9316,
+      "completeness_optimal": 0.8576,
+      "completeness_pairs": 0.9336,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "log_time_h": {
@@ -314,8 +314,8 @@
       "description": "Natural log of assay duration in hours.",
       "missing_value": null,
       "available_before_experiment": false,
-      "completeness_optimal": 0.8106,
-      "completeness_pairs": 0.9486,
+      "completeness_optimal": 0.8142,
+      "completeness_pairs": 0.9506,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "crystallinity": {
@@ -324,8 +324,8 @@
       "description": "Crystallinity of the polymer substrate.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.2968,
-      "completeness_pairs": 0.659,
+      "completeness_optimal": 0.2981,
+      "completeness_pairs": 0.6603,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "tm_self": {
@@ -334,8 +334,8 @@
       "description": "Measured melting temperature of this protein.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.5305,
-      "completeness_pairs": 0.7232,
+      "completeness_optimal": 0.5328,
+      "completeness_pairs": 0.7247,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "tm_parent": {
@@ -344,8 +344,8 @@
       "description": "Measured melting temperature of the parent wild type.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.6368,
-      "completeness_pairs": 0.796,
+      "completeness_optimal": 0.6396,
+      "completeness_pairs": 0.7977,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "tm_filled": {
@@ -354,8 +354,8 @@
       "description": "tm_self, else tm_parent, else a sequence-based estimate.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "tm_known": {
@@ -364,8 +364,8 @@
       "description": "1 when tm_filled is a measured value, 0 when estimated.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9956,
-      "completeness_pairs": 0.9979,
+      "completeness_optimal": 1.0,
+      "completeness_pairs": 1.0,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "n_mutations": {
@@ -374,8 +374,8 @@
       "description": "Number of point mutations relative to the parent.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "seq_len": {
@@ -384,8 +384,8 @@
       "description": "Protein sequence length.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "thermo_lineage": {
@@ -394,8 +394,8 @@
       "description": "1 when the source organism's lineage contains 'therm'.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.6246,
-      "completeness_pairs": 0.4509,
+      "completeness_optimal": 0.6274,
+      "completeness_pairs": 0.4518,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_pc0": {
@@ -404,8 +404,8 @@
       "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_pc1": {
@@ -414,8 +414,8 @@
       "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_pc2": {
@@ -424,8 +424,8 @@
       "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_pc3": {
@@ -434,8 +434,8 @@
       "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_pc4": {
@@ -444,8 +444,8 @@
       "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_pc5": {
@@ -454,8 +454,8 @@
       "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_pc6": {
@@ -464,8 +464,8 @@
       "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_pc7": {
@@ -474,8 +474,8 @@
       "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_pc8": {
@@ -484,8 +484,8 @@
       "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_pc9": {
@@ -494,8 +494,8 @@
       "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_pc10": {
@@ -504,8 +504,8 @@
       "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_pc11": {
@@ -514,8 +514,8 @@
       "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_pc12": {
@@ -524,8 +524,8 @@
       "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_pc13": {
@@ -534,8 +534,8 @@
       "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_pc14": {
@@ -544,8 +544,8 @@
       "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_pc15": {
@@ -554,8 +554,8 @@
       "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_dpc0": {
@@ -564,8 +564,8 @@
       "description": "Principal component of the variant-minus-parent ESM-2 embedding shift; 0 for wild types.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_dpc1": {
@@ -574,8 +574,8 @@
       "description": "Principal component of the variant-minus-parent ESM-2 embedding shift; 0 for wild types.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_dpc2": {
@@ -584,8 +584,8 @@
       "description": "Principal component of the variant-minus-parent ESM-2 embedding shift; 0 for wild types.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_dpc3": {
@@ -594,8 +594,8 @@
       "description": "Principal component of the variant-minus-parent ESM-2 embedding shift; 0 for wild types.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     },
     "esm_delta_norm": {
@@ -604,8 +604,8 @@
       "description": "Magnitude of the variant-minus-parent ESM-2 embedding shift.",
       "missing_value": null,
       "available_before_experiment": true,
-      "completeness_optimal": 0.9468,
-      "completeness_pairs": 0.9679,
+      "completeness_optimal": 0.9511,
+      "completeness_pairs": 0.9699,
       "provenance": "Derived from PlasticDB release 2026.48 by openplastic/prediction/build_dataset.py"
     }
   },
