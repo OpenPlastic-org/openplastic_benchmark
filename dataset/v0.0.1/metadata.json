@@ -1,0 +1,106 @@
+{
+  "dataset_version": "v0.0.1",
+  "protocol_version": "v1.0",
+  "created_utc": "2026-12-01T22:21:19Z",
+  "source": {
+    "name": "PlasticDB",
+    "release": "2026.48",
+    "url": "https://v2.plasticdb.org",
+    "licence": "CC BY 4.0",
+    "citation": "Gambarini V, Pantos O, Kingsbury JM, Weaver L, Handley KM, Lear G (2022). PlasticDB: a database of microorganisms and proteins linked to plastic biodegradation. Database, 2022:baac008.",
+    "builder_repo_commit": "368a27f9118debaae98d6547be801a20a1efa8e3"
+  },
+  "supplementary_source": {
+    "name": "PAZY",
+    "schema_version": "4.2",
+    "licence": null,
+    "usage": "Supplementary evidence only; excluded from training and scoring by the benchmark loader."
+  },
+  "description": "v0.0.1 (trial release designation: the PAZy expansion is published under a 0.x version to signal trial status; it extends the frozen v1.0.1-prepazy corpus and supersedes no published version) extends the PlasticDB-derived v1.0.1-prepazy corpus (899 optima, 12,418 comparisons, byte-content identical) with all PAZY activity-series labels validated under the v2 condition-aware standard: 26 series optima and 385 series comparisons from 60 temperature-series experiments, including series from 7 PAZY-only papers outside the previous benchmark paper universe (paper_pazy_001..NNN, paper_year null). An experiment is one (protein, DOI, pH, duration, enzyme preparation, substrate loading, substrate, material form/morphology/particle size/crystallinity/pretreatment, polymer subtype) temperature series; co-product readouts of one experiment yield one label set from a deterministically elected primary readout, with secondary-readout agreement recorded. Metric types are restricted to an explicit higher-is-better allowlist; inequality qualifiers and negative values are excluded; replicates are averaged; an optimum requires >= 3 distinct temperatures and a unique maximum; boundary maxima are included and flagged. Single assay temperatures are never interpreted as optima. v2 supersedes the v1 PAZY labels of v1.0.1 (4 optima / 26 comparisons): under v1's looser experiment definition unrelated condition fingerprints merged, manufacturing two boundary maxima (paper_0405 peak 50 C, corrected to the interior peak 60 C; paper_0570 peak 30 C, corrected to the interior peak 37 C); v1.0.1 itself remains frozen. Series label temperatures are kept verbatim (off-grid values included, as in v1.0.1). The paper set grows, so cross_paper splits are regenerated for v0.0.1 (tools/make_splits.py --version v0.0.1); published v1.0.1 splits and results are unchanged. Protocol v1.0 is untouched. Derived by tools/build_v0_0_1.py from tools/extract_pazy_labels_v2.py output.",
+  "counts": {
+    "optimal_records": 925,
+    "pairwise_records": 12803,
+    "pazy_series_optima_added": 26,
+    "pazy_series_comparisons_added": 385,
+    "pazy_series_experiments": 60,
+    "pazy_series_papers_new": 7,
+    "pazy_series_papers_benchmark": 5,
+    "pazy_supplementary_assays": 1489
+  },
+  "extraction_audit": {
+    "n_assay_records_used": 961,
+    "n_experiments": 544,
+    "n_experiments_with_labels": 60,
+    "n_optima": 26,
+    "n_comparisons": 385,
+    "n_tied_maxima_skipped": 0,
+    "n_readout_disagreements": 5,
+    "optimum_types": {
+      "interior": 26
+    },
+    "near_tie_optima": 0,
+    "n_new_papers": 7,
+    "n_benchmark_papers_touched": 5,
+    "experiment_primary_temps_histogram": {
+      "experiment_all_readouts_under_2_temps": 484,
+      "experiment_primary_6_temps": 3,
+      "experiment_primary_3_temps": 7,
+      "experiment_primary_5_temps": 4,
+      "experiment_primary_2_temps": 34,
+      "experiment_primary_9_temps": 3,
+      "experiment_primary_4_temps": 7,
+      "experiment_primary_8_temps": 1,
+      "experiment_primary_13_temps": 1
+    },
+    "dropped": {
+      "measurement_metric_direction_ambiguous": 712,
+      "record_missing_temperature_protein_or_doi": 156,
+      "measurement_non_numeric": 11,
+      "measurement_inequality_qualifier": 11
+    }
+  },
+  "new_paper_map": {
+    "10.1002/cssc.202101062": "paper_pazy_001",
+    "10.1007/s00253-016-7992-8": "paper_pazy_002",
+    "10.1016/j.checat.2025.101418": "paper_pazy_003",
+    "10.1016/j.polymdegradstab.2022.109868": "paper_pazy_004",
+    "10.1021/acscatal.2c02275": "paper_pazy_005",
+    "10.1126/science.aad6359": "paper_pazy_006",
+    "10.1128/aem.67.1.345-353.2001": "paper_pazy_007"
+  },
+  "provenance": {
+    "base": "dataset/v1.0.1-prepazy (frozen)",
+    "extraction": "tools/extract_pazy_labels_v2.py",
+    "labels": "dataset/pazy_openplastic_candidate/pazy_series_labels_v2.json"
+  },
+  "files": {
+    "README.md": {
+      "sha256": "2a9d1513ab29a57c53b4670372171fa7af1f10f1220ac9ec2f3ddfd7db485073",
+      "bytes": 3975
+    },
+    "combined.jsonl": {
+      "sha256": "b37df8c0c07a1e35ad9cd4a620af4823700c682a21e8e9846dd508a71ebcd5cc",
+      "bytes": 30402645
+    },
+    "feature_schema.json": {
+      "sha256": "673b550bdbfd763578bf0737cd3ebb4152213335948a077e13d9260c7e5e6529",
+      "bytes": 22962
+    },
+    "optimal_temperature.jsonl": {
+      "sha256": "832b8fff1a06db86474e5d0be1a3d12d057234eae6658ba7e35008f81bdf5d63",
+      "bytes": 1479878
+    },
+    "pazy_assays.jsonl": {
+      "sha256": "314298d9c9129d207d33e8efda0c7ffc93a96ff55aae98e58e140fbab00fe7dd",
+      "bytes": 4649635
+    },
+    "temperature_pairs.jsonl": {
+      "sha256": "3fbb9601bacae7bc6b7e8d288ac52239309f65d03e154d4db10e6801f8763b07",
+      "bytes": 20263487
+    },
+    "../../features/enzyme_embeddings.parquet": {
+      "sha256": "715f7a636c40bb1fe89520048f4bc4936c4034128f3a5952ff2d8fb492befa81",
+      "bytes": 285329
+    }
+  }
+}
