@@ -188,6 +188,14 @@ dataset release, dispatch `evaluate.yml` with `submission=all`,
 publish job verifies + rebuilds the v1.1 leaderboard), the website default already points at `v1.0.1` and now serves the
 PAZy-extended leaderboard; the old one stays at `?dataset=v1.0.1-prepazy`).
 
+Local full-run preview of the unchanged champion on the new corpus (run while the
+release was still labelled v1.1 — identical content to the shipped v1.0.1):
+**OpenPlastic Score 61.05** local (micro top-1/2/3 .469/.711/.845, macro
+.446/.668/.805) vs 61.55 local on the pre-PAZy corpus — a −0.50 shift, within fold
+noise, matching the config-C finding that the PAZy series labels carry little
+signal. Expected CI landing: ~59.4–59.6 vs the archived 59.96, rank 1 preserved
+(`v1_1_champion_local.json`).
+
 ## Conclusion (final — all four official runs complete)
 
 **Neither lever improves the champion; the champion stands.**
