@@ -1,0 +1,27 @@
+{
+  "dataset_version": "v1.1",
+  "protocol_version": "v1.0",
+  "created_utc": "2026-12-01T17:59:08Z",
+  "task": null,
+  "sources": {
+    "name": "PlasticDB",
+    "release": "2026.48",
+    "url": "https://v2.plasticdb.org",
+    "licence": "CC BY 4.0",
+    "citation": "Gambarini V, Pantos O, Kingsbury JM, Weaver L, Handley KM, Lear G (2022). PlasticDB: a database of microorganisms and proteins linked to plastic biodegradation. Database, 2022:baac008.",
+    "builder_repo_commit": "368a27f9118debaae98d6547be801a20a1efa8e3"
+  },
+  "description": "v1.0.1 corpus (PlasticDB release 2026.48-derived optima and comparisons, PAZY assays supplementary) extended with validated PAZY activity-series labels: 4 series optima and 26 series comparisons whose DOI belongs to a benchmark paper. PAZY series optima are activity peaks of >=3-temperature series under one metric and unit (label_source C_pazy_series); single assay temperatures are never interpreted as optima. The scored-optimum paper set is unchanged from v1.0.1, so cross_paper fold assignments are inherited verbatim. Derived by tools/build_v1_1.py from tools/extract_pazy_labels.py output.",
+  "counts": {
+    "optimal_temperature": 903,
+    "temperature_pairs": 12444,
+    "pazy_assays_supplementary": 1489,
+    "pazy_series_optima_added": 4,
+    "pazy_series_comparisons_added": 26
+  },
+  "provenance": {
+    "base": "dataset/v1.0.1 (frozen)",
+    "extraction": "tools/extract_pazy_labels.py",
+    "labels": "dataset/pazy_openplastic_candidate/pazy_series_labels.json"
+  }
+}
