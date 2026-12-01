@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-01T23:12:08Z",
+  "generated_utc": "2026-12-01T23:30:13Z",
   "dataset_version": "v0.0.1",
   "protocol_version": "v1.0",
   "score_definition": {
@@ -96,8 +96,203 @@
     "predict_seconds": "Predict time"
   },
   "caveat": "All benchmark data is public. These results show performance under a declared protocol; they are not blind-test results.",
-  "n_models": 2,
+  "n_models": 3,
   "overall": [
+    {
+      "submission_id": "openplastic_coverage_ensemble_v1_0_1",
+      "submission_name": "OpenPlastic-CoverageEnsemble",
+      "model_version": "1.0.1",
+      "author": "OpenPlastic",
+      "affiliation": "OpenPlastic",
+      "description": "Coverage ensemble for dataset v1.0.1: dense one-hot/median-impute candidate pool with boosted-tree, forest, coverage, regression-KDE, ordinal and tail-weighted knowledge-featured ordinal kinds plus quantile distributions; mixture weights are optimized inside train() by coordinate ascent on paper-disjoint inner out-of-fold predictions under the official utility.",
+      "github_url": "https://github.com/OpenPlastic-org/openplastic_benchmark",
+      "publication_url": null,
+      "license": "MIT",
+      "external_data": [
+        "Curated microbiology table of thermophilic/psychrophilic genus and phylum names and thermophile species epithets (textbook knowledge; contains no benchmark labels and does not overlap the scored data)."
+      ],
+      "pretrained_models": [
+        "ESM-2 (facebook/esm2_t12_35M_UR50D), upstream feature components supplied by the benchmark; no additional weights loaded."
+      ],
+      "implements_score_temperature": false,
+      "dataset_version": "v0.0.1",
+      "protocol_version": "v1.0",
+      "split": "cross_paper",
+      "evaluations_run": 15,
+      "evaluated_utc": "2026-12-01T23:29:47Z",
+      "evaluator_commit": "44868bf56ae14a1d6d4456e816062449411d45fb",
+      "dataset_sha256": "832b8fff1a06db86474e5d0be1a3d12d057234eae6658ba7e35008f81bdf5d63",
+      "status": "completed",
+      "n_samples_per_repeat": 925,
+      "openplastic_score": 59.876,
+      "micro_top1": 0.457658,
+      "micro_top1_sd": 0.00735,
+      "micro_top2": 0.695856,
+      "micro_top2_sd": 0.014022,
+      "micro_top3": 0.835676,
+      "micro_top3_sd": 0.007695,
+      "macro_top1": 0.438332,
+      "macro_top1_sd": 0.005522,
+      "macro_top2": 0.650993,
+      "macro_top2_sd": 0.013956,
+      "macro_top3": 0.789674,
+      "macro_top3_sd": 0.013173,
+      "top1_mae": 8.734137,
+      "top1_mae_sd": 0.085932,
+      "top1_rmse": 12.059445,
+      "top1_rmse_sd": 0.114265,
+      "macro_top1_mae": 9.568471,
+      "macro_top1_mae_sd": 0.199829,
+      "top2_min_mae": 5.231996,
+      "top2_min_mae_sd": 0.166432,
+      "top3_min_mae": 3.193791,
+      "top3_min_mae_sd": 0.080846,
+      "acc_within_10c_top1": 0.768649,
+      "acc_within_10c_top1_sd": 0.004671,
+      "acc_within_10c_top3": 0.947748,
+      "acc_within_10c_top3_sd": 0.005172,
+      "pairwise_accuracy": null,
+      "train_seconds": 38.477,
+      "predict_seconds": 11.812,
+      "peak_memory_mb": 701.7,
+      "macro_top1_per_group": {
+        "low": 0.392,
+        "moderate": 0.4837837837837838,
+        "high": 0.4767123287671233,
+        "very_high": 0.4307692307692308
+      },
+      "by_polymer": {
+        "Impranil": {
+          "n": 36,
+          "top1": 0.4444444444444444,
+          "top3": 0.6388888888888888,
+          "top1_mae": 10.722222222222221
+        },
+        "LDPE": {
+          "n": 18,
+          "top1": 0.05555555555555555,
+          "top3": 0.5,
+          "top1_mae": 16.38888888888889
+        },
+        "NR": {
+          "n": 24,
+          "top1": 0.7083333333333334,
+          "top3": 0.9166666666666666,
+          "top1_mae": 3.9166666666666665
+        },
+        "None": {
+          "n": 12,
+          "top1": 0.16666666666666666,
+          "top3": 0.25,
+          "top1_mae": 15.833333333333334
+        },
+        "Nylon 6": {
+          "n": 39,
+          "top1": 0.3076923076923077,
+          "top3": 0.7948717948717948,
+          "top1_mae": 10.384615384615385
+        },
+        "Nylon oligomer": {
+          "n": 30,
+          "top1": 0.26666666666666666,
+          "top3": 0.8,
+          "top1_mae": 11.233333333333333
+        },
+        "PBAT": {
+          "n": 120,
+          "top1": 0.6166666666666667,
+          "top3": 0.9,
+          "top1_mae": 6.559166666666666
+        },
+        "PBS": {
+          "n": 30,
+          "top1": 0.16666666666666666,
+          "top3": 0.8333333333333334,
+          "top1_mae": 11.366666666666667
+        },
+        "PBSA": {
+          "n": 30,
+          "top1": 0.5333333333333333,
+          "top3": 0.9666666666666667,
+          "top1_mae": 6.666666666666667
+        },
+        "PCL": {
+          "n": 141,
+          "top1": 0.4397163120567376,
+          "top3": 0.8368794326241135,
+          "top1_mae": 8.672340425531916
+        },
+        "PET": {
+          "n": 1788,
+          "top1": 0.4888143176733781,
+          "top3": 0.8612975391498882,
+          "top1_mae": 8.064597315436242
+        },
+        "PHB": {
+          "n": 117,
+          "top1": 0.41025641025641024,
+          "top3": 0.7777777777777778,
+          "top1_mae": 10.196581196581196
+        },
+        "PHO": {
+          "n": 21,
+          "top1": 0.47619047619047616,
+          "top3": 1.0,
+          "top1_mae": 6.523809523809524
+        },
+        "PLA": {
+          "n": 105,
+          "top1": 0.23809523809523808,
+          "top3": 0.6857142857142857,
+          "top1_mae": 13.007904761904761
+        },
+        "PP": {
+          "n": 12,
+          "top1": 0.0,
+          "top3": 0.6666666666666666,
+          "top1_mae": 26.666666666666668
+        },
+        "PU": {
+          "n": 66,
+          "top1": 0.5454545454545454,
+          "top3": 0.7727272727272727,
+          "top1_mae": 8.909090909090908
+        },
+        "other": {
+          "n": 138,
+          "top1": 0.35507246376811596,
+          "top3": 0.7971014492753623,
+          "top1_mae": 9.869565217391305
+        }
+      },
+      "by_temperature_group": {
+        "high": {
+          "n": 1095,
+          "top1": 0.4776255707762557,
+          "top3": 0.8210045662100457,
+          "top1_mae": 8.820821917808221
+        },
+        "low": {
+          "n": 375,
+          "top1": 0.4186666666666667,
+          "top3": 0.7493333333333333,
+          "top1_mae": 10.172799999999999
+        },
+        "moderate": {
+          "n": 1110,
+          "top1": 0.46216216216216216,
+          "top3": 0.9063063063063063,
+          "top1_mae": 7.654621621621622
+        },
+        "very_high": {
+          "n": 195,
+          "top1": 0.39487179487179486,
+          "top3": 0.6820512820512821,
+          "top1_mae": 11.625641025641025
+        }
+      },
+      "rank": 1
+    },
     {
       "submission_id": "openplastic_reg_kernel",
       "submission_name": "OpenPlastic-RegKernel",
@@ -290,7 +485,7 @@
           "top1_mae": 15.0
         }
       },
-      "rank": 1
+      "rank": 2
     },
     {
       "submission_id": "baseline_plastic_only",
@@ -481,19 +676,25 @@
           "top1_mae": 22.333333333333332
         }
       },
-      "rank": 2
+      "rank": 3
     }
   ],
   "leaderboards": {
     "openplastic_score": [
       {
         "rank": 1,
+        "submission_id": "openplastic_coverage_ensemble_v1_0_1",
+        "submission_name": "OpenPlastic-CoverageEnsemble",
+        "value": 59.876
+      },
+      {
+        "rank": 2,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 56.6218
       },
       {
-        "rank": 2,
+        "rank": 3,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 40.3894
@@ -502,12 +703,18 @@
     "micro_top1": [
       {
         "rank": 1,
+        "submission_id": "openplastic_coverage_ensemble_v1_0_1",
+        "submission_name": "OpenPlastic-CoverageEnsemble",
+        "value": 0.457658
+      },
+      {
+        "rank": 2,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 0.441802
       },
       {
-        "rank": 2,
+        "rank": 3,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.292973
@@ -516,12 +723,18 @@
     "micro_top2": [
       {
         "rank": 1,
+        "submission_id": "openplastic_coverage_ensemble_v1_0_1",
+        "submission_name": "OpenPlastic-CoverageEnsemble",
+        "value": 0.695856
+      },
+      {
+        "rank": 2,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 0.674234
       },
       {
-        "rank": 2,
+        "rank": 3,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.511712
@@ -536,6 +749,12 @@
       },
       {
         "rank": 2,
+        "submission_id": "openplastic_coverage_ensemble_v1_0_1",
+        "submission_name": "OpenPlastic-CoverageEnsemble",
+        "value": 0.835676
+      },
+      {
+        "rank": 3,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.696577
@@ -544,12 +763,18 @@
     "macro_top1": [
       {
         "rank": 1,
+        "submission_id": "openplastic_coverage_ensemble_v1_0_1",
+        "submission_name": "OpenPlastic-CoverageEnsemble",
+        "value": 0.438332
+      },
+      {
+        "rank": 2,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 0.366955
       },
       {
-        "rank": 2,
+        "rank": 3,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.209634
@@ -558,12 +783,18 @@
     "macro_top2": [
       {
         "rank": 1,
+        "submission_id": "openplastic_coverage_ensemble_v1_0_1",
+        "submission_name": "OpenPlastic-CoverageEnsemble",
+        "value": 0.650993
+      },
+      {
+        "rank": 2,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 0.577187
       },
       {
-        "rank": 2,
+        "rank": 3,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.393607
@@ -572,12 +803,18 @@
     "macro_top3": [
       {
         "rank": 1,
+        "submission_id": "openplastic_coverage_ensemble_v1_0_1",
+        "submission_name": "OpenPlastic-CoverageEnsemble",
+        "value": 0.789674
+      },
+      {
+        "rank": 2,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 0.760271
       },
       {
-        "rank": 2,
+        "rank": 3,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.534717
@@ -592,6 +829,12 @@
       },
       {
         "rank": 2,
+        "submission_id": "openplastic_coverage_ensemble_v1_0_1",
+        "submission_name": "OpenPlastic-CoverageEnsemble",
+        "value": 8.734137
+      },
+      {
+        "rank": 3,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 13.852818
@@ -600,12 +843,18 @@
     "macro_top1_mae": [
       {
         "rank": 1,
+        "submission_id": "openplastic_coverage_ensemble_v1_0_1",
+        "submission_name": "OpenPlastic-CoverageEnsemble",
+        "value": 9.568471
+      },
+      {
+        "rank": 2,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 10.479629
       },
       {
-        "rank": 2,
+        "rank": 3,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 17.440874
@@ -620,6 +869,12 @@
       },
       {
         "rank": 2,
+        "submission_id": "openplastic_coverage_ensemble_v1_0_1",
+        "submission_name": "OpenPlastic-CoverageEnsemble",
+        "value": 12.059445
+      },
+      {
+        "rank": 3,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 17.900576
@@ -628,12 +883,18 @@
     "top2_min_mae": [
       {
         "rank": 1,
+        "submission_id": "openplastic_coverage_ensemble_v1_0_1",
+        "submission_name": "OpenPlastic-CoverageEnsemble",
+        "value": 5.231996
+      },
+      {
+        "rank": 2,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 5.345942
       },
       {
-        "rank": 2,
+        "rank": 3,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 7.333106
@@ -642,12 +903,18 @@
     "top3_min_mae": [
       {
         "rank": 1,
+        "submission_id": "openplastic_coverage_ensemble_v1_0_1",
+        "submission_name": "OpenPlastic-CoverageEnsemble",
+        "value": 3.193791
+      },
+      {
+        "rank": 2,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 3.198259
       },
       {
-        "rank": 2,
+        "rank": 3,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 4.725416
@@ -662,6 +929,12 @@
       },
       {
         "rank": 2,
+        "submission_id": "openplastic_coverage_ensemble_v1_0_1",
+        "submission_name": "OpenPlastic-CoverageEnsemble",
+        "value": 0.768649
+      },
+      {
+        "rank": 3,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.563604
@@ -670,12 +943,18 @@
     "acc_within_10c_top3": [
       {
         "rank": 1,
+        "submission_id": "openplastic_coverage_ensemble_v1_0_1",
+        "submission_name": "OpenPlastic-CoverageEnsemble",
+        "value": 0.947748
+      },
+      {
+        "rank": 2,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 0.946667
       },
       {
-        "rank": 2,
+        "rank": 3,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.89982
@@ -701,6 +980,12 @@
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 0.313
+      },
+      {
+        "rank": 3,
+        "submission_id": "openplastic_coverage_ensemble_v1_0_1",
+        "submission_name": "OpenPlastic-CoverageEnsemble",
+        "value": 38.477
       }
     ],
     "predict_seconds": [
@@ -715,6 +1000,12 @@
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 0.062
+      },
+      {
+        "rank": 3,
+        "submission_id": "openplastic_coverage_ensemble_v1_0_1",
+        "submission_name": "OpenPlastic-CoverageEnsemble",
+        "value": 11.812
       }
     ]
   },
