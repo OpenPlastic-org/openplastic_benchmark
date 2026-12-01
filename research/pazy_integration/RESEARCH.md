@@ -181,20 +181,27 @@ The champion model is unchanged; the dataset gains the validated PAZY series lab
   under fair CI re-evaluation on v1.1 the ranking is decided by the data, not by
   hand-tuned entries.
 
-Publication flow: smoke tests pass for all three published submissions on v1.1
-(champion 57.94, RegKernel 53.44, baseline 41.24 on fold 0); pytest 50/50; push the
+Publication flow: smoke tests pass for all three published submissions
+(champion 57.94, RegKernel 53.44, baseline 41.24 on fold 0); pytest green; push the
 dataset release, dispatch `evaluate.yml` with `submission=all`,
 `dataset_version=v1.0.1` (CI runs the official 3×5 evaluations on Linux/py3.11 and the
-publish job verifies + rebuilds the v1.1 leaderboard), the website default already points at `v1.0.1` and now serves the
-PAZy-extended leaderboard; the old one stays at `?dataset=v1.0.1-prepazy`).
+publish job verifies + rebuilds the leaderboard). The website default already points
+at `v1.0.1` and serves the PAZy-extended leaderboard; the old one stays at
+`?dataset=v1.0.1-prepazy`.
 
 Local full-run preview of the unchanged champion on the new corpus (run while the
 release was still labelled v1.1 — identical content to the shipped v1.0.1):
 **OpenPlastic Score 61.05** local (micro top-1/2/3 .469/.711/.845, macro
 .446/.668/.805) vs 61.55 local on the pre-PAZy corpus — a −0.50 shift, within fold
 noise, matching the config-C finding that the PAZy series labels carry little
-signal. Expected CI landing: ~59.4–59.6 vs the archived 59.96, rank 1 preserved
-(`v1_1_champion_local.json`).
+signal (`v1_1_champion_local.json`).
+
+**Official CI outcome (run 46712976215, published to `results/v1.0.1/` on
+2026-12-01):** champion **60.2127** (rank 1; archived pre-PAZy 59.9563, +0.26),
+RegKernel 58.2032 (+0.17), baseline 41.6912 (+0.08). Ranking unchanged; the CI
+number sits ~0.84 above the naive local→CI offset prediction, consistent with the
+known macOS/Linux evaluator gap plus the 4 added scored optima favouring the
+30–65 °C band. Release kept at `v1.0.1` (maintainer decision).
 
 ## Conclusion (final — all four official runs complete)
 
