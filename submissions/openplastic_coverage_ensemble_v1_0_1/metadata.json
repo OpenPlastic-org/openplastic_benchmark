@@ -1,0 +1,12 @@
+{
+  "name": "OpenPlastic-CoverageEnsemble-v1.0.1",
+  "version": "1.0.1",
+  "author": "OpenPlastic",
+  "affiliation": "OpenPlastic",
+  "description": "Coverage ensemble v3: v2's dense-matrix candidate pool extended with a tail-weighted knowledge-featured ordinal kind and quantile-regression distributions; mixture weights are optimized inside train() by coordinate ascent on paper-disjoint inner out-of-fold predictions under the official utility.",
+  "external_data": ["Curated microbiology table of thermophilic/psychrophilic genus and phylum names and thermophile species epithets (textbook knowledge; contains no benchmark labels and does not overlap the scored data)."],
+  "pretrained_models": ["ESM-2 (facebook/esm2_t12_35M_UR50D), upstream feature components supplied by the benchmark; no additional weights loaded."],
+  "github_url": "https://github.com/OpenPlastic-org/openplastic_benchmark",
+  "publication_url": null,
+  "license": "MIT"
+}
