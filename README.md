@@ -26,6 +26,45 @@ and still reaches about 71% at three trials, because the labels concentrate in 4
 The gap a model has to earn is the one above that line, and the macro columns are where
 it shows most.
 
+## Second task: optimal pH (trial)
+
+The same machinery now also scores a second question: **which pH to try**. Given the
+same kind of record, a model returns three pH values from the integer grid 3–11, and a
+recommendation counts when it lands within ±0.5 pH of the best pH. Labels come from two
+sources, each contributing only what it can support: PlasticDB's reported optima
+(`A_reported`) and PAZY activity-vs-pH sweeps reduced to the unique maximum of one
+condition-matched experiment (`C_pazy_series`; a single assay pH is never interpreted as
+an optimum).
+
+The task is fully independent of the temperature benchmark — its own files
+(`dataset/ph/`), splits (`splits/ph/`), config (`benchmark/ph_config.yaml`), evaluator
+(`python -m benchmark.ph_evaluate`), leaderboard builder (`tools/make_ph_leaderboard.py`)
+and results tree (`results/ph/`). No temperature file, split, score or workflow default
+is modified. On the site, switch tasks with the pills next to the logo (`?task=ph`).
+
+Trial status (protocol `ph_v0.2`, dataset `ph v0.1.0`): 834 optima over 228 papers
+(469 reported + 365 sweep-derived; 3,491 within-experiment comparisons as a secondary
+file). Three reference baselines ship under `submissions/ph_*`. As with temperature,
+the headroom is in the tails: every baseline recommends the polymer-centred
+8.0/9.0/6–7 triple almost everywhere, and pooled top-1 accuracy in the acidic (≤ 6.5)
+and strongly alkaline (> 8.5) macro groups stays below 12%.
+
+Two pH-specific scoring choices (ph_v0.2) keep improvement readable on a label set
+this concentrated (75% of records are PET, so top-3 coverage is nearly free and every
+baseline lands at 0.80–0.84 micro top-3):
+
+- **Weights favour the first two recommendations** — 60% of the score rides on the
+  first pick, 90% on the first two, and only 10% on the third (temperature:
+  50% / 75% / 25%), because the third pick barely differs between models on pH.
+- **The polymer-only baseline is the leaderboard's reference.** Every model is listed
+  with its lift (score minus the baseline's, on the same folds) and *headroom
+  captured* — that lift as a share of what remains above the baseline, where 100%
+  would mean a perfect model — plus per-group deltas in each model's detail view.
+
+Protocol and data provenance, including the PAZY licensing caveat:
+[`research/ph_benchmark/PHASE3_PROTOCOL.md`](research/ph_benchmark/PHASE3_PROTOCOL.md)
+and [`dataset/ph/v0.1.0/dataset_card.md`](dataset/ph/v0.1.0/dataset_card.md).
+
 ## What the target is, and is not
 
 The target is **the best temperature the original study reported** — a stated optimum,

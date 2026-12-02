@@ -74,12 +74,19 @@ jobs:
 
       # Synthetic fixtures only: structure, metadata, interface and output format.
       # No benchmark label is read, so a malformed submission fails here rather than
-      # consuming an evaluation slot.
+      # consuming an evaluation slot. A submission declares its task in metadata.json
+      # ("task": "optimal_ph"); everything else is validated against the temperature
+      # benchmark exactly as before.
       - name: Validate
         if: steps.changed.outputs.dirs != ''
         run: |
           for d in ${{ steps.changed.outputs.dirs }}; do
             echo "::group::$d"
-            python tools/validate_submission.py --model "$d"
+            task=$(python -c "import json;print(json.load(open('$d/metadata.json')).get('task','temperature'))" 2>/dev/null || echo temperature)
+            if [ "$task" = "optimal_ph" ]; then
+              python tools/validate_ph_submission.py --model "$d"
+            else
+              python tools/validate_submission.py --model "$d"
+            fi
             echo "::endgroup::"
           done

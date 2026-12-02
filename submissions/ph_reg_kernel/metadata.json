@@ -1,0 +1,15 @@
+{
+  "task": "optimal_ph",
+  "name": "pH-RegKernel",
+  "version": "0.1.0",
+  "author": "OpenPlastic benchmark",
+  "affiliation": "OpenPlastic",
+  "description": "Optimal-pH port of the temperature RegKernel: LightGBM L1 regressor on the pH task's features whose point prediction is spread over the pH grid by its own residual distribution, measured on held-back training papers. Retrained from scratch on pH labels; no temperature weights are transferred.",
+  "external_data": [],
+  "pretrained_models": [
+    "ESM-2 (facebook/esm2_t12_35M_UR50D) \u2014 used upstream to compute the sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."
+  ],
+  "github_url": null,
+  "publication_url": null,
+  "license": "MIT"
+}

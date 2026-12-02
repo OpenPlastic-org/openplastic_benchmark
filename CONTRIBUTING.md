@@ -13,6 +13,12 @@ thing, and watch the number move.
 Fill in `model.py`, `metadata.json`, `requirements.txt` and `README.md`. The directory
 name becomes your submission id, so use lowercase with underscores.
 
+**Targeting the optimal-pH task instead?** Copy `submissions/ph_baseline_prior`, set
+`"task": "optimal_ph"` in `metadata.json`, and validate/evaluate with
+`tools/validate_ph_submission.py` and `python -m benchmark.ph_evaluate` (below). The
+interface is identical; the grid is pH 3–11 and `predict` returns three distinct grid
+pH values.
+
 ## 2. Implement two functions
 
 ```python
@@ -89,8 +95,10 @@ Then:
 .venv/bin/python -m benchmark.evaluate --model submissions/my_model
 ```
 
-The first is what CI runs on your pull request and uses no real labels. The second is
-the official evaluation and takes a few minutes for a light model.
+For an optimal-pH submission the pair is `tools/validate_ph_submission.py` and
+`python -m benchmark.ph_evaluate`. The first of each pair is what CI runs on your pull
+request and uses no real labels. The second is the official evaluation and takes a few
+minutes for a light model.
 
 Useful while iterating:
 

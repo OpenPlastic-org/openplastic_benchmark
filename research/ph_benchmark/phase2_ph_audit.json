@@ -1,0 +1,128 @@
+{
+ "sources": {
+  "pazy_retained": 1489,
+  "pazy_archived_overlaps": 6251,
+  "pazy_total": 7740,
+  "openplastic_rows": 13317
+ },
+ "plasticdb": {
+  "optimal_ph_columns_in_any_table": 0,
+  "ph_condition_in_experiments_csv": {
+   "rows": 61612,
+   "non_null": 42996,
+   "min": 2.0,
+   "median": 7.5,
+   "max": 12.0
+  },
+  "verdict": "PlasticDB 2026.48 exports carry pH only as an assay CONDITION; no optimal-pH field exists in any table \u2014 no PlasticDB pH labels are obtainable from the current exports."
+ },
+ "explicit_optimal_ph_fields": {
+  "n_structured_hits": 1,
+  "examples": [
+   {
+    "id": "pazy_assay_124ae894192582179786d0cd8402438f4c682568c887996e6603e42d2ba474e2",
+    "path": "data.assay.conditions.additional_conditions.reported_optimum_pH",
+    "value": "pH 6.0"
+   }
+  ]
+ },
+ "ph_experiments_full_pazy": {
+  "assays": 7740,
+  "assays_with_numeric_ph": 7247,
+  "n_experiments_with_ph": 3407,
+  "readouts_ge2_distinct_ph": 944,
+  "readouts_ge3_distinct_ph_sweeps": 840,
+  "comparable_ph_pairs_all_readouts": 6968,
+  "candidate_optima_deduped": 316,
+  "candidate_optima_interior": 158,
+  "candidate_optima_boundary": 158,
+  "candidate_optima_on_benchmark_papers": 311,
+  "candidate_optima_with_sequence_possible": 164,
+  "papers_with_ph": 174,
+  "papers_overlapping_benchmark": 109,
+  "metric_type_usage": {
+   "product_concentration": 2666,
+   "specific_activity": 377,
+   "conversion_percent": 352,
+   "mass_loss_percent": 297,
+   "product_amount": 174,
+   "relative_activity": 130,
+   "product_release_rate": 118,
+   "molecular_weight_reduction": 21,
+   "fluorescence": 4
+  }
+ },
+ "ph_experiments_retained_only": {
+  "assays": 1489,
+  "assays_with_numeric_ph": 1293,
+  "n_experiments_with_ph": 864,
+  "readouts_ge2_distinct_ph": 52,
+  "readouts_ge3_distinct_ph_sweeps": 12,
+  "comparable_ph_pairs_all_readouts": 431,
+  "candidate_optima_deduped": 8,
+  "candidate_optima_interior": 5,
+  "candidate_optima_boundary": 3,
+  "candidate_optima_on_benchmark_papers": 3,
+  "candidate_optima_with_sequence_possible": 3,
+  "papers_with_ph": 93,
+  "papers_overlapping_benchmark": 28,
+  "metric_type_usage": {
+   "product_concentration": 458,
+   "mass_loss_percent": 168,
+   "product_amount": 113,
+   "relative_activity": 79,
+   "product_release_rate": 64,
+   "specific_activity": 46,
+   "conversion_percent": 38,
+   "molecular_weight_reduction": 13,
+   "fluorescence": 4
+  }
+ },
+ "missing_conditions_pct_of_ph_bearing": {
+  "substrate_amount_value": 62.3,
+  "buffer": 1.3,
+  "duration_value": 5.8,
+  "temperature_c": 2.3,
+  "enzyme_preparation": 0.0
+ },
+ "polymer_distribution_ph_bearing": {
+  "PET": 5153,
+  "PA": 702,
+  "PLA": 360,
+  "PHA": 299,
+  "PUR": 248,
+  "PEF": 146,
+  "PBAT": 104,
+  "NR": 84,
+  "PBS": 78,
+  "PC": 73
+ },
+ "ph_distribution_halfunit_bins": {
+  "2.5": 1,
+  "3.5": 1,
+  "4.0": 5,
+  "4.5": 256,
+  "5.0": 44,
+  "5.5": 325,
+  "6.0": 428,
+  "6.5": 297,
+  "7.0": 894,
+  "7.5": 1688,
+  "8.0": 1485,
+  "8.5": 284,
+  "9.0": 1478,
+  "9.5": 18,
+  "10.0": 32,
+  "10.5": 5,
+  "11.0": 6
+ },
+ "ph_on_integer_grid_3_11": {
+  "count": 4372,
+  "pct_of_ph_bearing": 60.3
+ },
+ "notes": [
+  "Comparisons are drawn only within an experiment; temperature/duration/preparation/loading/substrate/material are identical by construction (v2 standard inverted).",
+  "Boundary maxima are flagged because a monotone pH sweep does not bracket a peak.",
+  "No files under dataset/ were created or modified \u2014 audit only."
+ ]
+}
