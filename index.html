@@ -171,9 +171,10 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
 <script>
 const PARAMS = new URLSearchParams(location.search);
 const TASK = PARAMS.get('task') === 'ph' ? 'ph' : 'temperature';
-// pH dataset param selects the RESULTS version (results/ph/<version>/): v0.2.0 is the
-// current ph_v0.3 board; v0.1.0 is the frozen ph_v0.2 archive.
-const DATASET = PARAMS.get('dataset') || (TASK === 'ph' ? 'v0.2.0' : 'v0.0.1');
+// pH dataset param selects the RESULTS version (results/ph/<version>/): v0.3.0 is the
+// current ph_v0.4 board (combined dataset + 0.5 pH grid); v0.2.0 is the frozen ph_v0.3
+// archive; v0.1.0 is the frozen ph_v0.2 archive.
+const DATASET = PARAMS.get('dataset') || (TASK === 'ph' ? 'v0.3.0' : 'v0.0.1');
 const RESULTS_BASE = TASK === 'ph' ? 'results/ph' : 'results';
 const UNIT = TASK === 'ph' ? 'pH' : '°C';
 const GROUP_KEY = TASK === 'ph' ? 'by_ph_group' : 'by_temperature_group';
@@ -211,21 +212,21 @@ const COPY = {
   ph: {
     heroTitle: 'Which pH values<br>should I <em>try?</em>',
     heroLede: `Given an enzyme, a polymer and the known assay conditions, a model
-      recommends <strong>three pH values</strong> on the integer grid 3–11. It scores well
+      recommends <strong>three pH values</strong> on the 0.5-step grid 3–11. It scores well
       when one of them lands within half a pH unit of the best pH for the readout.`,
     heroCaveat: `<strong>The target is the best observed pH, not the true physical
-      optimum.</strong> PlasticDB optima are single reported values, and 47% of the PAZY
-      sweep optima are boundary maxima — the true peak may lie outside the swept range.
+      optimum.</strong> PlasticDB optima are single reported values, and the sweep-derived
+      optima include boundary maxima — the true peak may lie outside the swept range.
       A top model predicts where practitioners actually found the assay to work.`,
     toleranceStrong: 'within 0.5&nbsp;pH',
-    toleranceTail: ' of the\n        target, half the spacing of the 1.0&nbsp;pH candidate grid.',
-    microNote: 'which is dominated by pH 7.5–9.0',
+    toleranceTail: ' of the\n        target, exactly one step of the 0.5&nbsp;pH candidate grid.',
+    microNote: 'which is dominated by pH 6.5–9.0',
     macroGroupsNote: 'four pH groups',
     constantNote: '7.5/8.0/9.0&nbsp;pH',
     tailsNote: 'acidic and strongly alkaline',
     groupsHeading: 'Macro pH groups',
     groupBarsTitle: 'Top-3 by pH group',
-    dataSub: 'PlasticDB reported optima plus PAZY activity-vs-pH sweeps (labelled per row).',
+    dataSub: 'PlasticDB reported optima + condition-matched pH series, plus PAZY activity-vs-pH sweeps (labelled per row).',
     emptyCmds: `<code>python -m benchmark.ph_evaluate --model submissions/ph_baseline_prior</code><br>
       <code>python tools/make_ph_leaderboard.py</code>`,
   },
@@ -241,7 +242,8 @@ document.getElementById('macro-groups-note').innerHTML = COPY.macroGroupsNote;
 document.getElementById('constant-note').innerHTML = COPY.constantNote;
 document.getElementById('tails-note').innerHTML = COPY.tailsNote;
 document.getElementById('dataset-links').innerHTML = TASK === 'ph'
-  ? `<a href="?task=ph&amp;dataset=v0.2.0">pH results v0.2.0 (protocol ph_v0.3)</a> ·
+  ? `<a href="?task=ph&amp;dataset=v0.3.0">pH results v0.3.0 (protocol ph_v0.4)</a> ·
+     <a href="?task=ph&amp;dataset=v0.2.0">ph_v0.3 archive</a> ·
      <a href="?task=ph&amp;dataset=v0.1.0">ph_v0.2 archive</a> ·
      <a href="?task=temperature">← temperature task</a>`
   : `<a href="?dataset=${esc(DATASET)}">v0.0.1 (trial)</a> · <a href="?dataset=v1.0">v1.0 archive</a> ·
@@ -267,7 +269,7 @@ function fmt(metric, v) {
 }
 
 // pH shows the lift-over-baseline column next to the score and leads with the soft
-// accuracy family (ph_v0.3); the temperature leaderboard declares no reference model
+// accuracy family (ph_v0.3+); the temperature leaderboard declares no reference model
 // and keeps its hard top-K columns exactly as before.
 const COLUMNS = TASK === 'ph'
   ? ['openplastic_score', 'lift_over_prior', 'micro_soft', 'paper_macro_soft',
@@ -493,7 +495,7 @@ async function main() {
       `OPEN BENCHMARK · ${TASK === 'ph' ? 'OPTIMAL-PH TASK' : 'TEMPERATURE TASK'} · DATASET ${lb.dataset_version.toUpperCase()} · PROTOCOL ${lb.protocol_version.toUpperCase()}`;
     document.getElementById('formula').textContent = lb.score_definition.formula;
     // Shares are computed from the declared weights, so a task can re-weight without
-    // this copy drifting. pH (ph_v0.3) blends Gaussian soft accuracies; temperature
+    // this copy drifting. pH (ph_v0.3+) blends Gaussian soft accuracies; temperature
     // keeps the hard top-K blend (60/40/50 text).
     const w = lb.score_definition.weights;
     if (w.micro_soft != null) {
@@ -530,7 +532,7 @@ async function main() {
       sub.textContent = 'Dataset and evaluator are published; no models have been evaluated yet.';
       renderEmpty();
     } else {
-      // The soft score (ph_v0.3) has no "correct within" cliff; describe it honestly.
+      // The soft score (ph_v0.3+) has no "correct within" cliff; describe it honestly.
       const soft = lb.score_definition.weights.micro_soft != null;
       sub.textContent = `Whole papers held out, ${lb.evaluation_protocol.n_repeats} splits × ` +
         `${lb.evaluation_protocol.n_folds} folds` +

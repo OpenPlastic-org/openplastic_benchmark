@@ -1,0 +1,1314 @@
+{
+  "task": "optimal_ph",
+  "generated_utc": "2026-12-02T16:00:56Z",
+  "results_version": "v0.3.0",
+  "dataset_version": "v0.2.0",
+  "protocol_version": "ph_v0.4",
+  "score_definition": {
+    "name": "OpenPlastic Score",
+    "scale": 100,
+    "weights": {
+      "micro_soft": 0.4,
+      "paper_macro_soft": 0.3,
+      "soft_top3": 0.2,
+      "pairwise_accuracy_exp_balanced": 0.1
+    },
+    "soft_sigma_ph": 0.5,
+    "formula": "100 * (0.4*micro_soft + 0.3*paper_macro_soft + 0.2*soft_top3 + 0.1*pairwise_accuracy_exp_balanced)  |  Gaussian soft accuracy S = exp(-err^2 / (2*sigma^2)), sigma = 0.5 pH"
+  },
+  "reference_model": {
+    "submission_id": "ph_baseline_prior",
+    "submission_name": "pH-Baseline-Prior",
+    "openplastic_score": 47.9724,
+    "by_ph_group": {
+      "acidic": {
+        "n": 1596,
+        "top1": 0.12969924812030076,
+        "top3": 0.9743107769423559,
+        "top1_mae": 1.2530075187969927
+      },
+      "alkaline": {
+        "n": 972,
+        "top1": 0.07716049382716049,
+        "top3": 0.8487654320987654,
+        "top1_mae": 1.881687242798354
+      },
+      "mildly_alkaline": {
+        "n": 1017,
+        "top1": 0.23893805309734514,
+        "top3": 0.9636184857423795,
+        "top1_mae": 0.9556145526057032
+      },
+      "near_neutral": {
+        "n": 2364,
+        "top1": 0.977580372250423,
+        "top3": 0.9945008460236887,
+        "top1_mae": 0.19063451776649745
+      }
+    }
+  },
+  "skill_definition": "lift_over_prior = openplastic_score - reference score, on the same folds. skill_vs_prior = lift / (100 - reference score): the share of the headroom that remains above the polymer-only baseline that the model captures (100% would mean a perfect model). The reference is declared in benchmark/ph_config.yaml (leaderboard.reference_submission).",
+  "evaluation_protocol": {
+    "split": "cross_paper",
+    "group_by": "paper_id",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "tolerance": 0.5,
+    "tolerance_unit": "pH",
+    "grid": [
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5,
+      7.0,
+      7.5,
+      8.0,
+      8.5,
+      9.0,
+      9.5,
+      10.0,
+      10.5,
+      11.0
+    ],
+    "aggregation": "pool_within_repeat_then_average",
+    "macro_groups": [
+      {
+        "name": "acidic",
+        "min": 0.0,
+        "max": 6.5,
+        "inclusive": "upper"
+      },
+      {
+        "name": "near_neutral",
+        "min": 6.5,
+        "max": 7.5,
+        "inclusive": "upper"
+      },
+      {
+        "name": "mildly_alkaline",
+        "min": 7.5,
+        "max": 8.5,
+        "inclusive": "upper"
+      },
+      {
+        "name": "alkaline",
+        "min": 8.5,
+        "max": 14.0,
+        "inclusive": "upper"
+      }
+    ]
+  },
+  "tie_break": [
+    "openplastic_score",
+    "micro_soft",
+    "micro_top1",
+    "top1_mae",
+    "submission_name"
+  ],
+  "metric_direction": {
+    "openplastic_score": "desc",
+    "lift_over_prior": "desc",
+    "skill_vs_prior": "desc",
+    "micro_soft": "desc",
+    "paper_macro_soft": "desc",
+    "soft_top3": "desc",
+    "pairwise_accuracy_exp_balanced": "desc",
+    "micro_top1": "desc",
+    "micro_top2": "desc",
+    "micro_top3": "desc",
+    "macro_top1": "desc",
+    "macro_top2": "desc",
+    "macro_top3": "desc",
+    "acc_within_1ph_top1": "desc",
+    "acc_within_1ph_top3": "desc",
+    "pairwise_accuracy": "desc",
+    "top1_mae": "asc",
+    "top1_rmse": "asc",
+    "macro_top1_mae": "asc",
+    "top2_min_mae": "asc",
+    "top3_min_mae": "asc",
+    "train_seconds": "asc",
+    "predict_seconds": "asc",
+    "peak_memory_mb": "asc"
+  },
+  "metric_labels": {
+    "openplastic_score": "OpenPlastic Score",
+    "lift_over_prior": "vs. baseline (lift)",
+    "skill_vs_prior": "Headroom captured",
+    "micro_soft": "Micro soft accuracy",
+    "paper_macro_soft": "Paper-macro soft accuracy",
+    "group_macro_soft": "Group-macro soft accuracy",
+    "soft_top3": "Soft top-3 accuracy",
+    "pairwise_accuracy_exp_balanced": "Pairwise accuracy (experiment-balanced)",
+    "pairwise_resolved_share": "Pairwise coverage (resolved share)",
+    "activity_retention": "Activity retention",
+    "activity_regret_normalized": "Activity regret (normalized)",
+    "micro_top1": "Micro top-1 (legacy)",
+    "micro_top2": "Micro top-2 (legacy)",
+    "micro_top3": "Micro top-3 (legacy)",
+    "macro_top1": "Macro top-1 (legacy)",
+    "macro_top2": "Macro top-2 (legacy)",
+    "macro_top3": "Macro top-3 (legacy)",
+    "top1_mae": "Top-1 MAE",
+    "macro_top1_mae": "Macro top-1 MAE",
+    "top1_rmse": "Top-1 RMSE",
+    "top2_min_mae": "Top-2 min MAE",
+    "top3_min_mae": "Top-3 min MAE",
+    "acc_within_1ph_top1": "Top-1 within 1.0 pH (legacy)",
+    "acc_within_1ph_top3": "Top-3 within 1.0 pH (legacy)",
+    "pairwise_accuracy": "Pairwise accuracy (score_ph diagnostic)",
+    "train_seconds": "Train time",
+    "predict_seconds": "Predict time"
+  },
+  "caveat": "All benchmark data is public. These results show performance under a declared protocol; they are not blind-test results. Optimal-pH labels are reported or sweep-derived values, not true physical optima; 47% of the PAZY sweep optima are boundary maxima, where the true peak may lie outside the swept range.",
+  "n_models": 3,
+  "overall": [
+    {
+      "submission_id": "ph_pairs_ensemble",
+      "submission_name": "pH-PairsEnsemble",
+      "model_version": "0.1.0",
+      "author": "OpenPlastic benchmark",
+      "affiliation": "OpenPlastic",
+      "description": "Optimal-pH ensemble blending three grid-probability components: a kernel-smoothed per-polymer prior, a LightGBM point regressor with residual spread (pH-RegKernel design), and a pair-trained utility learned from the task's 21,443 within-setting pH comparisons (PAZY all-readouts + PlasticDB settings). Blend weights are selected on held-back training papers; no temperature weights are transferred.",
+      "github_url": null,
+      "publication_url": null,
+      "license": "MIT",
+      "external_data": [],
+      "pretrained_models": [
+        "ESM-2 (facebook/esm2_t12_35M_UR50D) \u2014 used upstream to compute the sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."
+      ],
+      "implements_score_ph": true,
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.4",
+      "split": "cross_paper",
+      "evaluations_run": 15,
+      "evaluated_utc": "2026-12-02T16:00:46Z",
+      "evaluator_commit": "5071476efbbb902ca847d2a0fdf4c6c12c6396ec",
+      "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+      "status": "completed",
+      "n_samples_per_repeat": 1983,
+      "openplastic_score": 50.8087,
+      "micro_soft": 0.459989,
+      "micro_soft_sd": 0.002773,
+      "paper_macro_soft": 0.406494,
+      "paper_macro_soft_sd": 0.023424,
+      "group_macro_soft": 0.401053,
+      "group_macro_soft_sd": 0.010693,
+      "soft_top3": 0.666809,
+      "soft_top3_sd": 0.017163,
+      "pairwise_accuracy_exp_balanced": 0.687812,
+      "pairwise_accuracy_exp_balanced_sd": 0.00465,
+      "pairwise_resolved_share": 0.558177,
+      "pairwise_resolved_share_sd": 0.002897,
+      "activity_retention": 0.601191,
+      "activity_retention_sd": 0.003769,
+      "activity_regret_normalized": 0.398809,
+      "activity_regret_normalized_sd": 0.003769,
+      "micro_top1": 0.501765,
+      "micro_top1_sd": 0.010119,
+      "micro_top2": 0.592873,
+      "micro_top2_sd": 0.007415,
+      "micro_top3": 0.716927,
+      "micro_top3_sd": 0.036544,
+      "macro_top1": 0.439141,
+      "macro_top1_sd": 0.009583,
+      "macro_top2": 0.556877,
+      "macro_top2_sd": 0.018598,
+      "macro_top3": 0.696884,
+      "macro_top3_sd": 0.026051,
+      "top1_mae": 0.828801,
+      "top1_mae_sd": 0.005749,
+      "top1_rmse": 1.152692,
+      "top1_rmse_sd": 0.003878,
+      "macro_top1_mae": 0.904617,
+      "macro_top1_mae_sd": 0.019855,
+      "top2_min_mae": 0.628637,
+      "top2_min_mae_sd": 0.002294,
+      "top3_min_mae": 0.480027,
+      "top3_min_mae_sd": 0.030856,
+      "acc_within_1ph_top1": 0.73172,
+      "acc_within_1ph_top1_sd": 0.024646,
+      "acc_within_1ph_top3": 0.886199,
+      "acc_within_1ph_top3_sd": 0.012766,
+      "pairwise_accuracy": 0.781504,
+      "pairwise_accuracy_sd": 0.004805,
+      "interior_top1": 0.314709,
+      "interior_top3": 0.583572,
+      "train_seconds": 3.994,
+      "predict_seconds": 0.554,
+      "peak_memory_mb": 743.1,
+      "interior_n": 2094,
+      "macro_top1_per_group": {
+        "acidic": 0.0,
+        "near_neutral": 0.9238578680203046,
+        "mildly_alkaline": 0.6755162241887905,
+        "alkaline": 0.14814814814814814
+      },
+      "by_polymer": {
+        "Impranil": {
+          "n": 42,
+          "top1": 0.6904761904761905,
+          "top3": 0.8095238095238095,
+          "top1_mae": 0.7857142857142857
+        },
+        "LDPE": {
+          "n": 15,
+          "top1": 0.2,
+          "top3": 0.6,
+          "top1_mae": 1.6
+        },
+        "NR": {
+          "n": 42,
+          "top1": 0.6190476190476191,
+          "top3": 0.9523809523809523,
+          "top1_mae": 0.5595238095238095
+        },
+        "PBAT": {
+          "n": 60,
+          "top1": 0.5,
+          "top3": 0.8333333333333334,
+          "top1_mae": 0.7916666666666666
+        },
+        "PBS": {
+          "n": 27,
+          "top1": 0.5555555555555556,
+          "top3": 0.8888888888888888,
+          "top1_mae": 0.6481481481481481
+        },
+        "PBSA": {
+          "n": 33,
+          "top1": 0.09090909090909091,
+          "top3": 0.5151515151515151,
+          "top1_mae": 1.3563636363636362
+        },
+        "PCL": {
+          "n": 87,
+          "top1": 0.25287356321839083,
+          "top3": 0.735632183908046,
+          "top1_mae": 1.0367816091954023
+        },
+        "PE": {
+          "n": 15,
+          "top1": 0.4,
+          "top3": 0.4,
+          "top1_mae": 2.2
+        },
+        "PET": {
+          "n": 5151,
+          "top1": 0.5167928557561638,
+          "top3": 0.7169481654047758,
+          "top1_mae": 0.7917025820229081
+        },
+        "PHB": {
+          "n": 129,
+          "top1": 0.3643410852713178,
+          "top3": 0.627906976744186,
+          "top1_mae": 1.2488372093023254
+        },
+        "PHO": {
+          "n": 24,
+          "top1": 0.4166666666666667,
+          "top3": 0.75,
+          "top1_mae": 0.9333333333333335
+        },
+        "PLA": {
+          "n": 72,
+          "top1": 0.4722222222222222,
+          "top3": 0.8472222222222222,
+          "top1_mae": 0.7058333333333332
+        },
+        "PP": {
+          "n": 12,
+          "top1": 0.25,
+          "top3": 0.5,
+          "top1_mae": 1.5
+        },
+        "PU": {
+          "n": 72,
+          "top1": 0.2916666666666667,
+          "top3": 0.4583333333333333,
+          "top1_mae": 1.8194444444444444
+        },
+        "other": {
+          "n": 108,
+          "top1": 0.4444444444444444,
+          "top3": 0.7777777777777778,
+          "top1_mae": 0.8712962962962963
+        }
+      },
+      "by_ph_group": {
+        "acidic": {
+          "n": 1596,
+          "top1": 0.0,
+          "top3": 0.2731829573934837,
+          "top1_mae": 1.6132832080200503
+        },
+        "alkaline": {
+          "n": 972,
+          "top1": 0.17078189300411523,
+          "top3": 0.5545267489711934,
+          "top1_mae": 1.1871399176954733
+        },
+        "mildly_alkaline": {
+          "n": 1017,
+          "top1": 0.6902654867256637,
+          "top3": 0.9970501474926253,
+          "top1_mae": 0.5434414945919371
+        },
+        "near_neutral": {
+          "n": 2364,
+          "top1": 0.8955160744500846,
+          "top3": 0.9627749576988156,
+          "top1_mae": 0.2746023688663282
+        }
+      },
+      "by_label_source": {
+        "A_reported": {
+          "n": 1407,
+          "top1": 0.46766169154228854,
+          "top3": 0.7391613361762616,
+          "top1_mae": 0.9279459843638949
+        },
+        "B_plasticdb_series": {
+          "n": 3447,
+          "top1": 0.5323469683783,
+          "top3": 0.7612416594139831,
+          "top1_mae": 0.7086219901363504
+        },
+        "C_pazy_series": {
+          "n": 1095,
+          "top1": 0.44931506849315067,
+          "top3": 0.5488584474885845,
+          "top1_mae": 1.0797260273972604
+        }
+      },
+      "lift_over_prior": 2.8363,
+      "skill_vs_prior": 0.0545,
+      "rank": 1
+    },
+    {
+      "submission_id": "ph_reg_kernel",
+      "submission_name": "pH-RegKernel",
+      "model_version": "0.1.0",
+      "author": "OpenPlastic benchmark",
+      "affiliation": "OpenPlastic",
+      "description": "Optimal-pH port of the temperature RegKernel: LightGBM L1 regressor on the pH task's features whose point prediction is spread over the pH grid by its own residual distribution, measured on held-back training papers. Retrained from scratch on pH labels; no temperature weights are transferred.",
+      "github_url": null,
+      "publication_url": null,
+      "license": "MIT",
+      "external_data": [],
+      "pretrained_models": [
+        "ESM-2 (facebook/esm2_t12_35M_UR50D) \u2014 used upstream to compute the sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."
+      ],
+      "implements_score_ph": true,
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.4",
+      "split": "cross_paper",
+      "evaluations_run": 15,
+      "evaluated_utc": "2026-12-02T15:56:40Z",
+      "evaluator_commit": "5071476efbbb902ca847d2a0fdf4c6c12c6396ec",
+      "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+      "status": "completed",
+      "n_samples_per_repeat": 1983,
+      "openplastic_score": 50.311,
+      "micro_soft": 0.420606,
+      "micro_soft_sd": 0.011619,
+      "paper_macro_soft": 0.433509,
+      "paper_macro_soft_sd": 0.014734,
+      "group_macro_soft": 0.395576,
+      "group_macro_soft_sd": 0.019769,
+      "soft_top3": 0.682372,
+      "soft_top3_sd": 0.018183,
+      "pairwise_accuracy_exp_balanced": 0.683404,
+      "pairwise_accuracy_exp_balanced_sd": 0.012424,
+      "pairwise_resolved_share": 0.598144,
+      "pairwise_resolved_share_sd": 0.035313,
+      "activity_retention": 0.590999,
+      "activity_retention_sd": 0.008193,
+      "activity_regret_normalized": 0.409001,
+      "activity_regret_normalized_sd": 0.008193,
+      "micro_top1": 0.527316,
+      "micro_top1_sd": 0.035671,
+      "micro_top2": 0.6628,
+      "micro_top2_sd": 0.021734,
+      "micro_top3": 0.749202,
+      "micro_top3_sd": 0.011531,
+      "macro_top1": 0.488829,
+      "macro_top1_sd": 0.039792,
+      "macro_top2": 0.62511,
+      "macro_top2_sd": 0.027385,
+      "macro_top3": 0.722799,
+      "macro_top3_sd": 0.017569,
+      "top1_mae": 0.888317,
+      "top1_mae_sd": 0.022081,
+      "top1_rmse": 1.163552,
+      "top1_rmse_sd": 0.033923,
+      "macro_top1_mae": 0.929821,
+      "macro_top1_mae_sd": 0.045108,
+      "top2_min_mae": 0.653791,
+      "top2_min_mae_sd": 0.015279,
+      "top3_min_mae": 0.46818,
+      "top3_min_mae_sd": 0.026748,
+      "acc_within_1ph_top1": 0.743486,
+      "acc_within_1ph_top1_sd": 0.015052,
+      "acc_within_1ph_top3": 0.872752,
+      "acc_within_1ph_top3_sd": 0.014008,
+      "pairwise_accuracy": 0.761513,
+      "pairwise_accuracy_sd": 0.011848,
+      "interior_top1": 0.416428,
+      "interior_top3": 0.683381,
+      "train_seconds": 0.642,
+      "predict_seconds": 0.306,
+      "peak_memory_mb": 481.9,
+      "interior_n": 2094,
+      "macro_top1_per_group": {
+        "acidic": 0.19548872180451127,
+        "near_neutral": 0.815989847715736,
+        "mildly_alkaline": 0.6607669616519174,
+        "alkaline": 0.1419753086419753
+      },
+      "by_polymer": {
+        "Impranil": {
+          "n": 42,
+          "top1": 0.40476190476190477,
+          "top3": 0.8571428571428571,
+          "top1_mae": 0.8928571428571429
+        },
+        "LDPE": {
+          "n": 15,
+          "top1": 0.13333333333333333,
+          "top3": 0.5333333333333333,
+          "top1_mae": 1.8666666666666667
+        },
+        "NR": {
+          "n": 42,
+          "top1": 0.5,
+          "top3": 0.8333333333333334,
+          "top1_mae": 0.7738095238095238
+        },
+        "PBAT": {
+          "n": 60,
+          "top1": 0.55,
+          "top3": 0.7833333333333333,
+          "top1_mae": 0.7833333333333333
+        },
+        "PBS": {
+          "n": 27,
+          "top1": 0.7407407407407407,
+          "top3": 0.9259259259259259,
+          "top1_mae": 0.46296296296296297
+        },
+        "PBSA": {
+          "n": 33,
+          "top1": 0.21212121212121213,
+          "top3": 0.7272727272727273,
+          "top1_mae": 1.038181818181818
+        },
+        "PCL": {
+          "n": 87,
+          "top1": 0.5517241379310345,
+          "top3": 0.6896551724137931,
+          "top1_mae": 0.8011494252873563
+        },
+        "PE": {
+          "n": 15,
+          "top1": 0.3333333333333333,
+          "top3": 0.4,
+          "top1_mae": 2.1666666666666665
+        },
+        "PET": {
+          "n": 5151,
+          "top1": 0.5387303436225975,
+          "top3": 0.7573286740438749,
+          "top1_mae": 0.8685420306736555
+        },
+        "PHB": {
+          "n": 129,
+          "top1": 0.49612403100775193,
+          "top3": 0.627906976744186,
+          "top1_mae": 1.1038759689922482
+        },
+        "PHO": {
+          "n": 24,
+          "top1": 0.4583333333333333,
+          "top3": 0.625,
+          "top1_mae": 0.9125000000000001
+        },
+        "PLA": {
+          "n": 72,
+          "top1": 0.2638888888888889,
+          "top3": 0.5833333333333334,
+          "top1_mae": 1.0594444444444444
+        },
+        "PP": {
+          "n": 12,
+          "top1": 0.3333333333333333,
+          "top3": 0.5833333333333334,
+          "top1_mae": 1.25
+        },
+        "PU": {
+          "n": 72,
+          "top1": 0.3055555555555556,
+          "top3": 0.6805555555555556,
+          "top1_mae": 1.4791666666666667
+        },
+        "other": {
+          "n": 108,
+          "top1": 0.5462962962962963,
+          "top3": 0.75,
+          "top1_mae": 0.8527777777777779
+        }
+      },
+      "by_ph_group": {
+        "acidic": {
+          "n": 1596,
+          "top1": 0.17982456140350878,
+          "top3": 0.43609022556390975,
+          "top1_mae": 1.5324561403508774
+        },
+        "alkaline": {
+          "n": 972,
+          "top1": 0.23045267489711935,
+          "top3": 0.5493827160493827,
+          "top1_mae": 1.2154320987654321
+        },
+        "mildly_alkaline": {
+          "n": 1017,
+          "top1": 0.7620452310717798,
+          "top3": 0.9488692232055064,
+          "top1_mae": 0.47437561455260574
+        },
+        "near_neutral": {
+          "n": 2364,
+          "top1": 0.7829949238578681,
+          "top3": 0.9568527918781726,
+          "top1_mae": 0.49702199661590524
+        }
+      },
+      "by_label_source": {
+        "A_reported": {
+          "n": 1407,
+          "top1": 0.4946695095948827,
+          "top3": 0.7484008528784648,
+          "top1_mae": 0.8694243070362475
+        },
+        "B_plasticdb_series": {
+          "n": 3447,
+          "top1": 0.6074847693646649,
+          "top3": 0.8053379750507688,
+          "top1_mae": 0.7825703510298812
+        },
+        "C_pazy_series": {
+          "n": 1095,
+          "top1": 0.31689497716894977,
+          "top3": 0.5735159817351598,
+          "top1_mae": 1.2454794520547947
+        }
+      },
+      "lift_over_prior": 2.3386,
+      "skill_vs_prior": 0.0449,
+      "rank": 2
+    },
+    {
+      "submission_id": "ph_baseline_prior",
+      "submission_name": "pH-Baseline-Prior",
+      "model_version": "0.1.0",
+      "author": "OpenPlastic benchmark",
+      "affiliation": "OpenPlastic",
+      "description": "Optimal-pH reference baseline. Uses only the polymer: greedy coverage of the training best-pH labels for that polymer, falling back to the global order when a polymer has fewer than eight training labels.",
+      "github_url": null,
+      "publication_url": null,
+      "license": "MIT",
+      "external_data": [],
+      "pretrained_models": [],
+      "implements_score_ph": false,
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.4",
+      "split": "cross_paper",
+      "evaluations_run": 15,
+      "evaluated_utc": "2026-12-02T15:54:50Z",
+      "evaluator_commit": "5071476efbbb902ca847d2a0fdf4c6c12c6396ec",
+      "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+      "status": "completed",
+      "n_samples_per_repeat": 1983,
+      "openplastic_score": 47.9724,
+      "micro_soft": 0.432793,
+      "micro_soft_sd": 0.002006,
+      "paper_macro_soft": 0.325059,
+      "paper_macro_soft_sd": 0.006866,
+      "group_macro_soft": 0.328064,
+      "group_macro_soft_sd": 0.004769,
+      "soft_top3": 0.733396,
+      "soft_top3_sd": 0.002993,
+      "pairwise_accuracy_exp_balanced": 0.624096,
+      "pairwise_accuracy_exp_balanced_sd": 0.000749,
+      "pairwise_resolved_share": 0.461425,
+      "pairwise_resolved_share_sd": 0.00172,
+      "activity_retention": 0.55101,
+      "activity_retention_sd": 0.001665,
+      "activity_regret_normalized": 0.44899,
+      "activity_regret_normalized_sd": 0.001665,
+      "micro_top1": 0.476719,
+      "micro_top1_sd": 0.00764,
+      "micro_top2": 0.731888,
+      "micro_top2_sd": 0.002482,
+      "micro_top3": 0.959993,
+      "micro_top3_sd": 0.002742,
+      "macro_top1": 0.355845,
+      "macro_top1_sd": 0.010724,
+      "macro_top2": 0.730295,
+      "macro_top2_sd": 0.003112,
+      "macro_top3": 0.945299,
+      "macro_top3_sd": 0.004001,
+      "top1_mae": 0.882723,
+      "top1_mae_sd": 0.010388,
+      "top1_rmse": 1.200666,
+      "top1_rmse_sd": 0.028908,
+      "macro_top1_mae": 1.070236,
+      "macro_top1_mae_sd": 0.014642,
+      "top2_min_mae": 0.557653,
+      "top2_min_mae_sd": 0.001287,
+      "top3_min_mae": 0.344475,
+      "top3_min_mae_sd": 0.003855,
+      "acc_within_1ph_top1": 0.726341,
+      "acc_within_1ph_top1_sd": 0.004535,
+      "acc_within_1ph_top3": 0.987057,
+      "acc_within_1ph_top3_sd": 0.001036,
+      "pairwise_accuracy": null,
+      "interior_top1": 0.34957,
+      "interior_top3": 0.978032,
+      "train_seconds": 0.047,
+      "predict_seconds": 0.003,
+      "peak_memory_mb": 360.3,
+      "interior_n": 2094,
+      "macro_top1_per_group": {
+        "acidic": 0.12969924812030076,
+        "near_neutral": 0.9784263959390863,
+        "mildly_alkaline": 0.24188790560471976,
+        "alkaline": 0.07716049382716049
+      },
+      "by_polymer": {
+        "Impranil": {
+          "n": 42,
+          "top1": 0.7380952380952381,
+          "top3": 0.8333333333333334,
+          "top1_mae": 0.7380952380952381
+        },
+        "LDPE": {
+          "n": 15,
+          "top1": 0.4666666666666667,
+          "top3": 0.8,
+          "top1_mae": 1.1666666666666667
+        },
+        "NR": {
+          "n": 42,
+          "top1": 0.6904761904761905,
+          "top3": 0.9285714285714286,
+          "top1_mae": 0.4523809523809524
+        },
+        "PBAT": {
+          "n": 60,
+          "top1": 0.5666666666666667,
+          "top3": 0.9166666666666666,
+          "top1_mae": 0.8666666666666667
+        },
+        "PBS": {
+          "n": 27,
+          "top1": 0.4074074074074074,
+          "top3": 1.0,
+          "top1_mae": 1.0740740740740742
+        },
+        "PBSA": {
+          "n": 33,
+          "top1": 0.30303030303030304,
+          "top3": 0.7575757575757576,
+          "top1_mae": 1.089090909090909
+        },
+        "PCL": {
+          "n": 87,
+          "top1": 0.6896551724137931,
+          "top3": 0.8620689655172413,
+          "top1_mae": 0.8586206896551725
+        },
+        "PE": {
+          "n": 15,
+          "top1": 0.0,
+          "top3": 0.8,
+          "top1_mae": 2.066666666666667
+        },
+        "PET": {
+          "n": 5151,
+          "top1": 0.47913026596777325,
+          "top3": 0.9774801009512716,
+          "top1_mae": 0.8352863521646281
+        },
+        "PHB": {
+          "n": 129,
+          "top1": 0.4418604651162791,
+          "top3": 0.7906976744186046,
+          "top1_mae": 1.289922480620155
+        },
+        "PHO": {
+          "n": 24,
+          "top1": 0.0,
+          "top3": 0.75,
+          "top1_mae": 1.5791666666666668
+        },
+        "PLA": {
+          "n": 72,
+          "top1": 0.5,
+          "top3": 0.8611111111111112,
+          "top1_mae": 0.9294444444444445
+        },
+        "PP": {
+          "n": 12,
+          "top1": 0.25,
+          "top3": 1.0,
+          "top1_mae": 1.0
+        },
+        "PU": {
+          "n": 72,
+          "top1": 0.2361111111111111,
+          "top3": 0.75,
+          "top1_mae": 2.798611111111111
+        },
+        "other": {
+          "n": 108,
+          "top1": 0.48148148148148145,
+          "top3": 0.8425925925925926,
+          "top1_mae": 0.8805555555555556
+        }
+      },
+      "by_ph_group": {
+        "acidic": {
+          "n": 1596,
+          "top1": 0.12969924812030076,
+          "top3": 0.9743107769423559,
+          "top1_mae": 1.2530075187969927
+        },
+        "alkaline": {
+          "n": 972,
+          "top1": 0.07716049382716049,
+          "top3": 0.8487654320987654,
+          "top1_mae": 1.881687242798354
+        },
+        "mildly_alkaline": {
+          "n": 1017,
+          "top1": 0.23893805309734514,
+          "top3": 0.9636184857423795,
+          "top1_mae": 0.9556145526057032
+        },
+        "near_neutral": {
+          "n": 2364,
+          "top1": 0.977580372250423,
+          "top3": 0.9945008460236887,
+          "top1_mae": 0.19063451776649745
+        }
+      },
+      "by_label_source": {
+        "A_reported": {
+          "n": 1407,
+          "top1": 0.39587775408670933,
+          "top3": 0.9168443496801706,
+          "top1_mae": 1.1042786069651742
+        },
+        "B_plasticdb_series": {
+          "n": 3447,
+          "top1": 0.5259646069045547,
+          "top3": 0.9695387293298521,
+          "top1_mae": 0.7269219611256165
+        },
+        "C_pazy_series": {
+          "n": 1095,
+          "top1": 0.42557077625570777,
+          "top3": 0.9853881278538813,
+          "top1_mae": 1.0884931506849316
+        }
+      },
+      "lift_over_prior": 0.0,
+      "skill_vs_prior": 0.0,
+      "rank": 3
+    }
+  ],
+  "leaderboards": {
+    "openplastic_score": [
+      {
+        "rank": 1,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 50.8087
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 50.311
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 47.9724
+      }
+    ],
+    "lift_over_prior": [
+      {
+        "rank": 1,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 2.8363
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 2.3386
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.0
+      }
+    ],
+    "skill_vs_prior": [
+      {
+        "rank": 1,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.0545
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.0449
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.0
+      }
+    ],
+    "micro_soft": [
+      {
+        "rank": 1,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.459989
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.432793
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.420606
+      }
+    ],
+    "paper_macro_soft": [
+      {
+        "rank": 1,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.433509
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.406494
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.325059
+      }
+    ],
+    "soft_top3": [
+      {
+        "rank": 1,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.733396
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.682372
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.666809
+      }
+    ],
+    "pairwise_accuracy_exp_balanced": [
+      {
+        "rank": 1,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.687812
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.683404
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.624096
+      }
+    ],
+    "micro_top1": [
+      {
+        "rank": 1,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.527316
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.501765
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.476719
+      }
+    ],
+    "micro_top2": [
+      {
+        "rank": 1,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.731888
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.6628
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.592873
+      }
+    ],
+    "micro_top3": [
+      {
+        "rank": 1,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.959993
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.749202
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.716927
+      }
+    ],
+    "macro_top1": [
+      {
+        "rank": 1,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.488829
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.439141
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.355845
+      }
+    ],
+    "macro_top2": [
+      {
+        "rank": 1,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.730295
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.62511
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.556877
+      }
+    ],
+    "macro_top3": [
+      {
+        "rank": 1,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.945299
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.722799
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.696884
+      }
+    ],
+    "top1_mae": [
+      {
+        "rank": 1,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.828801
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.882723
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.888317
+      }
+    ],
+    "macro_top1_mae": [
+      {
+        "rank": 1,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.904617
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.929821
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 1.070236
+      }
+    ],
+    "top1_rmse": [
+      {
+        "rank": 1,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 1.152692
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 1.163552
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 1.200666
+      }
+    ],
+    "top2_min_mae": [
+      {
+        "rank": 1,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.557653
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.628637
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.653791
+      }
+    ],
+    "top3_min_mae": [
+      {
+        "rank": 1,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.344475
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.46818
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.480027
+      }
+    ],
+    "acc_within_1ph_top1": [
+      {
+        "rank": 1,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.743486
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.73172
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.726341
+      }
+    ],
+    "acc_within_1ph_top3": [
+      {
+        "rank": 1,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.987057
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.886199
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.872752
+      }
+    ],
+    "pairwise_accuracy": [
+      {
+        "rank": 1,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.781504
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.761513
+      }
+    ],
+    "activity_retention": [
+      {
+        "rank": 1,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.55101
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.590999
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.601191
+      }
+    ],
+    "train_seconds": [
+      {
+        "rank": 1,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.047
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.642
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 3.994
+      }
+    ],
+    "predict_seconds": [
+      {
+        "rank": 1,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.003
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.306
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.554
+      }
+    ]
+  },
+  "skipped": []
+}
