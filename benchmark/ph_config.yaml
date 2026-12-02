@@ -1,0 +1,85 @@
+# OpenPlastic OPTIMAL-pH benchmark configuration (independent task).
+#
+# Same frozen-once-published semantics as benchmark/config.yaml: changing a pH grid,
+# a tolerance, a macro group or a scoring weight means publishing a new
+# ph protocol_version, so historical leaderboard entries stay comparable.
+# The temperature task's config.yaml is untouched by this file.
+
+dataset_version: v0.1.0
+protocol_version: ph_v0.2
+
+# ---------------------------------------------------------------- prediction task
+task:
+  name: optimal_ph_recommendation
+  n_recommendations: 3
+  # Candidate pH values a model may return. Integer spacing: at 0.5 spacing the three
+  # recommendations come out adjacent (e.g. 7.0/7.5/8.0), which is one answer dressed
+  # as three - the same argument the temperature task makes for 10 C spacing.
+  ph_grid: [3, 4, 5, 6, 7, 8, 9, 10, 11]
+  ph_min: 3.0
+  ph_max: 11.0
+  require_distinct: true
+
+# ------------------------------------------------------------------- evaluation
+evaluation:
+  # A recommendation is correct when it lands within this many pH units of the best
+  # pH. Half the grid spacing: the right candidate was named.
+  tolerance_ph: 0.5
+  secondary_tolerance_ph: 1.0
+  split: cross_paper
+  group_by: paper_id
+  n_repeats: 3
+  n_folds: 5
+  aggregation: pool_within_repeat_then_average
+
+# Macro groups, frozen after inspecting the combined v0.1.0 label set (834 optima).
+# Bounds are (min, max], matching benchmark.metrics.group_of. Policy inherited from
+# the temperature protocol: every group holds at least 60 records from at least 30
+# independent papers. Counts on the shipped dataset:
+#   acidic 167/32 papers, near_neutral 227/60, mildly_alkaline 211/109, alkaline 229/76.
+macro_groups:
+  - {name: acidic,          min: 0.0, max: 6.5,  inclusive: upper}
+  - {name: near_neutral,    min: 6.5, max: 7.5,  inclusive: upper}
+  - {name: mildly_alkaline, min: 7.5, max: 8.5,  inclusive: upper}
+  - {name: alkaline,        min: 8.5, max: 14.0, inclusive: upper}
+
+# ---------------------------------------------------------------------- scoring
+# pH-specific weights (changed in ph_v0.2). The temperature task pays 25% of the
+# score for the third recommendation; on pH that pick is nearly free for every model
+# - the label mass is concentrated enough (75% of records are PET) that micro top-3
+# lands at 0.80-0.84 for every baseline - so it barely discriminates. ph_v0.2 moves
+# that weight to the first two recommendations, which do differ: 60% of the score
+# rides on the first pick, 90% on the first two, 10% on the third
+# (temperature: 50% / 75% / 25%). Micro/macro balance shifts 60/40 -> 55/45.
+score:
+  name: OpenPlastic Score
+  scale: 100
+  weights:
+    micro_top1: 0.35
+    micro_top2: 0.15
+    micro_top3: 0.05
+    macro_top1: 0.25
+    macro_top2: 0.15
+    macro_top3: 0.05
+
+# ------------------------------------------------------------------ constraints
+limits:
+  train_seconds_per_fold: 1800
+  predict_seconds_per_fold: 600
+  max_memory_mb: 8192
+
+leaderboard:
+  # Metric key names mirror the temperature leaderboard; acc_within_<tol>ph_* replaces
+  # acc_within_10c_* (the secondary-tolerance accuracy, named truthfully for pH).
+  # The reference model is 'par' for the lift / skill columns:
+  #   lift_over_prior = openplastic_score - reference score (same folds, same protocol)
+  #   skill_vs_prior  = lift / (100 - reference score): the share of the headroom that
+  #                     remains above the polymer-only baseline that the model captures.
+  reference_submission: ph_baseline_prior
+  tie_break: [openplastic_score, micro_top1, macro_top1, top1_mae, submission_name]
+  descending_metrics: [openplastic_score, lift_over_prior, skill_vs_prior,
+                       micro_top1, micro_top2, micro_top3,
+                       macro_top1, macro_top2, macro_top3, acc_within_1ph_top1,
+                       acc_within_1ph_top3, pairwise_accuracy]
+  ascending_metrics: [top1_mae, top1_rmse, macro_top1_mae, top2_min_mae,
+                      top3_min_mae, train_seconds, predict_seconds, peak_memory_mb]
