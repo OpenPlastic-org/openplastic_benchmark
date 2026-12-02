@@ -12,10 +12,11 @@ For each polymer, look at the best pH values reported for that polymer in the CU
 TRAINING FOLD, and pick the three grid points that cover the most of them.
 
 The greedy part matters. The three *individually* most common grid points tend to be
-neighbours, and with a 0.5 pH tolerance on a 1.0-step grid they largely cover the same
-labels (a label at 8.5 is covered by both 8.0 and 9.0). Choosing each recommendation by
-how many *still-uncovered* labels it adds gives three spread-out suggestions, which is
-the point of being allowed three experiments.
+neighbours, and with a 0.5 pH tolerance on a 0.5-step grid (ph_v0.4) a recommendation
+covers exactly the labels at its own grid point (a label at 8.5 is covered only by 8.5).
+Choosing each recommendation by how many *still-uncovered* labels it adds therefore
+picks genuinely distinct masses of labels; the mechanism is unchanged from the 1.0-step
+grid, it just works harder now.
 
 Polymers with fewer than MIN_PER_POLYMER training labels fall back to the global order.
 In the pH dataset most PAZY optima are PET, so the fallback does real work.
@@ -23,7 +24,7 @@ In the pH dataset most PAZY optima are PET, so the fallback does real work.
 Where to start when adapting it
 -------------------------------
 * `train()` gets both pH datasets for this fold, labels included. The pairwise data is
-  ignored here; 3,491 within-experiment comparisons sit unused.
+  ignored here; 21,443 within-setting comparisons sit unused.
 * `predict()` only reads `sample["polymer"]`. Everything else is available and unused:
   `features` (29, including ESM-2 components and Tm for PlasticDB rows),
   `enzyme_sequence`, `enzyme_id`, `organism`.
@@ -36,7 +37,8 @@ from collections import defaultdict
 from typing import Any
 
 # Must match benchmark/ph_config.yaml. Returning anything off this grid is rejected.
-GRID = [3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0]
+GRID = [3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5,
+        10.0, 10.5, 11.0]
 TOLERANCE = 0.5          # a recommendation counts as correct within this many pH units
 N = 3                    # exactly three, distinct, best first
 MIN_PER_POLYMER = 8      # below this, a polymer-specific order is not trustworthy

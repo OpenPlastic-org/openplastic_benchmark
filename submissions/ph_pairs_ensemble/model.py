@@ -1,9 +1,10 @@
 """pH-PairsEnsemble: prior + feature regressor + pair-trained utility, blended.
 
 The third pH baseline, and the one that exercises what is unique about the pH task: the
-pairwise file (3,491 within-experiment "pH a beat pH b" comparisons from PAZY sweeps).
-The temperature benchmark never found a use for its pairs; here they are first-class
-training data for a utility function u(features, ph).
+pairwise file (21,443 within-setting "pH a beat pH b" comparisons - PAZY sweeps with
+every eligible readout, plus PlasticDB condition-matched settings). The temperature
+benchmark never found a use for its pairs; here they are first-class training data for
+a utility function u(features, ph).
 
 Three probability components over the pH grid, blended:
   1. PRIOR  - kernel-smoothed per-polymer label distribution (shrunk toward the global
@@ -12,7 +13,8 @@ Three probability components over the pH grid, blended:
               retrained here from scratch on pH labels; no temperature weights).
   3. PAIRS  - LightGBM binary classifier u(features, ph) trained on the pairwise
               comparisons (both orderings of every pair, `comparison_weight` as sample
-              weight so one experiment cannot dominate), evaluated at each grid point.
+              weight so one experiment/setting cannot dominate), evaluated at each grid
+              point.
 
 The blend weights are NOT hand-picked: whole training papers are held back (never
 individual rows), the three components are trained on the remaining papers, and the
@@ -28,9 +30,10 @@ from typing import Any
 
 import numpy as np
 
-GRID = np.array([3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0])
+GRID = np.array([3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0,
+                 9.5, 10.0, 10.5, 11.0])
 TOLERANCE = 0.5
-KERNEL_BW = 0.5          # regressor residual-spread width, pH (= tolerance)
+KERNEL_BW = 0.5          # regressor residual-spread width, pH (= tolerance = grid step)
 PRIOR_BW = 0.75          # prior smoothing width, pH
 PRIOR_SHRINK_N = 3.0     # pseudo-count shrinking a polymer's prior toward the global one
 CAL_FRACTION = 0.3       # regressor residual holdback (share of training papers)
@@ -159,7 +162,10 @@ def _train_reg(rows: list[dict[str, Any]], names: list[str],
               categorical_feature=[names.index(n) for n in cat_names])
 
     y_cal = np.array([float(r["best_ph"]) for r in cal])
-    snapped = np.clip(np.round(y_cal / 1.0) * 1.0, GRID[0], GRID[-1])
+    # snap calibration labels to the prediction grid so residuals are grid-consistent
+    step = float(GRID[1] - GRID[0])
+    snapped = np.clip(np.round((y_cal - GRID[0]) / step) * step + GRID[0],
+                      GRID[0], GRID[-1])
     resid = snapped - inner.predict(_encode(cal, names, cat_levels))
 
     final = lgb.LGBMRegressor(**LGB_PARAMS)

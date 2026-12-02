@@ -51,16 +51,20 @@ class TestPhConfig:
                 assert r["evaluation"]["protocol_version"] == "ph_v0.2", (
                     "the published ph_v0.2 archive was modified")
 
-    def test_grid_sorted_distinct_integers(self):
+    def test_grid_sorted_uniform_half_steps(self):
         assert GRID == sorted(set(GRID))
-        assert all(float(g).is_integer() for g in GRID)
+        steps = {round(GRID[i + 1] - GRID[i], 6) for i in range(len(GRID) - 1)}
+        assert steps == {0.5}, "ph_v0.4: uniform half-unit grid"
+        assert GRID[0] == CFG["task"]["ph_min"] and GRID[-1] == CFG["task"]["ph_max"]
 
-    def test_tolerance_is_half_grid_step(self):
+    def test_tolerances_absolute_and_grid_consistent(self):
+        # Tolerances are ABSOLUTE pH units, pinned across protocol versions so scores
+        # stay comparable (ph_v0.2/ph_v0.3 on a 1.0 grid, ph_v0.4 on a 0.5 grid).
         step = GRID[1] - GRID[0]
-        assert TOL == pytest.approx(step / 2)
-
-    def test_secondary_tolerance_is_one_full_step(self):
-        assert CFG["evaluation"]["secondary_tolerance_ph"] == GRID[1] - GRID[0]
+        assert TOL == pytest.approx(0.5)
+        assert TOL == pytest.approx(step)          # exactly one grid step now
+        assert CFG["evaluation"]["secondary_tolerance_ph"] == pytest.approx(1.0)
+        assert CFG["evaluation"]["secondary_tolerance_ph"] == pytest.approx(2 * step)
 
     def test_groups_tile_the_ph_range(self):
         groups = CFG["macro_groups"]
@@ -243,7 +247,7 @@ class TestPhValidator:
 
     @pytest.mark.parametrize("pred", [
         [7, 7, 5],          # duplicate
-        [7.5, 8, 5],        # off grid
+        [7.5, 8.2, 5],      # off grid (8.2 is not a 0.5-step grid point)
         [2, 8, 5],          # below ph_min
         [12, 8, 5],         # above ph_max
         [7, 8],             # wrong length

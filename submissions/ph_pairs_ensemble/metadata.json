@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "author": "OpenPlastic benchmark",
   "affiliation": "OpenPlastic",
-  "description": "Optimal-pH ensemble blending three grid-probability components: a kernel-smoothed per-polymer prior, a LightGBM point regressor with residual spread (pH-RegKernel design), and a pair-trained utility learned from the task's 3,491 within-experiment pH comparisons. Blend weights are selected on held-back training papers; no temperature weights are transferred.",
+  "description": "Optimal-pH ensemble blending three grid-probability components: a kernel-smoothed per-polymer prior, a LightGBM point regressor with residual spread (pH-RegKernel design), and a pair-trained utility learned from the task's 21,443 within-setting pH comparisons (PAZY all-readouts + PlasticDB settings). Blend weights are selected on held-back training papers; no temperature weights are transferred.",
   "external_data": [],
   "pretrained_models": [
     "ESM-2 (facebook/esm2_t12_35M_UR50D) \u2014 used upstream to compute the sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."

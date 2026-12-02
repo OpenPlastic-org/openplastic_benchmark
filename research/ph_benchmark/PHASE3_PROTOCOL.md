@@ -1,14 +1,16 @@
-# Phase 3 — Optimal-pH evaluation protocol (`ph_v0.3`, trial)
+# Phase 3 — Optimal-pH evaluation protocol (`ph_v0.4`, trial)
 
 Normative spec for the pH task. Bindings live in `benchmark/ph_config.yaml` +
-`benchmark/ph_task.py`; tests in `tests/test_ph_protocol.py` (28, all passing).
+`benchmark/ph_task.py`; tests in `tests/test_ph_protocol.py` (30, all passing).
 The temperature protocol (`benchmark/config.yaml`, protocol v1.0) is untouched.
+History: ph_v0.2 (initial hard top-K) → ph_v0.3 (soft blend, metric study) →
+**ph_v0.4 (combined dataset + half-step prediction grid, current)**.
 
 ## 1. Task
 
 Given pre-experiment features for one enzyme/organism–polymer pairing, return the **3
 most promising pH values** for the degradation assay, best first, from the grid
-**pH 3–11 in integer steps**. Values must be distinct, on-grid, finite (validated per
+**pH 3–11 in 0.5 steps**. Values must be distinct, on-grid, finite (validated per
 prediction, `validate_ph_prediction`).
 
 Interface (identical shape to the temperature task):
@@ -20,21 +22,28 @@ Optional: `score_ph(model, sample, ph)` for the pairwise diagnostic, mirroring
 
 | parameter | value | rationale |
 |---|---|---|
-| `ph_grid` | 3…11 step 1 | covers 100 % of the 834 shipped optima at ±0.5; integer spacing avoids three adjacent recommendations that are one answer dressed as three (temperature's 10 C argument, pH-scaled) |
-| `tolerance_ph` | 0.5 | half the grid step: the right candidate was named |
-| `secondary_tolerance_ph` | 1.0 | one full step; reported as `acc_within_1ph_top1/top3` (temperature's `acc_within_10c_*`, named truthfully for pH) |
-| labels outside grid | none | 5 optima at pH 2.5–3.0 sit within tolerance of grid point 3; nothing is clipped or dropped |
+| `ph_grid` | 3…11 step **0.5** (17 points, ph_v0.4) | 98.4 % of the 1,983 shipped optima lie exactly on this grid (60.5 % are exact half-steps that the integer grid could never name); mean distance from an optimum to the nearest grid point drops 0.31 → 0.004. The original integer grid (ph_v0.2/ph_v0.3) still guards the recommendation logic — three adjacent picks remain one answer dressed as three — so models are still expected to spread their three values; the grid change removes the labelling artefact, not the adjacency discipline |
+| `tolerance_ph` | 0.5 (absolute, unchanged) | the right candidate was named — now exactly one grid step instead of half of one |
+| `secondary_tolerance_ph` | 1.0 (absolute, unchanged) | two grid steps; reported as `acc_within_1ph_top1/top3` |
+| labels outside grid | 4 of 1,983 | all at pH 2.5, within tolerance of grid point 3.0; nothing is clipped or dropped |
 
-## 3. Macro groups (frozen for ph_v0.1)
+Rejected alternatives for ph_v0.4: a 0.25 grid (21→33 points; tolerances would
+straddle non-grid fractions, and the earlier temperature argument against sub-step
+adjacency applies even more strongly), and shrinking `tolerance_ph` to 0.25 to
+"compensate" the finer grid (that would break score comparability with the published
+ph_v0.2/ph_v0.3 boards, which the freeze rule forbids).
 
-Bounds `(min, max]`, matching `metrics.group_of`:
+## 3. Macro groups (bounds frozen for ph_v0.1)
 
-| group | range | records | papers |
+Bounds `(min, max]`, matching `metrics.group_of` — frozen since ph_v0.1; only the
+underlying counts move with the dataset:
+
+| group | range | v0.1.0 records/papers | v0.2.0 records/papers |
 |---|---|---:|---:|
-| `acidic` | ≤ 6.5 | 167 | 32 |
-| `near_neutral` | 6.5–7.5 | 227 | 60 |
-| `mildly_alkaline` | 7.5–8.5 | 211 | 109 |
-| `alkaline` | > 8.5 | 229 | 76 |
+| `acidic` | ≤ 6.5 | 167 / 32 | 532 / 47 |
+| `near_neutral` | 6.5–7.5 | 227 / 60 | 788 / 78 |
+| `mildly_alkaline` | 7.5–8.5 | 211 / 109 | 339 / 129 |
+| `alkaline` | > 8.5 | 229 / 76 | 324 / 96 |
 
 Policy inherited from the temperature protocol: every group ≥ 60 records from ≥ 30
 independent papers. Rejected alternatives (all computed on the shipped v0.1.0 set):
@@ -182,9 +191,34 @@ Changes:
    is frozen and never written again; the leaderboard builder additionally refuses to
    mix result files from different dataset or protocol versions.
 
+**ph_v0.3 → ph_v0.4** (combined complete-source dataset release; score, weights, σ,
+tolerances and macro-group bounds unchanged). Dataset v0.1.0 → v0.2.0 —
+([`PHASE12_COMBINED_DATA.md`](PHASE12_COMBINED_DATA.md) documents the full study):
+
+1. **Dataset v0.2.0**: complete PlasticDB + complete PAZY. Adds
+   `B_plasticdb_series` (1,149 optima + 17,022 pairs from condition-matched pH series
+   reconstructed from PlasticDB `observations.csv` under the temperature pipeline's
+   setting rules, pH swept, replicate-averaged cell means) and extends PAZY pairs from
+   3,491 primary-readout to 4,421 all-readout comparisons (one experiment = one vote).
+   Total: 1,983 optima (469 A + 1,149 B + 365 C) over 301 papers (was 834/228),
+   21,443 pairs, plus a 47,979-row auxiliary `ph_activity.jsonl` (both databases) that
+   is never labels, never scored, never in the splits.
+2. **Prediction grid 3–11 step 0.5** (17 points). Rationale in §2: 60.5 % of shipped
+   optima are exact half-steps the integer grid could not name; tolerances stay
+   absolute so boards stay comparable. σ = 0.5 is now exactly one grid step.
+3. **Anchored splits** (`splits/ph/v0.2.0/cross_paper.json`): every paper present in
+   v0.1.0 keeps its exact (repeat, fold) assignment — 684/684 preserved — so existing
+   test papers stay test papers; the 73 new papers are assigned deterministically into
+   the currently-smallest folds. No paper moves between train and test across versions.
+4. **Results v0.3.0**: full 3×5 re-evaluation of all three baselines into
+   `results/ph/v0.3.0/`. Official scores: ensemble 50.81, kernel 50.31, prior 47.97
+   (ph_v0.3: 49.18 / 47.81 / 49.27 — not comparable cell-for-cell: dataset, splits'
+   paper pool, and grid all changed). `results/ph/v0.2.0/` is frozen.
+
 ## Status
 
-Protocol `ph_v0.3` is frozen, implemented and pinned by tests (47 protocol/soft-metric
+Protocol `ph_v0.4` is frozen, implemented and pinned by tests (30 protocol/soft-metric
 tests). The three official baselines were re-evaluated under it into
-`results/ph/v0.2.0/` (3 repeats × 5 folds each, verified by `tools/verify_ph_results.py`);
-the ph_v0.2 results in `results/ph/v0.1.0/` remain frozen as the archive.
+`results/ph/v0.3.0/` (3 repeats × 5 folds each, verified by `tools/verify_ph_results.py`);
+the ph_v0.3 results in `results/ph/v0.2.0/` and ph_v0.2 results in `results/ph/v0.1.0/`
+remain frozen as archives.

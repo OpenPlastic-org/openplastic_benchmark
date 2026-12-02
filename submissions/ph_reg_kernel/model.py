@@ -7,11 +7,11 @@ regressor is retrained from scratch on this fold's pH labels, and the residual
 distribution that does the spreading is re-measured in pH units.
 
 Two steps. A LightGBM L1 regressor predicts a single pH from the record's features.
-That point is then spread across the nine candidates using the regressor's own error
-distribution, measured on a slice of TRAINING papers held back for the purpose - so the
-spread reflects the mistakes this model actually makes on papers it has not seen, rather
-than an assumed shape. Ranking the candidates by the resulting probability gives the
-three recommendations.
+That point is then spread across the seventeen candidates using the regressor's own
+error distribution, measured on a slice of TRAINING papers held back for the purpose -
+so the spread reflects the mistakes this model actually makes on papers it has not
+seen, rather than an assumed shape. Ranking the candidates by the resulting probability
+gives the three recommendations.
 
 Nothing outside the training fold is touched: the internal calibration split is taken
 from the training papers the evaluator handed over.
@@ -27,9 +27,10 @@ from typing import Any
 
 import numpy as np
 
-GRID = np.array([3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0])
+GRID = np.array([3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0,
+                 9.5, 10.0, 10.5, 11.0])
 KERNEL_BW = 0.5          # width of the bump each residual contributes, in pH units
-                         # (= the grid step / 2 = the tolerance, as in the temperature port)
+                         # (= the tolerance = one grid step, as in the temperature port)
 CAL_FRACTION = 0.3       # share of training papers reserved for measuring residuals
 SEED = 0
 
@@ -109,7 +110,10 @@ def train(optimal_data: list[dict[str, Any]],
               categorical_feature=[names.index(n) for n in cat_names])
 
     y_cal = np.array([float(r["best_ph"]) for r in cal])
-    snapped = np.clip(np.round(y_cal / 1.0) * 1.0, GRID[0], GRID[-1])
+    # snap calibration labels to the prediction grid so residuals are grid-consistent
+    step = float(GRID[1] - GRID[0])
+    snapped = np.clip(np.round((y_cal - GRID[0]) / step) * step + GRID[0],
+                      GRID[0], GRID[-1])
     resid = snapped - inner.predict(_encode(cal, names, cat_levels))
 
     final = lgb.LGBMRegressor(**LGB_PARAMS)

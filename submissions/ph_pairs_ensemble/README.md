@@ -1,8 +1,9 @@
 # pH-PairsEnsemble
 
 The third pH baseline and the only one that trains on the pH task's **pairwise file** —
-3,491 within-experiment "pH a beat pH b" comparisons extracted from PAZY activity–pH
-sweeps (the temperature benchmark's pairwise file never helped; here it is a first-class
+21,443 within-setting "pH a beat pH b" comparisons — PAZY activity–pH sweeps (every
+eligible readout, one experiment = one vote) plus PlasticDB condition-matched pH series
+(the temperature benchmark's pairwise file never helped; here it is a first-class
 training signal).
 
 Three probability components over the pH grid 3–11, blended:
