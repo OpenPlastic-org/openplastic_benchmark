@@ -43,6 +43,8 @@ concurrency:
 
 env:
   DATASET_VERSION: ${{ github.event.inputs.dataset_version || 'v1.0.1' }}
+  # The pH task pins its own dataset version in benchmark/ph_config.yaml.
+  PH_DATASET_VERSION: v0.1.0
 
 jobs:
   evaluate:
@@ -53,6 +55,8 @@ jobs:
       contents: read
     outputs:
       evaluated: ${{ steps.run.outputs.evaluated }}
+      evaluated_temperature: ${{ steps.run.outputs.evaluated_temperature }}
+      evaluated_ph: ${{ steps.run.outputs.evaluated_ph }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -104,7 +108,12 @@ jobs:
         if: steps.pick.outputs.dirs != ''
         run: |
           for d in ${{ steps.pick.outputs.dirs }}; do
-            python tools/validate_submission.py --model "$d"
+            task=$(python -c "import json;print(json.load(open('$d/metadata.json')).get('task','temperature'))" 2>/dev/null || echo temperature)
+            if [ "$task" = "optimal_ph" ]; then
+              python tools/validate_ph_submission.py --model "$d"
+            else
+              python tools/validate_submission.py --model "$d"
+            fi
           done
 
       - name: Evaluate
@@ -112,23 +121,42 @@ jobs:
         if: steps.pick.outputs.dirs != ''
         run: |
           set -euo pipefail
-          names=""
+          names="" ; temp_names="" ; ph_names=""
           for d in ${{ steps.pick.outputs.dirs }}; do
             name=$(basename "$d")
-            echo "::group::$name"
-            python -m benchmark.evaluate \
-              --model "$d" --dataset-version "$DATASET_VERSION" --quiet
+            task=$(python -c "import json;print(json.load(open('$d/metadata.json')).get('task','temperature'))" 2>/dev/null || echo temperature)
+            echo "::group::$name ($task)"
+            if [ "$task" = "optimal_ph" ]; then
+              python -m benchmark.ph_evaluate \
+                --model "$d" --dataset-version "$PH_DATASET_VERSION" --quiet
+              ph_names="$ph_names $name"
+            else
+              python -m benchmark.evaluate \
+                --model "$d" --dataset-version "$DATASET_VERSION" --quiet
+              temp_names="$temp_names $name"
+            fi
             echo "::endgroup::"
             names="$names $name"
           done
           echo "evaluated=$(echo $names)" >> "$GITHUB_OUTPUT"
+          echo "evaluated_temperature=$(echo $temp_names)" >> "$GITHUB_OUTPUT"
+          echo "evaluated_ph=$(echo $ph_names)" >> "$GITHUB_OUTPUT"
 
-      - name: Upload new results
-        if: steps.pick.outputs.dirs != ''
+      - name: Upload new temperature results
+        if: steps.run.outputs.evaluated_temperature != ''
         uses: actions/upload-artifact@v4
         with:
-          name: results-${{ github.run_id }}
+          name: results-temp-${{ github.run_id }}
           path: results/${{ github.event.inputs.dataset_version || 'v1.0.1' }}/models/*.json
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Upload new pH results
+        if: steps.run.outputs.evaluated_ph != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-ph-${{ github.run_id }}
+          path: results/ph/${{ env.PH_DATASET_VERSION }}/models/*.json
           retention-days: 30
           if-no-files-found: error
 
@@ -153,22 +181,44 @@ jobs:
       - run: pip install -r requirements.txt
 
       # Overlays the new result files onto the ones already committed. Results for
-      # submissions that were not re-evaluated stay exactly as they are.
-      - name: Collect new results
+      # submissions that were not re-evaluated stay exactly as they are. Temperature
+      # and pH results live in separate trees and are collected separately.
+      - name: Collect new temperature results
+        if: needs.evaluate.outputs.evaluated_temperature != ''
         uses: actions/download-artifact@v4
         with:
-          name: results-${{ github.run_id }}
+          name: results-temp-${{ github.run_id }}
           path: results/${{ github.event.inputs.dataset_version || 'v1.0.1' }}/models/
+
+      - name: Collect new pH results
+        if: needs.evaluate.outputs.evaluated_ph != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: results-ph-${{ github.run_id }}
+          path: results/ph/${{ env.PH_DATASET_VERSION }}/models/
 
       # These files came out of a job that ran untrusted code, so nothing in them is
       # taken on trust: shape, protocol and the score are all re-checked here.
       - name: Verify every result file
-        run: python tools/verify_results.py --version "$DATASET_VERSION"
+        run: |
+          if [ "${{ needs.evaluate.outputs.evaluated_temperature }}" != "" ] || \
+             ls results/$DATASET_VERSION/models/*.json >/dev/null 2>&1; then
+            python tools/verify_results.py --version "$DATASET_VERSION"
+          fi
+          if [ "${{ needs.evaluate.outputs.evaluated_ph }}" != "" ]; then
+            python tools/verify_ph_results.py --version "$PH_DATASET_VERSION"
+          fi
 
       - name: Rebuild statistics and leaderboard
         run: |
-          python tools/make_statistics.py --version "$DATASET_VERSION"
-          python tools/make_leaderboard.py --version "$DATASET_VERSION"
+          if [ "${{ needs.evaluate.outputs.evaluated_temperature }}" != "" ]; then
+            python tools/make_statistics.py --version "$DATASET_VERSION"
+            python tools/make_leaderboard.py --version "$DATASET_VERSION"
+          fi
+          if [ "${{ needs.evaluate.outputs.evaluated_ph }}" != "" ]; then
+            python tools/make_ph_statistics.py --version "$PH_DATASET_VERSION"
+            python tools/make_ph_leaderboard.py --version "$PH_DATASET_VERSION"
+          fi
 
       - name: Self-test against the published files
         run: python -m pytest tests/ -q

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#163f32">
-<meta name="description" content="OpenPlastic Benchmark — an open leaderboard for recommending enzymatic plastic-degradation temperatures.">
+<meta name="description" content="OpenPlastic Benchmark — an open leaderboard for recommending enzymatic plastic-degradation conditions: optimal temperatures and optimal pH.">
 <title>OpenPlastic Benchmark</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><path d='M18 3 31 10.5v15L18 33 5 25.5v-15Z M5 10.5 18 18l13-7.5M18 18v15' fill='none' stroke='%23183e32' stroke-width='2'/></svg>">
 <style>
@@ -21,6 +21,15 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 .brand-dot{color:var(--leaf)}
 .top nav{display:flex;gap:18px;font-size:13px}
 .top nav a:hover{text-decoration:underline}
+.top nav a.tasklink{padding:3px 11px;border:1px solid var(--line);border-radius:999px}
+.top nav a.tasklink:hover{text-decoration:none;border-color:var(--leaf)}
+.top nav a.tasklink.active{background:var(--green);color:var(--paper);border-color:var(--green)}
+tr.refrow td{background:#f3f7f3}
+.chip{font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:7px;
+  vertical-align:middle;white-space:nowrap}
+.num.pos{color:var(--green);font-weight:600}
+.num.neg{color:#c0533a;font-weight:600}
 .hero{padding-block:44px 28px;max-width:760px}
 .eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 14px;font-size:11px;font-weight:600;letter-spacing:1.3px;color:var(--muted)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 4px rgba(117,146,78,.18)}
@@ -80,6 +89,8 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
 <header class="top wrap">
   <a class="brand" href="./"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3 31 10.5v15L18 33 5 25.5v-15Z M5 10.5 18 18l13-7.5M18 18v15"/></svg>OpenPlastic<span class="brand-dot">.</span></a>
   <nav>
+    <a href="?task=temperature" class="tasklink" data-task="temperature">Temperature</a>
+    <a href="?task=ph" class="tasklink" data-task="ph">Optimal pH</a>
     <a href="#leaderboard">Leaderboard</a>
     <a href="#data">Data</a>
     <a href="#method">Method</a>
@@ -91,11 +102,11 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
 <main>
   <div class="hero wrap">
     <p class="eyebrow"><span class="dot"></span> <span id="eyebrow">OPEN BENCHMARK</span></p>
-    <h1>Which temperatures<br>should I <em>try?</em></h1>
-    <p class="lede">Given an enzyme, a polymer and the known assay conditions, a model
+    <h1 id="hero-title">Which temperatures<br>should I <em>try?</em></h1>
+    <p class="lede" id="hero-lede">Given an enzyme, a polymer and the known assay conditions, a model
       recommends <strong>three temperatures</strong>. It scores well when one of them is
       the temperature the original study reported as best.</p>
-    <p class="caveat"><strong>The target is the reported best temperature, not the true
+    <p class="caveat" id="hero-caveat"><strong>The target is the reported best temperature, not the true
       physical optimum.</strong> 93% of reported optima land on a multiple of 5&nbsp;°C and
       only 9% of published sweeps bracket a peak, so the labels carry about ±5&nbsp;°C of
       irreducible noise. A top model predicts what experienced researchers chose and found
@@ -115,7 +126,7 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
 
   <section class="wrap" id="data">
     <h2>The data</h2>
-    <p class="sub"><a href="?dataset=v0.0.1">v0.0.1 (trial)</a> · <a href="?dataset=v1.0">v1.0 archive</a></p>
+    <p class="sub" id="dataset-links"><a href="?dataset=v0.0.1">v0.0.1 (trial)</a> · <a href="?dataset=v1.0">v1.0 archive</a></p>
     <p class="sub" id="data-downloads"></p>
     <p class="sub" id="data-sub">Real published experiments from PlasticDB. Nothing synthetic.</p>
     <div class="cards" id="stats"></div>
@@ -127,17 +138,21 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
     <div class="prose">
       <p>Three repeated splits × five folds — <strong>15 train/test evaluations</strong> —
         grouped by paper. The splits are fixed and identical for every model. A
-        recommendation counts as correct when it is <strong>within 5&nbsp;°C</strong> of the
-        target, half the spacing of the 10&nbsp;°C candidate grid.</p>
+        recommendation counts as correct when it is <strong id="tolerance-strong">within 5&nbsp;°C</strong><span id="tolerance-tail"> of the
+        target, half the spacing of the 10&nbsp;°C candidate grid.</span></p>
       <div class="formula" id="formula"></div>
       <p id="weights-note" class="sub" style="margin-top:10px"></p>
       <ul>
         <li><strong>Micro</strong> accuracy weighs every record equally, so it follows the
-          natural distribution — which is dominated by 40–60&nbsp;°C.</li>
-        <li><strong>Macro</strong> accuracy averages the four temperature groups equally. A
-          model that always recommends 40/50/60&nbsp;°C does respectably on micro and badly
-          on macro, and the cold and very hot cases are often the interesting ones.</li>
+          natural distribution — <span id="micro-note">which is dominated by 40–60&nbsp;°C</span>.</li>
+        <li><strong>Macro</strong> accuracy averages the <span id="macro-groups-note">four temperature groups</span> equally. A
+          model that always recommends <span id="constant-note">40/50/60&nbsp;°C</span> does respectably on micro and badly
+          on macro, and the <span id="tails-note">cold and very hot</span> cases are often the interesting ones.</li>
         <li>MAE, runtime and pairwise accuracy are reported but excluded from the score.</li>
+        <li id="ref-bullet" hidden><strong>The polymer-only baseline is the reference.</strong>
+          The <em>vs. baseline</em> column is the score a model adds beyond it on the same
+          folds, and <em>headroom captured</em> shows that lift as a share of what is
+          left — 100% would mean a perfect model. <span id="weights-why"></span></li>
       </ul>
       <p><strong>Both datasets are split jointly.</strong> <span id="split-note">Splitting them independently would put a paper's pairwise
         comparisons in training while the optimum those comparisons produced sat in the
@@ -154,23 +169,105 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
 </footer>
 
 <script>
-const DATASET = new URLSearchParams(location.search).get('dataset') || 'v0.0.1';
+const PARAMS = new URLSearchParams(location.search);
+const TASK = PARAMS.get('task') === 'ph' ? 'ph' : 'temperature';
+const DATASET = PARAMS.get('dataset') || (TASK === 'ph' ? 'v0.1.0' : 'v0.0.1');
+const RESULTS_BASE = TASK === 'ph' ? 'results/ph' : 'results';
+const UNIT = TASK === 'ph' ? 'pH' : '°C';
+const GROUP_KEY = TASK === 'ph' ? 'by_ph_group' : 'by_temperature_group';
+
 const pct = v => (v == null || Number.isNaN(v)) ? '—' : (v * 100).toFixed(1) + '%';
 const deg = v => (v == null || Number.isNaN(v)) ? '—' : v.toFixed(2);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => (
   {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-// Percentages for accuracies, degrees for errors, seconds for timings.
+// Task-specific copy. The temperature strings are exactly the previous static text, so
+// the default page renders identically; the pH strings describe the optimal-pH task.
+const COPY = {
+  temperature: {
+    heroTitle: 'Which temperatures<br>should I <em>try?</em>',
+    heroLede: `Given an enzyme, a polymer and the known assay conditions, a model
+      recommends <strong>three temperatures</strong>. It scores well when one of them is
+      the temperature the original study reported as best.`,
+    heroCaveat: `<strong>The target is the reported best temperature, not the true
+      physical optimum.</strong> 93% of reported optima land on a multiple of 5&nbsp;°C and
+      only 9% of published sweeps bracket a peak, so the labels carry about ±5&nbsp;°C of
+      irreducible noise. A top model predicts what experienced researchers chose and found
+      to work — a useful thing, but not a measurement.`,
+    toleranceStrong: 'within 5&nbsp;°C',
+    toleranceTail: ' of the\n        target, half the spacing of the 10&nbsp;°C candidate grid.',
+    microNote: 'which is dominated by 40–60&nbsp;°C',
+    macroGroupsNote: 'four temperature groups',
+    constantNote: '40/50/60&nbsp;°C',
+    tailsNote: 'cold and very hot',
+    groupsHeading: 'Macro temperature groups',
+    groupBarsTitle: 'Top-3 by temperature group',
+    dataSub: 'Real published experiments from PlasticDB. Nothing synthetic.',
+    emptyCmds: `<code>python -m benchmark.evaluate --model submissions/baseline_plastic_only</code><br>
+      <code>python tools/make_leaderboard.py</code>`,
+  },
+  ph: {
+    heroTitle: 'Which pH values<br>should I <em>try?</em>',
+    heroLede: `Given an enzyme, a polymer and the known assay conditions, a model
+      recommends <strong>three pH values</strong> on the integer grid 3–11. It scores well
+      when one of them lands within half a pH unit of the best pH for the readout.`,
+    heroCaveat: `<strong>The target is the best observed pH, not the true physical
+      optimum.</strong> PlasticDB optima are single reported values, and 47% of the PAZY
+      sweep optima are boundary maxima — the true peak may lie outside the swept range.
+      A top model predicts where practitioners actually found the assay to work.`,
+    toleranceStrong: 'within 0.5&nbsp;pH',
+    toleranceTail: ' of the\n        target, half the spacing of the 1.0&nbsp;pH candidate grid.',
+    microNote: 'which is dominated by pH 7.5–9.0',
+    macroGroupsNote: 'four pH groups',
+    constantNote: '7.5/8.0/9.0&nbsp;pH',
+    tailsNote: 'acidic and strongly alkaline',
+    groupsHeading: 'Macro pH groups',
+    groupBarsTitle: 'Top-3 by pH group',
+    dataSub: 'PlasticDB reported optima plus PAZY activity-vs-pH sweeps (labelled per row).',
+    emptyCmds: `<code>python -m benchmark.ph_evaluate --model submissions/ph_baseline_prior</code><br>
+      <code>python tools/make_ph_leaderboard.py</code>`,
+  },
+}[TASK];
+
+document.getElementById('hero-title').innerHTML = COPY.heroTitle;
+document.getElementById('hero-lede').innerHTML = COPY.heroLede;
+document.getElementById('hero-caveat').innerHTML = COPY.heroCaveat;
+document.getElementById('tolerance-strong').innerHTML = COPY.toleranceStrong;
+document.getElementById('tolerance-tail').innerHTML = COPY.toleranceTail;
+document.getElementById('micro-note').innerHTML = COPY.microNote;
+document.getElementById('macro-groups-note').innerHTML = COPY.macroGroupsNote;
+document.getElementById('constant-note').innerHTML = COPY.constantNote;
+document.getElementById('tails-note').innerHTML = COPY.tailsNote;
+document.getElementById('dataset-links').innerHTML = TASK === 'ph'
+  ? `<a href="?task=ph&amp;dataset=v0.1.0">pH v0.1.0 (trial)</a> ·
+     <a href="?task=temperature">← temperature task</a>`
+  : `<a href="?dataset=${esc(DATASET)}">v0.0.1 (trial)</a> · <a href="?dataset=v1.0">v1.0 archive</a> ·
+     <a href="?task=ph">optimal-pH task →</a>`;
+document.querySelectorAll('.tasklink').forEach(a =>
+  a.classList.toggle('active', a.dataset.task === TASK));
+document.getElementById('ref-bullet').hidden = TASK !== 'ph';
+document.getElementById('weights-why').textContent = TASK === 'ph'
+  ? `pH also weights the first two recommendations at 90% of the score (the third is
+     nearly free on this label distribution), so precision beats mass coverage.` : '';
+
+// Percentages for accuracies, task units for errors, seconds for timings.
 function fmt(metric, v) {
   if (v == null || Number.isNaN(v)) return '—';
-  if (/mae|rmse/.test(metric)) return deg(v) + ' °C';
+  if (/mae|rmse/.test(metric)) return deg(v) + ' ' + UNIT;
   if (/seconds/.test(metric)) return v.toFixed(1) + ' s';
   if (metric === 'openplastic_score') return v.toFixed(2);
+  if (metric === 'lift_over_prior') return (v > 0 ? '+' : '') + v.toFixed(2);
+  if (metric === 'skill_vs_prior') return pct(v);
   return pct(v);
 }
 
-const COLUMNS = ['openplastic_score', 'micro_top1', 'micro_top2', 'micro_top3',
-                 'macro_top1', 'macro_top2', 'macro_top3', 'top1_mae'];
+// pH shows the lift-over-baseline column next to the score; the temperature
+// leaderboard declares no reference model, so its columns stay exactly as before.
+const COLUMNS = TASK === 'ph'
+  ? ['openplastic_score', 'lift_over_prior', 'micro_top1', 'micro_top2', 'micro_top3',
+     'macro_top1', 'macro_top2', 'macro_top3', 'top1_mae']
+  : ['openplastic_score', 'micro_top1', 'micro_top2', 'micro_top3',
+     'macro_top1', 'macro_top2', 'macro_top3', 'top1_mae'];
 
 function sortRows(rows, metric, direction) {
   return rows.slice().sort((a, b) => {
@@ -187,7 +284,8 @@ function sortRows(rows, metric, direction) {
 function detailRow(e, lb) {
   const groups = e.macro_top1_per_group || {};
   const byPoly = e.by_polymer || {};
-  const byGroup = e.by_temperature_group || {};
+  const byGroup = e[GROUP_KEY] || {};
+  const labels = lb.metric_labels || {};
   const bars = o => Object.entries(o).sort((a, b) => b[1].n - a[1].n).slice(0, 6)
     .map(([k, v]) => `<div class="bar"><span>${esc(k)}</span>
       <i><b style="width:${(v.top3 * 100).toFixed(1)}%"></b></i>
@@ -196,14 +294,35 @@ function detailRow(e, lb) {
     ? (e.external_data || []).map(esc).join('; ') : 'none declared';
   const pre = (e.pretrained_models || []).length
     ? (e.pretrained_models || []).map(esc).join('; ') : 'none declared';
+  const interior = e.interior_top1 == null ? '' : `
+      <dt>Interior-only top-1</dt><dd>${pct(e.interior_top1)}</dd>
+      <dt>Interior-only top-3</dt><dd>${pct(e.interior_top3)}</dd>`;
+  // Skill vs. the declared reference baseline, plus where that lift comes from.
+  const ref = lb.reference_model;
+  const refGroups = (ref && ref.by_ph_group) || {};
+  const deltas = Object.keys(byGroup).sort()
+    .filter(g => refGroups[g] && refGroups[g].top3 != null)
+    .map(g => {
+      const d = (byGroup[g].top3 - refGroups[g].top3) * 100;
+      return `${esc(g)} ${d >= 0 ? '+' : ''}${d.toFixed(1)}pt`;
+    }).join(' · ');
+  const refBlock = ref ? `
+      <dt>vs. baseline (${esc(ref.submission_name)})</dt>
+        <dd>${e.lift_over_prior != null ? (e.lift_over_prior > 0 ? '+' : '') + e.lift_over_prior.toFixed(2) + ' score' : '—'}
+          ${e.skill_vs_prior != null ? ' · ' + pct(e.skill_vs_prior) + ' of headroom' : ''}</dd>
+      ${deltas ? `<dt>Top-3 Δ vs. baseline by group</dt><dd>${deltas}</dd>` : ''}` : '';
   return `<tr class="det"><td colspan="${COLUMNS.length + 2}"><div class="detail">
-    <div><h4>Top-3 by temperature group</h4><div class="bars">${bars(byGroup)}</div></div>
+    <div><h4>${esc(COPY.groupBarsTitle)}</h4><div class="bars">${bars(byGroup)}</div></div>
     <div><h4>Top-3 by polymer</h4><div class="bars">${bars(byPoly)}</div></div>
     <div><h4>Other metrics</h4><dl>
-      <dt>Top-1 within 10 °C</dt><dd>${pct(e.acc_within_10c_top1)}</dd>
-      <dt>Top-3 within 10 °C</dt><dd>${pct(e.acc_within_10c_top3)}</dd>
-      <dt>Top-3 min MAE</dt><dd>${deg(e.top3_min_mae)} °C</dd>
-      <dt>Macro top-1 MAE</dt><dd>${deg(e.macro_top1_mae)} °C</dd>
+      ${refBlock}
+      <dt>${esc(labels.acc_within_10c_top1 || labels.acc_within_1ph_top1 || 'Top-1 within secondary tolerance')}</dt>
+        <dd>${pct(e.acc_within_10c_top1 != null ? e.acc_within_10c_top1 : e.acc_within_1ph_top1)}</dd>
+      <dt>${esc(labels.acc_within_10c_top3 || labels.acc_within_1ph_top3 || 'Top-3 within secondary tolerance')}</dt>
+        <dd>${pct(e.acc_within_10c_top3 != null ? e.acc_within_10c_top3 : e.acc_within_1ph_top3)}</dd>
+      <dt>Top-3 min MAE</dt><dd>${deg(e.top3_min_mae)} ${UNIT}</dd>
+      <dt>Macro top-1 MAE</dt><dd>${deg(e.macro_top1_mae)} ${UNIT}</dd>
+      ${interior}
       <dt>Pairwise acc.</dt><dd>${e.pairwise_accuracy != null ? pct(e.pairwise_accuracy) : 'not implemented'}</dd>
       <dt>Train / predict</dt><dd>${deg(e.train_seconds)} s / ${deg(e.predict_seconds)} s</dd>
     </dl></div>
@@ -226,13 +345,16 @@ function renderTable(lb, metric) {
   const labels = lb.metric_labels || {};
   const head = COLUMNS.map(c =>
     `<th class="${c === metric ? 'sorted' : ''}">${esc(labels[c] || c)}</th>`).join('');
-  const body = rows.map((e, i) => `
-    <tr class="${i === 0 ? 'top1' : ''}">
+  const refId = lb.reference_model?.submission_id;
+  const body = rows.map((e, i) => {
+    const isRef = e.submission_id === refId;
+    return `
+    <tr class="${i === 0 ? 'top1' : ''}${isRef ? ' refrow' : ''}">
       <td class="rank ${i === 0 ? 'gold' : ''}">${i + 1}</td>
-      <td class="l mname"><button data-id="${esc(e.submission_id)}">${esc(e.submission_name)}</button>
+      <td class="l mname"><button data-id="${esc(e.submission_id)}">${esc(e.submission_name)}</button>${isRef ? '<span class="chip">reference</span>' : ''}
         <span class="mmeta">${esc(e.author || '')}${e.affiliation ? ' · ' + esc(e.affiliation) : ''}</span></td>
-      ${COLUMNS.map(c => `<td class="num ${c === metric ? 'sorted' : ''} ${c === 'openplastic_score' ? 'score' : ''}">${fmt(c, e[c])}</td>`).join('')}
-    </tr>`).join('');
+      ${COLUMNS.map(c => `<td class="num ${c === metric ? 'sorted' : ''} ${c === 'openplastic_score' ? 'score' : ''} ${c === 'lift_over_prior' ? (e[c] > 0 ? 'pos' : e[c] < 0 ? 'neg' : '') : ''}">${fmt(c, e[c])}</td>`).join('')}
+    </tr>`;}).join('');
   document.getElementById('lb-body').innerHTML =
     `<div class="table-scroll"><table><thead><tr><th class="rank">#</th>
       <th class="l">Model</th>${head}</tr></thead><tbody>${body}</tbody></table></div>
@@ -258,8 +380,7 @@ function renderEmpty() {
     The benchmark is ready and the datasets are published — this fills in as submissions
     are evaluated.<br><br>
     Run one yourself:<br>
-    <code>python -m benchmark.evaluate --model submissions/baseline_plastic_only</code><br>
-    <code>python tools/make_leaderboard.py</code>
+    ${COPY.emptyCmds}
   </div>`;
 }
 
@@ -267,9 +388,53 @@ function renderStats(st) {
   if (!st) return;
   const c = st.counts;
   const supplement = st.supplementary_evidence || {};
+  if (TASK === 'ph') {
+    document.getElementById('data-sub').textContent = COPY.dataSub +
+      (supplement.pazy_assays ? ` ${supplement.pazy_assays.toLocaleString()} PAZY assays ship as provenance (the temperature benchmark's archived overlap pool is re-included and flagged per row).` : '');
+    document.getElementById('data-downloads').innerHTML =
+      `<a href="dataset/ph/${encodeURIComponent(DATASET)}/dataset_card.md">Dataset card</a> · ` +
+      `<a href="dataset/ph/${encodeURIComponent(DATASET)}/optimal_ph.jsonl">Optimal-pH labels</a> · ` +
+      `<a href="dataset/ph/${encodeURIComponent(DATASET)}/ph_pairs.jsonl">pH comparisons</a> · ` +
+      `<a href="dataset/ph/${encodeURIComponent(DATASET)}/ph_assays.jsonl">PAZY assays (provenance)</a> · ` +
+      `<a href="dataset/ph/${encodeURIComponent(DATASET)}/feature_schema.json">Feature schema</a>`;
+    const cards = [
+      [c.optimal_ph_records.toLocaleString(), 'optimal-pH records'],
+      [c.pairwise_comparison_records.toLocaleString(), 'pH comparisons'],
+      [c.unique_papers_total, 'papers'],
+      [c.records_with_sequence.toLocaleString(), 'records with a sequence'],
+      [c.polymer_types, 'polymers'],
+      [c.papers_in_both_datasets, 'papers in both datasets'],
+    ];
+    if (supplement.pazy_assays) cards.push(
+      [supplement.pazy_assays.toLocaleString(), 'PAZY assays · provenance'],
+      [supplement.in_temperature_overlap != null ? supplement.in_temperature_overlap.toLocaleString() : '—',
+       'from the archived overlap pool · flagged']);
+    document.getElementById('stats').innerHTML = cards
+      .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+
+    const g = st.macro_groups || {};
+    const total = c.optimal_ph_records;
+    if (c.papers_in_both_datasets != null && c.unique_papers_total != null) {
+      document.getElementById('split-note').textContent =
+        `${c.papers_in_both_datasets} of the ${c.unique_papers_total} pH papers appear in ` +
+        `both files, so splitting them independently would put a paper's pairwise ` +
+        `comparisons in training while the optimum those comparisons produced sat in ` +
+        `the test fold. The evaluator asserts this on every fold rather than assuming it.`;
+    }
+    document.getElementById('groups').innerHTML = `
+      <h4 style="font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 9px">
+        ${esc(COPY.groupsHeading)}</h4>
+      <div class="bars" style="max-width:620px">${Object.entries(g).map(([name, v]) =>
+        `<div class="bar" style="grid-template-columns:118px 1fr 128px">
+          <span>${esc(name)}</span>
+          <i><b style="width:${(v.n_records / total * 100).toFixed(1)}%"></b></i>
+          <em>${v.n_records} rec · ${v.n_papers} papers</em></div>`).join('')}</div>
+      <p class="sub" style="margin-top:12px">${esc(st.note_on_counts || '')}</p>`;
+    return;
+  }
   document.getElementById('data-sub').textContent = supplement.pazy_assays
     ? `Scored benchmark: PlasticDB labels. Plus ${supplement.pazy_assays.toLocaleString()} PAZY assays as supplementary evidence, excluded from scoring. Shared paper/polymer PAZY overlaps were archived.`
-    : 'Real published experiments from PlasticDB. Nothing synthetic.';
+    : COPY.dataSub;
   document.getElementById('data-downloads').innerHTML =
     `<a href="dataset/${encodeURIComponent(DATASET)}/README.md">Dataset documentation</a> · ` +
     `<a href="dataset/${encodeURIComponent(DATASET)}/optimal_temperature.jsonl">Optimum labels</a> · ` +
@@ -283,7 +448,7 @@ function renderStats(st) {
     [c.polymer_types, 'polymers'],
     [c.papers_in_both_datasets, 'papers in both datasets'],
   ];
-  if (supplement.pazy_assays) cards.push([supplement.pazy_assays.toLocaleString(), 'PAZY assays · supplementary'], [supplement.combined_records.toLocaleString(), 'combined evidence records']);
+  if (supplement.pazy_assays) cards.push([supplement.pazy_assays.toLocaleString(), 'PAZY assays · supplementary'], [supplement.combined_records != null ? supplement.combined_records.toLocaleString() : '—', 'combined evidence records']);
   document.getElementById('stats').innerHTML = cards
     .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
 
@@ -298,7 +463,7 @@ function renderStats(st) {
   }
   document.getElementById('groups').innerHTML = `
     <h4 style="font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 9px">
-      Macro temperature groups</h4>
+      ${esc(COPY.groupsHeading)}</h4>
     <div class="bars" style="max-width:620px">${Object.entries(g).map(([name, v]) =>
       `<div class="bar" style="grid-template-columns:92px 1fr 128px">
         <span>${esc(name)}</span>
@@ -309,27 +474,35 @@ function renderStats(st) {
 
 async function main() {
   try {
-    const lb = await (await fetch(`results/${DATASET}/leaderboard.json`, {cache: 'no-cache'})).json();
+    const lb = await (await fetch(`${RESULTS_BASE}/${DATASET}/leaderboard.json`, {cache: 'no-cache'})).json();
     document.getElementById('eyebrow').textContent =
-      `OPEN BENCHMARK · DATASET ${lb.dataset_version.toUpperCase()} · PROTOCOL ${lb.protocol_version.toUpperCase()}`;
+      `OPEN BENCHMARK · ${TASK === 'ph' ? 'OPTIMAL-PH TASK' : 'TEMPERATURE TASK'} · DATASET ${lb.dataset_version.toUpperCase()} · PROTOCOL ${lb.protocol_version.toUpperCase()}`;
     document.getElementById('formula').textContent = lb.score_definition.formula;
+    // Shares are computed from the declared weights, so a task can re-weight without
+    // this copy drifting (temperature: 60/40/50; pH ph_v0.2: 55/45/60).
     const w = lb.score_definition.weights;
+    const wsum = (...ks) => ks.reduce((s, k) => s + (w[k] || 0), 0);
+    const microShare = Math.round(wsum('micro_top1', 'micro_top2', 'micro_top3') * 100);
+    const top1Share = Math.round(wsum('micro_top1', 'macro_top1') * 100);
     document.getElementById('weights-note').textContent =
       `Weights: ${Object.entries(w).map(([k, v]) => `${k} ${v}`).join(', ')}. ` +
-      `60% on the natural distribution, 40% on balance across temperature groups, ` +
-      `50% in total on getting it right with a single experiment.`;
+      `${microShare}% on the natural distribution, ${100 - microShare}% on balance across ` +
+      `${TASK === 'ph' ? 'pH' : 'temperature'} groups, ` +
+      `${top1Share}% in total on getting it right with a single experiment.`;
     document.getElementById('caveat').textContent = lb.caveat;
     document.getElementById('generated').textContent =
       `Leaderboard generated ${lb.generated_utc}`;
 
+    const tol = lb.evaluation_protocol.tolerance != null
+      ? lb.evaluation_protocol.tolerance : lb.evaluation_protocol.tolerance_c;
+    const tolUnit = lb.evaluation_protocol.tolerance_unit || '°C';
     const sub = document.getElementById('lb-sub');
     if (!lb.overall.length) {
       sub.textContent = 'Dataset and evaluator are published; no models have been evaluated yet.';
       renderEmpty();
     } else {
       sub.textContent = `Whole papers held out, ${lb.evaluation_protocol.n_repeats} splits × ` +
-        `${lb.evaluation_protocol.n_folds} folds, correct within ` +
-        `${lb.evaluation_protocol.tolerance_c} °C.`;
+        `${lb.evaluation_protocol.n_folds} folds, correct within ${tol} ${tolUnit}.`;
       document.getElementById('lb-count').textContent =
         `${lb.n_models} model${lb.n_models === 1 ? '' : 's'}`;
       const sel = document.getElementById('metric');
@@ -343,7 +516,7 @@ async function main() {
     }
 
     try {
-      renderStats(await (await fetch(`results/${DATASET}/statistics.json`, {cache: 'no-cache'})).json());
+      renderStats(await (await fetch(`${RESULTS_BASE}/${DATASET}/statistics.json`, {cache: 'no-cache'})).json());
     } catch { /* statistics are optional */ }
   } catch (err) {
     document.getElementById('lb-sub').textContent = '';

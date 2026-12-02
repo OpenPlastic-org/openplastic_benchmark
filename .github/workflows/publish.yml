@@ -15,6 +15,12 @@ on:
         description: 'Dataset version'
         required: true
         default: 'v1.0.1'
+      task:
+        description: 'Which task to rebuild'
+        required: true
+        default: 'temperature'
+        type: choice
+        options: [temperature, optimal_ph]
 
 permissions:
   contents: read
@@ -39,12 +45,22 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Verify committed results
-        run: python tools/verify_results.py --version "${{ github.event.inputs.dataset_version }}"
+        run: |
+          if [ "${{ github.event.inputs.task }}" = "optimal_ph" ]; then
+            python tools/verify_ph_results.py --version "${{ github.event.inputs.dataset_version }}"
+          else
+            python tools/verify_results.py --version "${{ github.event.inputs.dataset_version }}"
+          fi
 
       - name: Rebuild
         run: |
-          python tools/make_statistics.py --version "${{ github.event.inputs.dataset_version }}"
-          python tools/make_leaderboard.py --version "${{ github.event.inputs.dataset_version }}"
+          if [ "${{ github.event.inputs.task }}" = "optimal_ph" ]; then
+            python tools/make_ph_statistics.py --version "${{ github.event.inputs.dataset_version }}"
+            python tools/make_ph_leaderboard.py --version "${{ github.event.inputs.dataset_version }}"
+          else
+            python tools/make_statistics.py --version "${{ github.event.inputs.dataset_version }}"
+            python tools/make_leaderboard.py --version "${{ github.event.inputs.dataset_version }}"
+          fi
 
       - name: Self-test
         run: python -m pytest tests/ -q
