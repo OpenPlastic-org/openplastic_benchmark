@@ -88,16 +88,27 @@ Validation: `pytest tests/ -q` → **58 passed** (53 existing + 5 new release te
 checksums, prepazy byte-identity, PAZY row properties, new-paper DOI disjointness,
 supplement/union partition, 15-fold paper-disjointness).
 
-## Model reruns (dataset v0.0.1, local macOS runs — CI is official)
+## Model reruns (dataset v0.0.1)
 
-| model | v1.0.1 official (CI) | v0.0.1 local |
-|---|---:|---:|
-| openplastic_coverage_ensemble_v1_0_1 | 60.2127 | **60.06** (rank 1) |
-| openplastic_reg_kernel | 58.2032 | 56.62 |
-| baseline_plastic_only | 41.6912 | 40.39 |
+| model | v1.0.1 official (CI) | v0.0.1 local (macOS) | v0.0.1 official (CI) |
+|---|---:|---:|---:|
+| openplastic_coverage_ensemble_v1_0_1 | 60.2127 | 60.06 | **59.876** (rank 1) |
+| openplastic_reg_kernel | 58.2032 | 56.62 | **56.6218** |
+| baseline_plastic_only | 41.6912 | 40.39 | **40.3894** |
 
 All three `results/v0.0.1/models/*.json` pass `tools/verify_results.py`; the
-leaderboard ordering is unchanged (champion first).
+leaderboard ordering is unchanged (champion first). On the harder PAZY-expanded
+trial set every model drops 0.3–1.6 points relative to v1.0.1, with the ranking
+preserved.
+
+**Official CI publication:** pushed as `ea3eb8c` (release) + `26560d1` (site,
+rename, `[skip ci]`); three official `workflow_dispatch` evaluations ran on
+`dataset_version v0.0.1` (runs #7, #9, #10, 2026-12-01T23:09–23:30Z; run #8 was
+lost to a concurrency-group race and successfully re-dispatched). The trusted
+`publish` job committed `results/v0.0.1/` (statistics, three model result files,
+leaderboard) to `main`, and GitHub Pages serves the new default view. The
+champion's result records `evaluator_commit 44868bf`, `dataset_sha256 832b8fff…`
+and submission name "OpenPlastic-CoverageEnsemble".
 
 **Display-name change (maintainer decision):** the champion's public model name
 is shortened from "OpenPlastic-CoverageEnsemble-v1.0.1" to
