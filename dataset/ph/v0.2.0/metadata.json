@@ -1,0 +1,64 @@
+{
+  "dataset_version": "v0.2.0",
+  "task": "optimal_ph",
+  "created_utc": "2026-12-02T15:45:26Z",
+  "source": {
+    "name": "PlasticDB",
+    "release": "2026.48",
+    "url": "https://v2.plasticdb.org",
+    "licence": "CC BY 4.0",
+    "citation": "Gambarini V, Pantos O, Kingsbury JM, Weaver L, Handley KM, Lear G (2022). PlasticDB: a database of microorganisms and proteins linked to plastic biodegradation. Database, 2022:baac008.",
+    "labels": "experiments.properties.optimal_ph (reported optima, A_reported) + observations.csv condition-matched pH series (B_plasticdb_series, tools/extract_plasticdb_ph_series.py)"
+  },
+  "supplementary_source": {
+    "name": "PAZY",
+    "schema_version": "4.2",
+    "licence": null,
+    "labels": "activity-vs-pH sweeps under the v2 condition-aware standard with pH swept, comparisons from every eligible readout (tools/extract_pazy_ph_labels.py --all-readouts); the temperature benchmark's archived overlap pool is re-included and flagged"
+  },
+  "description": "v0.2.0 (trial) - combined complete-source optimal-pH release: 469 PlasticDB reported optima (A_reported) + 1149 PlasticDB series optima (B_plasticdb_series) + 365 PAZY series optima (C_pazy_series) + 21443 within-setting pH comparisons (PAZY all-readouts + PlasticDB settings) + 47979 auxiliary activity-at-pH records (ph_activity.jsonl, never labels). Independent of the temperature task; separate namespace, splits, protocol and leaderboard.",
+  "counts": {
+    "optimal_records": 1983,
+    "optimal_A_reported": 469,
+    "optimal_B_plasticdb_series": 1149,
+    "optimal_C_pazy_series": 365,
+    "pairwise_records": 21443,
+    "pairwise_C_pazy_series": 4421,
+    "pairwise_C_primary_readout": 3491,
+    "pairwise_C_secondary_readout": 930,
+    "pairwise_B_plasticdb_series": 17022,
+    "assay_records": 7740,
+    "activity_records": 47979,
+    "activity_pazy": 7328,
+    "activity_plasticdb": 40651,
+    "activity_direction_unestablished": 2056,
+    "papers_optimal": 265,
+    "papers_pairs": 142,
+    "papers_union": 301,
+    "papers_in_both": 106,
+    "optima_with_sequence": 1748,
+    "best_ph_grid_coverage_within_0.5": 1.0
+  },
+  "files": {
+    "optimal_ph.jsonl": {
+      "sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+      "bytes": 3817032
+    },
+    "ph_pairs.jsonl": {
+      "sha256": "770c617df71c5f13d392b41a92eecac5e8ff62755cd72db7417b84c797ecc7ea",
+      "bytes": 42386022
+    },
+    "ph_assays.jsonl": {
+      "sha256": "9bae12657293519f06d29fbb44cd0f2ec7613c27a8c668ba13a4e880ce26a9e8",
+      "bytes": 25077068
+    },
+    "ph_activity.jsonl": {
+      "sha256": "14d55e286c858518c71460e24cdbf2fd5ee7837b820b72b6633fdf0a295b4d1f",
+      "bytes": 17622240
+    },
+    "feature_schema.json": {
+      "sha256": "eb506ed31a3b3f5e77df7384d9e46dff98c685ac7a05d15e191e318c071d0242",
+      "bytes": 23294
+    }
+  }
+}

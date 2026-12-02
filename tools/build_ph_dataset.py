@@ -43,8 +43,6 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parents[1]
 SRC = (HERE / "../openplastic").resolve()
-VERSION = "v0.1.0"
-OUT = HERE / "dataset" / "ph" / VERSION
 CAND = HERE / "dataset" / "pazy_openplastic_candidate"
 
 sys.path.insert(0, str(HERE / "tools"))
@@ -167,8 +165,74 @@ def name_match_sequences(prot: pd.DataFrame):
     return by_doi
 
 
+# --------------------------------------------------------------------------- features
+def features_from_efrow(r, measurement_type, buffer_of, tm_rel, esm_by_enz,
+                        enzyme_id) -> dict:
+    """The 42 feature columns for a PlasticDB experiment-feature row (A and B rows)."""
+    feats = {}
+    for c in ("actor_type", "experimental_system", "enzyme_preparation", "family",
+              "plastic", "substrate_form", "method_category", "domain", "phylum",
+              "genus", "thermo_lineage", "tm_self", "tm_parent", "n_mutations",
+              "seq_len"):
+        feats[c] = exp.jsonable(getattr(r, c, None))
+    feats["measurement_type"] = measurement_type
+    feats["buffer"] = exp.jsonable(buffer_of.get(int(r.experiment_id)))
+    feats["assay_temperature_c"] = exp.jsonable(r.T)
+    feats["log_time_h"] = (None if pd.isna(r.duration_h)
+                           else round(float(np.log1p(r.duration_h)), 6))
+    feats["crystallinity"] = exp.jsonable(r.crystallinity)
+    tf, tk = (exp.jsonable(r.tm_filled), exp.jsonable(r.tm_known))
+    if tf is None and enzyme_id in tm_rel:                   # backfill from release
+        tf, tk = tm_rel[enzyme_id]
+        tf, tk = exp.jsonable(tf), exp.jsonable(tk)
+    feats["tm_filled"], feats["tm_known"] = tf, tk
+    for c in ESM_COLS:
+        feats[c] = None
+    if enzyme_id and esm_by_enz is not None and enzyme_id in esm_by_enz.index:
+        row = esm_by_enz.loc[enzyme_id]
+        for c in ESM_COLS:
+            feats[c] = exp.jsonable(row.get(c))
+    return feats
+
+
 # --------------------------------------------------------------------------- A labels
-def build_a_rows(E, refs, plastics, ident, enz, tm_rel, esm) -> list[dict]:
+def pdb_context(E, refs, plastics, ident, enz, esm) -> dict:
+    """Shared lookup tables for PlasticDB-derived rows (A_reported, B_plasticdb_series)."""
+    key_w = dict(zip(enz[enz["kind"] == "wild_type"]["key"].map(lambda k: k[1]),
+                     enz[enz["kind"] == "wild_type"]["enzyme_id"]))
+    key_v = dict(zip(enz[enz["kind"] == "variant"]["key"].map(lambda k: k[1]),
+                     enz[enz["kind"] == "variant"]["enzyme_id"]))
+    seq_of = dict(zip(enz["enzyme_id"], enz["sequence"]))
+    doi_raw = dict(zip(refs["id"], refs["doi"]))
+    year_of = dict(zip(refs["id"], refs["year"]))
+    plastic_full = {}
+    for pr_ in plastics.itertuples():
+        if isinstance(pr_.abbreviation, str) and isinstance(pr_.full_name, str):
+            plastic_full.setdefault(pr_.abbreviation, pr_.full_name)
+    return {
+        "key_w": key_w, "key_v": key_v, "seq_of": seq_of,
+        "ident": ident.set_index("interaction_id"),
+        "doi_raw": doi_raw, "year_of": year_of,
+        "plastic_full": plastic_full,
+        "esm_by_enz": esm.set_index("enzyme_id") if len(esm) else None,
+        "buffer_of": dict(zip(E["id"], E["buffer"])),
+    }
+
+
+def enzyme_identity(iid, ctx) -> tuple[str | None, str | None, str | None]:
+    """(enzyme_id, sequence, organism) for a PlasticDB interaction id."""
+    ident = ctx["ident"]
+    info = ident.loc[iid] if iid in ident.index else None
+    if info is None:
+        return None, None, None
+    vid, pid = info["protein_variant_id"], info["protein_id"]
+    enzyme_id = (ctx["key_v"].get(int(vid)) if pd.notna(vid)
+                 else ctx["key_w"].get(int(pid)) if pd.notna(pid) else None)
+    organism = (info["organism_name"] if isinstance(info["organism_name"], str) else None)
+    return enzyme_id, ctx["seq_of"].get(enzyme_id), organism
+
+
+def build_a_rows(E, refs, plastics, ident, enz, tm_rel, esm) -> tuple[list[dict], dict]:
     IF = bd.build_interaction_features(E, "aac")
     EF = bd.build_experiment_features(E, IF)
 
@@ -196,59 +260,15 @@ def build_a_rows(E, refs, plastics, ident, enz, tm_rel, esm) -> list[dict]:
     a = a.sort_values(["paper_id", "interaction_id", "best_ph"]).reset_index(drop=True)
     print(f"A: {n_obj} numeric optimal_ph objects -> {len(a)} rows after merges/dedup")
 
-    key_w = dict(zip(enz[enz["kind"] == "wild_type"]["key"].map(lambda k: k[1]),
-                     enz[enz["kind"] == "wild_type"]["enzyme_id"]))
-    key_v = dict(zip(enz[enz["kind"] == "variant"]["key"].map(lambda k: k[1]),
-                     enz[enz["kind"] == "variant"]["enzyme_id"]))
-    seq_of = dict(zip(enz["enzyme_id"], enz["sequence"]))
-    ident = ident.set_index("interaction_id")
-    doi_of = {norm_doi(v): k for k, v in zip(refs["id"], refs["doi"])}      # paper id by doi
-    doi_raw = dict(zip(refs["id"], refs["doi"]))
-    year_of = dict(zip(refs["id"], refs["year"]))
-    plastic_full = {}
-    for pr_ in plastics.itertuples():
-        if isinstance(pr_.abbreviation, str) and isinstance(pr_.full_name, str):
-            plastic_full.setdefault(pr_.abbreviation, pr_.full_name)
-    esm_by_enz = esm.set_index("enzyme_id") if len(esm) else None
-    buffer_of = dict(zip(E["id"], E["buffer"]))
+    ctx = pdb_context(E, refs, plastics, ident, enz, esm)
+    doi_raw, year_of = ctx["doi_raw"], ctx["year_of"]
 
     rows = []
     for i, r in enumerate(a.itertuples(index=False), start=1):
         iid = r.interaction_id
-        info = ident.loc[iid] if iid in ident.index else None
-        enzyme_id, sequence, organism = None, None, None
-        if info is not None:
-            vid, pid = info["protein_variant_id"], info["protein_id"]
-            if pd.notna(vid):
-                enzyme_id = key_v.get(int(vid))
-            elif pd.notna(pid):
-                enzyme_id = key_w.get(int(pid))
-            organism = info["organism_name"] if isinstance(info["organism_name"], str) else None
-            sequence = seq_of.get(enzyme_id)
-
-        feats = {}
-        for c in ("actor_type", "experimental_system", "enzyme_preparation", "family",
-                  "plastic", "substrate_form", "method_category", "domain", "phylum",
-                  "genus", "thermo_lineage", "tm_self", "tm_parent", "n_mutations",
-                  "seq_len"):
-            feats[c] = exp.jsonable(getattr(r, c, None))
-        feats["measurement_type"] = "activity_detected"          # constant, temperature precedent
-        feats["buffer"] = exp.jsonable(buffer_of.get(int(r.experiment_id)))
-        feats["assay_temperature_c"] = exp.jsonable(r.T)
-        feats["log_time_h"] = (None if pd.isna(r.duration_h)
-                               else round(float(np.log1p(r.duration_h)), 6))
-        feats["crystallinity"] = exp.jsonable(r.crystallinity)
-        tf, tk = (exp.jsonable(r.tm_filled), exp.jsonable(r.tm_known))
-        if tf is None and enzyme_id in tm_rel:                   # backfill from release
-            tf, tk = tm_rel[enzyme_id]
-            tf, tk = exp.jsonable(tf), exp.jsonable(tk)
-        feats["tm_filled"], feats["tm_known"] = tf, tk
-        for c in ESM_COLS:
-            feats[c] = None
-        if enzyme_id and esm_by_enz is not None and enzyme_id in esm_by_enz.index:
-            row = esm_by_enz.loc[enzyme_id]
-            for c in ESM_COLS:
-                feats[c] = exp.jsonable(row.get(c))
+        enzyme_id, sequence, organism = enzyme_identity(iid, ctx)
+        feats = features_from_efrow(r, "activity_detected", ctx["buffer_of"], tm_rel,
+                                    ctx["esm_by_enz"], enzyme_id)
 
         pid_num = int(r.paper_id)
         rows.append({
@@ -261,7 +281,8 @@ def build_a_rows(E, refs, plastics, ident, enz, tm_rel, esm) -> list[dict]:
             "enzyme_sequence": sequence,
             "organism": organism,
             "polymer": r.plastic if isinstance(r.plastic, str) else None,
-            "polymer_full_name": plastic_full.get(r.plastic) if isinstance(r.plastic, str) else None,
+            "polymer_full_name": (ctx["plastic_full"].get(r.plastic)
+                                  if isinstance(r.plastic, str) else None),
             "label_source": "A_reported",
             "best_ph": exp.jsonable(r.best_ph),
             "tested_ph_values": None,        # deliberately null: tested pH bracket the answer
@@ -271,7 +292,7 @@ def build_a_rows(E, refs, plastics, ident, enz, tm_rel, esm) -> list[dict]:
                 "reported_substrate": exp.jsonable(r.reported_substrate),
             },
         })
-    return rows
+    return rows, EF
 
 
 # --------------------------------------------------------------------------- C / B rows
@@ -406,8 +427,106 @@ def build_c_and_b_rows(labels_json: dict, refs, plastics, prot,
         else:
             row.update(ph_1=ph1, ph_2=ph2, preferred=1)
         row["comparison_weight"] = exp.jsonable(c["comparison_weight"])
+        if c.get("readout_rank") is not None:      # v0.2.0: all-readouts comparisons
+            row["provenance"]["readout_rank"] = c["readout_rank"]
+            row["provenance"]["readout"] = c.get("readout")
         pair_rows.append(row)
     return opt_rows, pair_rows, paper_remap
+
+
+# --------------------------------------------------------------------------- B rows
+def build_b_rows(series_json: dict, EF: pd.DataFrame, E, refs, plastics, ident, enz,
+                 tm_rel, esm, a_rows: list[dict],
+                 pair_id_start: int) -> tuple[list[dict], list[dict], int]:
+    """PlasticDB condition-matched pH series (tools/extract_plasticdb_ph_series.py).
+
+    Full PlasticDB identity (enzyme_id, sequence, organism, ESM features) via the same
+    path as A_reported rows; features come from the setting's representative experiment
+    row (conditions are constant within a setting by construction; pH is excluded from
+    features). Pairs continue the ph_pair_* id sequence and the preferred-order
+    alternation after the C_pazy_series pairs.
+    """
+    ctx = pdb_context(E, refs, plastics, ident, enz, esm)
+    doi_raw, year_of = ctx["doi_raw"], ctx["year_of"]
+    ef_by_id = {int(t.experiment_id): t
+                for t in EF.drop(columns=["properties"]).itertuples(index=False)}
+    a_keys = {(r["experiment_id"], float(r["best_ph"])) for r in a_rows
+              if r["label_source"] == "A_reported"}
+
+    def base_row(meta: dict, r) -> dict:
+        iid = meta["interaction_id"]
+        enzyme_id, sequence, organism = enzyme_identity(iid, ctx)
+        feats = features_from_efrow(r, meta["measurement_type"], ctx["buffer_of"],
+                                    tm_rel, ctx["esm_by_enz"], enzyme_id)
+        pid_num = meta["paper_id"]
+        polymer = meta.get("polymer")
+        return {
+            "paper_id": f"paper_{pid_num:04d}",
+            "doi": doi_raw.get(pid_num) if isinstance(doi_raw.get(pid_num), str) else None,
+            "paper_year": exp.jsonable(year_of.get(pid_num)),
+            "experiment_id": f"interaction_{int(iid):06d}",
+            "enzyme_id": enzyme_id,
+            "enzyme_sequence": sequence,
+            "organism": organism,
+            "polymer": polymer,
+            "polymer_full_name": ctx["plastic_full"].get(polymer)
+            if isinstance(polymer, str) else None,
+            "features": feats,
+        }
+
+    def provenance(prov: dict, cross: bool) -> dict:
+        block = {
+            "source": ("PlasticDB 2026.48 observations.csv condition-matched pH series "
+                       "(temperature-pipeline setting rules, pH swept)"),
+            "setting_id": prov["setting_id"],
+            "measurement_type": prov["measurement_type"],
+            "unit": prov["unit"],
+            "time_h": prov["time_h"],
+            "assay_temperature_c": prov["assay_temperature_c"],
+            "n_observations": prov["n_observations"],
+            "experiment_ph_values": prov["experiment_ph_values"],
+            "experiment_mean_values": prov["experiment_mean_values"],
+            "experiment_replicates": prov["experiment_replicates"],
+        }
+        if cross:
+            block["cross_source_optimum"] = (
+                "same interaction also carries a PlasticDB reported optimum at this pH")
+        return block
+
+    opt_rows = []
+    for i, o in enumerate(sorted(series_json["series_optima"],
+                                 key=lambda r: (r["paper_id"], r["interaction_id"],
+                                                r["best_ph"], r["setting_id"])), 1):
+        prov = o["provenance"]
+        r = ef_by_id[int(prov["representative_experiment_id"])]
+        row = {"id": f"ph_pdb_optimal_{i:03d}", **base_row(prov, r),
+               "label_source": "B_plasticdb_series",
+               "best_ph": exp.jsonable(o["best_ph"]),
+               "optimum_type": o["optimum_type"],
+               "near_tie": bool(o["near_tie"]),
+               "tested_ph_values": prov["experiment_ph_values"],
+               "provenance": provenance(
+                   prov, (o["interaction_id"], float(o["best_ph"])) in a_keys)}
+        opt_rows.append(row)
+
+    pair_rows = []
+    for j, c in enumerate(sorted(series_json["series_comparisons"],
+                                 key=lambda r: (r["paper_id"], r["interaction_id"],
+                                                r["ph_1"], r["ph_2"], r["setting_id"]))):
+        prov = c["provenance"]
+        r = ef_by_id[int(prov["representative_experiment_id"])]
+        i = pair_id_start + j
+        row = {"id": f"ph_pair_{i:06d}", **base_row(prov, r),
+               "label_source": "B_plasticdb_series",
+               "provenance": provenance(prov, cross=False)}
+        ph1, ph2 = exp.jsonable(c["ph_1"]), exp.jsonable(c["ph_2"])
+        if i % 2 == 0:
+            row.update(ph_1=ph2, ph_2=ph1, preferred=2)
+        else:
+            row.update(ph_1=ph1, ph_2=ph2, preferred=1)
+        row["comparison_weight"] = exp.jsonable(c["comparison_weight"])
+        pair_rows.append(row)
+    return opt_rows, pair_rows, pair_id_start + len(pair_rows)
 
 
 # --------------------------------------------------------------------------- assays file
@@ -421,6 +540,26 @@ def build_assay_rows() -> list[dict]:
             r["in_temperature_overlap"] = archived
             rows.append(r)
     rows.sort(key=lambda r: r["id"])
+    return rows
+
+
+# ------------------------------------------------------------------- activity file
+def build_activity_rows() -> list[dict]:
+    """Auxiliary activity-at-pH records from both databases (never labels, never scored).
+
+    PAZY rows come from tools/extract_pazy_ph_labels.py --activity-out; PlasticDB rows
+    from tools/extract_plasticdb_ph_series.py --activity-out (default paths). Direction
+    classes are already set by the extractors; this only tags the source and orders.
+    """
+    rows = []
+    for path, source in ((CAND / "pazy_ph_activity.jsonl", "pazy"),
+                         (CAND / "plasticdb_ph_activity.jsonl", "plasticdb")):
+        for line in open(path):
+            r = json.loads(line)
+            r["source"] = source
+            rows.append(r)
+    rows.sort(key=lambda r: (r["source"], str(r.get("paper_id")), r.get("experiment_id"),
+                             r.get("ph")))
     return rows
 
 
@@ -502,10 +641,11 @@ def feature_schema(opt: list[dict], pairs: list[dict]) -> dict:
             "best_ph": {
                 "type": "number", "unit": "pH", "dataset": "optimal_ph",
                 "description": ("The best pH for the recorded readout: reported by the "
-                                "source study (A_reported) or the unique maximum of a "
+                                "source study (A_reported), or the unique maximum of a "
                                 "replicate-averaged activity-vs-pH series with at least "
-                                "three distinct pH values (C_pazy_series). This is not "
-                                "the true physical optimum."),
+                                "three distinct pH values (B_plasticdb_series from "
+                                "PlasticDB observations, C_pazy_series from PAZY "
+                                "sweeps). This is not the true physical optimum."),
             },
             "preferred": {
                 "type": "integer", "unit": None, "dataset": "ph_pairs",
@@ -522,8 +662,8 @@ def feature_schema(opt: list[dict], pairs: list[dict]) -> dict:
         "identifiers": {
             "id": "Record identifier, unique within a dataset file.",
             "paper_id": "Source publication; the grouping unit for cross-validation.",
-            "experiment_id": ("Source experiment: a PlasticDB interaction (A_reported) or "
-                              "one PAZY pH series (C_pazy_series)."),
+            "experiment_id": ("Source experiment: a PlasticDB interaction (A_reported, "
+                              "B_plasticdb_series) or one PAZY pH series (C_pazy_series)."),
             "enzyme_id": ("Stable PlasticDB enzyme identifier; joins "
                           "features/enzyme_embeddings.parquet. Null for PAZY rows."),
         },
@@ -533,7 +673,8 @@ def feature_schema(opt: list[dict], pairs: list[dict]) -> dict:
             "sequence within the same DOI (provenance.sequence_source); everything else "
             "is null. No fuzzy matching is used."),
         "recommended_protocol": {
-            "prediction_grid": [3, 4, 5, 6, 7, 8, 9, 10, 11],
+            "prediction_grid": [3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5,
+                                8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0],
             "tolerance_ph": 0.5,
             "note": ("Every shipped best_ph lies within 0.5 of a grid point; the grid is "
                      "finalized in the task config (benchmark config, pH task block)."),
@@ -541,56 +682,113 @@ def feature_schema(opt: list[dict], pairs: list[dict]) -> dict:
     }
 
 
-def dataset_card(n_a, n_c, n_pairs, n_assays, papers, audit, paper_remap) -> str:
-    return f"""# Optimal-pH dataset {VERSION} (trial)
+def dataset_card(version: str, n_a, n_b, n_c, n_pairs, n_c_pairs, c_primary_pairs,
+                 c_secondary_pairs, b_pairs, papers, n_act_pazy, n_act_pdb, b_dup_a,
+                 b_top_paper_opt, b_top_paper_pairs, audit, paper_remap) -> str:
+    return f"""# Optimal-pH dataset {version} (trial)
 
-First release of the OpenPlastic **optimal pH** task. Independent of the temperature
-benchmark: separate files, splits, protocol and leaderboard; no temperature file is
-touched. Version 0.x signals trial status.
+Combined complete-source release of the OpenPlastic **optimal pH** task. Independent of
+the temperature benchmark: separate files, splits, protocol and leaderboard; no
+temperature file is touched. Version 0.x signals trial status. v0.2.0 extends v0.1.0
+with (1) condition-matched pH series reconstructed from PlasticDB `observations.csv`
+(new `B_plasticdb_series` labels + pairs), (2) PAZY comparisons from ALL eligible
+readouts of an experiment (not only the elected primary), and (3) an auxiliary
+activity-at-pH export from both databases.
 
 ## Sources and label semantics
 
 | label_source | source | rows | semantics |
 |---|---|---:|---|
 | `A_reported` | PlasticDB 2026.48 (CC BY 4.0), `experiments.properties.optimal_ph` | {n_a} | optimal pH explicitly reported by the study |
+| `B_plasticdb_series` | PlasticDB 2026.48 (CC BY 4.0), `observations.csv` condition-matched pH series | {n_b} | unique maximum of replicate-averaged means over >= 3 distinct assay pH values within ONE setting |
 | `C_pazy_series` | PAZY (licence undeclared), activity-vs-pH sweeps | {n_c} | unique maximum of replicate-averaged means over >= 3 distinct pH values from ONE experiment (v2 condition-aware standard with pH swept; single assay pH values are never interpreted as optima) |
-| pairs | PAZY sweeps | {n_pairs} | within-experiment preferences, `comparison_weight = 1/n_pairs` |
+| pairs | PAZY sweeps + PlasticDB series | {n_pairs} | within-setting preferences; `comparison_weight` normalised so one experiment (PAZY) / one setting (PlasticDB) keeps one vote total |
 
-- Experiments group assays that share protein, DOI, **temperature**, duration, enzyme
-  preparation, substrate loading, substrate, material form/morphology/particle
-  size/crystallinity/pretreatment and polymer subtype; only pH varies. Unrelated
-  experiments are never merged.
-- Readouts restricted to a higher-is-better allowlist (specific activity, product
-  concentration, mass loss, ...); qualifier inequalities (<, >) excluded; approximate
-  (~) values kept; negative values excluded.
-- Boundary maxima are included and flagged `optimum_type` (`boundary_low` /
-  `boundary_high` / `interior`); near-ties (runner-up within 1 %) flagged `near_tie`.
-  {audit['optimum_types'].get('boundary_low', 0) + audit['optimum_types'].get('boundary_high', 0)} of {n_c}
-  PAZY optima are boundary maxima: the true peak may lie outside the swept range.
-- PlasticDB carries no pH sweeps and PAZY carries no explicit pH optima, so each source
-  contributes exactly the label type it can support.
+### PlasticDB series (B_plasticdb_series, new in v0.2.0)
+
+- Mirror of the temperature benchmark's comparable-observation pipeline
+  (openplastic/prediction/build_dataset.py): the same 13-type higher-is-better readout
+  allowlist (monomer_released, weight_loss, activity_detected, ...), the same
+  comparable group (paper | readout | unit | effective time), and the same setting key
+  (group x interaction x assay temperature x substrate_form x method_category) - with
+  assay pH as the SWEPT variable. Unrelated experiments are never merged.
+- Per-(setting, pH) cell values are replicate-AVERAGED means. This deliberately deviates
+  from the temperature pipeline's per-cell max, which is replicate-count biased (the max
+  of n replicates grows with n, favouring the pH value that happens to have more
+  replicates in a pairwise comparison).
+- Optima require >= 3 distinct pH values and a UNIQUE maximum; boundary maxima are
+  included and flagged `optimum_type` (matching the C_pazy_series standard; the
+  temperature pipeline kept interior peaks only). Near-ties (runner-up within 1 %) are
+  flagged. Optima are deduplicated on (interaction_id, best_ph), the temperature
+  build_labels rule; pairs are not deduplicated across settings (they are
+  within-setting evidence).
+- Negative values are excluded as unphysical; experiments whose interaction is missing
+  drop out (same attrition as A_reported). {b_dup_a} of the {n_b} B optima re-derive a pH
+  that the same interaction also reports as an A optimum; both rows are kept (different
+  label semantics, flagged `provenance.cross_source_optimum`), mirroring the
+  temperature benchmark, which also keeps A and B rows side by side.
+- CONCENTRATION WARNING: the B source is dominated by one systematic screening study -
+  paper_1551 (10.1038/s41467-026-78471-3, computational PET-hydrolase design)
+  contributes {b_top_paper_opt} of the {n_b} B optima and {b_top_paper_pairs} of the
+  {b_pairs} B pairs, mostly 4-point series over 519 designed variants. The paper-macro
+  metric weights papers equally, but the micro metrics see this study's label
+  distribution.
+
+### PAZY series (C_pazy_series, extended in v0.2.0)
+
+- PAZY experiments group assays that share protein, DOI, temperature, duration, enzyme
+  preparation, substrate loading, substrate, material
+  form/morphology/particle size/crystallinity/pretreatment and polymer subtype; only pH
+  varies. Readouts restricted to a higher-is-better allowlist; qualifier inequalities
+  (<, >) excluded; approximate (~) values kept; negative values excluded.
+- v0.2.0 exports comparisons from EVERY eligible readout of an experiment
+  (`provenance.readout_rank`, rank 1 = the elected primary), not only the primary:
+  {n_c_pairs} C pairs ({c_primary_pairs} primary + {c_secondary_pairs} secondary-readout).
+  The comparison weight changes from 1/n_pairs_of_primary to
+  1/n_pairs_of_experiment so an experiment still carries one vote total. Optima still
+  come from the primary readout only.
+- Boundary maxima are included and flagged `optimum_type`; near-ties flagged
+  `near_tie`. {audit['optimum_types'].get('boundary_low', 0) + audit['optimum_types'].get('boundary_high', 0)}
+  of {n_c} PAZY optima are boundary maxima: the true peak may lie outside the swept
+  range.
+
+## Auxiliary activity file (ph_activity.jsonl, new in v0.2.0)
+
+Every structurally valid numeric activity measurement at a known assay pH from BOTH
+databases, averaged over replicates: {n_act_pazy} PAZY records + {n_act_pdb} PlasticDB
+records = {n_act_pazy + n_act_pdb} rows. Single-pH experiments are included. Rows carry
+`direction_class`: `higher_is_better` for allowlisted readouts, `direction_unestablished`
+for types whose sign convention is not established (categorical activity, kinetic
+parameters, material-property changes, ...). These records are AUXILIARY learning
+material and provenance; they are never optimal-pH labels, never scored, and never
+enter the splits. In v0.2.0 they are used downstream only through the pairwise file
+(where direction IS established); a future protocol may admit them as auxiliary
+training signal, which would require an evaluator API change and a new protocol
+version.
 
 ## Provenance and licensing
 
-- PlasticDB release 2026.48, CC BY 4.0 (citation in metadata.json). A-type rows trace to
-  `interaction_<n>` ids; features derive from the same pipeline as the temperature
-  benchmark.
+- PlasticDB release 2026.48, CC BY 4.0 (citation in metadata.json). A- and B-type rows
+  trace to `interaction_<n>` ids; features derive from the same pipeline as the
+  temperature benchmark.
 - PAZY export, schema 4.2, **no licence declaration** - the OpenPlastic licence is NOT
   applied to PAZY-derived rows. Every PAZY row traces to assay ids in
-  `ph_assays.jsonl` (provenance preserved verbatim).
-- `in_temperature_overlap` marks PAZY assays that the TEMPERATURE benchmark archived
-  under its DOI+polymer overlap policy. They are re-included here because PAZY is the
-  only pH-sweep source and PlasticDB carries no pH labels that could be duplicated
-  ({audit['optima_on_archived_overlap_assays']} of {n_c} optima and
-  {audit['comparisons_on_archived_overlap_assays']} of {n_pairs} pairs come from that pool;
-  without them the pH task has 8 optima and 431 pairs - not a benchmark).
+  `ph_assays.jsonl` (provenance preserved verbatim). The complete supplied export is
+  included: {audit['optima_on_archived_overlap_assays']} of {n_c} optima and
+  {audit['comparisons_on_archived_overlap_assays']} of {n_c_pairs} pairs come from the
+  pool the TEMPERATURE benchmark archived under its DOI+polymer overlap policy
+  (`in_temperature_overlap`); without them the PAZY contribution would be 8 optima and
+  431 pairs - not a benchmark.
 - {len(paper_remap)} PAZY-only DOIs were re-mapped onto their PlasticDB paper identities
   where one exists, so both sources share one paper_id per DOI.
+- Cross-database duplication is controlled at the paper level (one paper_id per DOI
+  across sources) and flagged at the record level (`cross_source_optimum`); the splits
+  are paper-grouped, so no paper contributes labels to both sides of a fold.
 
 ## Sequences
 
-- A-type rows join `proteins.csv`/`protein_variants.csv` directly by id (the temperature
-  benchmark's own mechanism).
+- A- and B-type rows join `proteins.csv`/`protein_variants.csv` directly by id (the
+  temperature benchmark's own mechanism).
 - PAZY payloads carry no sequences. A PAZY row carries a sequence only when its
   normalized protein name matches exactly one PlasticDB protein sequence within the same
   DOI (flagged in provenance; no fuzzy matching). Everything else is null.
@@ -598,11 +796,15 @@ touched. Version 0.x signals trial status.
 
 ## Known limitations
 
-- {n_a + n_c} optima over {papers} papers. PAZY optima concentrate on few papers
-  (two papers hold ~90 % of them); per-fold numbers will vary.
+- {n_a + n_b + n_c} optima over {papers} papers. Label concentration is real: two PAZY
+  papers hold ~90 % of the PAZY optima, and paper_1551 dominates the PlasticDB series
+  (see above). Per-fold numbers will vary.
 - Many PlasticDB pH optima are characterized on model substrates (e.g. pNP esters);
   `provenance.reported_substrate` records the characterized substrate, `plastic` the
   interaction's polymer.
+- PlasticDB series inherit the temperature pipeline's setting granularity: buffer is
+  NOT part of the setting key (two experiments that differ only in buffer may be merged
+  as replicates), and features come from one representative experiment row per setting.
 - Tm features: measured values only plus the temperature release's sequence-based
   estimates (joined by enzyme_id); no new imputation was fitted for pH.
 - Buffer is free text and heterogeneous.
@@ -612,47 +814,81 @@ touched. Version 0.x signals trial status.
 ## Regeneration
 
 ```
-python tools/extract_pazy_ph_labels.py
-python tools/build_ph_dataset.py --version {VERSION}
-python tools/make_ph_splits.py --version {VERSION}
+python tools/extract_pazy_ph_labels.py --all-readouts \
+    --activity-out dataset/pazy_openplastic_candidate/pazy_ph_activity.jsonl
+python tools/extract_plasticdb_ph_series.py
+python tools/build_ph_dataset.py --version {version}
+python tools/make_ph_splits.py --version {version} --anchor-from v0.1.0
 ```
 """
 
 
 # --------------------------------------------------------------------------- main
 def main() -> None:
+    import argparse
+    import collections
+
+    ap = argparse.ArgumentParser(description="Build a pH benchmark dataset version.")
+    ap.add_argument("--version", default="v0.2.0")
+    args = ap.parse_args()
+    version = args.version
+    out = HERE / "dataset" / "ph" / version
+    Counter_ = collections.Counter
+
     E, refs, plastics, prot = load_plasticdb()
     enz = exp.enzyme_index(SRC)
     ident = exp.interaction_identity(SRC)
     tm_rel = tm_from_release()
     esm = esm_from_parquet()
     labels_json = json.load(open(CAND / "ph_series_labels.json"))
+    series_json = json.load(open(CAND / "plasticdb_ph_series.json"))
 
-    a_rows = build_a_rows(E, refs, plastics, ident, enz, tm_rel, esm)
-    c_rows, b_rows, paper_remap = build_c_and_b_rows(labels_json, refs, plastics, prot,
-                                                     a_rows=a_rows)
+    a_rows, EF = build_a_rows(E, refs, plastics, ident, enz, tm_rel, esm)
+    c_rows, c_pair_rows, paper_remap = build_c_and_b_rows(
+        labels_json, refs, plastics, prot, a_rows=a_rows)
+    b_rows, b_pair_rows, _ = build_b_rows(
+        series_json, EF, E, refs, plastics, ident, enz, tm_rel, esm, a_rows,
+        pair_id_start=1 + len(c_pair_rows))
 
-    # assign id space: A rows already ph_optimal_*; keep C ids distinct
-    opt_rows = a_rows + c_rows
+    # id space: A ph_optimal_*, B ph_pdb_optimal_*, C ph_pazy_optimal_*; pairs share
+    # one ph_pair_* sequence (C first, B continuing it)
+    opt_rows = a_rows + b_rows + c_rows
+    pair_rows = c_pair_rows + b_pair_rows
     assay_rows = build_assay_rows()
+    activity_rows = build_activity_rows()
 
-    papers = sorted({r["paper_id"] for r in opt_rows} | {r["paper_id"] for r in b_rows})
+    papers = sorted({r["paper_id"] for r in opt_rows} | {r["paper_id"] for r in pair_rows})
     all_ph = [r["best_ph"] for r in opt_rows]
-    grid = np.arange(3, 12)
+    grid = np.arange(3.0, 11.01, 0.5)
     cover = float(np.mean([min(abs(p - g) for g in grid) <= 0.5 for p in all_ph]))
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    write_jsonl(OUT / "optimal_ph.jsonl", opt_rows)
-    write_jsonl(OUT / "ph_pairs.jsonl", b_rows)
-    write_jsonl(OUT / "ph_assays.jsonl", assay_rows)
-    (OUT / "feature_schema.json").write_text(
-        json.dumps(feature_schema(opt_rows, b_rows), indent=2))
-    (OUT / "dataset_card.md").write_text(dataset_card(
-        len(a_rows), len(c_rows), len(b_rows), len(assay_rows), len(papers),
-        labels_json["audit"], paper_remap))
+    out.mkdir(parents=True, exist_ok=True)
+    write_jsonl(out / "optimal_ph.jsonl", opt_rows)
+    write_jsonl(out / "ph_pairs.jsonl", pair_rows)
+    write_jsonl(out / "ph_assays.jsonl", assay_rows)
+    write_jsonl(out / "ph_activity.jsonl", activity_rows)
+    (out / "feature_schema.json").write_text(
+        json.dumps(feature_schema(opt_rows, pair_rows), indent=2))
+    (out / "dataset_card.md").write_text(dataset_card(
+        version=version,
+        n_a=len(a_rows), n_b=len(b_rows), n_c=len(c_rows), n_pairs=len(pair_rows),
+        n_c_pairs=len(c_pair_rows),
+        c_primary_pairs=sum(1 for r in c_pair_rows
+                            if r["provenance"].get("readout_rank", 1) == 1),
+        c_secondary_pairs=sum(1 for r in c_pair_rows
+                              if r["provenance"].get("readout_rank", 1) != 1),
+        b_pairs=len(b_pair_rows), papers=len(papers),
+        n_act_pazy=sum(1 for r in activity_rows if r["source"] == "pazy"),
+        n_act_pdb=sum(1 for r in activity_rows if r["source"] == "plasticdb"),
+        b_dup_a=sum(1 for r in b_rows
+                    if r["provenance"].get("cross_source_optimum")),
+        b_top_paper_opt=Counter_(r["paper_id"] for r in b_rows).most_common(1)[0][1],
+        b_top_paper_pairs=Counter_(
+            r["paper_id"] for r in b_pair_rows).most_common(1)[0][1],
+        audit=labels_json["audit"], paper_remap=paper_remap))
 
     meta = {
-        "dataset_version": VERSION,
+        "dataset_version": version,
         "task": "optimal_ph",
         "created_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": {
@@ -662,55 +898,79 @@ def main() -> None:
                          "Lear G (2022). PlasticDB: a database of microorganisms and "
                          "proteins linked to plastic biodegradation. Database, "
                          "2022:baac008."),
-            "labels": "experiments.properties.optimal_ph (reported optima)",
+            "labels": ("experiments.properties.optimal_ph (reported optima, "
+                       "A_reported) + observations.csv condition-matched pH series "
+                       "(B_plasticdb_series, tools/extract_plasticdb_ph_series.py)"),
         },
         "supplementary_source": {
             "name": "PAZY", "schema_version": "4.2", "licence": None,
             "labels": ("activity-vs-pH sweeps under the v2 condition-aware standard with "
-                       "pH swept (tools/extract_pazy_ph_labels.py); the temperature "
+                       "pH swept, comparisons from every eligible readout "
+                       "(tools/extract_pazy_ph_labels.py --all-readouts); the temperature "
                        "benchmark's archived overlap pool is re-included and flagged"),
         },
         "description": (
-            f"{VERSION} (trial) - first optimal-pH release: {len(a_rows)} PlasticDB "
-            f"reported optima (A_reported) + {len(c_rows)} PAZY series optima "
-            f"(C_pazy_series; {json.load(open(CAND / 'ph_series_labels.json'))['audit']['optimum_types']})"
-            f" + {len(b_rows)} within-experiment pH comparisons. Independent of the "
-            "temperature task; separate namespace, splits, protocol and leaderboard."),
+            f"{version} (trial) - combined complete-source optimal-pH release: "
+            f"{len(a_rows)} PlasticDB reported optima (A_reported) + {len(b_rows)} "
+            f"PlasticDB series optima (B_plasticdb_series) + {len(c_rows)} PAZY series "
+            f"optima (C_pazy_series) + {len(pair_rows)} within-setting pH comparisons "
+            f"(PAZY all-readouts + PlasticDB settings) + {len(activity_rows)} auxiliary "
+            "activity-at-pH records (ph_activity.jsonl, never labels). Independent of "
+            "the temperature task; separate namespace, splits, protocol and leaderboard."),
         "counts": {
             "optimal_records": len(opt_rows),
             "optimal_A_reported": len(a_rows),
+            "optimal_B_plasticdb_series": len(b_rows),
             "optimal_C_pazy_series": len(c_rows),
-            "pairwise_records": len(b_rows),
+            "pairwise_records": len(pair_rows),
+            "pairwise_C_pazy_series": len(c_pair_rows),
+            "pairwise_C_primary_readout": sum(
+                1 for r in c_pair_rows if r["provenance"].get("readout_rank", 1) == 1),
+            "pairwise_C_secondary_readout": sum(
+                1 for r in c_pair_rows if r["provenance"].get("readout_rank", 1) != 1),
+            "pairwise_B_plasticdb_series": len(b_pair_rows),
             "assay_records": len(assay_rows),
+            "activity_records": len(activity_rows),
+            "activity_pazy": sum(1 for r in activity_rows if r["source"] == "pazy"),
+            "activity_plasticdb": sum(1 for r in activity_rows
+                                      if r["source"] == "plasticdb"),
+            "activity_direction_unestablished": sum(
+                1 for r in activity_rows if r["direction_class"] == "direction_unestablished"),
             "papers_optimal": len({r["paper_id"] for r in opt_rows}),
-            "papers_pairs": len({r["paper_id"] for r in b_rows}),
+            "papers_pairs": len({r["paper_id"] for r in pair_rows}),
             "papers_union": len(papers),
             "papers_in_both": len({r["paper_id"] for r in opt_rows} &
-                                  {r["paper_id"] for r in b_rows}),
+                                  {r["paper_id"] for r in pair_rows}),
             "optima_with_sequence": sum(1 for r in opt_rows if r.get("enzyme_sequence")),
             "best_ph_grid_coverage_within_0.5": round(cover, 4),
         },
         "files": {},
     }
-    for f in ["optimal_ph.jsonl", "ph_pairs.jsonl", "ph_assays.jsonl", "feature_schema.json"]:
-        meta["files"][f] = {"sha256": sha256(OUT / f), "bytes": (OUT / f).stat().st_size}
-    (OUT / "metadata.json").write_text(json.dumps(meta, indent=2))
+    for f in ["optimal_ph.jsonl", "ph_pairs.jsonl", "ph_assays.jsonl",
+              "ph_activity.jsonl", "feature_schema.json"]:
+        meta["files"][f] = {"sha256": sha256(out / f), "bytes": (out / f).stat().st_size}
+    (out / "metadata.json").write_text(json.dumps(meta, indent=2))
 
     print(f"optimal_ph.jsonl   {len(opt_rows):>6,} records "
-          f"(A {len(a_rows)}, C {len(c_rows)})")
-    print(f"ph_pairs.jsonl     {len(b_rows):>6,} records")
+          f"(A {len(a_rows)}, B {len(b_rows)}, C {len(c_rows)})")
+    print(f"ph_pairs.jsonl     {len(pair_rows):>6,} records "
+          f"(C {len(c_pair_rows)} [primary "
+          f"{meta['counts']['pairwise_C_primary_readout']} / secondary "
+          f"{meta['counts']['pairwise_C_secondary_readout']}], B {len(b_pair_rows)})")
     print(f"ph_assays.jsonl    {len(assay_rows):>6,} assays")
+    print(f"ph_activity.jsonl  {len(activity_rows):>6,} auxiliary activity records")
     print(f"papers: {len(papers)} union, {meta['counts']['papers_in_both']} in both files")
     print(f"optima with sequence: {meta['counts']['optima_with_sequence']}")
     print(f"grid coverage (|best_ph - grid| <= 0.5): {cover:.3f}")
-    import collections
     hist = collections.Counter(round(p * 2) / 2 for p in all_ph)
     print("best_ph histogram (0.5 bins):", dict(sorted(hist.items())))
-    for name, lo, hi in (("acidic <=6.0", None, 6.0), ("neutral 6.5-7.5", 6.5, 7.5),
-                         ("alkaline >=8.0", 8.0, None)):
+    macro = {"acidic <=6.5": (None, 6.5), "near_neutral 6.5-7.5": (6.5, 7.5),
+             "mildly_alkaline 7.5-8.5": (7.5, 8.5), "alkaline >=8.5": (8.5, None)}
+    for name, (lo, hi) in macro.items():
         sel = [r for r in opt_rows
-               if (lo is None or r["best_ph"] >= lo) and (hi is None or r["best_ph"] <= hi)]
-        print(f"  macro candidate {name}: n={len(sel)}, papers={len({r['paper_id'] for r in sel})}")
+               if (lo is None or r["best_ph"] > lo) and (hi is None or r["best_ph"] <= hi)]
+        print(f"  macro group {name}: n={len(sel)}, "
+              f"papers={len({r['paper_id'] for r in sel})}")
 
 
 if __name__ == "__main__":

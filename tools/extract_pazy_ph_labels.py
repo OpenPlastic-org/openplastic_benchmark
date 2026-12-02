@@ -29,6 +29,17 @@ then metric-class priority, then name - deterministic):
     included and flagged `optimum_type`; near-ties (runner-up within 1 % relative)
     flagged; exact ties yield no optimum.
 
+With --all-readouts (dataset v0.2.0) comparisons are exported from EVERY eligible
+readout of an experiment (primary first, flagged readout_rank); the comparison_weight
+normalisation changes from 1/n_pairs_of_primary to 1/n_pairs_of_experiment so that one
+experiment keeps one vote total. Optima still come from the primary readout only.
+
+--activity-out additionally exports every structurally valid numeric activity
+measurement (both pools, any metric type, single-pH experiments included) as
+AUXILIARY records for learning; direction_class separates the allowlisted
+higher-is-better readouts from types whose direction is not established. These are
+never optimal-pH labels.
+
 pH values must be numeric and lie in (0, 14]. Assays sourced from the temperature
 benchmark's archived overlap pool are flagged `in_temperature_overlap` (the pool is
 re-included for pH because PAZY is the only sweep source and PlasticDB carries no pH
@@ -110,8 +121,16 @@ def load_lines(path):
     return [json.loads(l) for l in open(path) if l.strip()]
 
 
-def extract(optimal, pairs, pools):
-    """pools: list of (rows, in_temperature_overlap)."""
+def extract(optimal, pairs, pools, all_readouts: bool = False,
+            with_activity: bool = False):
+    """pools: list of (rows, in_temperature_overlap).
+
+    all_readouts: export comparisons from every eligible readout (primary first,
+    flagged readout_rank), with the per-experiment weight normalisation described in
+    the module docstring. with_activity: additionally return auxiliary activity
+    records and extend the minted-paper map to activity-only DOIs (numbered after the
+    labeled ones, so labeled rows keep the ids they had in earlier releases).
+    """
     paper_doi, paper_year = {}, {}
     for rows in (optimal, pairs):
         for r in rows:
@@ -123,6 +142,9 @@ def extract(optimal, pairs, pools):
 
     # experiment key -> readout -> pH -> [values]
     experiments = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
+    activity_cells = {}          # (key, readout, ph) -> [values]
+    activity_meta = {}           # (key, readout, ph) -> digitized/approximate counts
+    activity_info = {}           # key -> assay-level metadata for activity-only rows
     info = {}
     dropped = Counter()
     n_assay_records_used = 0
@@ -145,10 +167,31 @@ def extract(optimal, pairs, pools):
             used = False
             for m in a.get("measurements", []):
                 mt = m.get("metric_type")
+                v = num(m.get("value"))
+                numeric_ok = (v is not None and v >= 0
+                              and m.get("qualifier") not in EXCLUDED_QUALIFIERS)
+                if numeric_ok:
+                    # auxiliary activity record: structurally valid numeric value at a
+                    # known pH, whatever the metric type (direction flagged separately)
+                    cell = (key, (m.get("analyte"), str(mt), m.get("unit")), float(ph))
+                    activity_cells.setdefault(cell, []).append(float(v))
+                    am = activity_meta.setdefault(cell, {"n": 0, "digitized": 0,
+                                                         "approximate": 0})
+                    am["n"] += 1
+                    am["digitized"] += bool(m.get("value_is_digitized"))
+                    am["approximate"] += m.get("qualifier") == "~"
+                    if key not in activity_info:
+                        activity_info[key] = {
+                            "in_temperature_overlap": archived,
+                            "conditions": {f: cond.get(f) for f in CONDITION_FIELDS},
+                            "substrate_polymer": a.get("substrate") or cond.get("substrate"),
+                            "representative_group": a.get("representative_group"),
+                            "material": {f: material.get(f) for f in MATERIAL_FIELDS},
+                            "buffer": cond.get("buffer"),
+                        }
                 if mt not in METRIC_PRIORITY:
                     dropped["measurement_metric_direction_ambiguous"] += 1
                     continue
-                v = num(m.get("value"))
                 if v is None:
                     dropped["measurement_non_numeric"] += 1
                     continue
@@ -224,6 +267,19 @@ def extract(optimal, pairs, pools):
 
         n_pairs_electable = sum(1 for i, a in enumerate(p_phs)
                                 for b in p_phs[i + 1:] if p_values[a] != p_values[b])
+        # per-readout pair counts for the all-readouts mode (one experiment, one vote:
+        # every comparison of the experiment shares weight 1/n_pairs_of_experiment)
+        readout_pairs = []
+        for rank, entry in enumerate(eligible, 1):
+            readout = entry[6]
+            _, r_values, _ = series_of(readout)
+            r_phs = sorted(r_values)
+            n = sum(1 for i, a in enumerate(r_phs)
+                    for b in r_phs[i + 1:] if r_values[a] != r_values[b])
+            if n:
+                readout_pairs.append((rank, readout, r_phs, r_values, n))
+        weight_total = sum(n for *_, n in readout_pairs) if all_readouts else None
+
         provenance = {
             "experiment_key": [key[0], key[1], *key[2:9],
                                list(key[9]), key[10]],
@@ -243,18 +299,25 @@ def extract(optimal, pairs, pools):
         }
         audit_series_sizes[f"experiment_primary_{len(p_phs)}_ph"] += 1
 
-        if n_pairs_electable:
-            w = round(1.0 / n_pairs_electable, 6)
-            for i, a in enumerate(p_phs):
-                for b in p_phs[i + 1:]:
-                    if p_values[a] == p_values[b]:
+        for rank, readout, r_phs, r_values, n in (
+                readout_pairs if all_readouts else readout_pairs[:1]):
+            w = round(1.0 / (weight_total if all_readouts else n), 6)
+            for i, a in enumerate(r_phs):
+                for b in r_phs[i + 1:]:
+                    if r_values[a] == r_values[b]:
                         continue
-                    hi, lo = (a, b) if p_values[a] > p_values[b] else (b, a)
-                    comparisons.append({
+                    hi, lo = (a, b) if r_values[a] > r_values[b] else (b, a)
+                    row = {
                         "experiment_id": exp, "experiment_hash": h,
                         "ph_1": hi, "ph_2": lo, "preferred": 1,
                         "comparison_weight": w, "provenance": provenance,
-                    })
+                    }
+                    if all_readouts:
+                        row["readout_rank"] = rank
+                        row["readout"] = {"analyte": readout[0],
+                                          "metric_type": readout[1],
+                                          "unit": readout[2]}
+                    comparisons.append(row)
         if len(p_phs) >= 3:
             vmax = max(p_values.values())
             argmax = [p for p in p_phs if p_values[p] == vmax]
@@ -277,6 +340,52 @@ def extract(optimal, pairs, pools):
     used_dois = {r["provenance"]["doi_normalized"] for r in optima + comparisons}
     new_dois = sorted(d for d in used_dois if d not in paper_doi)
     new_paper = {d: f"paper_pazyph_{i + 1:03d}" for i, d in enumerate(new_dois)}
+
+    # ---- auxiliary activity records: every structurally valid numeric measurement at
+    # a known pH from BOTH pools, single-pH experiments included. These are raw
+    # activity-at-pH points for auxiliary learning, never optimal-pH labels; readouts
+    # outside the higher-is-better allowlist carry direction_class
+    # "direction_unestablished". Activity-only papers get ids numbered after the
+    # labeled ones; they never enter the benchmark splits (splits are built from the
+    # optimal/pairs files only).
+    activity = []
+    if with_activity:
+        act_dois = {key[1] for (key, _, _) in activity_cells}
+        act_new = sorted(d for d in act_dois if d not in paper_doi and d not in new_paper)
+        act_new_paper = {d: f"paper_pazyph_{len(new_dois) + i + 1:03d}"
+                         for i, d in enumerate(act_new)}
+        for (key, readout, ph) in sorted(activity_cells, key=repr):
+            vs = activity_cells[(key, readout, ph)]
+            meta = activity_meta[(key, readout, ph)]
+            inf = activity_info[key]
+            paper_id = (paper_doi.get(key[1]) or new_paper.get(key[1])
+                        or act_new_paper[key[1]])
+            activity.append({
+                "experiment_id": f"pazy_ph_exp_{key[0]}_{exp_hash(key)}",
+                "paper_id": paper_id,
+                "paper_year": paper_year.get(paper_id),
+                "doi": key[1],
+                "protein_id": key[0],
+                "ph": ph,
+                "readout": {"analyte": readout[0], "metric_type": readout[1],
+                            "unit": readout[2]},
+                "mean_value": round(sum(vs) / len(vs), 6),
+                "n_replicates": len(vs),
+                "direction_class": ("higher_is_better" if readout[1] in HIGHER_IS_BETTER
+                                    else "direction_unestablished"),
+                "in_temperature_overlap": inf["in_temperature_overlap"],
+                "provenance": {
+                    "extraction": "tools/extract_pazy_ph_labels.py (auxiliary activity)",
+                    "conditions": inf["conditions"],
+                    "substrate_polymer": inf["substrate_polymer"],
+                    "representative_group": inf["representative_group"],
+                    "material": inf["material"],
+                    "buffer": inf["buffer"],
+                    "n_digitized": meta["digitized"],
+                    "n_approximate": meta["approximate"],
+                },
+            })
+        new_paper = {**new_paper, **act_new_paper}
 
     def attach(rows):
         for r in rows:
@@ -314,7 +423,12 @@ def extract(optimal, pairs, pools):
         "experiment_primary_ph_histogram": dict(audit_series_sizes),
         "dropped": dict(dropped),
     }
-    return optima, comparisons, audit, new_paper
+    audit["n_activity_records"] = len(activity)
+    audit["n_activity_experiments"] = len({r["experiment_id"] for r in activity})
+    audit["n_activity_direction_unestablished"] = sum(
+        1 for r in activity if r["direction_class"] == "direction_unestablished")
+    audit["n_activity_papers"] = len({r["paper_id"] for r in activity})
+    return optima, comparisons, audit, new_paper, activity
 
 
 def main():
@@ -326,6 +440,12 @@ def main():
     ap.add_argument("--pairs", default=str(ROOT / "dataset/v0.0.1/temperature_pairs.jsonl"))
     ap.add_argument("--out",
                     default=str(ROOT / "dataset/pazy_openplastic_candidate/ph_series_labels.json"))
+    ap.add_argument("--all-readouts", action="store_true",
+                    help="export comparisons from every eligible readout (dataset "
+                         "v0.2.0), not just the elected primary; one experiment keeps "
+                         "one vote total (weight 1/n_pairs_of_experiment)")
+    ap.add_argument("--activity-out", default=None,
+                    help="also write auxiliary activity-at-pH records to this jsonl")
     args = ap.parse_args()
 
     pools = []
@@ -333,8 +453,10 @@ def main():
         p = Path(path)
         if p.exists():
             pools.append((load_lines(p), archived))
-    optima, comparisons, audit, new_paper = extract(
-        load_lines(args.optimal), load_lines(args.pairs), pools)
+    optima, comparisons, audit, new_paper, activity = extract(
+        load_lines(args.optimal), load_lines(args.pairs), pools,
+        all_readouts=args.all_readouts,
+        with_activity=args.activity_out is not None)
     out = {
         "description": "PAZY pH-series labels under the v2 condition-aware standard with "
                        "pH as the swept variable (tools/extract_pazy_ph_labels.py); single "
@@ -353,8 +475,15 @@ def main():
     n_new_c = sum(1 for r in comparisons if r["paper_id"].startswith("paper_pazyph"))
     print(f"\noptima {len(optima)} ({n_new_o} on new papers), "
           f"comparisons {len(comparisons)} ({n_new_c} on new papers)")
-    print(f"benchmark papers touched: {audit['n_benchmark_papers_touched']}; "
-          f"new papers: {audit['n_new_papers']}")
+    if activity:
+        n_unest = sum(1 for r in activity if r["direction_class"] == "direction_unestablished")
+        print(f"auxiliary activity records: {len(activity)} "
+              f"({n_unest} direction-unestablished) over "
+              f"{audit['n_activity_experiments']} experiments / "
+              f"{audit['n_activity_papers']} papers")
+        Path(args.activity_out).write_text(
+            "".join(json.dumps(r) + "\n" for r in activity))
+        print(f"wrote {args.activity_out}")
     print(f"wrote {args.out}")
 
 
