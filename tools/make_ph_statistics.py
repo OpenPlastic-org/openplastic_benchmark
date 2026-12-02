@@ -1,7 +1,7 @@
 """Describe the optimal-pH dataset version: counts, distributions, folds.
 
-    python tools/make_ph_statistics.py --version v0.1.0
-        ->  results/ph/<version>/statistics.json
+    python tools/make_ph_statistics.py --dataset-version v0.1.0
+        ->  results/ph/<results_version>/statistics.json
 
 pH analogue of tools/make_statistics.py; reads dataset/ph/<version> and
 splits/ph/<version>, and the pH config. The temperature tool is untouched.
@@ -26,10 +26,14 @@ from benchmark.splits import partition                    # noqa: E402
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--version", default=None)
+    ap.add_argument("--dataset-version", default=None,
+                    help="dataset version to describe (default: config)")
+    ap.add_argument("--results-version", default=None,
+                    help="results directory to write into (default: config results_version)")
     args = ap.parse_args()
     config = load_ph_config()
-    version = args.version or config["dataset_version"]
+    version = args.dataset_version or config["dataset_version"]
+    results_version = args.results_version or config["results_version"]
     data = load_ph_dataset(version, ROOT)
     groups = config["macro_groups"]
 
@@ -138,7 +142,7 @@ def main() -> int:
         stats["supplementary_evidence"]["in_temperature_overlap"] = n_ov
         stats["supplementary_evidence"]["pazy_assays"] = n
 
-    out = ROOT / "results" / "ph" / version / "statistics.json"
+    out = ROOT / "results" / "ph" / results_version / "statistics.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(stats, indent=2))
 

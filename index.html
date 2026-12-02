@@ -171,7 +171,9 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
 <script>
 const PARAMS = new URLSearchParams(location.search);
 const TASK = PARAMS.get('task') === 'ph' ? 'ph' : 'temperature';
-const DATASET = PARAMS.get('dataset') || (TASK === 'ph' ? 'v0.1.0' : 'v0.0.1');
+// pH dataset param selects the RESULTS version (results/ph/<version>/): v0.2.0 is the
+// current ph_v0.3 board; v0.1.0 is the frozen ph_v0.2 archive.
+const DATASET = PARAMS.get('dataset') || (TASK === 'ph' ? 'v0.2.0' : 'v0.0.1');
 const RESULTS_BASE = TASK === 'ph' ? 'results/ph' : 'results';
 const UNIT = TASK === 'ph' ? 'pH' : '°C';
 const GROUP_KEY = TASK === 'ph' ? 'by_ph_group' : 'by_temperature_group';
@@ -239,7 +241,8 @@ document.getElementById('macro-groups-note').innerHTML = COPY.macroGroupsNote;
 document.getElementById('constant-note').innerHTML = COPY.constantNote;
 document.getElementById('tails-note').innerHTML = COPY.tailsNote;
 document.getElementById('dataset-links').innerHTML = TASK === 'ph'
-  ? `<a href="?task=ph&amp;dataset=v0.1.0">pH v0.1.0 (trial)</a> ·
+  ? `<a href="?task=ph&amp;dataset=v0.2.0">pH results v0.2.0 (protocol ph_v0.3)</a> ·
+     <a href="?task=ph&amp;dataset=v0.1.0">ph_v0.2 archive</a> ·
      <a href="?task=temperature">← temperature task</a>`
   : `<a href="?dataset=${esc(DATASET)}">v0.0.1 (trial)</a> · <a href="?dataset=v1.0">v1.0 archive</a> ·
      <a href="?task=ph">optimal-pH task →</a>`;
@@ -247,8 +250,10 @@ document.querySelectorAll('.tasklink').forEach(a =>
   a.classList.toggle('active', a.dataset.task === TASK));
 document.getElementById('ref-bullet').hidden = TASK !== 'ph';
 document.getElementById('weights-why').textContent = TASK === 'ph'
-  ? `pH also weights the first two recommendations at 90% of the score (the third is
-     nearly free on this label distribution), so precision beats mass coverage.` : '';
+  ? `The pH score is a soft (Gaussian, σ = one label step), paper-balanced blend -
+     because two papers contribute 45% of the rows and hard top-K lets a constant
+     naming the three most frequent labels win - so the lift/headroom columns here
+     measure real improvement over the polymer-only baseline, not frequency luck.` : '';
 
 // Percentages for accuracies, task units for errors, seconds for timings.
 function fmt(metric, v) {
@@ -261,11 +266,12 @@ function fmt(metric, v) {
   return pct(v);
 }
 
-// pH shows the lift-over-baseline column next to the score; the temperature
-// leaderboard declares no reference model, so its columns stay exactly as before.
+// pH shows the lift-over-baseline column next to the score and leads with the soft
+// accuracy family (ph_v0.3); the temperature leaderboard declares no reference model
+// and keeps its hard top-K columns exactly as before.
 const COLUMNS = TASK === 'ph'
-  ? ['openplastic_score', 'lift_over_prior', 'micro_top1', 'micro_top2', 'micro_top3',
-     'macro_top1', 'macro_top2', 'macro_top3', 'top1_mae']
+  ? ['openplastic_score', 'lift_over_prior', 'micro_soft', 'paper_macro_soft',
+     'soft_top3', 'pairwise_accuracy_exp_balanced', 'activity_retention', 'top1_mae']
   : ['openplastic_score', 'micro_top1', 'micro_top2', 'micro_top3',
      'macro_top1', 'macro_top2', 'macro_top3', 'top1_mae'];
 
@@ -323,7 +329,15 @@ function detailRow(e, lb) {
       <dt>Top-3 min MAE</dt><dd>${deg(e.top3_min_mae)} ${UNIT}</dd>
       <dt>Macro top-1 MAE</dt><dd>${deg(e.macro_top1_mae)} ${UNIT}</dd>
       ${interior}
-      <dt>Pairwise acc.</dt><dd>${e.pairwise_accuracy != null ? pct(e.pairwise_accuracy) : 'not implemented'}</dd>
+      ${e.pairwise_accuracy_exp_balanced != null ? `
+      <dt>Pairwise accuracy (experiment-balanced)</dt>
+        <dd>${pct(e.pairwise_accuracy_exp_balanced)}${e.pairwise_resolved_share != null
+          ? ' · ' + pct(e.pairwise_resolved_share) + ' of pairs resolvable' : ''}</dd>` : ''}
+      ${e.activity_retention != null ? `
+      <dt>Activity retention (top-1 on measured curves)</dt>
+        <dd>${pct(e.activity_retention)} · regret ${pct(e.activity_regret_normalized)}</dd>` : ''}
+      <dt>Pairwise acc. (score_ph diagnostic)</dt>
+        <dd>${e.pairwise_accuracy != null ? pct(e.pairwise_accuracy) : 'not implemented'}</dd>
       <dt>Train / predict</dt><dd>${deg(e.train_seconds)} s / ${deg(e.predict_seconds)} s</dd>
     </dl></div>
     <div><h4>Provenance</h4><dl>
@@ -479,16 +493,31 @@ async function main() {
       `OPEN BENCHMARK · ${TASK === 'ph' ? 'OPTIMAL-PH TASK' : 'TEMPERATURE TASK'} · DATASET ${lb.dataset_version.toUpperCase()} · PROTOCOL ${lb.protocol_version.toUpperCase()}`;
     document.getElementById('formula').textContent = lb.score_definition.formula;
     // Shares are computed from the declared weights, so a task can re-weight without
-    // this copy drifting (temperature: 60/40/50; pH ph_v0.2: 55/45/60).
+    // this copy drifting. pH (ph_v0.3) blends Gaussian soft accuracies; temperature
+    // keeps the hard top-K blend (60/40/50 text).
     const w = lb.score_definition.weights;
-    const wsum = (...ks) => ks.reduce((s, k) => s + (w[k] || 0), 0);
-    const microShare = Math.round(wsum('micro_top1', 'micro_top2', 'micro_top3') * 100);
-    const top1Share = Math.round(wsum('micro_top1', 'macro_top1') * 100);
-    document.getElementById('weights-note').textContent =
-      `Weights: ${Object.entries(w).map(([k, v]) => `${k} ${v}`).join(', ')}. ` +
-      `${microShare}% on the natural distribution, ${100 - microShare}% on balance across ` +
-      `${TASK === 'ph' ? 'pH' : 'temperature'} groups, ` +
-      `${top1Share}% in total on getting it right with a single experiment.`;
+    if (w.micro_soft != null) {
+      const first = Math.round((w.micro_soft + w.paper_macro_soft) * 100);
+      const sigma = lb.score_definition.soft_sigma_ph;
+      document.getElementById('weights-note').textContent =
+        `Weights: micro soft ${w.micro_soft}, paper-macro soft ${w.paper_macro_soft}, ` +
+        `soft top-3 ${w.soft_top3}, pairwise ${w.pairwise_accuracy_exp_balanced}. ` +
+        `Gaussian soft accuracy with σ = ${sigma} pH (one label-grid step); a full ` +
+        `step off retains ${Math.round(Math.exp(-0.5) * 100)}% credit. ` +
+        `${first}% of the score rides on the first recommendation, ` +
+        `${Math.round(w.soft_top3 * 100)}% on the best of three picks, ` +
+        `${Math.round(w.pairwise_accuracy_exp_balanced * 100)}% on ordering the ` +
+        `measured pH comparisons (reported with its resolvable share).`;
+    } else {
+      const wsum = (...ks) => ks.reduce((s, k) => s + (w[k] || 0), 0);
+      const microShare = Math.round(wsum('micro_top1', 'micro_top2', 'micro_top3') * 100);
+      const top1Share = Math.round(wsum('micro_top1', 'macro_top1') * 100);
+      document.getElementById('weights-note').textContent =
+        `Weights: ${Object.entries(w).map(([k, v]) => `${k} ${v}`).join(', ')}. ` +
+        `${microShare}% on the natural distribution, ${100 - microShare}% on balance across ` +
+        `${TASK === 'ph' ? 'pH' : 'temperature'} groups, ` +
+        `${top1Share}% in total on getting it right with a single experiment.`;
+    }
     document.getElementById('caveat').textContent = lb.caveat;
     document.getElementById('generated').textContent =
       `Leaderboard generated ${lb.generated_utc}`;
@@ -501,8 +530,12 @@ async function main() {
       sub.textContent = 'Dataset and evaluator are published; no models have been evaluated yet.';
       renderEmpty();
     } else {
+      // The soft score (ph_v0.3) has no "correct within" cliff; describe it honestly.
+      const soft = lb.score_definition.weights.micro_soft != null;
       sub.textContent = `Whole papers held out, ${lb.evaluation_protocol.n_repeats} splits × ` +
-        `${lb.evaluation_protocol.n_folds} folds, correct within ${tol} ${tolUnit}.`;
+        `${lb.evaluation_protocol.n_folds} folds` +
+        (soft ? `, scored by Gaussian soft accuracy (σ = ${lb.score_definition.soft_sigma_ph} pH).`
+              : `, correct within ${tol} ${tolUnit}.`);
       document.getElementById('lb-count').textContent =
         `${lb.n_models} model${lb.n_models === 1 ? '' : 's'}`;
       const sel = document.getElementById('metric');

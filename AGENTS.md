@@ -68,6 +68,10 @@ weights, splits, or past results to move a number.
 - An untracked `openplastic_benchmark/` directory inside this repo (if present) is a
   duplicate copy of the repository, not tracked content — grep hits and edits there are
   wasted. Work only at the repo root.
+- Published pH results are frozen in place: `results/ph/v0.1.0/` holds the ph_v0.2
+  archive and must never be overwritten — the evaluator, verifier and leaderboard
+  builder default to `results_version` from `benchmark/ph_config.yaml` (currently
+  `v0.2.0`), and a protocol change means a new results directory, not a rewrite.
 - Missing values are `null`, never zero-filled. PAZY assays in `combined.jsonl` are
   excluded from training and scoring. Pairwise comparisons are not optima (12,418 pairs
   from 1,588 experiments). Field semantics, including which features are known before an

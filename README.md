@@ -41,21 +41,31 @@ The task is fully independent of the temperature benchmark — its own files
 (`python -m benchmark.ph_evaluate`), leaderboard builder (`tools/make_ph_leaderboard.py`)
 and results tree (`results/ph/`). No temperature file, split, score or workflow default
 is modified. On the site, switch tasks with the pills next to the logo (`?task=ph`).
+Results are versioned independently of the dataset (as with temperature): the current
+board is `results/ph/v0.2.0/` (protocol `ph_v0.3`), and the published ph_v0.2 results
+in `results/ph/v0.1.0/` are frozen as an archive.
 
-Trial status (protocol `ph_v0.2`, dataset `ph v0.1.0`): 834 optima over 228 papers
+Trial status (protocol `ph_v0.3`, dataset `ph v0.1.0`): 834 optima over 228 papers
 (469 reported + 365 sweep-derived; 3,491 within-experiment comparisons as a secondary
 file). Three reference baselines ship under `submissions/ph_*`. As with temperature,
 the headroom is in the tails: every baseline recommends the polymer-centred
 8.0/9.0/6–7 triple almost everywhere, and pooled top-1 accuracy in the acidic (≤ 6.5)
 and strongly alkaline (> 8.5) macro groups stays below 12%.
 
-Two pH-specific scoring choices (ph_v0.2) keep improvement readable on a label set
-this concentrated (75% of records are PET, so top-3 coverage is nearly free and every
-baseline lands at 0.80–0.84 micro top-3):
+The score is a **Gaussian soft-accuracy blend** (ph_v0.3; a metric study on stored
+out-of-fold predictions — [`research/ph_benchmark/PHASE11_METRIC_STUDY.md`](
+research/ph_benchmark/PHASE11_METRIC_STUDY.md) — found that hard exact top-K lets a
+constant naming the three most frequent labels beat every real model, and that R² is
+negative for every system):
 
-- **Weights favour the first two recommendations** — 60% of the score rides on the
-  first pick, 90% on the first two, and only 10% on the third (temperature:
-  50% / 75% / 25%), because the third pick barely differs between models on pH.
+- `0.40·micro_soft + 0.30·paper_macro_soft + 0.20·soft_top3 + 0.10·pairwise` (× 100),
+  where each recommendation scores `S = exp(−err²/2σ²)` with **σ = 0.5 pH** — one
+  label-grid step, the smallest σ at which the constant-wins pathology disappears;
+  rankings are stable for any σ in [0.5, 1.0]. 70% of the score rides on the first
+  recommendation, and *paper-macro* weighting matters because two papers contribute
+  44.6% of the rows. The pairwise term orders measured within-experiment pH
+  comparisons and is reported with its resolvable share (~57%). Legacy hard top-K
+  metrics are still computed and reported everywhere.
 - **The polymer-only baseline is the leaderboard's reference.** Every model is listed
   with its lift (score minus the baseline's, on the same folds) and *headroom
   captured* — that lift as a share of what remains above the baseline, where 100%

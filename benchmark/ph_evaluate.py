@@ -29,10 +29,10 @@ import numpy as np
 
 from benchmark import metrics as M
 from benchmark.dataset import training_view
-from benchmark.ph_task import (PH_OUTCOME_FIELDS, compute_ph_metrics, load_ph_config,
-                               load_ph_dataset, load_ph_splits, to_prediction_sample,
-                               validate_ph_prediction)
-from benchmark.scoring import openplastic_score
+from benchmark.ph_task import (PH_OUTCOME_FIELDS, compute_ph_context_metrics,
+                               compute_ph_metrics, load_ph_config, load_ph_curves,
+                               load_ph_dataset, load_ph_splits, ph_openplastic_score,
+                               to_prediction_sample, validate_ph_prediction)
 from benchmark.splits import check_no_leakage, iter_folds, partition
 from benchmark.validation import (ValidationError, load_model_module,
                                   validate_metadata, validate_sample_is_clean,
@@ -67,6 +67,11 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
     task, ev = config["task"], config["evaluation"]
     grid = task["ph_grid"]
     groups = config["macro_groups"]
+    # Dataset context for the ph_v0.3 metrics: which experiment each optimum record
+    # belongs to (for the experiment-balanced pairwise accuracy) and the measured
+    # activity curves (for retention). Both are read-only provenance artifacts.
+    exp_of = {rec.id: rec.get("experiment_id") for rec in data.optimal}
+    curves = load_ph_curves(ROOT)
 
     has_score_fn = callable(getattr(module, "score_ph", None))
     per_repeat_rows: dict[int, list[dict[str, Any]]] = {}
@@ -138,7 +143,8 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
         rows = per_repeat_rows[repeat]
         y = np.array([r["y_true"] for r in rows], dtype=float)
         p = np.array([r["pred"] for r in rows], dtype=float)
-        m = compute_ph_metrics(y, p, config)
+        m = compute_ph_metrics(y, p, config, paper_ids=[r["paper_id"] for r in rows])
+        m.update(compute_ph_context_metrics(rows, data.pairs, exp_of, curves))
         m["repeat"] = repeat
         if repeat in pair_correct:
             m["pairwise_accuracy"] = M.pairwise_accuracy(pair_correct[repeat])
@@ -155,7 +161,7 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
     all_rows = [r for rows in per_repeat_rows.values() for r in rows]
     y_all = np.array([r["y_true"] for r in all_rows], dtype=float)
     p_all = np.array([r["pred"] for r in all_rows], dtype=float)
-    summary["openplastic_score"] = openplastic_score(
+    summary["openplastic_score"] = ph_openplastic_score(
         summary, config["score"]["weights"], config["score"]["scale"])
     summary["n_samples_per_repeat"] = int(per_repeat_metrics[0]["n_samples"])
     summary["train_seconds"] = round(float(np.mean(train_times)), 3)
@@ -191,6 +197,7 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
             "n_repeats": splits["n_repeats"], "n_folds": splits["n_folds"],
             "evaluations_run": n_done,
             "tolerance_ph": tol,
+            "soft_sigma_ph": config["score"].get("soft_sigma_ph"),
             "evaluated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "evaluator_commit": git_commit(ROOT),
             "dataset_sha256": data.metadata.get("files", {}).get(
@@ -222,7 +229,10 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
 def main() -> int:
     ap = argparse.ArgumentParser(description="Evaluate a pH submission.")
     ap.add_argument("--model", required=True)
-    ap.add_argument("--dataset-version", default=None)
+    ap.add_argument("--dataset-version", default=None,
+                    help="dataset/split version to load (default: config)")
+    ap.add_argument("--results-version", default=None,
+                    help="results directory to write (default: config results_version)")
     ap.add_argument("--split", default=None)
     ap.add_argument("--out", default=None, help="where to write the result JSON")
     ap.add_argument("--limit-folds", type=int, default=None,
@@ -231,35 +241,52 @@ def main() -> int:
     args = ap.parse_args()
 
     config = load_ph_config()
-    version = args.dataset_version or config["dataset_version"]
+    dataset_version = args.dataset_version or config["dataset_version"]
+    results_version = args.results_version or config["results_version"]
     split = args.split or config["evaluation"]["split"]
     model_dir = Path(args.model).resolve()
 
     try:
-        result = evaluate_ph_model(model_dir, version, split, config,
+        result = evaluate_ph_model(model_dir, dataset_version, split, config,
                                    args.limit_folds, verbose=not args.quiet)
     except ValidationError as exc:
         print(f"FAILED: {exc}", file=sys.stderr)
         return 2
 
     out = Path(args.out) if args.out else (
-        ROOT / "results" / "ph" / version / "models" / f"{model_dir.name}.json")
+        ROOT / "results" / "ph" / results_version / "models"
+        / f"{model_dir.name}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2))
 
     m = result["metrics"]
-    print(f"\n{result['submission']['name']}  ({version}, {split}, "
+    pw = m.get("pairwise_accuracy_exp_balanced")
+    cov = m.get("pairwise_resolved_share")
+    if isinstance(pw, (int, float)):
+        pw_s = (f"{pw:.3f}  ({cov:.0%} of comparisons resolvable)"
+                if isinstance(cov, (int, float)) else f"{pw:.3f}")
+    else:
+        pw_s = "none resolved"
+    print(f"\n{result['submission']['name']}  (dataset {dataset_version}, "
+          f"results {results_version}, {split}, "
           f"{result['evaluation']['evaluations_run']} evaluations)")
     print(f"  OpenPlastic Score   {m['openplastic_score']:.2f}")
-    print(f"  micro top-1/2/3     {m['micro_top1']:.3f} / {m['micro_top2']:.3f} / "
-          f"{m['micro_top3']:.3f}")
-    print(f"  macro top-1/2/3     {m['macro_top1']:.3f} / {m['macro_top2']:.3f} / "
-          f"{m['macro_top3']:.3f}")
-    print(f"  top-1 MAE / RMSE    {m['top1_mae']:.3f} / {m['top1_rmse']:.3f} pH")
+    print(f"  micro soft          {m['micro_soft']:.3f}   "
+          f"paper-macro soft    {m['paper_macro_soft']:.3f}")
+    print(f"  soft top-3          {m['soft_top3']:.3f}   "
+          f"pairwise exp-bal.   {pw_s}")
+    if m.get("activity_retention") is not None:
+        print(f"  activity retention  {m['activity_retention']:.3f}   "
+              f"(n={int(m['retention_n_curves'])} measured curves)")
+    print(f"  top-1 MAE / RMSE    {m['top1_mae']:.3f} / {m['top1_rmse']:.3f} pH "
+          f" (legacy: tol top-1 {m['micro_top1']:.3f})")
     if "pairwise_accuracy" in m:
-        print(f"  pairwise accuracy   {m['pairwise_accuracy']:.3f}  (diagnostic only)")
+        print(f"  pairwise accuracy   {m['pairwise_accuracy']:.3f}  (score_ph diagnostic)")
     print(f"  train / predict     {m['train_seconds']:.1f}s / {m['predict_seconds']:.1f}s")
-    print(f"  -> {out.relative_to(ROOT)}")
+    try:
+        print(f"  -> {out.relative_to(ROOT)}")
+    except ValueError:
+        print(f"  -> {out}")          # custom --out outside the repo
     return 0
 
 

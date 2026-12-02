@@ -1,10 +1,13 @@
 # Phases 4–6 — pH baseline models (built + evaluated)
 
-> Historical note: the scores below are the **ph_v0.1** weighting, superseded by
-> **ph_v0.2** before publication (weights moved to the first two picks; baseline-
-> referenced lift/skill columns added — see `PHASE10_FINAL_REPORT.md` §Addendum).
-> The accuracy metrics and MAEs are unchanged by the re-weighting; only the score
-> blend moved (55.50/55.40/53.82 → 50.22/49.75/48.74, same ordering).
+> Historical note: the scores below are the **ph_v0.1** weighting, superseded twice
+> before the trial left trial status — by **ph_v0.2** (weights moved to the first two
+> picks; baseline-referenced lift/skill columns added) and by **ph_v0.3** (Gaussian
+> soft-accuracy blend after the metric study — see `PHASE11_METRIC_STUDY.md` and the
+> `PHASE3_PROTOCOL.md` changelog). The accuracy metrics and MAEs are unchanged by
+> re-weighting; only the score blend moved (55.50/55.40/53.82 → 50.22/49.75/48.74 →
+> **49.27 prior / 49.18 ensemble / 47.81 kernel** under ph_v0.3 — note the prior and
+> ensemble swap places and are a statistical tie under the soft score).
 
 Official protocol runs (`python -m benchmark.ph_evaluate`, 3 repeats × 5 folds, all 15
 evaluations, `splits/ph/v0.1.0/cross_paper.json`). Results in

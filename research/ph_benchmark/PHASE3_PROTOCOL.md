@@ -1,4 +1,4 @@
-# Phase 3 — Optimal-pH evaluation protocol (`ph_v0.2`, trial)
+# Phase 3 — Optimal-pH evaluation protocol (`ph_v0.3`, trial)
 
 Normative spec for the pH task. Bindings live in `benchmark/ph_config.yaml` +
 `benchmark/ph_task.py`; tests in `tests/test_ph_protocol.py` (28, all passing).
@@ -45,23 +45,34 @@ the 4-group `≤6.0 / 6.5–7.0 / 7.5–8.0 / ≥8.5` fails on the first group (
 
 ## 4. Score and metrics
 
-**OpenPlastic Score**, pH-specific weights since ph_v0.2 (see the changelog below for
-why they diverge from the temperature task's 0.30/0.15/0.15/0.20/0.10/0.10):
+**OpenPlastic Score** — a Gaussian soft-accuracy blend since ph_v0.3 (the metric study
+[`PHASE11_METRIC_STUDY.md`](PHASE11_METRIC_STUDY.md) evaluated the alternatives on
+stored out-of-fold predictions; see the changelog for why hard top-K was replaced):
 
 ```
-0.35·micro_top1 + 0.15·micro_top2 + 0.05·micro_top3
-+ 0.25·macro_top1 + 0.15·macro_top2 + 0.05·macro_top3        (× 100)
+0.40·micro_soft + 0.30·paper_macro_soft + 0.20·soft_top3
++ 0.10·pairwise_accuracy_exp_balanced                          (× 100)
 ```
 
-60% of the score rides on the first recommendation and 90% on the first two; the third
-pick carries 10% (temperature: 50% / 75% / 25%). Micro/macro balance is 55/45.
+A recommendation p against true pH y scores `S = exp(−(p−y)² / 2σ²)` with
+**σ = 0.5 pH = one label-grid step** (96.9% of labels are quantized to 0.5; σ is the
+smallest value at which a constant naming the three most frequent labels cannot beat
+every real model, and rankings are stable for any σ in [0.5, 1.0]). Soft-Top-K takes
+the best S among the first K picks. 70% of the score rides on the first
+recommendation; *paper-macro* averaging weighs every paper equally (two papers
+contribute 44.6% of rows). The pairwise term scores the preference implied by the
+recommendation order over each held-out within-experiment comparison, weighted per
+comparison and averaged per experiment; pairs where neither tested pH is recommended
+are excluded and the resolved share is reported (`pairwise_resolved_share`, ~57%).
+A model that resolves no comparison drops that term and the rest renormalise.
 
-All metric math is the shared `benchmark/metrics.py`, unchanged: micro/macro top-1/2/3,
-top-1 MAE and RMSE, macro top-1 MAE, top-2/3 min-MAE, secondary-tolerance accuracies,
-per-polymer / per-label-source / per-group breakdowns. Macro accuracy weights groups
-equally and skips groups absent from a pooled test set (unchanged semantics).
-`pairwise_accuracy` via the optional `score_ph` is a **diagnostic**, never part of the
-score (temperature precedent: pairs are preferences, not optima).
+Legacy hard metrics are still computed and reported everywhere but no longer enter
+the score: micro/macro top-1/2/3 with tolerance, top-1 MAE and RMSE, macro top-1 MAE,
+top-2/3 min-MAE, secondary-tolerance accuracies, per-polymer / per-label-source /
+per-group breakdowns (all shared `benchmark/metrics.py`, unchanged). Additionally
+reported: group-macro soft accuracy, activity retention/regret of the top-1
+recommendation on measured PAZY activity curves (snapped to the nearest measured pH —
+never interpolated, never fabricated) and the optional `score_ph` pairwise diagnostic.
 
 **Reporting policy (approved rule 8):** official metrics pool ALL optima; the evaluator
 additionally reports the `interior-only` breakdown (C rows with
@@ -94,8 +105,8 @@ boundary-max artefacts are visible without changing the ranked score.
 
 ## 7. Governance
 
-- `benchmark/ph_config.yaml` is frozen once `ph_v0.2` results are published; any change
-  (grid, tolerances, groups, weights, splits) means a new `protocol_version`.
+- `benchmark/ph_config.yaml` is frozen once `ph_v0.3` results are published; any change
+  (grid, tolerances, groups, weights, sigma, splits) means a new `protocol_version`.
 - 0.x trial designation: the pH task extends the corpus with a new label type; it
   supersedes no published version and shares no leaderboard with the temperature task.
 - Cross-task contamination guard: temperature files, splits, results and CI defaults
@@ -126,8 +137,54 @@ repeat-to-repeat noise, so "improved over the baseline" was not readable.
    per-group top-3 deltas in the site detail view, and the reference row is pinned
    and styled on the site.
 
+**ph_v0.2 → ph_v0.3** (approved after the metric study, same day; dataset, grid,
+tolerance, macro groups and splits unchanged again). The study
+([`PHASE11_METRIC_STUDY.md`](PHASE11_METRIC_STUDY.md)) scored the stored out-of-fold
+predictions of all three baselines plus two simulated constants under each candidate
+metric — identical predictions, so every difference is the metric's. Decisive
+evidence:
+
+- **Exact (traditional) top-K is invalid here**: the constant recommending the three
+  most frequent labels (9/8/7.5) beats every real model on exact top-1/2/3 —
+  frequency gaming is optimal on a set where pH 9.0 alone is ~24% of mass.
+- **R² is negative for every system** (best −0.11) and **median absolute error is
+  degenerate** (exactly 1.0 pH for every system, every repeat). Both stay reported
+  as diagnostics, never scored.
+- **σ = 0.25 is narrower than the labels**: at σ = 0.25 the soft metric reproduces
+  the exact-match pathology (the modal constant leads again); at σ ≥ 0.5 the models
+  separate from constants by +5 to +14 points and rankings are stable (Kendall
+  τ = 0.8–1.0 across σ ∈ [0.5, 1.0]). σ = 0.5 = one label step is adopted.
+- **Two papers contribute 44.6% of rows** (26.6% + 18.0%), so 30% of the score moves
+  to paper-macro averaging; leave-largest-paper-out shifts models by +1.6 to +2.2
+  without reordering anyone.
+
+Changes:
+
+1. **Score replaced by the soft blend** (0.40 micro / 0.30 paper-macro / 0.20
+   soft-top-3 / 0.10 experiment-balanced pairwise, σ = 0.5). Under it, models beat
+   the modal constant decisively (P(Δ>0) ≤ 0.011) while the shipped baselines remain
+   honestly pairwise-indistinguishable (prior − ensemble: +0.09 [−1.96, +1.35]).
+   Official ph_v0.3 scores: prior 49.27, ensemble 49.18, kernel 47.81 — matching the
+   study's projection exactly. Legacy hard top-K stays reported.
+2. **New reported metrics**: experiment-balanced pairwise accuracy (+ resolvable
+   share), group-macro soft accuracy, activity retention/regret on measured PAZY
+   curves (top-1 snapped to the nearest measured pH; 365/365 curves usable; models
+   retain ~0.61 of achievable activity — the constant 0.68, "bland is safe").
+3. **Evaluator/verifier**: `ph_openplastic_score` (pH-specific blend with the
+   documented pairwise renormalisation rule) is used by the evaluator and passed to
+   the generic result verifier as `score_fn`; the temperature path is unchanged.
+4. **Results versioning**: results get their own version axis (temperature precedent:
+   `results/v1.0` → `results/v1.0.1`) — a results directory is bumped whenever the
+   dataset *or* protocol changes, and each directory is self-describing via its JSON.
+   `ph_config.yaml` gains `results_version: v0.2.0`; the evaluator, leaderboard
+   builder, statistics and verifier default to it, while the dataset/split loading
+   keeps using `dataset_version` (unchanged at v0.1.0). `results/ph/v0.1.0/` (ph_v0.2)
+   is frozen and never written again; the leaderboard builder additionally refuses to
+   mix result files from different dataset or protocol versions.
+
 ## Status
 
-Protocol implemented and pinned by tests; evaluator CLI wiring (`--task ph`) lands in
-Phase 7 together with the leaderboard/site extension. Baseline model work (Phases 4–6)
-can start immediately against this spec.
+Protocol `ph_v0.3` is frozen, implemented and pinned by tests (47 protocol/soft-metric
+tests). The three official baselines were re-evaluated under it into
+`results/ph/v0.2.0/` (3 repeats × 5 folds each, verified by `tools/verify_ph_results.py`);
+the ph_v0.2 results in `results/ph/v0.1.0/` remain frozen as the archive.

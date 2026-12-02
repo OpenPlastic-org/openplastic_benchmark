@@ -24,7 +24,13 @@ REQUIRED_METRICS = ["micro_top1", "micro_top2", "micro_top3",
                     "top1_mae", "top1_rmse", "openplastic_score"]
 
 
-def verify(path: Path, config: dict) -> list[str]:
+def verify(path: Path, config: dict, score_fn=None) -> list[str]:
+    """Verify one result file against `config`.
+
+    score_fn defaults to the generic temperature/`openplastic_score` blend; tasks with
+    their own blend (pH since ph_v0.3) pass e.g. benchmark.ph_task.ph_openplastic_score,
+    which has the same (metrics, weights, scale) signature.
+    """
     problems: list[str] = []
     try:
         r = json.loads(path.read_text())
@@ -66,9 +72,12 @@ def verify(path: Path, config: dict) -> list[str]:
                 problems.append(f"{a} ({m[a]:.4f}) exceeds {b} ({m[b]:.4f})")
 
     if not problems:
-        recomputed = openplastic_score(m, config["score"]["weights"],
-                                       config["score"]["scale"])
-        if abs(recomputed - float(m["openplastic_score"])) > 1e-3:
+        recomputed = (score_fn or openplastic_score)(
+            m, config["score"]["weights"], config["score"]["scale"])
+        if isinstance(recomputed, float) and math.isnan(recomputed):
+            problems.append("score is undefined (a required weighted metric is "
+                            "missing or NaN)")
+        elif abs(recomputed - float(m["openplastic_score"])) > 1e-3:
             problems.append(f"score {m['openplastic_score']} does not match "
                             f"{recomputed} recomputed from the metrics")
     return problems

@@ -24,13 +24,14 @@ promising pH values from the integer grid 3–11; a recommendation counts within
 Labels: 469 PlasticDB reported optima (CC BY 4.0, sequences joined by id) + 365 PAZY
 sweep optima (v2 condition-aware standard with pH swept; 47 % boundary maxima, flagged;
 single assay pH values never interpreted as optima). Sequences are optional by design
-(PAZY attaches only via exact name+DOI match). Score: the temperature task's formula
-family with pH-specific weights (55 % micro / 45 % macro; 60 % on the first pick, 90 %
-on the first two — see the ph_v0.2 changelog below). Evaluation:
+(PAZY attaches only via exact name+DOI match). Score at the time: the temperature
+task's formula family with pH-specific weights (55 % micro / 45 % macro; 60 % on the
+first pick, 90 % on the first two — superseded by the ph_v0.3 soft blend, see
+Addendum 2). Evaluation:
 paper-grouped 3 repeats × 5 folds over the union of both pH files, leakage asserted on
 every fold, out-of-fold predictions pooled within repeat.
 
-## Headline numbers (trial protocol ph_v0.2, local official runs)
+## Headline numbers (trial protocol ph_v0.2 at the time; superseded by ph_v0.3 — see Addendum 2)
 
 | model | score | lift vs prior | headroom | micro top-1/3 | macro top-1/3 | MAE (pH) |
 |---|---:|---:|---:|---|---|---:|
@@ -67,8 +68,10 @@ Findings that matter for future submissions:
 - Provenance: every pH row traces to `ph_assays.jsonl`; archived-overlap reuse flagged
   per row (`in_temperature_overlap`); cross-source same-enzyme pairs flagged
   (9, all concordant); PAZY licence still undeclared and stated as such everywhere.
-- Grid/macro groups/tolerances/weights frozen for `ph_v0.2`; changing any means a new
-  pH protocol version (same governance as the temperature task).
+- Grid/macro groups/tolerances frozen for `ph_v0.2` at the time; the score blend was
+  subsequently replaced by the ph_v0.3 soft blend (Addendum 2), which also froze with
+  its results. Any change means a new pH protocol version (same governance as the
+  temperature task).
 
 ## Addendum — leaderboard redesign (ph_v0.1 → ph_v0.2)
 

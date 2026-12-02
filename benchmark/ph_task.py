@@ -2,8 +2,10 @@
 
 The temperature benchmark's machinery is task-agnostic and is reused unchanged:
 `benchmark.metrics` (all metric math), `benchmark.splits` (fold assignment, leakage
-checks, partitioning), `benchmark.scoring.openplastic_score` (the weighted blend),
-and `benchmark.dataset` (Record/Dataset containers, JSONL reading).
+checks, partitioning), and `benchmark.dataset` (Record/Dataset containers, JSONL
+reading). The score blend is pH-specific since ph_v0.3 (`ph_openplastic_score` below;
+the generic `benchmark.scoring.openplastic_score` is unchanged and still serves the
+temperature task).
 
 This module supplies only what IS task-specific:
 
@@ -19,10 +21,12 @@ Nothing here imports the temperature config, and no temperature file is modified
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any, Sequence
 
 from benchmark import metrics as M
+from benchmark import ph_soft_metrics as SM
 from benchmark.dataset import IDENTIFIER_FIELDS, Dataset, Record, read_jsonl
 from benchmark.validation import ValidationError
 
@@ -119,12 +123,19 @@ def _secondary_key(cfg: dict[str, Any]) -> str:
     return f"acc_within_{tol:g}ph"
 
 
-def compute_ph_metrics(y_true, preds, cfg: dict[str, Any]) -> dict[str, Any]:
+def compute_ph_metrics(y_true, preds, cfg: dict[str, Any],
+                       paper_ids: Sequence[Any] | None = None) -> dict[str, Any]:
     """All leaderboard metrics for one pooled set of out-of-fold pH predictions.
 
     Runs the shared benchmark.metrics.compute_all and renames the secondary-tolerance
     keys to the pH task's naming (acc_within_1ph_* for the shipped 1.0 tolerance),
     so leaderboard listings never inherit the temperature task's acc_within_10c_* name.
+
+    Since ph_v0.3 it also computes the Gaussian soft-accuracy family at the configured
+    sigma (score.soft_sigma_ph): micro_soft and soft_top3 need only the labels and
+    recommendations; paper_macro_soft additionally needs each record's paper id, so it
+    is computed only when paper_ids is supplied (the official evaluator always passes
+    them). Legacy hard top-K metrics are unchanged and remain reported.
     """
     ev = cfg["evaluation"]
     m = M.compute_all(y_true, preds, ev["tolerance_ph"], ev["secondary_tolerance_ph"],
@@ -134,4 +145,109 @@ def compute_ph_metrics(y_true, preds, cfg: dict[str, Any]) -> dict[str, Any]:
         old = f"acc_within_10c_{suffix}"
         if old in m:
             m[f"{key}_{suffix}"] = m.pop(old)
+    sigma = float(cfg["score"].get("soft_sigma_ph", 0.5))
+    rows = [{"paper_id": pid, "y_true": float(t), "pred": [float(v) for v in p]}
+            for pid, t, p in zip(paper_ids if paper_ids is not None
+                                 else range(len(y_true)), y_true, preds)]
+    m["micro_soft"] = SM.micro_soft(rows, sigma, 1)
+    m["soft_top3"] = SM.micro_soft(rows, sigma, 3)
+    if paper_ids is not None:
+        m["paper_macro_soft"] = SM.paper_macro_soft(rows, sigma, 1)
+        m["group_macro_soft"] = SM.group_macro_soft(
+            rows, sigma, lambda v: M.group_of(v, cfg["macro_groups"]), 1)
     return m
+
+
+def ph_openplastic_score(metrics: dict[str, Any], weights: dict[str, float],
+                         scale: float = 100.0) -> float:
+    """The pH OpenPlastic Score (ph_v0.3): the soft-accuracy blend.
+
+    Same contract as benchmark.scoring.openplastic_score (drop-in for the verifier),
+    with one pH-specific rule: a model whose recommendations resolve no held-out
+    comparison has no pairwise evidence at all - that term is dropped and the rest
+    renormalise, instead of making the whole score undefined. The resolved share is
+    reported alongside as pairwise_resolved_share, so the drop is never silent.
+    """
+    weights = dict(weights)
+    pw_key = "pairwise_accuracy_exp_balanced"
+    pw = metrics.get(pw_key)
+    if pw is None or (isinstance(pw, float) and math.isnan(pw)):
+        weights.pop(pw_key, None)
+    total_w = sum(weights.values())
+    if total_w <= 0:
+        return float("nan")
+    total = 0.0
+    for key, w in weights.items():
+        v = metrics.get(key)
+        if v is None or (isinstance(v, float) and math.isnan(v)):
+            return float("nan")
+        if not 0.0 <= float(v) <= 1.0:
+            raise ValueError(f"{key} = {v} is not an accuracy in [0, 1]")
+        total += w * float(v)
+    return round(float(scale) * total / total_w, 4)
+
+
+def load_ph_curves(root: Path | None = None) -> dict[str, tuple[list[float], list[float]]]:
+    """Measured activity-vs-pH curves per experiment_id (primary readout, replicate-
+    averaged). These are the SAME measured points the PAZY sweep optima were derived
+    from, stored in the extraction provenance; nothing is interpolated and no activity
+    is evaluated at unmeasured pH. Returns {} when the provenance artifact is absent
+    (retention is then simply not reported)."""
+    path = (root or ROOT) / "dataset" / "pazy_openplastic_candidate" / "ph_series_labels.json"
+    if not path.exists():
+        return {}
+    series = json.loads(path.read_text())
+    curves: dict[str, tuple[list[float], list[float]]] = {}
+    for o in series.get("series_optima", []):
+        pv = o.get("provenance") or {}
+        phs, vals = pv.get("experiment_ph_values"), pv.get("experiment_mean_values")
+        if phs and vals and len(phs) == len(vals) and len(phs) >= 2:
+            curves[o["experiment_id"]] = ([float(p) for p in phs],
+                                          [float(v) for v in vals])
+    return curves
+
+
+def compute_ph_context_metrics(rows: Sequence[dict[str, Any]],
+                               pairs: Sequence[Record],
+                               exp_of: dict[str, str | None],
+                               curves: dict[str, tuple[list[float], list[float]]],
+                               ) -> dict[str, Any]:
+    """Metrics that need dataset context beyond (label, prediction) arrays.
+
+    - Experiment-balanced pairwise ranking accuracy: the preference implied by the
+      recommendation order over each held-out comparison's two tested pH values,
+      weighted per comparison and averaged per experiment. Unresolvable pairs (neither
+      pH recommended) are excluded; the resolved share is reported with it.
+    - Activity retention / normalized regret of the top-1 recommendation on measured
+      curves, snapped to the nearest MEASURED pH (no interpolation, nothing fabricated).
+    """
+    pred_of: dict[str, Sequence[float]] = {}
+    for r in rows:
+        e = exp_of.get(r["id"])
+        if e:
+            pred_of[e] = r["pred"]
+    out: dict[str, Any] = {}
+    if pairs:
+        pw = SM.experiment_balanced_pairwise(
+            [{"experiment_id": p["experiment_id"], "ph_1": p["ph_1"], "ph_2": p["ph_2"],
+              "preferred": p["preferred"], "comparison_weight": p["comparison_weight"]}
+             for p in pairs],
+            lambda p: pred_of.get(p["experiment_id"]))
+        out["pairwise_accuracy_exp_balanced"] = pw["pairwise_accuracy_exp_balanced"]
+        out["pairwise_resolved_share"] = pw["resolved_pair_share"]
+        out["pairwise_n_experiments"] = float(pw["n_experiments"])
+    if curves:
+        rets = []
+        for r in rows:
+            curve = curves.get(exp_of.get(r["id"]))
+            if not curve:
+                continue
+            res = SM.activity_retention(r["pred"][0], curve[0], curve[1])
+            if res:
+                rets.append(res)
+        if rets:
+            out["activity_retention"] = sum(x["retention"] for x in rets) / len(rets)
+            out["activity_regret_normalized"] = sum(
+                1.0 - x["retention"] for x in rets) / len(rets)
+            out["retention_n_curves"] = float(len(rets))
+    return out

@@ -21,8 +21,8 @@ sys.path.insert(0, str(ROOT))
 from benchmark import metrics as M                                    # noqa: E402
 from benchmark.ph_task import (PH_OUTCOME_FIELDS, compute_ph_metrics,  # noqa: E402
                                load_ph_config, load_ph_dataset, load_ph_splits,
-                               to_prediction_sample, validate_ph_prediction)
-from benchmark.scoring import openplastic_score                       # noqa: E402
+                               ph_openplastic_score, to_prediction_sample,
+                               validate_ph_prediction)
 from benchmark.splits import check_no_leakage, iter_folds, partition  # noqa: E402
 from benchmark.validation import ValidationError                      # noqa: E402
 
@@ -38,6 +38,18 @@ TOL = CFG["evaluation"]["tolerance_ph"]
 class TestPhConfig:
     def test_weights_sum_to_one(self):
         assert math.isclose(sum(CFG["score"]["weights"].values()), 1.0)
+
+    def test_results_version_is_its_own_axis(self):
+        # Results directories are versioned independently of the dataset (a protocol
+        # change bumps results even on an unchanged dataset); the frozen ph_v0.2
+        # archive lives in results/ph/v0.1.0 and must never be written again.
+        assert CFG["results_version"] != CFG["dataset_version"]
+        published = ROOT / "results" / "ph" / "v0.1.0" / "models"
+        if published.exists():
+            for f in published.glob("*.json"):
+                r = json.loads(f.read_text())
+                assert r["evaluation"]["protocol_version"] == "ph_v0.2", (
+                    "the published ph_v0.2 archive was modified")
 
     def test_grid_sorted_distinct_integers(self):
         assert GRID == sorted(set(GRID))
@@ -66,19 +78,25 @@ class TestPhConfig:
         y = np.array([7.0, 3.0, 10.0, 8.5])
         p = np.array([[7.0, 6.0, 8.0], [3.0, 4.0, 5.0],
                       [9.0, 10.0, 11.0], [8.0, 8.5, 9.0]])
-        keys = set(compute_ph_metrics(y, p, CFG))
-        # openplastic_score and pairwise_accuracy are added by the evaluator itself;
-        # lift_over_prior / skill_vs_prior are derived by tools/make_ph_leaderboard.py
-        # from the declared reference model (leaderboard.reference_submission), not
-        # from a single run.
+        papers = ["pa", "pa", "pb", "pb"]
+        keys = set(compute_ph_metrics(y, p, CFG, paper_ids=papers))
+        # Added by the evaluator itself, not by compute_ph_metrics:
+        #   openplastic_score / pairwise_accuracy - run-level keys;
+        #   pairwise_accuracy_exp_balanced - needs the held-out comparisons and the
+        #     experiment linkage (context metrics), reported with its resolved share;
+        #   lift_over_prior / skill_vs_prior - derived by tools/make_ph_leaderboard.py
+        #     from the declared reference model (leaderboard.reference_submission).
         keys |= {"openplastic_score", "pairwise_accuracy", "submission_name",
                  "train_seconds", "predict_seconds", "peak_memory_mb"}
         derived = {"lift_over_prior", "skill_vs_prior"}
+        context = {"pairwise_accuracy_exp_balanced"}
         for name in ("descending_metrics", "ascending_metrics"):
             for k in CFG["leaderboard"][name]:
                 if k in derived:
                     assert CFG["leaderboard"].get("reference_submission"), (
                         f"{k} ranked but no reference_submission declared")
+                elif k in context:
+                    continue                # computable only with dataset context
                 else:
                     assert k in keys, k
 
@@ -176,12 +194,45 @@ class TestPhMetrics:
         assert m["top1_rmse"] == pytest.approx(1.0)
         assert m["top3_min_mae"] == pytest.approx(0.0)  # 7 and 9 appear within top-3
 
+    def test_soft_metrics_ph_v03(self):
+        # Both records are one full grid step off with the top-1 (err = 1.0), so the
+        # Gaussian soft score at sigma = 0.5 is exp(-2); the second pick is exact.
+        y = np.array([7.0, 9.0])
+        p = np.array([[8.0, 7.0, 5.0], [10.0, 9.0, 8.0]])
+        m = compute_ph_metrics(y, p, CFG, paper_ids=["pa", "pb"])
+        assert m["micro_soft"] == pytest.approx(math.exp(-2.0))
+        assert m["paper_macro_soft"] == pytest.approx(math.exp(-2.0))
+        assert m["soft_top3"] == pytest.approx(1.0)
+        # With paper_ids absent, the paper-balanced metric is not defined.
+        m_no_papers = compute_ph_metrics(y, p, CFG)
+        assert "paper_macro_soft" not in m_no_papers
+        assert "micro_soft" in m_no_papers
+
     def test_score_on_perfect_and_constant_predictions(self):
         rng = np.random.default_rng(0)
         y = rng.choice(GRID, size=50).astype(float)
+        papers = [f"p{i % 7}" for i in range(50)]
         perfect = np.stack([y, y + 1, y - 1], axis=1)
-        m = compute_ph_metrics(y, perfect, CFG)
-        assert openplastic_score(m, CFG["score"]["weights"]) == 100.0
+        m = compute_ph_metrics(y, perfect, CFG, paper_ids=papers)
+        # A perfect recommender resolves evidence too - but even with NO pairwise
+        # evidence the term is dropped and the rest renormalise to a full score.
+        assert ph_openplastic_score(m, CFG["score"]["weights"]) == 100.0
+        m_no_pw = {k: v for k, v in m.items()
+                   if k != "pairwise_accuracy_exp_balanced"}
+        assert ph_openplastic_score(m_no_pw, CFG["score"]["weights"]) == 100.0
+        # A constant recommending the three most frequent labels cannot reach 100
+        # under the soft blend (the ph_v0.1/0.2 exact top-K pathology is gone).
+        const = np.tile(np.array([9.0, 8.0, 7.0]), (50, 1))
+        m_const = compute_ph_metrics(y, const, CFG, paper_ids=papers)
+        assert ph_openplastic_score(m_const, CFG["score"]["weights"]) < 60.0
+
+    def test_score_renormalises_only_for_missing_pairwise(self):
+        # Missing accuracy components still make the score undefined (same strictness
+        # as benchmark.scoring.openplastic_score); only the pairwise term is droppable.
+        metrics = {"micro_soft": 0.5, "paper_macro_soft": 0.5, "soft_top3": 0.5}
+        assert ph_openplastic_score(metrics, CFG["score"]["weights"]) == 50.0
+        metrics["soft_top3"] = None
+        assert math.isnan(ph_openplastic_score(metrics, CFG["score"]["weights"]))
 
 
 # ------------------------------------------------------------------------- validator

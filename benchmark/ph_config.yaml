@@ -6,7 +6,13 @@
 # The temperature task's config.yaml is untouched by this file.
 
 dataset_version: v0.1.0
-protocol_version: ph_v0.2
+protocol_version: ph_v0.3
+# Results have their own version axis (temperature precedent: results/v1.0 ->
+# results/v1.0.1): a results directory is bumped whenever the dataset OR the protocol
+# changes, and each directory is self-describing via the JSON inside it. Published
+# directories are immutable. results/ph/v0.1.0/ holds the frozen ph_v0.2 results;
+# ph_v0.3 results live in results/ph/v0.2.0/ (dataset unchanged, protocol changed).
+results_version: v0.2.0
 
 # ---------------------------------------------------------------- prediction task
 task:
@@ -44,23 +50,37 @@ macro_groups:
   - {name: alkaline,        min: 8.5, max: 14.0, inclusive: upper}
 
 # ---------------------------------------------------------------------- scoring
-# pH-specific weights (changed in ph_v0.2). The temperature task pays 25% of the
-# score for the third recommendation; on pH that pick is nearly free for every model
-# - the label mass is concentrated enough (75% of records are PET) that micro top-3
-# lands at 0.80-0.84 for every baseline - so it barely discriminates. ph_v0.2 moves
-# that weight to the first two recommendations, which do differ: 60% of the score
-# rides on the first pick, 90% on the first two, 10% on the third
-# (temperature: 50% / 75% / 25%). Micro/macro balance shifts 60/40 -> 55/45.
+# ph_v0.3 (research/ph_benchmark/PHASE11_METRIC_STUDY.md): Gaussian soft accuracy
+# replaces the hard top-K blend. A recommendation p scores S = exp(-(p-y)^2 / 2sigma^2)
+# against the true pH y; Soft-Top-K takes the best S among the first K picks.
+#
+#   0.40*micro_soft + 0.30*paper_macro_soft + 0.20*soft_top3
+#   + 0.10*pairwise_accuracy_exp_balanced                          (x 100)
+#
+# sigma = 0.5 pH = one label-grid step (96.9% of labels are quantized to 0.5): the
+# study's evidence is that sigma = 0.25 is narrower than the labels and reproduces the
+# exact-match pathology (a constant naming the three most frequent labels beats every
+# model), while rankings are stable for any sigma in [0.5, 1.0] - so the choice is set
+# by label resolution, not by leaderboard scores. 70% of the score rides on the first
+# recommendation (micro + paper-macro; two papers contribute 44.6% of rows, so papers
+# must weigh equally), the best-of-three carries 20% smoothly instead of by cliff, and
+# 10% goes to the experiment-balanced pairwise ranking accuracy implied by the
+# recommendation order (no score_ph needed; pairs where neither tested pH is
+# recommended are excluded and the resolved share is reported). A model that resolves
+# no comparison drops the pairwise term and the rest renormalise.
+# Legacy hard metrics (micro/macro top-K with tolerance) are still computed and
+# reported everywhere; they no longer enter the score.
+# Superseded blends: ph_v0.1 0.30/0.15/0.15/0.20/0.10/0.10 (temperature-identical),
+# ph_v0.2 0.35/0.15/0.05/0.25/0.15/0.05 (hard top-K, first-two-weighted).
 score:
   name: OpenPlastic Score
   scale: 100
+  soft_sigma_ph: 0.5
   weights:
-    micro_top1: 0.35
-    micro_top2: 0.15
-    micro_top3: 0.05
-    macro_top1: 0.25
-    macro_top2: 0.15
-    macro_top3: 0.05
+    micro_soft: 0.40
+    paper_macro_soft: 0.30
+    soft_top3: 0.20
+    pairwise_accuracy_exp_balanced: 0.10
 
 # ------------------------------------------------------------------ constraints
 limits:
@@ -76,8 +96,10 @@ leaderboard:
   #   skill_vs_prior  = lift / (100 - reference score): the share of the headroom that
   #                     remains above the polymer-only baseline that the model captures.
   reference_submission: ph_baseline_prior
-  tie_break: [openplastic_score, micro_top1, macro_top1, top1_mae, submission_name]
+  tie_break: [openplastic_score, micro_soft, micro_top1, top1_mae, submission_name]
   descending_metrics: [openplastic_score, lift_over_prior, skill_vs_prior,
+                       micro_soft, paper_macro_soft, soft_top3,
+                       pairwise_accuracy_exp_balanced,
                        micro_top1, micro_top2, micro_top3,
                        macro_top1, macro_top2, macro_top3, acc_within_1ph_top1,
                        acc_within_1ph_top3, pairwise_accuracy]
