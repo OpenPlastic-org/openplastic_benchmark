@@ -1,0 +1,51 @@
+{
+  "dataset_version": "v0.1.0",
+  "task": "optimal_ph",
+  "created_utc": "2026-12-02T10:43:24Z",
+  "source": {
+    "name": "PlasticDB",
+    "release": "2026.48",
+    "url": "https://v2.plasticdb.org",
+    "licence": "CC BY 4.0",
+    "citation": "Gambarini V, Pantos O, Kingsbury JM, Weaver L, Handley KM, Lear G (2022). PlasticDB: a database of microorganisms and proteins linked to plastic biodegradation. Database, 2022:baac008.",
+    "labels": "experiments.properties.optimal_ph (reported optima)"
+  },
+  "supplementary_source": {
+    "name": "PAZY",
+    "schema_version": "4.2",
+    "licence": null,
+    "labels": "activity-vs-pH sweeps under the v2 condition-aware standard with pH swept (tools/extract_pazy_ph_labels.py); the temperature benchmark's archived overlap pool is re-included and flagged"
+  },
+  "description": "v0.1.0 (trial) - first optimal-pH release: 469 PlasticDB reported optima (A_reported) + 365 PAZY series optima (C_pazy_series; {'interior': 172, 'boundary_high': 168, 'boundary_low': 25}) + 3491 within-experiment pH comparisons. Independent of the temperature task; separate namespace, splits, protocol and leaderboard.",
+  "counts": {
+    "optimal_records": 834,
+    "optimal_A_reported": 469,
+    "optimal_C_pazy_series": 365,
+    "pairwise_records": 3491,
+    "assay_records": 7740,
+    "papers_optimal": 224,
+    "papers_pairs": 28,
+    "papers_union": 228,
+    "papers_in_both": 24,
+    "optima_with_sequence": 627,
+    "best_ph_grid_coverage_within_0.5": 1.0
+  },
+  "files": {
+    "optimal_ph.jsonl": {
+      "sha256": "621fbf1dc1128a86f62bdfc37891fb8f4fd0e10b5646cf605d137bb637816b1f",
+      "bytes": 1437314
+    },
+    "ph_pairs.jsonl": {
+      "sha256": "93e51c25a74ff2b54a6d2e46090c5a6742b89a29624d8a1203e061ada5b2572b",
+      "bytes": 5506646
+    },
+    "ph_assays.jsonl": {
+      "sha256": "9bae12657293519f06d29fbb44cd0f2ec7613c27a8c668ba13a4e880ce26a9e8",
+      "bytes": 25077068
+    },
+    "feature_schema.json": {
+      "sha256": "a95611f78d3798c749e21ab51a54df8dc280e182810807ac97f52a98da580597",
+      "bytes": 21317
+    }
+  }
+}
