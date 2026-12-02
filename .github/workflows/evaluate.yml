@@ -43,8 +43,9 @@ concurrency:
 
 env:
   DATASET_VERSION: ${{ github.event.inputs.dataset_version || 'v1.0.1' }}
-  # The pH task pins its own dataset version in benchmark/ph_config.yaml.
-  PH_DATASET_VERSION: v0.1.0
+  # The pH task pins its own dataset AND results versions in benchmark/ph_config.yaml;
+  # they are read from the config at runtime (step "pH protocol versions") so this
+  # workflow never goes stale when a new pH protocol is published.
 
 jobs:
   evaluate:
@@ -57,6 +58,8 @@ jobs:
       evaluated: ${{ steps.run.outputs.evaluated }}
       evaluated_temperature: ${{ steps.run.outputs.evaluated_temperature }}
       evaluated_ph: ${{ steps.run.outputs.evaluated_ph }}
+      ph_results_version: ${{ steps.phver.outputs.results }}
+      ph_dataset_version: ${{ steps.phver.outputs.dataset }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -70,6 +73,12 @@ jobs:
           cache: pip
 
       - run: pip install -r requirements.txt
+
+      - name: pH protocol versions
+        id: phver
+        run: |
+          echo "results=$(python -c 'from benchmark.ph_task import load_ph_config; print(load_ph_config()["results_version"])')" >> "$GITHUB_OUTPUT"
+          echo "dataset=$(python -c 'from benchmark.ph_task import load_ph_config; print(load_ph_config()["dataset_version"])')" >> "$GITHUB_OUTPUT"
 
       - name: Decide what to evaluate
         id: pick
@@ -128,7 +137,7 @@ jobs:
             echo "::group::$name ($task)"
             if [ "$task" = "optimal_ph" ]; then
               python -m benchmark.ph_evaluate \
-                --model "$d" --dataset-version "$PH_DATASET_VERSION" --quiet
+                --model "$d" --dataset-version "${{ steps.phver.outputs.dataset }}" --quiet
               ph_names="$ph_names $name"
             else
               python -m benchmark.evaluate \
@@ -156,7 +165,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: results-ph-${{ github.run_id }}
-          path: results/ph/${{ env.PH_DATASET_VERSION }}/models/*.json
+          path: results/ph/${{ steps.phver.outputs.results }}/models/*.json
           retention-days: 30
           if-no-files-found: error
 
@@ -195,7 +204,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: results-ph-${{ github.run_id }}
-          path: results/ph/${{ env.PH_DATASET_VERSION }}/models/
+          path: results/ph/${{ needs.evaluate.outputs.ph_results_version }}/models/
 
       # These files came out of a job that ran untrusted code, so nothing in them is
       # taken on trust: shape, protocol and the score are all re-checked here.
@@ -206,7 +215,8 @@ jobs:
             python tools/verify_results.py --version "$DATASET_VERSION"
           fi
           if [ "${{ needs.evaluate.outputs.evaluated_ph }}" != "" ]; then
-            python tools/verify_ph_results.py --version "$PH_DATASET_VERSION"
+            python tools/verify_ph_results.py \
+              --version "${{ needs.evaluate.outputs.ph_results_version }}"
           fi
 
       - name: Rebuild statistics and leaderboard
@@ -216,8 +226,10 @@ jobs:
             python tools/make_leaderboard.py --version "$DATASET_VERSION"
           fi
           if [ "${{ needs.evaluate.outputs.evaluated_ph }}" != "" ]; then
-            python tools/make_ph_statistics.py --version "$PH_DATASET_VERSION"
-            python tools/make_ph_leaderboard.py --version "$PH_DATASET_VERSION"
+            python tools/make_ph_statistics.py \
+              --results-version "${{ needs.evaluate.outputs.ph_results_version }}"
+            python tools/make_ph_leaderboard.py \
+              --version "${{ needs.evaluate.outputs.ph_results_version }}"
           fi
 
       - name: Self-test against the published files
