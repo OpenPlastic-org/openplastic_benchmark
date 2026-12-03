@@ -50,23 +50,25 @@ Trial status (protocol `ph_v0.5`, dataset `ph v0.2.0`): 1,983 optima over 301 pa
 (469 PlasticDB reported + 1,149 from PlasticDB condition-matched pH series + 365 PAZY
 sweep-derived; 21,443 within-setting comparisons as a secondary file; 47,979 auxiliary
 activity-at-pH records that are never labels). Three reference baselines ship under
-`submissions/ph_*`. As with temperature, the headroom is in the tails: 96% of labels
-concentrate at pH 5–9, and the Balanced-MAE groups (Acidic <5 / Middle 5–9 / Alkaline >9)
-average the three group errors equally so the middle mass cannot dominate.
+`submissions/ph_*`.
 
-The score is a **continuous regression blend** (a metric study on stored out-of-fold
-predictions — [`research/ph_benchmark/PHASE12_REGRESSION_PROTOCOL_STUDY.md`](
-research/ph_benchmark/PHASE12_REGRESSION_PROTOCOL_STUDY.md) — found the same
-constant-wins pathology under ph_v0.4's soft top-K, with R² negative for every system,
-and motivated the move to pure regression scoring):
+The score is **measured-activity retention, paper-balanced** (validation evidence and
+audits: [`research/ph_benchmark/PHASE12_ACTIVITY_PROTOCOL_STUDY.md`](
+research/ph_benchmark/PHASE12_ACTIVITY_PROTOCOL_STUDY.md)):
 
-- `100 × (0.50·exp(−MAE/τ) + 0.30·exp(−RMSE/τ) + 0.20·exp(−BalancedMAE/τ))` with
-  **τ = 1.0 pH**. Every pH unit of error decays a term to e⁻¹ ≈ 37% credit; the score is
-  bounded in (0, 100], and only a model with zero error everywhere reaches 100. Balanced
-  MAE weighs its three pH groups equally (empty groups are skipped and reported, never
-  scored as failure). R², Pearson and Spearman correlations, and the activity-retention
-  diagnostic are reported but excluded from the score. Errors are measured on the raw
-  continuous prediction — no grid, no tolerance, no rounding.
+- **Score = 100 × mean over the 95 scoreable papers of each paper's mean retention.**
+  A record is *scoreable* when its own experiment has a measured activity-vs-pH curve
+  (≥2 points, positive peak): all 1,149 PlasticDB-series + all 365 PAZY optima qualify
+  (1,514 of 1,983 records; the 469 reported-only optima have no measured series anywhere
+  and are never scored). The prediction is snapped to the nearest **measured** pH of that
+  record's own curve — ties to the lower pH, never interpolated — and scored as
+  `A(snapped)/max(A)`. A model that always names the measured peak scores 100; a constant
+  pH 8.0 retains about 76% (paper-macro). Retention grades boundary maxima by the
+  measured dose-response instead of punishing a near-miss past a sweep edge. MAE, RMSE
+  (with balanced pH groups), R², Pearson and Spearman are computed on all 1,983 records
+  and reported as diagnostics only. Each paper weighs equally: three papers hold 87% of
+  the scoreable records (one alone 47%), which a record-weighted mean would reduce to a
+  three-paper benchmark.
 - **The polymer-only baseline is the leaderboard's reference.** Every model is listed
   with its lift (score minus the baseline's, on the same folds) and *headroom
   captured* — that lift as a share of what remains above the baseline, where 100%

@@ -172,7 +172,7 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
 const PARAMS = new URLSearchParams(location.search);
 const TASK = PARAMS.get('task') === 'ph' ? 'ph' : 'temperature';
 // pH dataset param selects the RESULTS version (results/ph/<version>/): v0.4.0 is the
-// current ph_v0.5 board (continuous regression protocol); v0.3.0 is the frozen ph_v0.4
+// current ph_v0.5 board (measured-activity protocol); v0.3.0 is the frozen ph_v0.4
 // archive; v0.2.0 is the frozen ph_v0.3 archive; v0.1.0 is the frozen ph_v0.2 archive.
 const DATASET = PARAMS.get('dataset') || (TASK === 'ph' ? 'v0.4.0' : 'v0.0.1');
 // For pH, DATASET selects a RESULTS version (results/ph/<v>/); the dataset files the
@@ -220,28 +220,32 @@ const COPY = {
   ph: {
     heroTitle: 'Which pH values<br>should I <em>try?</em>',
     heroLede: `Given an enzyme, a polymer and the known assay conditions, a model
-      predicts <strong>one continuous optimal pH</strong>. It scores well when that value
-      lands close to the best pH for the readout — no rounding, no grid, the prediction
-      is scored exactly as returned.`,
-    heroCaveat: `<strong>The target is the best observed pH, not the true physical
-      optimum.</strong> PlasticDB optima are single reported values, and the sweep-derived
-      optima include boundary maxima — the true peak may lie outside the swept range.
-      A top model predicts where practitioners actually found the assay to work.`,
+      predicts <strong>one continuous optimal pH</strong>. It scores well when an
+      experiment run at that pH <strong>keeps most of the measured activity</strong> —
+      the evaluator reads the prediction off the experiment's own activity-vs-pH curve.`,
+    heroCaveat: `<strong>The target is the measured dose–response, not a single reported
+      number.</strong> 54% of the scoreable optima are boundary maxima — the true peak may
+      lie outside the swept range — and pH-error metrics punish a model that lands at the
+      true chemical peak just past the sweep edge. Activity retention grades the edge
+      point by the activity it actually retains.`,
     scoringIntro: `Three repeated splits × five folds — <strong>15 train/test
       evaluations</strong> — grouped by paper. The splits are fixed and identical for
       every model. Each model returns <strong>one continuous pH value</strong>; the
-      evaluator applies no rounding and no prediction grid — the value is scored
-      exactly as returned.`,
-    microBullet: `<strong>MAE</strong> weighs every record equally, so it follows the
-      natural distribution — which is dominated by pH 5.5–9.0.`,
-    macroBullet: `<strong>Balanced MAE</strong> averages the MAE of three pH groups
-      equally — Acidic&nbsp;&lt;5, Middle&nbsp;5–9 (inclusive), Alkaline&nbsp;&gt;9 — so the
-      96% middle mass cannot dominate the score. The acidic group holds only 12 of the
-      1,983 labels; that is a property of the data, verified not to change model
-      rankings under alternative cuts.`,
-    excludedBullet: `<strong>R²</strong>, Pearson and Spearman correlations, activity
-      retention and runtime are reported but excluded from the score.`,
-    groupsHeading: 'Balanced-MAE pH groups',
+      evaluator snaps it to the nearest <strong>measured</strong> pH of that record's own
+      activity-vs-pH curve (never interpolated) and scores the fraction of the curve's
+      peak activity that pH retains.`,
+    microBullet: `<strong>Retention (micro)</strong> weighs every scoreable record equally,
+      so it follows the natural distribution — three papers hold 87% of the scoreable
+      records.`,
+    macroBullet: `<strong>The score is paper-balanced</strong> — the mean over the 95
+      scoreable papers of each paper's mean retention — so paper_1551 (47% of the records
+      alone) cannot dominate. A model that always names the measured peak scores 100; a
+      constant pH 8.0 retains about 76%.`,
+    excludedBullet: `<strong>MAE, RMSE</strong> (with balanced pH groups) and the
+      <strong>R²/Pearson/Spearman</strong> correlations are reported as pH-error
+      diagnostics but excluded from the score — only the activity the prediction retains
+      is scored.`,
+    groupsHeading: 'pH groups (error diagnostics)',
     groupBarsTitle: 'MAE by pH group',
     dataSub: 'PlasticDB reported optima + condition-matched pH series, plus PAZY activity-vs-pH sweeps (labelled per row).',
     emptyCmds: `<code>python -m benchmark.ph_evaluate --model submissions/ph_baseline_prior</code><br>
@@ -268,10 +272,10 @@ document.querySelectorAll('.tasklink').forEach(a =>
   a.classList.toggle('active', a.dataset.task === TASK));
 document.getElementById('ref-bullet').hidden = TASK !== 'ph';
 document.getElementById('weights-why').textContent = TASK === 'ph'
-  ? `The pH score is a continuous regression blend - exponential decay on MAE, RMSE
-     and Balanced MAE (tau = 1 pH) - so every unit of error costs score smoothly, with
-     no cliff and no grid; the lift/headroom columns here measure real improvement
-     over the polymer-only baseline, not frequency luck.` : '';
+  ? `The pH score is measured-activity retention, paper-balanced: every unit of pH
+     error costs only the activity it actually loses on that experiment's own
+     dose-response curve, with no cliff and no grid; the lift/headroom columns here
+     measure real improvement over the polymer-only baseline, not frequency luck.` : '';
 
 // Percentages for accuracies, task units for errors, seconds for timings.
 function fmt(metric, v) {
@@ -285,10 +289,11 @@ function fmt(metric, v) {
   return pct(v);
 }
 
-// pH (ph_v0.5) leads with the continuous regression columns in the protocol's own
+// pH (ph_v0.5) leads with the score and its retention columns in the protocol's own
 // order; the temperature leaderboard keeps its hard top-K columns exactly as before.
 const COLUMNS = TASK === 'ph'
-  ? ['openplastic_score', 'lift_over_prior', 'mae', 'rmse', 'balanced_mae', 'r2']
+  ? ['openplastic_score', 'lift_over_prior', 'macro_retention', 'micro_retention',
+     'mae', 'rmse', 'r2']
   : ['openplastic_score', 'micro_top1', 'micro_top2', 'micro_top3',
      'macro_top1', 'macro_top2', 'macro_top3', 'top1_mae'];
 
@@ -357,9 +362,14 @@ function detailRow(e, lb) {
       <dt>Pearson correlation</dt><dd>${e.pearson == null ? '—' : e.pearson.toFixed(3)}</dd>
       <dt>Spearman correlation</dt><dd>${e.spearman == null ? '—' : e.spearman.toFixed(3)}</dd>
       ${interior}
-      ${e.activity_retention != null ? `
-      <dt>Activity retention (prediction on measured curves)</dt>
-        <dd>${pct(e.activity_retention)} · regret ${pct(e.activity_regret_normalized)}</dd>` : ''}
+      ${e.retention_per_label_source != null &&
+        Object.keys(e.retention_per_label_source).length ? `
+      <dt>Retention by label source</dt>
+        <dd>${Object.entries(e.retention_per_label_source).map(([k, v]) =>
+          `${esc(k)} ${pct(v.retention)} (n=${esc(v.n)})`).join(' · ')}</dd>` : ''}
+      ${e.n_scored != null ? `
+      <dt>Scored records</dt><dd>${Number(e.n_scored).toLocaleString()} of 1,983
+        (no measured curve: never scored)</dd>` : ''}
       <dt>Train / predict</dt><dd>${deg(e.train_seconds)} s / ${deg(e.predict_seconds)} s</dd>` : `
       <dt>${esc(labels.acc_within_10c_top1 || labels.acc_within_1ph_top1 || 'Top-1 within secondary tolerance')}</dt>
         <dd>${pct(e.acc_within_10c_top1 != null ? e.acc_within_10c_top1 : e.acc_within_1ph_top1)}</dd>
@@ -539,11 +549,19 @@ async function main() {
     DATA_VERSION = lb.dataset_version;
     document.getElementById('formula').textContent = lb.score_definition.formula;
     // Shares are computed from the declared weights, so a task can re-weight without
-    // this copy drifting. pH ph_v0.5 scores the continuous regression blend; ph_v0.4
-    // and older archives blend Gaussian soft accuracies; temperature keeps the hard
-    // top-K blend (60/40/50 text).
+    // this copy drifting. pH ph_v0.5 scores measured-activity retention (no weights);
+    // ph_v0.4 and older archives blend Gaussian soft accuracies; temperature keeps the
+    // hard top-K blend (60/40/50 text).
     const w = lb.score_definition.weights;
-    if (lb.score_definition.kind === 'regression_exp') {
+    if (lb.score_definition.kind === 'activity_retention_macro') {
+      document.getElementById('weights-note').textContent =
+        `No weights: the score is 100 x the mean over scoreable papers of each paper's ` +
+        `mean measured-activity retention. A prediction is snapped to the nearest ` +
+        `MEASURED pH of its record's own curve (never interpolated); naming the measured ` +
+        `peak scores 100. The 469 records without a measured curve are predicted and ` +
+        `reported in the pH-error diagnostics but never scored. R2, Pearson and Spearman ` +
+        `are reported but not scored.`;
+    } else if (lb.score_definition.kind === 'regression_exp') {
       const tau = lb.score_definition.tau_ph;
       document.getElementById('weights-note').textContent =
         `Weights: ${Object.entries(w).map(([k, v]) => `${k} ${v}`).join(', ')} ` +
@@ -578,8 +596,9 @@ async function main() {
     document.getElementById('generated').textContent =
       `Leaderboard generated ${lb.generated_utc}`;
 
+    const act = lb.score_definition.kind === 'activity_retention_macro';
     const reg = lb.score_definition.kind === 'regression_exp';
-    const soft = lb.score_definition.weights.micro_soft != null;
+    const soft = lb.score_definition.weights && lb.score_definition.weights.micro_soft != null;
     const tol = lb.evaluation_protocol.tolerance != null
       ? lb.evaluation_protocol.tolerance : lb.evaluation_protocol.tolerance_c;
     const tolUnit = lb.evaluation_protocol.tolerance_unit || '°C';
@@ -591,9 +610,10 @@ async function main() {
       // Each scoring family gets an honest one-line description.
       sub.textContent = `Whole papers held out, ${lb.evaluation_protocol.n_repeats} splits × ` +
         `${lb.evaluation_protocol.n_folds} folds` +
-        (reg ? `, scored by the continuous regression blend (τ = ${lb.score_definition.tau_ph} pH).`
-             : soft ? `, scored by Gaussian soft accuracy (σ = ${lb.score_definition.soft_sigma_ph} pH).`
-                    : `, correct within ${tol} ${tolUnit}.`);
+        (act ? `, scored by measured-activity retention on each record's own curve (paper-balanced).`
+             : reg ? `, scored by the continuous regression blend (τ = ${lb.score_definition.tau_ph} pH).`
+                   : soft ? `, scored by Gaussian soft accuracy (σ = ${lb.score_definition.soft_sigma_ph} pH).`
+                          : `, correct within ${tol} ${tolUnit}.`);
       document.getElementById('lb-count').textContent =
         `${lb.n_models} model${lb.n_models === 1 ? '' : 's'}`;
       const sel = document.getElementById('metric');
