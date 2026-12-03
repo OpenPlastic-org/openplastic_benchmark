@@ -9,8 +9,8 @@ change:
   - ph_v0.4 files (results/ph/v0.3.0) against the soft-accuracy blend that produced
     them, with the ph_v0.4 weights pinned below (the protocol of record lives in git
     history and in the frozen archive's own evaluation block);
-  - ph_v0.5+ files against benchmark/ph_config.yaml's regression-exp score
-    (`ph_regression_score`).
+  - ph_v0.5 files against the measured-activity score (`ph_activity_score`:
+    100 x paper-macro retention, recomputed from the stored macro_retention).
 
     python tools/verify_ph_results.py --version v0.4.0
 """
@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from benchmark.ph_task import (load_ph_config,  # noqa: E402
-                               ph_openplastic_score, ph_regression_score)
+                               ph_activity_score, ph_openplastic_score)
 
 # The ph_v0.4 blend, frozen (score weights of benchmark/ph_config.yaml at protocol
 # ph_v0.4; the ph_v0.4 results archive results/ph/v0.3.0 was published with them).
@@ -35,9 +35,9 @@ PH_V04_WEIGHTS = {"micro_soft": 0.40, "paper_macro_soft": 0.30, "soft_top3": 0.2
 PH_V04_REQUIRED = ["micro_soft", "paper_macro_soft", "soft_top3", "micro_top1",
                    "macro_top1", "micro_top3", "macro_top3", "top1_mae", "top1_rmse",
                    "pairwise_accuracy_exp_balanced", "openplastic_score"]
-# ph_v0.5: continuous regression family + the score.
-PH_V05_REQUIRED = ["mae", "rmse", "balanced_mae", "r2", "pearson", "spearman",
-                   "openplastic_score"]
+# ph_v0.5: measured-activity score + the pH-error diagnostics.
+PH_V05_REQUIRED = ["macro_retention", "micro_retention", "n_scored", "mae", "rmse",
+                   "r2", "pearson", "spearman", "openplastic_score"]
 
 
 def _is_num(v) -> bool:
@@ -84,20 +84,25 @@ def verify_ph(path: Path, config: dict, protocol_version: str) -> list[str]:
                     problems.append(f"{k} = {v} is not in [0, 1]")
             recomputed = ph_openplastic_score(m, PH_V04_WEIGHTS, scale=100.0)
         else:
-            for k in ("mae", "rmse", "balanced_mae"):
+            for k in ("mae", "rmse"):
                 v = m.get(k)
                 if _is_num(v) and v < 0:
                     problems.append(f"{k} = {v} is negative; errors cannot be")
+            for k in ("macro_retention", "micro_retention"):
+                v = m.get(k)
+                if _is_num(v) and not 0.0 <= v <= 1.0 + 1e-9:
+                    problems.append(f"{k} = {v} is not a retention fraction in [0, 1]")
             for k in ("pearson", "spearman"):
                 v = m.get(k)
                 if _is_num(v) and not -1.0 - 1e-9 <= v <= 1.0 + 1e-9:
                     problems.append(f"{k} = {v} is not a correlation in [-1, 1]")
             sc = config["score"]
-            recomputed = ph_regression_score(m, sc["weights"], sc["scale"],
-                                             sc["tau_ph"])
+            if sc.get("kind") != "activity_retention_macro":
+                problems.append(f"config score kind {sc.get('kind')} is not the "
+                                f"ph_v0.5 measured-activity score")
+            recomputed = ph_activity_score(m, sc["scale"])
         if isinstance(recomputed, float) and math.isnan(recomputed):
-            problems.append("score is undefined (a required weighted metric is "
-                            "missing or NaN)")
+            problems.append("score is undefined (a required metric is missing or NaN)")
         elif abs(recomputed - float(m["openplastic_score"])) > 1e-3:
             problems.append(f"score {m['openplastic_score']} does not match "
                             f"{recomputed} recomputed from the metrics")

@@ -6,7 +6,7 @@ leaderboard.csv under results/ph/<version>/. Pure aggregation: it never runs a m
     python tools/make_ph_leaderboard.py --version v0.2.0
 
 pH analogue of tools/make_leaderboard.py, bound to benchmark/ph_config.yaml (the
-ph_v0.5 regression metrics, balanced_mae breakdown, prediction contract). The
+ph_v0.5 measured-activity score, retention breakdowns, prediction contract). The
 temperature tool is untouched, and no score is ever invented here: only completed
 15-evaluation runs from the official evaluator are listed.
 """
@@ -27,17 +27,18 @@ from benchmark.ph_task import load_ph_config               # noqa: E402
 from benchmark.scoring import rank_entries                  # noqa: E402
 
 FLAT_METRICS = [
-    "openplastic_score", "mae", "rmse", "balanced_mae",
-    "r2", "pearson", "spearman", "activity_retention",
-    "activity_regret_normalized",
+    "openplastic_score", "macro_retention", "micro_retention", "n_scored",
+    "macro_retention_sd_papers",
+    "mae", "rmse", "balanced_mae",
+    "r2", "pearson", "spearman",
     "train_seconds", "predict_seconds", "peak_memory_mb",
 ]
 
 LEADERBOARD_METRICS = [
     "openplastic_score",
     "lift_over_prior", "skill_vs_prior",
+    "macro_retention", "micro_retention",
     "mae", "rmse", "balanced_mae", "r2", "pearson", "spearman",
-    "activity_retention",
     "train_seconds", "predict_seconds",
 ]
 
@@ -45,14 +46,14 @@ METRIC_LABELS = {
     "openplastic_score": "OpenPlastic Score",
     "lift_over_prior": "vs. baseline (lift)",
     "skill_vs_prior": "Headroom captured",
+    "macro_retention": "Retention (paper-macro)",
+    "micro_retention": "Retention (micro)",
     "mae": "MAE (pH)",
     "rmse": "RMSE (pH)",
     "balanced_mae": "Balanced MAE (pH)",
     "r2": "R2",
     "pearson": "Pearson correlation",
     "spearman": "Spearman correlation",
-    "activity_retention": "Activity retention",
-    "activity_regret_normalized": "Activity regret (normalized)",
     "train_seconds": "Train time", "predict_seconds": "Predict time",
 }
 
@@ -89,6 +90,9 @@ def flatten(result: dict[str, Any]) -> dict[str, Any]:
     row["interior_mae"] = interior.get("mae")
     row["interior_rmse"] = interior.get("rmse")
     row["interior_n"] = (result.get("interior_only") or {}).get("n")
+    row["retention_per_paper"] = result["per_repeat"][0].get("retention_per_paper", {})
+    row["retention_per_label_source"] = result["per_repeat"][0].get(
+        "retention_per_label_source", {})
     row["balanced_mae_per_group"] = result["per_repeat"][0].get(
         "balanced_mae_per_group", {})
     row["by_polymer"] = result.get("breakdown", {}).get("by_polymer", {})
@@ -141,10 +145,11 @@ def main() -> int:
             e["skill_vs_prior"] = (round(lift / (100.0 - ref_score), 4)
                                    if ref_score < 100.0 else None)
 
-    weights = config["score"]["weights"]
-    tau = config["score"]["tau_ph"]
-    terms = " + ".join(f"{weights[k]:g}*exp(-{k}/{tau:g})" for k in weights)
-    formula = f"100 * ({terms})   [tau = {tau:g} pH; higher is better; bounded (0, 100]]"
+    sc = config["score"]
+    formula = (f"100 * mean over scoreable papers of mean retention   "
+               f"[retention_i = A_i(snap(pred_i)) / max(A_i) on record i's own "
+               f"measured curve; higher is better; 100 = always names the measured "
+               f"peak]")
 
     boards: dict[str, Any] = {m: [
         {"rank": e["rank"], "submission_id": e["submission_id"],
@@ -174,11 +179,9 @@ def main() -> int:
         "dataset_version": dataset_version,
         "protocol_version": config["protocol_version"],
         "score_definition": {
-            "name": config["score"]["name"],
-            "scale": config["score"]["scale"],
-            "kind": config["score"]["kind"],
-            "weights": weights,
-            "tau_ph": tau,
+            "name": sc["name"],
+            "scale": sc["scale"],
+            "kind": sc["kind"],
             "formula": formula,
         },
         "reference_model": None if ref is None else {
@@ -201,6 +204,7 @@ def main() -> int:
             "prediction": config["task"]["prediction"],
             "n_recommendations": config["task"]["n_recommendations"],
             "aggregation": config["evaluation"]["aggregation"],
+            "activity": config["activity"],
             "balanced_groups": config["macro_groups"],
         },
         "tie_break": config["leaderboard"]["tie_break"],
@@ -243,7 +247,7 @@ def main() -> int:
     print(f"{len(entries)} pH model(s), dataset {dataset_version} "
           f"(results {version}, reference: {ref_id or 'none declared'})\n")
     print(f"{'rank':>4}  {'model':<28} {'score':>6} {'vs base':>8} {'headrm':>7}  "
-          f"{'MAE':>5} {'RMSE':>5} {'B-MAE':>5} {'R2':>6}")
+          f"{'ret-m':>6} {'MAE':>5} {'RMSE':>5} {'R2':>6}")
     for e in overall:
         lift = e.get("lift_over_prior")
         skill = e.get("skill_vs_prior")
@@ -251,7 +255,7 @@ def main() -> int:
         skill_s = f"{skill:>7.1%}" if skill is not None else f"{'—':>7}"
         print(f"{e['rank']:>4}  {e['submission_name']:<28} "
               f"{e['openplastic_score']:>6.2f} {lift_s} {skill_s}  "
-              f"{e['mae']:>5.2f} {e['rmse']:>5.2f} {e['balanced_mae']:>5.2f} "
+              f"{e['micro_retention']:>6.3f} {e['mae']:>5.2f} {e['rmse']:>5.2f} "
               f"{e['r2']:>6.3f}")
     for n, why in skipped:
         print(f"  skipped {n}: {why}")

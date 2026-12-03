@@ -9,11 +9,15 @@ predictions. Out-of-fold predictions are pooled within a repeat, metrics are com
 on the pooled predictions, and per-repeat metrics are averaged across repeats.
 
 ph_v0.5 contract: the model returns ONE continuous optimal-pH value per record; the
-evaluator applies no rounding and no grid, and scores with the regression-exp blend
-(MAE / RMSE / Balanced MAE). This is a separate runner (not a --task flag) so the
-frozen temperature evaluator is never touched; both share benchmark/metrics and
-benchmark/splits. The model only ever receives training records and label-free
-prediction samples.
+evaluator applies no rounding and no grid. Scoring is by MEASURED ACTIVITY: each
+prediction is snapped to the nearest measured pH of its record's own activity-vs-pH
+curve and scored by the fraction of the measured peak activity it retains, averaged
+paper-balanced (100 x mean over papers of per-paper mean retention). pH-error metrics
+(MAE, RMSE, R2, ...) are computed on all records and reported as diagnostics. This is
+a separate runner (not a --task flag) so the frozen temperature evaluator is never
+touched; both share benchmark/metrics and benchmark/splits. The model only ever
+receives training records and label-free prediction samples - the measured curves are
+evaluator-side provenance and never enter training.
 """
 from __future__ import annotations
 
@@ -32,11 +36,11 @@ import numpy as np
 
 from benchmark import metrics as M
 from benchmark.dataset import training_view
-from benchmark.ph_task import (PH_OUTCOME_FIELDS, compute_ph_regression_metrics,
-                               compute_ph_retention, load_ph_config, load_ph_curves,
-                               load_ph_dataset, load_ph_splits, ph_regression_score,
-                               to_prediction_sample,
-                               validate_ph_continuous_prediction)
+from benchmark.ph_task import (PH_OUTCOME_FIELDS, build_ph_curves,
+                               compute_ph_activity_metrics,
+                               compute_ph_regression_metrics, load_ph_config,
+                               load_ph_dataset, load_ph_splits, ph_activity_score,
+                               to_prediction_sample, validate_ph_continuous_prediction)
 from benchmark.splits import check_no_leakage, iter_folds, partition
 from benchmark.validation import (ValidationError, load_model_module,
                                   validate_metadata, validate_sample_is_clean,
@@ -72,15 +76,11 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
     pred_cfg = task["prediction"]
     ph_min, ph_max = float(pred_cfg["ph_min"]), float(pred_cfg["ph_max"])
     groups = config["macro_groups"]
-    # Dataset context for the activity-retention diagnostic: which experiment each
-    # optimum record belongs to and the measured activity curves (read-only
-    # provenance artifact; retention is simply not reported when it is absent).
-    exp_of = {rec.id: rec.get("experiment_id") for rec in data.optimal}
-    curves = load_ph_curves(ROOT)
+    # Measured activity-vs-pH curves, keyed by record id (evaluator-side provenance
+    # from the dataset's own artifacts; the model never sees them).
+    curves = build_ph_curves(data)
     sc = config["score"]
-    score_weights = sc["weights"]
     score_scale = float(sc["scale"])
-    tau = float(sc["tau_ph"])
 
     per_repeat_rows: dict[int, list[dict[str, Any]]] = {}
     train_times: list[float] = []
@@ -129,8 +129,7 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
         raise ValidationError("no predictions were produced")
 
     # Pool within a repeat, then average across repeats. Each pooled repeat carries
-    # every label exactly once (the folds partition all papers), so no balanced-MAE
-    # group can be empty in an official run.
+    # every label exactly once (the folds partition all papers).
     per_repeat_metrics = []
     for repeat in sorted(per_repeat_rows):
         rows = per_repeat_rows[repeat]
@@ -138,9 +137,9 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
         p = np.array([r["pred"] for r in rows], dtype=float)
         m = compute_ph_regression_metrics(y, p, config,
                                           paper_ids=[r["paper_id"] for r in rows])
-        m.update(compute_ph_retention(rows, exp_of, curves))
+        m.update(compute_ph_activity_metrics(rows, curves))
         m["repeat"] = repeat
-        m["openplastic_score"] = ph_regression_score(m, score_weights, score_scale, tau)
+        m["openplastic_score"] = ph_activity_score(m, score_scale)
         per_repeat_metrics.append(m)
 
     scalar_keys = [k for k, v in per_repeat_metrics[0].items()
@@ -157,8 +156,7 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
     p_all = np.array([r["pred"] for r in all_rows], dtype=float)
     # The reported score is the score of the averaged metrics (the protocol's
     # aggregation rule); openplastic_score_sd is the spread of the per-repeat scores.
-    summary["openplastic_score"] = ph_regression_score(
-        summary, score_weights, score_scale, tau)
+    summary["openplastic_score"] = ph_activity_score(summary, score_scale)
     _, score_sd = M.mean_and_spread(per_repeat_metrics, "openplastic_score")
     summary["openplastic_score_sd"] = round(score_sd, 6)
     summary["n_samples_per_repeat"] = int(per_repeat_metrics[0]["n_samples"])
@@ -193,8 +191,8 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
             "n_repeats": splits["n_repeats"], "n_folds": splits["n_folds"],
             "evaluations_run": n_done,
             "prediction": dict(pred_cfg),
-            "score": {"kind": sc["kind"], "tau_ph": tau,
-                      "weights": dict(score_weights)},
+            "score": {"kind": sc["kind"], "scale": score_scale},
+            "activity": dict(config["activity"]),
             "evaluated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "evaluator_commit": git_commit(ROOT),
             "dataset_sha256": data.metadata.get("files", {}).get(
@@ -254,20 +252,17 @@ def main() -> int:
     out.write_text(json.dumps(result, indent=2))
 
     m = result["metrics"]
-    pg = (result["per_repeat"][0].get("balanced_mae_per_group") or {})
-    groups_s = "  ".join(f"{name} n={d['n']}" for name, d in pg.items())
     print(f"\n{result['submission']['name']}  (dataset {dataset_version}, "
           f"results {results_version}, {split}, "
           f"{result['evaluation']['evaluations_run']} evaluations)")
     print(f"  OpenPlastic Score   {m['openplastic_score']:.2f} "
-          f"± {m.get('openplastic_score_sd', float('nan')):.2f}")
-    print(f"  MAE / RMSE          {m['mae']:.3f} / {m['rmse']:.3f} pH")
-    print(f"  Balanced MAE        {m['balanced_mae']:.3f}   ({groups_s})")
-    print(f"  R2 / Pearson        {m['r2']:.3f} / {m['pearson']:.3f}   "
-          f"Spearman {m['spearman']:.3f}")
-    if m.get("activity_retention") is not None:
-        print(f"  activity retention  {m['activity_retention']:.3f}   "
-              f"(n={int(m['retention_n_curves'])} measured curves)")
+          f"± {m.get('openplastic_score_sd', float('nan')):.2f}   "
+          f"(paper-macro measured-activity retention)")
+    print(f"  retention micro     {m['micro_retention']:.3f}   "
+          f"(n={int(m['n_scored'])} scored / {int(m['n_scored']) + int(m['n_unscored'])}"
+          f" records, {int(m['n_curves_unusable'])} unusable curves)")
+    print(f"  MAE / RMSE          {m['mae']:.3f} / {m['rmse']:.3f} pH   "
+          f"R2 {m['r2']:.3f}   Spearman {m['spearman']:.3f}   (diagnostics)")
     print(f"  train / predict     {m['train_seconds']:.1f}s / {m['predict_seconds']:.1f}s")
     try:
         print(f"  -> {out.relative_to(ROOT)}")

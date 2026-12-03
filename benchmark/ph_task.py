@@ -12,14 +12,16 @@ This module supplies only what IS task-specific:
   - the pH config (benchmark/ph_config.yaml; the temperature config is untouched),
   - dataset/split paths under `dataset/ph/<version>` and `splits/ph/<version>`,
   - the outcome fields stripped from prediction samples (best_ph and friends),
-  - the ph_v0.5 continuous-regression metrics and score,
+  - the ph_v0.5 measured-activity score: per-record curves, retention, and the
+    paper-balanced mean that is the OpenPlastic pH Score,
+  - pH-error diagnostics (MAE/RMSE/correlations) for reporting alongside the score,
   - prediction validation for the single unrounded pH value (mirrors
     benchmark.validation's strictness, minus the grid the ph_v0.5 protocol removed).
 
 `ph_openplastic_score` is kept ONLY so tools/verify_ph_results.py can re-verify the
 frozen ph_v0.4 archive (results/ph/v0.3.0) against the blend that produced it; the
-active protocol scores with `ph_regression_score`. Nothing here imports the
-temperature config, and no temperature file is modified.
+active protocol scores with `ph_activity_score`. Nothing here imports the temperature
+config, and no temperature file is modified.
 """
 from __future__ import annotations
 
@@ -85,9 +87,18 @@ def to_prediction_sample(record: Record, keep_sequence: bool = True) -> dict[str
     Same contract as benchmark.dataset.to_prediction_sample: drops the target, anything
     derived from it, and source identifiers; keeps `enzyme_id` (join key for the
     published embedding table) and the sequence unless `keep_sequence` is False.
+
+    `provenance` is dropped wholesale, not just curve-masked: under ph_v0.5 the score
+    is computed from each record's own measured activity-vs-pH curve, and the
+    B_plasticdb_series provenance ships exactly that curve (experiment_ph_values /
+    experiment_mean_values). A model that could read it would name the measured peak
+    and score a guaranteed 100. Every legitimate pre-experiment signal lives in
+    `features` (governed by dataset/ph/<v>/feature_schema.json) or the top-level
+    enzyme/polymer/organism fields; `assay_temperature_c` is already a schema feature.
     """
     out = {k: v for k, v in record.raw.items()
-           if k not in PH_OUTCOME_FIELDS and k not in IDENTIFIER_FIELDS}
+           if k not in PH_OUTCOME_FIELDS and k not in IDENTIFIER_FIELDS
+           and k != "provenance"}
     if not keep_sequence:
         out.pop("enzyme_sequence", None)
     out["features"] = dict(record.features)
@@ -125,19 +136,17 @@ def validate_ph_continuous_prediction(pred: Any, ph_min: float, ph_max: float,
 def compute_ph_regression_metrics(y_true, preds, cfg: dict[str, Any],
                                   paper_ids: Sequence[Any] | None = None
                                   ) -> dict[str, Any]:
-    """The ph_v0.5 leaderboard metrics for one pooled set of out-of-fold predictions.
+    """pH-error diagnostics for one pooled set of out-of-fold predictions.
 
-    Continuous regression only: MAE, RMSE, Balanced MAE (equal-weight mean of
-    per-group MAEs over cfg.macro_groups), R^2, Pearson and Spearman. Top-K, soft
-    accuracy and fixed tolerances are gone from the protocol. `paper_ids` is accepted
-    for signature parity with the ph_v0.4 metric computer and for future
-    paper-level reporting; no ph_v0.5 metric needs it.
+    Reported alongside the activity score but NEVER scored under ph_v0.5: MAE, RMSE,
+    Balanced MAE (equal-weight mean of per-group MAEs over cfg.macro_groups), R^2,
+    Pearson and Spearman. `paper_ids` is accepted for signature parity and for future
+    paper-level reporting; no diagnostic needs it.
 
     Empty groups never enter Balanced MAE (they carry no information and are not
     scored as failures), but they are reported explicitly in
     balanced_mae_per_group / balanced_mae_empty_groups so nothing is silently
-    omitted. With the shipped folds, each pooled repeat covers every label exactly
-    once, so no group is ever empty in an official run.
+    omitted.
     """
     y = np.asarray(y_true, dtype=float)
     p = np.asarray(preds, dtype=float)
@@ -158,36 +167,11 @@ def compute_ph_regression_metrics(y_true, preds, cfg: dict[str, Any],
     return out
 
 
-def ph_regression_score(metrics: dict[str, Any], weights: dict[str, float],
-                        scale: float = 100.0, tau: float = 1.0) -> float:
-    """The ph_v0.5 OpenPlastic pH Score.
-
-        Score = scale * sum_k w_k * exp(-metric_k / tau)
-
-    with metrics MAE, RMSE and Balanced MAE in pH units. Every exponential lies in
-    (0, 1] for non-negative errors and the weights sum to 1, so the score is bounded
-    in (0, scale]: exactly `scale` only when every error is 0, monotonically worse
-    in each metric, approaching 0 as errors grow. A missing or NaN metric makes the
-    score undefined (NaN) rather than silently dropping the term; negative errors
-    are impossible and rejected.
-    """
-    total = 0.0
-    for key, w in weights.items():
-        v = metrics.get(key)
-        if v is None or (isinstance(v, float) and math.isnan(v)):
-            return float("nan")
-        v = float(v)
-        if v < 0:
-            raise ValueError(f"{key} = {v} is negative; errors cannot be")
-        total += float(w) * math.exp(-v / float(tau))
-    return round(float(scale) * total, 4)
-
-
 def ph_openplastic_score(metrics: dict[str, Any], weights: dict[str, float],
                          scale: float = 100.0) -> float:
     """The LEGACY ph_v0.3/ph_v0.4 soft-accuracy blend - kept only to re-verify the
     frozen ph_v0.4 archive (results/ph/v0.3.0). The active protocol scores with
-    `ph_regression_score`.
+    `ph_activity_score`.
 
     Same contract as benchmark.scoring.openplastic_score (drop-in for the verifier),
     with one pH-specific rule: a model whose recommendations resolve no held-out
@@ -215,10 +199,9 @@ def ph_openplastic_score(metrics: dict[str, Any], weights: dict[str, float],
 
 def load_ph_curves(root: Path | None = None) -> dict[str, tuple[list[float], list[float]]]:
     """Measured activity-vs-pH curves per experiment_id (primary readout, replicate-
-    averaged). These are the SAME measured points the PAZY sweep optima were derived
-    from, stored in the extraction provenance; nothing is interpolated and no activity
-    is evaluated at unmeasured pH. Returns {} when the provenance artifact is absent
-    (retention is then simply not reported)."""
+    averaged), from the PAZY provenance artifact. These are the SAME measured points
+    the PAZY sweep optima were derived from; nothing is interpolated and no activity
+    is evaluated at unmeasured pH. Returns {} when the artifact is absent."""
     path = (root or ROOT) / "dataset" / "pazy_openplastic_candidate" / "ph_series_labels.json"
     if not path.exists():
         return {}
@@ -233,28 +216,105 @@ def load_ph_curves(root: Path | None = None) -> dict[str, tuple[list[float], lis
     return curves
 
 
-def compute_ph_retention(rows: Sequence[dict[str, Any]],
-                         exp_of: dict[str, str | None],
-                         curves: dict[str, tuple[list[float], list[float]]],
-                         ) -> dict[str, Any]:
-    """Diagnostic that needs dataset context beyond (label, prediction) arrays:
-    activity retention / normalized regret of the single continuous prediction on
-    measured activity-vs-pH curves, snapped to the nearest MEASURED pH (no
-    interpolation, nothing fabricated). Reported but not scored under ph_v0.5."""
-    out: dict[str, Any] = {}
-    if not curves:
-        return out
-    rets = []
+def build_ph_curves(data: Dataset) -> dict[str, tuple[list[float], list[float]]]:
+    """The measured activity-vs-pH curve of every SCOREABLE record, keyed by record id.
+
+    A record is scoreable when its own experiment has a measured curve with >= 2
+    points: B_plasticdb_series rows ship their replicate-averaged series in-row
+    (provenance.experiment_ph_values / experiment_mean_values), C_pazy_series rows
+    join the PAZY provenance artifact by experiment_id. A_reported rows have no
+    measured series anywhere and are absent from the result - the evaluator scores
+    only what was actually measured. Records whose curve cannot support scoring
+    (non-positive peak) are also absent; `compute_ph_activity_metrics` counts them.
+    """
+    pazy = load_ph_curves()
+    curves: dict[str, tuple[list[float], list[float]]] = {}
+    for rec in data.optimal:
+        src = rec.get("label_source")
+        if src == "B_plasticdb_series":
+            pv = rec.get("provenance") or {}
+            phs, vals = pv.get("experiment_ph_values"), pv.get("experiment_mean_values")
+            if phs and vals and len(phs) == len(vals) and len(phs) >= 2:
+                curves[rec.id] = ([float(p) for p in phs], [float(v) for v in vals])
+        elif src == "C_pazy_series":
+            curve = pazy.get(rec.get("experiment_id"))
+            if curve is not None:
+                curves[rec.id] = curve
+    return curves
+
+
+def compute_ph_activity_metrics(rows: Sequence[dict[str, Any]],
+                                curves: dict[str, tuple[list[float], list[float]]],
+                                ) -> dict[str, Any]:
+    """The ph_v0.5 scoring metrics for one pooled set of out-of-fold predictions.
+
+    For every record with a measured curve, the prediction is snapped to the nearest
+    MEASURED pH of that record's own curve (ties to the lower pH, never interpolated)
+    and retention = activity at the snapped pH / peak measured activity is computed
+    (`ph_soft_metrics.activity_retention`). Aggregation is paper-balanced: the score
+    metric is the mean over papers of the per-paper mean retention, so the three
+    papers holding 87% of the scoreable records cannot dominate. Records without a
+    curve (A_reported) and curves that cannot support scoring are excluded from the
+    score and counted; nothing is silently dropped.
+    """
+    per_paper: dict[str, list[float]] = {}
+    per_source: dict[str, list[float]] = {}
+    micro: list[float] = []
+    n_unscored = 0
+    n_unusable = 0
     for r in rows:
-        curve = curves.get(exp_of.get(r["id"]))
-        if not curve:
+        curve = curves.get(r["id"])
+        if curve is None:
+            n_unscored += 1
             continue
         res = SM.activity_retention(float(r["pred"]), curve[0], curve[1])
-        if res:
-            rets.append(res)
-    if rets:
-        out["activity_retention"] = sum(x["retention"] for x in rets) / len(rets)
-        out["activity_regret_normalized"] = sum(
-            1.0 - x["retention"] for x in rets) / len(rets)
-        out["retention_n_curves"] = float(len(rets))
+        if res is None:
+            n_unusable += 1
+            continue
+        per_paper.setdefault(r["paper_id"], []).append(res["retention"])
+        if r.get("label_source") is not None:
+            per_source.setdefault(r["label_source"], []).append(res["retention"])
+        micro.append(res["retention"])
+    out: dict[str, Any] = {
+        "n_scored": len(micro),
+        "n_unscored": n_unscored,
+        "n_curves_unusable": n_unusable,
+        "micro_retention": (float(np.mean(micro)) if micro else float("nan")),
+    }
+    if per_paper:
+        paper_means = [float(np.mean(v)) for v in per_paper.values()]
+        out["macro_retention"] = float(np.mean(paper_means))
+        # Spread across papers: how much the score depends on which papers exist.
+        out["macro_retention_sd_papers"] = float(np.std(paper_means, ddof=0))
+    else:
+        out["macro_retention"] = float("nan")
+        out["macro_retention_sd_papers"] = float("nan")
+    out["retention_per_paper"] = {
+        p: {"n": len(v), "retention": float(np.mean(v))}
+        for p, v in sorted(per_paper.items())
+    }
+    # Where the score comes from: B_plasticdb_series vs C_pazy_series (A_reported
+    # rows have no curve and never appear). Absent when rows carry no label_source.
+    if per_source:
+        out["retention_per_label_source"] = {
+            s: {"n": len(v), "retention": float(np.mean(v))}
+            for s, v in sorted(per_source.items())
+        }
     return out
+
+
+def ph_activity_score(metrics: dict[str, Any], scale: float = 100.0) -> float:
+    """The ph_v0.5 OpenPlastic pH Score: `scale` x macro (paper-balanced) retention.
+
+    Retention is a fraction in [0, 1] (the snapped pH can at best hit the measured
+    peak, at worst the weakest measured point). A missing or NaN macro retention
+    makes the score undefined rather than silently substituting; a value outside
+    [0, 1] is a bug and is rejected.
+    """
+    v = metrics.get("macro_retention")
+    if v is None or (isinstance(v, float) and math.isnan(v)):
+        return float("nan")
+    v = float(v)
+    if not 0.0 <= v <= 1.0 + 1e-9:
+        raise ValueError(f"macro_retention = {v} is not a fraction in [0, 1]")
+    return round(float(scale) * min(v, 1.0), 4)

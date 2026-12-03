@@ -5,11 +5,12 @@
 # means publishing a new ph protocol_version, so historical leaderboard entries stay
 # comparable. The temperature task's config.yaml is untouched by this file.
 #
-# ph_v0.5 (these settings) replaces the ph_v0.3/ph_v0.4 recommendation protocol with
-# continuous regression evaluation: ONE unrounded pH value per record, no prediction
-# grid, no tolerances, no top-K, no soft accuracy. The validation evidence behind
-# every frozen number (group counts, formula bounds and monotonicity, scheme
-# sensitivity) is recorded in research/ph_benchmark/PHASE12_REGRESSION_PROTOCOL_STUDY.md.
+# ph_v0.5 (these settings) scores the OPTIMAL-pH task by MEASURED ACTIVITY, not by
+# pH error: a model returns ONE continuous pH value and the score asks how much of
+# each experiment's measured peak activity that pH actually retains (the evaluator
+# snaps the prediction to the nearest MEASURED pH - activity is never interpolated).
+# The validation evidence behind every frozen number is recorded in
+# research/ph_benchmark/PHASE12_ACTIVITY_PROTOCOL_STUDY.md.
 # results/ph/v0.3.0/ (the ph_v0.4 archive) stays frozen and untouched.
 
 dataset_version: v0.2.0
@@ -27,8 +28,9 @@ results_version: v0.4.0
 task:
   name: optimal_ph_recommendation
   n_recommendations: 1
-  # One continuous optimal-pH value per record. The evaluator applies NO rounding and
-  # NO grid: any finite real number inside the physical pH scale is accepted and is
+  # One continuous optimal-pH value per record - the single operating point whose
+  # measured-activity retention is scored. The evaluator applies NO rounding and NO
+  # grid: any finite real number inside the physical pH scale is accepted and is
   # evaluated exactly as returned. [0, 14] is a validity window, not a scoring clamp:
   # it exists so unit errors (e.g. a temperature in deg C) fail loudly at validation
   # time instead of quietly polluting the metrics.
@@ -46,52 +48,61 @@ evaluation:
   # Out-of-fold predictions are pooled within each repeat (one prediction per label
   # per repeat), every metric is computed on the pooled set, and per-repeat values are
   # averaged across repeats. The shipped folds partition every paper exactly once per
-  # repeat, so each pooled repeat covers all 1,983 labels.
+  # repeat.
   aggregation: pool_within_repeat_then_average
 
-# Balanced-MAE groups, ph_v0.5. Membership is explicit per side: acidic is [0, 5),
-# middle is [5, 9] INCLUSIVE of both 5.0 and 9.0, alkaline is (9, 14]. Counts on the
-# shipped v0.2.0 dataset (1,983 optima):
-#   acidic  12 labels /  6 papers (0.6%)
+# Activity-retention scoring, ph_v0.5. A record is SCOREABLE when its own experiment
+# has a measured activity-vs-pH curve with >= 2 points and a positive peak:
+#   - B_plasticdb_series (1,149 records): the replicate-averaged series shipped in
+#     each record's provenance (experiment_ph_values / experiment_mean_values);
+#   - C_pazy_series (365 records): the measured sweep in the PAZY provenance artifact
+#     (dataset/pazy_openplastic_candidate/ph_series_labels.json), joined by
+#     experiment_id;
+#   - A_reported (469 records): no measured series exists anywhere - these records
+#     are predicted and reported in the pH-error diagnostics, but NEVER scored.
+# Total: 1,514 of 1,983 records scoreable (76.3%), spanning 95 papers (audited, see
+# the study doc). The retention of record i is
+#     retention_i = A_i(snap(pred_i)) / max(A_i)
+# where snap = nearest measured pH of record i's OWN curve, ties resolved to the
+# LOWER pH, and no interpolation: activity is only ever read at a pH that was
+# measured.
+activity:
+  curve_min_points: 2
+  snap: nearest_measured_ties_lower
+
+# Diagnostics-only label groups (pH-error breakdowns; unscored). Membership is
+# explicit per side: acidic is [0, 5), middle is [5, 9] INCLUSIVE of both 5.0 and
+# 9.0, alkaline is (9, 14]. Counts on the shipped v0.2.0 dataset (1,983 optima):
+#   acidic  12 labels /   6 papers (0.6%)
 #   middle  1,912 labels / 239 papers (96.4%)
 #   alkaline   59 labels /  34 papers (3.0%)
-# These are the proposed cuts kept verbatim after the count audit: the tiny acidic
-# group is a property of the data (almost no reported optima below pH 5), and model
-# RANKING was verified identical under alternative cuts (6.5 / 8.5 boundaries) before
-# freezing - see PHASE12_REGRESSION_PROTOCOL_STUDY.md. Balanced MAE weighs each group
-# equally precisely so the 96% middle mass cannot dominate the score.
 macro_groups:
   - {name: acidic,   min: 0.0,  max: 5.0,  min_inclusive: true,  max_inclusive: false}
   - {name: middle,   min: 5.0,  max: 9.0,  min_inclusive: true,  max_inclusive: true}
   - {name: alkaline, min: 9.0,  max: 14.0, min_inclusive: false, max_inclusive: true}
 
 # ---------------------------------------------------------------------- scoring
-# ph_v0.5 OpenPlastic pH Score - a continuous-regression blend written for this
-# benchmark, INSPIRED BY the EpHod-style move from top-K to regression metrics. It is
-# NOT the EpHod scoring formula, and no EpHod component (weights, data, code) enters
-# the benchmark:
+# ph_v0.5 OpenPlastic pH Score - mean measured-activity retention, paper-balanced:
 #
-#   Score = 100 * ( 0.50*exp(-MAE/tau) + 0.30*exp(-RMSE/tau)
-#                   + 0.20*exp(-BalancedMAE/tau) ),   tau = 1.0 pH
+#   Score = 100 * mean over scoreable papers p of
+#                 ( mean over scoreable records i in p of retention_i )
 #
-# Each exponential is in (0, 1] and the weights sum to 1.0, so the score is bounded
-# in (0, 100]: 100 only when every error is exactly 0, approaching 0 as errors grow,
-# monotonically worse in each metric. Higher is better. tau = 1.0 pH sets the scale
-# (an error of one pH unit decays a term to e^-1 ~ 0.37); it is frozen here and must
-# never be revisited per-model or after results exist. R2, Pearson and Spearman are
-# computed and reported but do not enter the score.
-# Superseded: the ph_v0.3/ph_v0.4 soft blend 0.40*micro_soft + 0.30*paper_macro_soft
-# + 0.20*soft_top3 + 0.10*pairwise_accuracy_exp_balanced (see git history of this
-# file and results/ph/v0.3.0/ for that protocol).
+# Each paper weighs equally regardless of how many records it holds (three papers
+# hold 87% of the scoreable records, one alone 47% - a record-weighted mean would be
+# a three-paper benchmark). Retention lies in [min/max measured activity, 1]; a model
+# that always names the measured peak scores 100, and the no-learning floor sits at
+# ~65-76 (a constant pH 8.0 retains 75.6% paper-macro). Higher is better. Every unit
+# of pH error costs only the activity it actually loses: a near-miss past a boundary
+# maximum (54% of scoreable records are boundary maxima) is graded by the measured
+# dose-response curve, not by distance to a noisy argmax. pH-error metrics (MAE, RMSE,
+# Balanced MAE, R2, Pearson, Spearman) are computed and reported on all 1,983 records
+# but do not enter the score.
+# Superseded: the ph_v0.3/ph_v0.4 soft blend (see git history of this file and
+# results/ph/v0.3.0/ for that protocol).
 score:
   name: OpenPlastic Score
   scale: 100
-  kind: regression_exp
-  tau_ph: 1.0
-  weights:
-    mae: 0.50
-    rmse: 0.30
-    balanced_mae: 0.20
+  kind: activity_retention_macro
 
 # ------------------------------------------------------------------ constraints
 limits:
@@ -100,12 +111,13 @@ limits:
   max_memory_mb: 8192
 
 leaderboard:
-  # Columns: Rank | Model | pH Score | MAE | RMSE | Balanced MAE | R2. Pearson and
-  # Spearman are computed and ranked in the per-metric boards; lift/skill keep the
-  # temperature precedent of expressing results relative to the polymer-only prior.
+  # Columns: Rank | Model | pH Score | Retention (micro) | MAE | RMSE | R2. The score
+  # IS the paper-balanced retention; micro retention, the pH errors and the
+  # correlations are ranked in the per-metric boards; lift/skill keep the temperature
+  # precedent of expressing results relative to the polymer-only prior.
   reference_submission: ph_baseline_prior
   tie_break: [openplastic_score, mae, submission_name]
   descending_metrics: [openplastic_score, lift_over_prior, skill_vs_prior,
-                       r2, pearson, spearman]
+                       macro_retention, micro_retention, r2, pearson, spearman]
   ascending_metrics: [mae, rmse, balanced_mae,
                       train_seconds, predict_seconds, peak_memory_mb]
