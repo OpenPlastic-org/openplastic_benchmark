@@ -5,10 +5,10 @@ leaderboard.csv under results/ph/<version>/. Pure aggregation: it never runs a m
 
     python tools/make_ph_leaderboard.py --version v0.2.0
 
-pH analogue of tools/make_leaderboard.py, bound to benchmark/ph_config.yaml (metric
-names acc_within_1ph_*, by_ph_group breakdown, tolerance_ph). The temperature tool is
-untouched, and no score is ever invented here: only completed 15-evaluation runs from
-the official evaluator are listed.
+pH analogue of tools/make_leaderboard.py, bound to benchmark/ph_config.yaml (the
+ph_v0.5 regression metrics, balanced_mae breakdown, prediction contract). The
+temperature tool is untouched, and no score is ever invented here: only completed
+15-evaluation runs from the official evaluator are listed.
 """
 from __future__ import annotations
 
@@ -27,28 +27,17 @@ from benchmark.ph_task import load_ph_config               # noqa: E402
 from benchmark.scoring import rank_entries                  # noqa: E402
 
 FLAT_METRICS = [
-    "openplastic_score", "micro_soft", "paper_macro_soft", "group_macro_soft",
-    "soft_top3", "pairwise_accuracy_exp_balanced", "pairwise_resolved_share",
-    "activity_retention", "activity_regret_normalized",
-    "micro_top1", "micro_top2", "micro_top3",
-    "macro_top1", "macro_top2", "macro_top3", "top1_mae", "top1_rmse",
-    "macro_top1_mae", "top2_min_mae", "top3_min_mae",
-    "acc_within_1ph_top1", "acc_within_1ph_top3", "pairwise_accuracy",
-    "interior_top1", "interior_top3",
+    "openplastic_score", "mae", "rmse", "balanced_mae",
+    "r2", "pearson", "spearman", "activity_retention",
+    "activity_regret_normalized",
     "train_seconds", "predict_seconds", "peak_memory_mb",
 ]
 
 LEADERBOARD_METRICS = [
     "openplastic_score",
     "lift_over_prior", "skill_vs_prior",
-    "micro_soft", "paper_macro_soft", "soft_top3",
-    "pairwise_accuracy_exp_balanced",
-    "micro_top1", "micro_top2", "micro_top3",
-    "macro_top1", "macro_top2", "macro_top3",
-    "top1_mae", "macro_top1_mae", "top1_rmse",
-    "top2_min_mae", "top3_min_mae",
-    "acc_within_1ph_top1", "acc_within_1ph_top3",
-    "pairwise_accuracy", "activity_retention",
+    "mae", "rmse", "balanced_mae", "r2", "pearson", "spearman",
+    "activity_retention",
     "train_seconds", "predict_seconds",
 ]
 
@@ -56,23 +45,14 @@ METRIC_LABELS = {
     "openplastic_score": "OpenPlastic Score",
     "lift_over_prior": "vs. baseline (lift)",
     "skill_vs_prior": "Headroom captured",
-    "micro_soft": "Micro soft accuracy",
-    "paper_macro_soft": "Paper-macro soft accuracy",
-    "group_macro_soft": "Group-macro soft accuracy",
-    "soft_top3": "Soft top-3 accuracy",
-    "pairwise_accuracy_exp_balanced": "Pairwise accuracy (experiment-balanced)",
-    "pairwise_resolved_share": "Pairwise coverage (resolved share)",
+    "mae": "MAE (pH)",
+    "rmse": "RMSE (pH)",
+    "balanced_mae": "Balanced MAE (pH)",
+    "r2": "R2",
+    "pearson": "Pearson correlation",
+    "spearman": "Spearman correlation",
     "activity_retention": "Activity retention",
     "activity_regret_normalized": "Activity regret (normalized)",
-    "micro_top1": "Micro top-1 (legacy)",
-    "micro_top2": "Micro top-2 (legacy)", "micro_top3": "Micro top-3 (legacy)",
-    "macro_top1": "Macro top-1 (legacy)", "macro_top2": "Macro top-2 (legacy)",
-    "macro_top3": "Macro top-3 (legacy)", "top1_mae": "Top-1 MAE",
-    "macro_top1_mae": "Macro top-1 MAE", "top1_rmse": "Top-1 RMSE",
-    "top2_min_mae": "Top-2 min MAE", "top3_min_mae": "Top-3 min MAE",
-    "acc_within_1ph_top1": "Top-1 within 1.0 pH (legacy)",
-    "acc_within_1ph_top3": "Top-3 within 1.0 pH (legacy)",
-    "pairwise_accuracy": "Pairwise accuracy (score_ph diagnostic)",
     "train_seconds": "Train time", "predict_seconds": "Predict time",
 }
 
@@ -91,7 +71,6 @@ def flatten(result: dict[str, Any]) -> dict[str, Any]:
         "license": sub.get("license"),
         "external_data": sub.get("external_data", []),
         "pretrained_models": sub.get("pretrained_models", []),
-        "implements_score_ph": sub.get("implements_score_ph", False),
         "dataset_version": ev["dataset_version"],
         "protocol_version": ev["protocol_version"],
         "split": ev["split"],
@@ -107,10 +86,11 @@ def flatten(result: dict[str, Any]) -> dict[str, Any]:
         if f"{k}_sd" in m:
             row[f"{k}_sd"] = m[f"{k}_sd"]
     interior = (result.get("interior_only") or {}).get("metrics") or {}
-    row["interior_top1"] = interior.get("micro_top1")
-    row["interior_top3"] = interior.get("micro_top3")
+    row["interior_mae"] = interior.get("mae")
+    row["interior_rmse"] = interior.get("rmse")
     row["interior_n"] = (result.get("interior_only") or {}).get("n")
-    row["macro_top1_per_group"] = result["per_repeat"][0].get("macro_top1_per_group", {})
+    row["balanced_mae_per_group"] = result["per_repeat"][0].get(
+        "balanced_mae_per_group", {})
     row["by_polymer"] = result.get("breakdown", {}).get("by_polymer", {})
     row["by_ph_group"] = result.get("breakdown", {}).get("by_ph_group", {})
     row["by_label_source"] = result.get("breakdown", {}).get("by_label_source", {})
@@ -162,12 +142,9 @@ def main() -> int:
                                    if ref_score < 100.0 else None)
 
     weights = config["score"]["weights"]
-    terms = " + ".join(f"{weights[k]:g}*{k}" for k in weights)
-    formula = f"100 * ({terms})"
-    sigma = config["score"].get("soft_sigma_ph")
-    if sigma is not None:
-        formula += (f"  |  Gaussian soft accuracy S = exp(-err^2 / (2*sigma^2)), "
-                    f"sigma = {sigma:g} pH")
+    tau = config["score"]["tau_ph"]
+    terms = " + ".join(f"{weights[k]:g}*exp(-{k}/{tau:g})" for k in weights)
+    formula = f"100 * ({terms})   [tau = {tau:g} pH; higher is better; bounded (0, 100]]"
 
     boards: dict[str, Any] = {m: [
         {"rank": e["rank"], "submission_id": e["submission_id"],
@@ -199,8 +176,9 @@ def main() -> int:
         "score_definition": {
             "name": config["score"]["name"],
             "scale": config["score"]["scale"],
+            "kind": config["score"]["kind"],
             "weights": weights,
-            "soft_sigma_ph": sigma,
+            "tau_ph": tau,
             "formula": formula,
         },
         "reference_model": None if ref is None else {
@@ -220,11 +198,10 @@ def main() -> int:
             "group_by": config["evaluation"]["group_by"],
             "n_repeats": config["evaluation"]["n_repeats"],
             "n_folds": config["evaluation"]["n_folds"],
-            "tolerance": config["evaluation"]["tolerance_ph"],
-            "tolerance_unit": "pH",
-            "grid": config["task"]["ph_grid"],
+            "prediction": config["task"]["prediction"],
+            "n_recommendations": config["task"]["n_recommendations"],
             "aggregation": config["evaluation"]["aggregation"],
-            "macro_groups": config["macro_groups"],
+            "balanced_groups": config["macro_groups"],
         },
         "tie_break": config["leaderboard"]["tie_break"],
         "metric_direction": {
@@ -266,19 +243,16 @@ def main() -> int:
     print(f"{len(entries)} pH model(s), dataset {dataset_version} "
           f"(results {version}, reference: {ref_id or 'none declared'})\n")
     print(f"{'rank':>4}  {'model':<28} {'score':>6} {'vs base':>8} {'headrm':>7}  "
-          f"{'m-soft':>6} {'pm-soft':>7} {'s-top3':>6} {'pair':>5}  {'MAE':>5}")
+          f"{'MAE':>5} {'RMSE':>5} {'B-MAE':>5} {'R2':>6}")
     for e in overall:
         lift = e.get("lift_over_prior")
         skill = e.get("skill_vs_prior")
         lift_s = f"{lift:>+8.2f}" if lift is not None else f"{'—':>8}"
         skill_s = f"{skill:>7.1%}" if skill is not None else f"{'—':>7}"
-        pw = e.get("pairwise_accuracy_exp_balanced")
-        pw_s = f"{pw:>5.3f}" if pw is not None else f"{'—':>5}"
         print(f"{e['rank']:>4}  {e['submission_name']:<28} "
               f"{e['openplastic_score']:>6.2f} {lift_s} {skill_s}  "
-              f"{e['micro_soft']:>6.3f} {e['paper_macro_soft']:>7.3f} "
-              f"{e['soft_top3']:>6.3f} {pw_s}  "
-              f"{e['top1_mae']:>5.2f}")
+              f"{e['mae']:>5.2f} {e['rmse']:>5.2f} {e['balanced_mae']:>5.2f} "
+              f"{e['r2']:>6.3f}")
     for n, why in skipped:
         print(f"  skipped {n}: {why}")
     return 0

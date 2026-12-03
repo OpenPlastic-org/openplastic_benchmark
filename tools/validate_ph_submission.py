@@ -1,10 +1,10 @@
 """Validate a pH submission against synthetic fixtures, without touching real labels.
 
 pH analogue of tools/validate_submission.py: checks structure, metadata, the required
-interface, and the shape of what `predict` returns — against the OPTIMAL-pH grid and
-the pH dataset's feature schema. The temperature validator would fail a correct pH
-model (its fixtures use the temperature grid), so pH submissions must be validated with
-this tool.
+interface, and the shape of what `predict` returns — against the ph_v0.5 continuous
+contract (one finite real number in the physical pH scale) and the pH dataset's feature
+schema. The temperature validator would fail a correct pH model (its fixtures use the
+temperature grid), so pH submissions must be validated with this tool.
 
     python tools/validate_ph_submission.py --model submissions/ph_baseline_prior
 """
@@ -19,16 +19,20 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from benchmark.ph_task import (PH_OUTCOME_FIELDS, load_ph_config, load_ph_dataset,  # noqa: E402
-                               validate_ph_prediction)
+from benchmark.ph_task import (PH_OUTCOME_FIELDS, load_ph_config,  # noqa: E402
+                               load_ph_dataset, validate_ph_continuous_prediction)
 from benchmark.validation import (ValidationError, load_model_module,  # noqa: E402
                                   validate_metadata, validate_structure)
 
 POLYMERS = ["PET", "PCL", "PHB", "PLA", "SYNTHETIC_POLYMER_X"]
+# Fake labels for the fixtures. Under ph_v0.5 labels are continuous values; these are
+# invented, never published, and shaped like the real ones (mostly 5-10, some exact
+# halves like the reported optima).
+LABELS = [4.5, 5.0, 5.5, 6.0, 7.0, 7.5, 8.0, 9.0, 9.5, 10.0]
 
 
 def synthetic_records(n: int, schema: dict[str, Any], kind: str,
-                      grid: list[float], seed: int = 0) -> list[dict[str, Any]]:
+                      labels: list[float], seed: int = 0) -> list[dict[str, Any]]:
     """Fake records shaped like the real pH ones. Values are invented, never published."""
     rng = random.Random(seed)
     feats = schema.get("input_features", {})
@@ -57,14 +61,14 @@ def synthetic_records(n: int, schema: dict[str, Any], kind: str,
             "features": f,
         }
         if kind == "optimal":
-            rec["best_ph"] = float(rng.choice(grid))
+            rec["best_ph"] = float(rng.choice(labels))
             rec["tested_ph_values"] = None
             rec["label_source"] = "synthetic"
             if rng.random() < 0.5:                 # PAZY-style rows carry these
                 rec["optimum_type"] = rng.choice(["interior", "boundary_low", "boundary_high"])
                 rec["near_tie"] = False
         else:
-            p1, p2 = rng.sample(grid, 2)
+            p1, p2 = rng.sample(labels, 2)
             rec.update(ph_1=float(p1), ph_2=float(p2),
                        preferred=rng.choice([1, 2]), comparison_weight=1.0)
         out.append(rec)
@@ -103,32 +107,21 @@ def main() -> int:
             schema = load_ph_dataset(config["dataset_version"], ROOT).schema
         except FileNotFoundError:
             schema = {"input_features": {}}
-        grid = task["ph_grid"]
-        opt = synthetic_records(args.n, schema, "optimal", grid, seed=0)
-        prs = synthetic_records(args.n * 2, schema, "pair", grid, seed=1)
+        opt = synthetic_records(args.n, schema, "optimal", LABELS, seed=0)
+        prs = synthetic_records(args.n * 2, schema, "pair", LABELS, seed=1)
 
         model = module.train(opt, prs)
         print(f"  train() returned {type(model).__name__}")
 
-        sample = None
         for rec in opt[:20]:
             s = {k: v for k, v in rec.items() if k not in PH_OUTCOME_FIELDS}
             for ident in ("id", "paper_id", "doi", "paper_year", "experiment_id"):
                 s.pop(ident, None)
-            sample = s
             pred = module.predict(model, s)
-            validate_ph_prediction(pred, grid, task["n_recommendations"],
-                                   task["ph_min"], task["ph_max"],
-                                   task["require_distinct"], where=rec["id"])
-        print(f"  predict() returned {task['n_recommendations']} valid distinct "
-              f"pH values for 20 samples")
-
-        if callable(getattr(module, "score_ph", None)):
-            s_ = float(module.score_ph(model, sample, 7.0))
-            float(s_)
-            print("  score_ph() present; pairwise diagnostic will be reported")
-        else:
-            print("  score_ph() not implemented (optional)")
+            validate_ph_continuous_prediction(
+                pred, task["prediction"]["ph_min"], task["prediction"]["ph_max"],
+                where=rec["id"])
+        print(f"  predict() returned one continuous pH value for 20 samples")
 
     except ValidationError as exc:
         print(f"\nINVALID: {exc}", file=sys.stderr)

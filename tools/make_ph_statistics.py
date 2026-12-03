@@ -51,8 +51,10 @@ def main() -> int:
     group_stats = {}
     for g in groups:
         rows = [r for r in opt if group_of(float(r["best_ph"]), [g])]
+        lo = "[" if g.get("min_inclusive") else "("
+        hi = "]" if g.get("max_inclusive", True) else ")"
         group_stats[g["name"]] = {
-            "range": f"({g['min']}, {g['max']}]",
+            "range": f"{lo}{g['min']}, {g['max']}{hi}",
             "n_records": len(rows),
             "share": round(len(rows) / len(opt), 4) if opt else 0.0,
             "n_papers": len({r.paper_id for r in rows}),
