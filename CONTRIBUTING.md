@@ -16,8 +16,8 @@ name becomes your submission id, so use lowercase with underscores.
 **Targeting the optimal-pH task instead?** Copy `submissions/ph_baseline_prior`, set
 `"task": "optimal_ph"` in `metadata.json`, and validate/evaluate with
 `tools/validate_ph_submission.py` and `python -m benchmark.ph_evaluate` (below). The
-interface is identical; the grid is pH 3–11 and `predict` returns three distinct grid
-pH values.
+interface is identical; `predict` returns one continuous optimal-pH value (any finite
+value in the physical pH scale [0, 14] — no grid, no rounding).
 
 ## 2. Implement two functions
 

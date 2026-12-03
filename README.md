@@ -29,8 +29,8 @@ it shows most.
 ## Second task: optimal pH (trial)
 
 The same machinery now also scores a second question: **which pH to try**. Given the
-same kind of record, a model returns three pH values from the integer grid 3–11, and a
-recommendation counts when it lands within ±0.5 pH of the best pH. Labels come from two
+same kind of record, a model returns **one continuous optimal-pH value** — no rounding,
+no prediction grid; the evaluator scores it exactly as returned. Labels come from two
 sources, each contributing only what it can support: PlasticDB's reported optima
 (`A_reported`) and PAZY activity-vs-pH sweeps reduced to the unique maximum of one
 condition-matched experiment (`C_pazy_series`; a single assay pH is never interpreted as
@@ -42,37 +42,35 @@ The task is fully independent of the temperature benchmark — its own files
 and results tree (`results/ph/`). No temperature file, split, score or workflow default
 is modified. On the site, switch tasks with the pills next to the logo (`?task=ph`).
 Results are versioned independently of the dataset (as with temperature): the current
-board is `results/ph/v0.3.0/` (protocol `ph_v0.4`), and the published ph_v0.3
-(`results/ph/v0.2.0/`) and ph_v0.2 (`results/ph/v0.1.0/`) results are frozen archives.
+board is `results/ph/v0.4.0/` (protocol `ph_v0.5`), and the published ph_v0.4
+(`results/ph/v0.3.0/`), ph_v0.3 (`results/ph/v0.2.0/`) and ph_v0.2 (`results/ph/v0.1.0/`)
+results are frozen archives (each still verified under its own protocol).
 
-Trial status (protocol `ph_v0.4`, dataset `ph v0.2.0`): 1,983 optima over 301 papers
+Trial status (protocol `ph_v0.5`, dataset `ph v0.2.0`): 1,983 optima over 301 papers
 (469 PlasticDB reported + 1,149 from PlasticDB condition-matched pH series + 365 PAZY
 sweep-derived; 21,443 within-setting comparisons as a secondary file; 47,979 auxiliary
 activity-at-pH records that are never labels). Three reference baselines ship under
-`submissions/ph_*`. As with temperature, the headroom is in the tails: every baseline
-recommends the polymer-centred 7.5/8.0/9.0 triple almost everywhere, and pooled top-1
-accuracy in the acidic (≤ 6.5) and strongly alkaline (> 8.5) macro groups stays low.
+`submissions/ph_*`. As with temperature, the headroom is in the tails: 96% of labels
+concentrate at pH 5–9, and the Balanced-MAE groups (Acidic <5 / Middle 5–9 / Alkaline >9)
+average the three group errors equally so the middle mass cannot dominate.
 
-The score is a **Gaussian soft-accuracy blend** (introduced in ph_v0.3 and unchanged
-since; a metric study on stored out-of-fold predictions —
-[`research/ph_benchmark/PHASE11_METRIC_STUDY.md`](
-research/ph_benchmark/PHASE11_METRIC_STUDY.md) — found that hard exact top-K lets a
-constant naming the three most frequent labels beat every real model, and that R² is
-negative for every system):
+The score is a **continuous regression blend** (a metric study on stored out-of-fold
+predictions — [`research/ph_benchmark/PHASE12_REGRESSION_PROTOCOL_STUDY.md`](
+research/ph_benchmark/PHASE12_REGRESSION_PROTOCOL_STUDY.md) — found the same
+constant-wins pathology under ph_v0.4's soft top-K, with R² negative for every system,
+and motivated the move to pure regression scoring):
 
-- `0.40·micro_soft + 0.30·paper_macro_soft + 0.20·soft_top3 + 0.10·pairwise` (× 100),
-  where each recommendation scores `S = exp(−err²/2σ²)` with **σ = 0.5 pH** — one
-  label-grid step (and, since ph_v0.4, exactly one prediction-grid step), the smallest
-  σ at which the constant-wins pathology disappears;
-  rankings are stable for any σ in [0.5, 1.0]. 70% of the score rides on the first
-  recommendation, and *paper-macro* weighting matters because single papers can
-  contribute tens of percent of the rows. The pairwise term orders measured
-  within-setting pH comparisons and is reported with its resolvable share. Legacy hard
-  top-K metrics are still computed and reported everywhere.
+- `100 × (0.50·exp(−MAE/τ) + 0.30·exp(−RMSE/τ) + 0.20·exp(−BalancedMAE/τ))` with
+  **τ = 1.0 pH**. Every pH unit of error decays a term to e⁻¹ ≈ 37% credit; the score is
+  bounded in (0, 100], and only a model with zero error everywhere reaches 100. Balanced
+  MAE weighs its three pH groups equally (empty groups are skipped and reported, never
+  scored as failure). R², Pearson and Spearman correlations, and the activity-retention
+  diagnostic are reported but excluded from the score. Errors are measured on the raw
+  continuous prediction — no grid, no tolerance, no rounding.
 - **The polymer-only baseline is the leaderboard's reference.** Every model is listed
   with its lift (score minus the baseline's, on the same folds) and *headroom
   captured* — that lift as a share of what remains above the baseline, where 100%
-  would mean a perfect model — plus per-group deltas in each model's detail view.
+  would mean a perfect model — plus per-group MAE deltas in each model's detail view.
 
 Protocol and data provenance, including the PAZY licensing caveat:
 [`research/ph_benchmark/PHASE3_PROTOCOL.md`](research/ph_benchmark/PHASE3_PROTOCOL.md)

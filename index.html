@@ -136,19 +136,19 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
   <section class="wrap" id="method">
     <h2>How scoring works</h2>
     <div class="prose">
-      <p>Three repeated splits × five folds — <strong>15 train/test evaluations</strong> —
+      <p id="scoring-intro">Three repeated splits × five folds — <strong>15 train/test evaluations</strong> —
         grouped by paper. The splits are fixed and identical for every model. A
-        recommendation counts as correct when it is <strong id="tolerance-strong">within 5&nbsp;°C</strong><span id="tolerance-tail"> of the
-        target, half the spacing of the 10&nbsp;°C candidate grid.</span></p>
+        recommendation counts as correct when it is <strong>within 5&nbsp;°C</strong> of the
+        target, half the spacing of the 10&nbsp;°C candidate grid.</p>
       <div class="formula" id="formula"></div>
       <p id="weights-note" class="sub" style="margin-top:10px"></p>
       <ul>
-        <li><strong>Micro</strong> accuracy weighs every record equally, so it follows the
-          natural distribution — <span id="micro-note">which is dominated by 40–60&nbsp;°C</span>.</li>
-        <li><strong>Macro</strong> accuracy averages the <span id="macro-groups-note">four temperature groups</span> equally. A
-          model that always recommends <span id="constant-note">40/50/60&nbsp;°C</span> does respectably on micro and badly
-          on macro, and the <span id="tails-note">cold and very hot</span> cases are often the interesting ones.</li>
-        <li>MAE, runtime and pairwise accuracy are reported but excluded from the score.</li>
+        <li id="bullet-micro"><strong>Micro</strong> accuracy weighs every record equally, so it follows the
+          natural distribution — which is dominated by 40–60&nbsp;°C.</li>
+        <li id="bullet-macro"><strong>Macro</strong> accuracy averages the four temperature groups equally. A
+          model that always recommends 40/50/60&nbsp;°C does respectably on micro and badly
+          on macro, and the <strong>cold and very hot</strong> cases are often the interesting ones.</li>
+        <li id="bullet-excluded">MAE, runtime and pairwise accuracy are reported but excluded from the score.</li>
         <li id="ref-bullet" hidden><strong>The polymer-only baseline is the reference.</strong>
           The <em>vs. baseline</em> column is the score a model adds beyond it on the same
           folds, and <em>headroom captured</em> shows that lift as a share of what is
@@ -171,10 +171,14 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
 <script>
 const PARAMS = new URLSearchParams(location.search);
 const TASK = PARAMS.get('task') === 'ph' ? 'ph' : 'temperature';
-// pH dataset param selects the RESULTS version (results/ph/<version>/): v0.3.0 is the
-// current ph_v0.4 board (combined dataset + 0.5 pH grid); v0.2.0 is the frozen ph_v0.3
-// archive; v0.1.0 is the frozen ph_v0.2 archive.
-const DATASET = PARAMS.get('dataset') || (TASK === 'ph' ? 'v0.3.0' : 'v0.0.1');
+// pH dataset param selects the RESULTS version (results/ph/<version>/): v0.4.0 is the
+// current ph_v0.5 board (continuous regression protocol); v0.3.0 is the frozen ph_v0.4
+// archive; v0.2.0 is the frozen ph_v0.3 archive; v0.1.0 is the frozen ph_v0.2 archive.
+const DATASET = PARAMS.get('dataset') || (TASK === 'ph' ? 'v0.4.0' : 'v0.0.1');
+// For pH, DATASET selects a RESULTS version (results/ph/<v>/); the dataset files the
+// page links to live under dataset/ph/<dataset_version>, which the leaderboard JSON
+// declares. Updated once the leaderboard loads.
+let DATA_VERSION = TASK === 'ph' ? 'v0.2.0' : DATASET;
 const RESULTS_BASE = TASK === 'ph' ? 'results/ph' : 'results';
 const UNIT = TASK === 'ph' ? 'pH' : '°C';
 const GROUP_KEY = TASK === 'ph' ? 'by_ph_group' : 'by_temperature_group';
@@ -197,12 +201,16 @@ const COPY = {
       only 9% of published sweeps bracket a peak, so the labels carry about ±5&nbsp;°C of
       irreducible noise. A top model predicts what experienced researchers chose and found
       to work — a useful thing, but not a measurement.`,
-    toleranceStrong: 'within 5&nbsp;°C',
-    toleranceTail: ' of the\n        target, half the spacing of the 10&nbsp;°C candidate grid.',
-    microNote: 'which is dominated by 40–60&nbsp;°C',
-    macroGroupsNote: 'four temperature groups',
-    constantNote: '40/50/60&nbsp;°C',
-    tailsNote: 'cold and very hot',
+    scoringIntro: `Three repeated splits × five folds — <strong>15 train/test evaluations</strong> —
+      grouped by paper. The splits are fixed and identical for every model. A
+      recommendation counts as correct when it is <strong>within 5&nbsp;°C</strong> of the
+      target, half the spacing of the 10&nbsp;°C candidate grid.`,
+    microBullet: `<strong>Micro</strong> accuracy weighs every record equally, so it follows the
+      natural distribution — which is dominated by 40–60&nbsp;°C.`,
+    macroBullet: `<strong>Macro</strong> accuracy averages the four temperature groups equally. A
+      model that always recommends 40/50/60&nbsp;°C does respectably on micro and badly
+      on macro, and the <strong>cold and very hot</strong> cases are often the interesting ones.`,
+    excludedBullet: `MAE, runtime and pairwise accuracy are reported but excluded from the score.`,
     groupsHeading: 'Macro temperature groups',
     groupBarsTitle: 'Top-3 by temperature group',
     dataSub: 'Real published experiments from PlasticDB. Nothing synthetic.',
@@ -212,20 +220,29 @@ const COPY = {
   ph: {
     heroTitle: 'Which pH values<br>should I <em>try?</em>',
     heroLede: `Given an enzyme, a polymer and the known assay conditions, a model
-      recommends <strong>three pH values</strong> on the 0.5-step grid 3–11. It scores well
-      when one of them lands within half a pH unit of the best pH for the readout.`,
+      predicts <strong>one continuous optimal pH</strong>. It scores well when that value
+      lands close to the best pH for the readout — no rounding, no grid, the prediction
+      is scored exactly as returned.`,
     heroCaveat: `<strong>The target is the best observed pH, not the true physical
       optimum.</strong> PlasticDB optima are single reported values, and the sweep-derived
       optima include boundary maxima — the true peak may lie outside the swept range.
       A top model predicts where practitioners actually found the assay to work.`,
-    toleranceStrong: 'within 0.5&nbsp;pH',
-    toleranceTail: ' of the\n        target, exactly one step of the 0.5&nbsp;pH candidate grid.',
-    microNote: 'which is dominated by pH 6.5–9.0',
-    macroGroupsNote: 'four pH groups',
-    constantNote: '7.5/8.0/9.0&nbsp;pH',
-    tailsNote: 'acidic and strongly alkaline',
-    groupsHeading: 'Macro pH groups',
-    groupBarsTitle: 'Top-3 by pH group',
+    scoringIntro: `Three repeated splits × five folds — <strong>15 train/test
+      evaluations</strong> — grouped by paper. The splits are fixed and identical for
+      every model. Each model returns <strong>one continuous pH value</strong>; the
+      evaluator applies no rounding and no prediction grid — the value is scored
+      exactly as returned.`,
+    microBullet: `<strong>MAE</strong> weighs every record equally, so it follows the
+      natural distribution — which is dominated by pH 5.5–9.0.`,
+    macroBullet: `<strong>Balanced MAE</strong> averages the MAE of three pH groups
+      equally — Acidic&nbsp;&lt;5, Middle&nbsp;5–9 (inclusive), Alkaline&nbsp;&gt;9 — so the
+      96% middle mass cannot dominate the score. The acidic group holds only 12 of the
+      1,983 labels; that is a property of the data, verified not to change model
+      rankings under alternative cuts.`,
+    excludedBullet: `<strong>R²</strong>, Pearson and Spearman correlations, activity
+      retention and runtime are reported but excluded from the score.`,
+    groupsHeading: 'Balanced-MAE pH groups',
+    groupBarsTitle: 'MAE by pH group',
     dataSub: 'PlasticDB reported optima + condition-matched pH series, plus PAZY activity-vs-pH sweeps (labelled per row).',
     emptyCmds: `<code>python -m benchmark.ph_evaluate --model submissions/ph_baseline_prior</code><br>
       <code>python tools/make_ph_leaderboard.py</code>`,
@@ -235,14 +252,13 @@ const COPY = {
 document.getElementById('hero-title').innerHTML = COPY.heroTitle;
 document.getElementById('hero-lede').innerHTML = COPY.heroLede;
 document.getElementById('hero-caveat').innerHTML = COPY.heroCaveat;
-document.getElementById('tolerance-strong').innerHTML = COPY.toleranceStrong;
-document.getElementById('tolerance-tail').innerHTML = COPY.toleranceTail;
-document.getElementById('micro-note').innerHTML = COPY.microNote;
-document.getElementById('macro-groups-note').innerHTML = COPY.macroGroupsNote;
-document.getElementById('constant-note').innerHTML = COPY.constantNote;
-document.getElementById('tails-note').innerHTML = COPY.tailsNote;
+document.getElementById('scoring-intro').innerHTML = COPY.scoringIntro;
+document.getElementById('bullet-micro').innerHTML = COPY.microBullet;
+document.getElementById('bullet-macro').innerHTML = COPY.macroBullet;
+document.getElementById('bullet-excluded').innerHTML = COPY.excludedBullet;
 document.getElementById('dataset-links').innerHTML = TASK === 'ph'
-  ? `<a href="?task=ph&amp;dataset=v0.3.0">pH results v0.3.0 (protocol ph_v0.4)</a> ·
+  ? `<a href="?task=ph&amp;dataset=v0.4.0">pH results v0.4.0 (protocol ph_v0.5)</a> ·
+     <a href="?task=ph&amp;dataset=v0.3.0">ph_v0.4 archive</a> ·
      <a href="?task=ph&amp;dataset=v0.2.0">ph_v0.3 archive</a> ·
      <a href="?task=ph&amp;dataset=v0.1.0">ph_v0.2 archive</a> ·
      <a href="?task=temperature">← temperature task</a>`
@@ -252,14 +268,15 @@ document.querySelectorAll('.tasklink').forEach(a =>
   a.classList.toggle('active', a.dataset.task === TASK));
 document.getElementById('ref-bullet').hidden = TASK !== 'ph';
 document.getElementById('weights-why').textContent = TASK === 'ph'
-  ? `The pH score is a soft (Gaussian, σ = one label step), paper-balanced blend -
-     because two papers contribute 45% of the rows and hard top-K lets a constant
-     naming the three most frequent labels win - so the lift/headroom columns here
-     measure real improvement over the polymer-only baseline, not frequency luck.` : '';
+  ? `The pH score is a continuous regression blend - exponential decay on MAE, RMSE
+     and Balanced MAE (tau = 1 pH) - so every unit of error costs score smoothly, with
+     no cliff and no grid; the lift/headroom columns here measure real improvement
+     over the polymer-only baseline, not frequency luck.` : '';
 
 // Percentages for accuracies, task units for errors, seconds for timings.
 function fmt(metric, v) {
   if (v == null || Number.isNaN(v)) return '—';
+  if (/^(r2|pearson|spearman)$/.test(metric)) return v.toFixed(3);
   if (/mae|rmse/.test(metric)) return deg(v) + ' ' + UNIT;
   if (/seconds/.test(metric)) return v.toFixed(1) + ' s';
   if (metric === 'openplastic_score') return v.toFixed(2);
@@ -268,12 +285,10 @@ function fmt(metric, v) {
   return pct(v);
 }
 
-// pH shows the lift-over-baseline column next to the score and leads with the soft
-// accuracy family (ph_v0.3+); the temperature leaderboard declares no reference model
-// and keeps its hard top-K columns exactly as before.
+// pH (ph_v0.5) leads with the continuous regression columns in the protocol's own
+// order; the temperature leaderboard keeps its hard top-K columns exactly as before.
 const COLUMNS = TASK === 'ph'
-  ? ['openplastic_score', 'lift_over_prior', 'micro_soft', 'paper_macro_soft',
-     'soft_top3', 'pairwise_accuracy_exp_balanced', 'activity_retention', 'top1_mae']
+  ? ['openplastic_score', 'lift_over_prior', 'mae', 'rmse', 'balanced_mae', 'r2']
   : ['openplastic_score', 'micro_top1', 'micro_top2', 'micro_top3',
      'macro_top1', 'macro_top2', 'macro_top3', 'top1_mae'];
 
@@ -290,40 +305,62 @@ function sortRows(rows, metric, direction) {
 }
 
 function detailRow(e, lb) {
-  const groups = e.macro_top1_per_group || {};
+  const groups = TASK === 'ph' ? (e.balanced_mae_per_group || {}) : (e.macro_top1_per_group || {});
   const byPoly = e.by_polymer || {};
   const byGroup = e[GROUP_KEY] || {};
   const labels = lb.metric_labels || {};
+  // Temperature bars show top-3 accuracy (absolute %); pH bars show per-slice MAE,
+  // width scaled to the worst slice shown (lower is better).
+  const barMetric = v => TASK === 'ph' ? (v.mae ?? 0) : (v.top3 ?? 0);
+  const barText = v => TASK === 'ph'
+    ? (v.mae == null ? '—' : deg(v.mae) + ' pH') : pct(v.top3);
+  const barMax = Math.max(1e-9,
+    ...Object.values(byGroup).map(barMetric), ...Object.values(byPoly).map(barMetric));
+  const barW = v => TASK === 'ph' ? (barMetric(v) / barMax * 100).toFixed(1) : (barMetric(v) * 100).toFixed(1);
   const bars = o => Object.entries(o).sort((a, b) => b[1].n - a[1].n).slice(0, 6)
     .map(([k, v]) => `<div class="bar"><span>${esc(k)}</span>
-      <i><b style="width:${(v.top3 * 100).toFixed(1)}%"></b></i>
-      <em>${pct(v.top3)}</em></div>`).join('') || '<span style="color:var(--muted)">—</span>';
+      <i><b style="width:${barW(v)}%"></b></i>
+      <em>${barText(v)}</em></div>`).join('') || '<span style="color:var(--muted)">—</span>';
   const ext = (e.external_data || []).length
     ? (e.external_data || []).map(esc).join('; ') : 'none declared';
   const pre = (e.pretrained_models || []).length
     ? (e.pretrained_models || []).map(esc).join('; ') : 'none declared';
-  const interior = e.interior_top1 == null ? '' : `
+  const interior = TASK === 'ph'
+    ? (e.interior_mae == null ? '' : `
+      <dt>Interior-only MAE</dt><dd>${deg(e.interior_mae)} ${UNIT} (n=${esc(e.interior_n)})</dd>`)
+    : (e.interior_top1 == null ? '' : `
       <dt>Interior-only top-1</dt><dd>${pct(e.interior_top1)}</dd>
-      <dt>Interior-only top-3</dt><dd>${pct(e.interior_top3)}</dd>`;
+      <dt>Interior-only top-3</dt><dd>${pct(e.interior_top3)}</dd>`);
   // Skill vs. the declared reference baseline, plus where that lift comes from.
   const ref = lb.reference_model;
-  const refGroups = (ref && ref.by_ph_group) || {};
+  const refGroups = (ref && ref[GROUP_KEY]) || {};
   const deltas = Object.keys(byGroup).sort()
-    .filter(g => refGroups[g] && refGroups[g].top3 != null)
+    .filter(g => refGroups[g] != null && (TASK === 'ph'
+      ? refGroups[g].mae != null && byGroup[g]?.mae != null
+      : refGroups[g].top3 != null))
     .map(g => {
+      if (TASK === 'ph') {
+        const d = byGroup[g].mae - refGroups[g].mae;
+        return `${esc(g)} ${d > 0 ? '+' : ''}${d.toFixed(2)} pH`;
+      }
       const d = (byGroup[g].top3 - refGroups[g].top3) * 100;
       return `${esc(g)} ${d >= 0 ? '+' : ''}${d.toFixed(1)}pt`;
     }).join(' · ');
+  const deltaLabel = TASK === 'ph' ? 'MAE Δ vs. baseline by group (lower is better)'
+                                   : 'Top-3 Δ vs. baseline by group';
   const refBlock = ref ? `
       <dt>vs. baseline (${esc(ref.submission_name)})</dt>
         <dd>${e.lift_over_prior != null ? (e.lift_over_prior > 0 ? '+' : '') + e.lift_over_prior.toFixed(2) + ' score' : '—'}
           ${e.skill_vs_prior != null ? ' · ' + pct(e.skill_vs_prior) + ' of headroom' : ''}</dd>
-      ${deltas ? `<dt>Top-3 Δ vs. baseline by group</dt><dd>${deltas}</dd>` : ''}` : '';
-  return `<tr class="det"><td colspan="${COLUMNS.length + 2}"><div class="detail">
-    <div><h4>${esc(COPY.groupBarsTitle)}</h4><div class="bars">${bars(byGroup)}</div></div>
-    <div><h4>Top-3 by polymer</h4><div class="bars">${bars(byPoly)}</div></div>
-    <div><h4>Other metrics</h4><dl>
-      ${refBlock}
+      ${deltas ? `<dt>${deltaLabel}</dt><dd>${deltas}</dd>` : ''}` : '';
+  const otherMetrics = TASK === 'ph' ? `
+      <dt>Pearson correlation</dt><dd>${e.pearson == null ? '—' : e.pearson.toFixed(3)}</dd>
+      <dt>Spearman correlation</dt><dd>${e.spearman == null ? '—' : e.spearman.toFixed(3)}</dd>
+      ${interior}
+      ${e.activity_retention != null ? `
+      <dt>Activity retention (prediction on measured curves)</dt>
+        <dd>${pct(e.activity_retention)} · regret ${pct(e.activity_regret_normalized)}</dd>` : ''}
+      <dt>Train / predict</dt><dd>${deg(e.train_seconds)} s / ${deg(e.predict_seconds)} s</dd>` : `
       <dt>${esc(labels.acc_within_10c_top1 || labels.acc_within_1ph_top1 || 'Top-1 within secondary tolerance')}</dt>
         <dd>${pct(e.acc_within_10c_top1 != null ? e.acc_within_10c_top1 : e.acc_within_1ph_top1)}</dd>
       <dt>${esc(labels.acc_within_10c_top3 || labels.acc_within_1ph_top3 || 'Top-3 within secondary tolerance')}</dt>
@@ -340,7 +377,13 @@ function detailRow(e, lb) {
         <dd>${pct(e.activity_retention)} · regret ${pct(e.activity_regret_normalized)}</dd>` : ''}
       <dt>Pairwise acc. (score_ph diagnostic)</dt>
         <dd>${e.pairwise_accuracy != null ? pct(e.pairwise_accuracy) : 'not implemented'}</dd>
-      <dt>Train / predict</dt><dd>${deg(e.train_seconds)} s / ${deg(e.predict_seconds)} s</dd>
+      <dt>Train / predict</dt><dd>${deg(e.train_seconds)} s / ${deg(e.predict_seconds)} s</dd>`;
+  return `<tr class="det"><td colspan="${COLUMNS.length + 2}"><div class="detail">
+    <div><h4>${esc(COPY.groupBarsTitle)}</h4><div class="bars">${bars(byGroup)}</div></div>
+    <div><h4>${TASK === 'ph' ? 'MAE by polymer' : 'Top-3 by polymer'}</h4><div class="bars">${bars(byPoly)}</div></div>
+    <div><h4>Other metrics</h4><dl>
+      ${refBlock}
+      ${otherMetrics}
     </dl></div>
     <div><h4>Provenance</h4><dl>
       <dt>Version</dt><dd>${esc(e.model_version)}</dd>
@@ -408,11 +451,11 @@ function renderStats(st) {
     document.getElementById('data-sub').textContent = COPY.dataSub +
       (supplement.pazy_assays ? ` ${supplement.pazy_assays.toLocaleString()} PAZY assays ship as provenance (the temperature benchmark's archived overlap pool is re-included and flagged per row).` : '');
     document.getElementById('data-downloads').innerHTML =
-      `<a href="dataset/ph/${encodeURIComponent(DATASET)}/dataset_card.md">Dataset card</a> · ` +
-      `<a href="dataset/ph/${encodeURIComponent(DATASET)}/optimal_ph.jsonl">Optimal-pH labels</a> · ` +
-      `<a href="dataset/ph/${encodeURIComponent(DATASET)}/ph_pairs.jsonl">pH comparisons</a> · ` +
-      `<a href="dataset/ph/${encodeURIComponent(DATASET)}/ph_assays.jsonl">PAZY assays (provenance)</a> · ` +
-      `<a href="dataset/ph/${encodeURIComponent(DATASET)}/feature_schema.json">Feature schema</a>`;
+      `<a href="dataset/ph/${encodeURIComponent(DATA_VERSION)}/dataset_card.md">Dataset card</a> · ` +
+      `<a href="dataset/ph/${encodeURIComponent(DATA_VERSION)}/optimal_ph.jsonl">Optimal-pH labels</a> · ` +
+      `<a href="dataset/ph/${encodeURIComponent(DATA_VERSION)}/ph_pairs.jsonl">pH comparisons</a> · ` +
+      `<a href="dataset/ph/${encodeURIComponent(DATA_VERSION)}/ph_assays.jsonl">PAZY assays (provenance)</a> · ` +
+      `<a href="dataset/ph/${encodeURIComponent(DATA_VERSION)}/feature_schema.json">Feature schema</a>`;
     const cards = [
       [c.optimal_ph_records.toLocaleString(), 'optimal-pH records'],
       [c.pairwise_comparison_records.toLocaleString(), 'pH comparisons'],
@@ -493,12 +536,23 @@ async function main() {
     const lb = await (await fetch(`${RESULTS_BASE}/${DATASET}/leaderboard.json`, {cache: 'no-cache'})).json();
     document.getElementById('eyebrow').textContent =
       `OPEN BENCHMARK · ${TASK === 'ph' ? 'OPTIMAL-PH TASK' : 'TEMPERATURE TASK'} · DATASET ${lb.dataset_version.toUpperCase()} · PROTOCOL ${lb.protocol_version.toUpperCase()}`;
+    DATA_VERSION = lb.dataset_version;
     document.getElementById('formula').textContent = lb.score_definition.formula;
     // Shares are computed from the declared weights, so a task can re-weight without
-    // this copy drifting. pH (ph_v0.3+) blends Gaussian soft accuracies; temperature
-    // keeps the hard top-K blend (60/40/50 text).
+    // this copy drifting. pH ph_v0.5 scores the continuous regression blend; ph_v0.4
+    // and older archives blend Gaussian soft accuracies; temperature keeps the hard
+    // top-K blend (60/40/50 text).
     const w = lb.score_definition.weights;
-    if (w.micro_soft != null) {
+    if (lb.score_definition.kind === 'regression_exp') {
+      const tau = lb.score_definition.tau_ph;
+      document.getElementById('weights-note').textContent =
+        `Weights: ${Object.entries(w).map(([k, v]) => `${k} ${v}`).join(', ')} ` +
+        `(tau = ${tau} pH). Each term is exp(-error/tau): an error of one pH unit ` +
+        `decays a term to ${Math.round(Math.exp(-1) * 100)}% credit, and the score is ` +
+        `bounded in (0, 100] - 100 only when every error is exactly zero. Balanced MAE ` +
+        `averages the three pH groups equally; R2, Pearson and Spearman are reported ` +
+        `but not scored.`;
+    } else if (w.micro_soft != null) {
       const first = Math.round((w.micro_soft + w.paper_macro_soft) * 100);
       const sigma = lb.score_definition.soft_sigma_ph;
       document.getElementById('weights-note').textContent =
@@ -524,6 +578,8 @@ async function main() {
     document.getElementById('generated').textContent =
       `Leaderboard generated ${lb.generated_utc}`;
 
+    const reg = lb.score_definition.kind === 'regression_exp';
+    const soft = lb.score_definition.weights.micro_soft != null;
     const tol = lb.evaluation_protocol.tolerance != null
       ? lb.evaluation_protocol.tolerance : lb.evaluation_protocol.tolerance_c;
     const tolUnit = lb.evaluation_protocol.tolerance_unit || '°C';
@@ -532,12 +588,12 @@ async function main() {
       sub.textContent = 'Dataset and evaluator are published; no models have been evaluated yet.';
       renderEmpty();
     } else {
-      // The soft score (ph_v0.3+) has no "correct within" cliff; describe it honestly.
-      const soft = lb.score_definition.weights.micro_soft != null;
+      // Each scoring family gets an honest one-line description.
       sub.textContent = `Whole papers held out, ${lb.evaluation_protocol.n_repeats} splits × ` +
         `${lb.evaluation_protocol.n_folds} folds` +
-        (soft ? `, scored by Gaussian soft accuracy (σ = ${lb.score_definition.soft_sigma_ph} pH).`
-              : `, correct within ${tol} ${tolUnit}.`);
+        (reg ? `, scored by the continuous regression blend (τ = ${lb.score_definition.tau_ph} pH).`
+             : soft ? `, scored by Gaussian soft accuracy (σ = ${lb.score_definition.soft_sigma_ph} pH).`
+                    : `, correct within ${tol} ${tolUnit}.`);
       document.getElementById('lb-count').textContent =
         `${lb.n_models} model${lb.n_models === 1 ? '' : 's'}`;
       const sel = document.getElementById('metric');
