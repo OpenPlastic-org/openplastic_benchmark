@@ -1,0 +1,399 @@
+{
+  "task": "optimal_ph",
+  "dataset_version": "v0.2.0",
+  "generated_utc": "2026-12-03T19:49:19Z",
+  "counts": {
+    "optimal_ph_records": 1983,
+    "pairwise_comparison_records": 21443,
+    "independent_experiments_optimal": 1541,
+    "independent_experiments_pairwise": 1368,
+    "unique_papers_total": 301,
+    "unique_papers_optimal": 265,
+    "unique_papers_pairwise": 142,
+    "papers_in_both_datasets": 106,
+    "unique_enzymes": 1097,
+    "records_with_sequence": 1089,
+    "polymer_types": 25
+  },
+  "supplementary_evidence": {
+    "pazy_assays": 7740,
+    "in_temperature_overlap": 6251,
+    "included_in_scoring": true
+  },
+  "note_on_counts": "A pairwise record is one comparison, not one experiment: a sweep over five pH values yields ten comparisons from a single experiment. Compare independent_experiments_* rather than record counts when judging how much evidence the datasets hold.",
+  "ph_distribution": {
+    "min": 2.5,
+    "max": 11.0,
+    "mean": 7.46,
+    "median": 7.5,
+    "histogram_1ph": {
+      "2": 4,
+      "3": 2,
+      "4": 6,
+      "5": 10,
+      "6": 510,
+      "7": 140,
+      "8": 987,
+      "9": 267,
+      "10": 53,
+      "11": 4
+    }
+  },
+  "macro_groups": {
+    "acidic": {
+      "range": "[0.0, 5.0)",
+      "n_records": 12,
+      "share": 0.0061,
+      "n_papers": 6,
+      "n_enzymes": 8
+    },
+    "middle": {
+      "range": "[5.0, 9.0]",
+      "n_records": 1912,
+      "share": 0.9642,
+      "n_papers": 239,
+      "n_enzymes": 1014
+    },
+    "alkaline": {
+      "range": "(9.0, 14.0]",
+      "n_records": 59,
+      "share": 0.0298,
+      "n_papers": 34,
+      "n_enzymes": 44
+    }
+  },
+  "polymer_distribution": {
+    "optimal": {
+      "PET": 1717,
+      "PHB": 43,
+      "other": 36,
+      "PCL": 29,
+      "PLA": 24,
+      "PU": 24,
+      "PBAT": 20,
+      "NR": 14,
+      "Impranil": 14,
+      "PBSA": 11,
+      "PBS": 9,
+      "PHO": 8,
+      "LDPE": 5,
+      "PE": 5,
+      "PP": 4,
+      "null": 3,
+      "PVC": 3,
+      "Nylon oligomer": 2,
+      "Nylon 6": 2,
+      "PA": 2,
+      "PEF": 2,
+      "PC": 2,
+      "PHBV": 1,
+      "PS": 1,
+      "PLLA": 1,
+      "PHA": 1
+    },
+    "pairwise": {
+      "PET": 19307,
+      "other": 470,
+      "PHB": 388,
+      "PBSA": 216,
+      "PLA": 146,
+      "null": 139,
+      "PEF": 92,
+      "PHA": 92,
+      "Impranil": 85,
+      "NR": 84,
+      "PBAT": 80,
+      "PBS": 76,
+      "PU": 75,
+      "PC": 57,
+      "PVC": 34,
+      "PE": 29,
+      "PA": 25,
+      "PP": 20,
+      "PCL": 15,
+      "PLLA": 7,
+      "PLA Blend": 4,
+      "LDPE": 2
+    }
+  },
+  "label_source_distribution": {
+    "A_reported": 469,
+    "B_plasticdb_series": 1149,
+    "C_pazy_series": 365
+  },
+  "optimum_type_distribution": {
+    "boundary_high": 753,
+    "boundary_low": 63,
+    "interior": 698,
+    "near_tie": 38
+  },
+  "feature_completeness": {
+    "optimal": {
+      "actor_type": 0.8159,
+      "assay_temperature_c": 0.94,
+      "buffer": 0.7489,
+      "crystallinity": 0.7322,
+      "domain": 0.3429,
+      "enzyme_preparation": 0.9859,
+      "esm_delta_norm": 0.7231,
+      "esm_dpc0": 0.7231,
+      "esm_dpc1": 0.7231,
+      "esm_dpc2": 0.7231,
+      "esm_dpc3": 0.7231,
+      "esm_pc0": 0.7231,
+      "esm_pc1": 0.7231,
+      "esm_pc10": 0.7231,
+      "esm_pc11": 0.7231,
+      "esm_pc12": 0.7231,
+      "esm_pc13": 0.7231,
+      "esm_pc14": 0.7231,
+      "esm_pc15": 0.7231,
+      "esm_pc2": 0.7231,
+      "esm_pc3": 0.7231,
+      "esm_pc4": 0.7231,
+      "esm_pc5": 0.7231,
+      "esm_pc6": 0.7231,
+      "esm_pc7": 0.7231,
+      "esm_pc8": 0.7231,
+      "esm_pc9": 0.7231,
+      "experimental_system": 0.8159,
+      "family": 0.8018,
+      "genus": 0.2819,
+      "log_time_h": 0.9128,
+      "measurement_type": 0.8159,
+      "method_category": 0.8159,
+      "n_mutations": 0.8018,
+      "phylum": 0.2965,
+      "plastic": 0.9985,
+      "seq_len": 0.8815,
+      "substrate_form": 0.9939,
+      "thermo_lineage": 0.3464,
+      "tm_filled": 0.7963,
+      "tm_known": 0.8159,
+      "tm_parent": 0.6505,
+      "tm_self": 0.6021
+    },
+    "pairwise": {
+      "actor_type": 0.7938,
+      "assay_temperature_c": 0.9801,
+      "buffer": 0.8379,
+      "crystallinity": 0.808,
+      "domain": 0.2515,
+      "enzyme_preparation": 0.9749,
+      "esm_delta_norm": 0.7415,
+      "esm_dpc0": 0.7415,
+      "esm_dpc1": 0.7415,
+      "esm_dpc2": 0.7415,
+      "esm_dpc3": 0.7415,
+      "esm_pc0": 0.7415,
+      "esm_pc1": 0.7415,
+      "esm_pc10": 0.7415,
+      "esm_pc11": 0.7415,
+      "esm_pc12": 0.7415,
+      "esm_pc13": 0.7415,
+      "esm_pc14": 0.7415,
+      "esm_pc15": 0.7415,
+      "esm_pc2": 0.7415,
+      "esm_pc3": 0.7415,
+      "esm_pc4": 0.7415,
+      "esm_pc5": 0.7415,
+      "esm_pc6": 0.7415,
+      "esm_pc7": 0.7415,
+      "esm_pc8": 0.7415,
+      "esm_pc9": 0.7415,
+      "experimental_system": 0.7938,
+      "family": 0.7687,
+      "genus": 0.2017,
+      "log_time_h": 0.9626,
+      "measurement_type": 0.7938,
+      "method_category": 0.7938,
+      "n_mutations": 0.7687,
+      "phylum": 0.2154,
+      "plastic": 0.9935,
+      "seq_len": 0.8576,
+      "substrate_form": 0.9944,
+      "thermo_lineage": 0.2548,
+      "tm_filled": 0.7674,
+      "tm_known": 0.7938,
+      "tm_parent": 0.6826,
+      "tm_self": 0.6557
+    }
+  },
+  "folds": [
+    {
+      "repeat": 0,
+      "fold": 0,
+      "test_papers": 61,
+      "test_optimal_records": 125,
+      "test_pairwise_records": 1858,
+      "test_records_per_macro_group": {
+        "alkaline": 16,
+        "middle": 109
+      }
+    },
+    {
+      "repeat": 0,
+      "fold": 1,
+      "test_papers": 60,
+      "test_optimal_records": 880,
+      "test_pairwise_records": 9687,
+      "test_records_per_macro_group": {
+        "acidic": 2,
+        "alkaline": 7,
+        "middle": 871
+      }
+    },
+    {
+      "repeat": 0,
+      "fold": 2,
+      "test_papers": 60,
+      "test_optimal_records": 105,
+      "test_pairwise_records": 626,
+      "test_records_per_macro_group": {
+        "acidic": 6,
+        "alkaline": 12,
+        "middle": 87
+      }
+    },
+    {
+      "repeat": 0,
+      "fold": 3,
+      "test_papers": 60,
+      "test_optimal_records": 452,
+      "test_pairwise_records": 5489,
+      "test_records_per_macro_group": {
+        "alkaline": 15,
+        "middle": 437
+      }
+    },
+    {
+      "repeat": 0,
+      "fold": 4,
+      "test_papers": 60,
+      "test_optimal_records": 421,
+      "test_pairwise_records": 3783,
+      "test_records_per_macro_group": {
+        "acidic": 4,
+        "alkaline": 9,
+        "middle": 408
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 0,
+      "test_papers": 61,
+      "test_optimal_records": 116,
+      "test_pairwise_records": 1825,
+      "test_records_per_macro_group": {
+        "acidic": 1,
+        "alkaline": 19,
+        "middle": 96
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 1,
+      "test_papers": 60,
+      "test_optimal_records": 126,
+      "test_pairwise_records": 1121,
+      "test_records_per_macro_group": {
+        "acidic": 5,
+        "alkaline": 21,
+        "middle": 100
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 2,
+      "test_papers": 60,
+      "test_optimal_records": 121,
+      "test_pairwise_records": 954,
+      "test_records_per_macro_group": {
+        "alkaline": 8,
+        "middle": 113
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 3,
+      "test_papers": 60,
+      "test_optimal_records": 866,
+      "test_pairwise_records": 9634,
+      "test_records_per_macro_group": {
+        "alkaline": 6,
+        "middle": 860
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 4,
+      "test_papers": 60,
+      "test_optimal_records": 754,
+      "test_pairwise_records": 7909,
+      "test_records_per_macro_group": {
+        "acidic": 6,
+        "alkaline": 5,
+        "middle": 743
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 0,
+      "test_papers": 61,
+      "test_optimal_records": 810,
+      "test_pairwise_records": 9710,
+      "test_records_per_macro_group": {
+        "acidic": 1,
+        "alkaline": 7,
+        "middle": 802
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 1,
+      "test_papers": 60,
+      "test_optimal_records": 140,
+      "test_pairwise_records": 2377,
+      "test_records_per_macro_group": {
+        "acidic": 2,
+        "alkaline": 20,
+        "middle": 118
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 2,
+      "test_papers": 60,
+      "test_optimal_records": 376,
+      "test_pairwise_records": 3405,
+      "test_records_per_macro_group": {
+        "acidic": 5,
+        "alkaline": 7,
+        "middle": 364
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 3,
+      "test_papers": 60,
+      "test_optimal_records": 129,
+      "test_pairwise_records": 797,
+      "test_records_per_macro_group": {
+        "acidic": 4,
+        "alkaline": 8,
+        "middle": 117
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 4,
+      "test_papers": 60,
+      "test_optimal_records": 528,
+      "test_pairwise_records": 5154,
+      "test_records_per_macro_group": {
+        "alkaline": 17,
+        "middle": 511
+      }
+    }
+  ]
+}

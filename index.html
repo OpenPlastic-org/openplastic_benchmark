@@ -289,13 +289,17 @@ function fmt(metric, v) {
   return pct(v);
 }
 
-// pH (ph_v0.5) leads with the score and its retention columns in the protocol's own
-// order; the temperature leaderboard keeps its hard top-K columns exactly as before.
-const COLUMNS = TASK === 'ph'
-  ? ['openplastic_score', 'lift_over_prior', 'macro_retention', 'micro_retention',
-     'mae', 'rmse', 'r2']
+// pH columns depend on the board's score family (set in main() once the leaderboard
+// loads): the ph_v0.5 activity board leads with the retention columns, archived pH
+// boards keep their original soft-accuracy columns; the temperature leaderboard keeps
+// its hard top-K columns exactly as before.
+let COLUMNS = TASK === 'ph'
+  ? ['openplastic_score', 'lift_over_prior', 'micro_soft', 'paper_macro_soft',
+     'soft_top3', 'pairwise_accuracy_exp_balanced', 'activity_retention', 'top1_mae']
   : ['openplastic_score', 'micro_top1', 'micro_top2', 'micro_top3',
      'macro_top1', 'macro_top2', 'macro_top3', 'top1_mae'];
+const ACTIVITY_COLUMNS = ['openplastic_score', 'lift_over_prior', 'macro_retention',
+                          'micro_retention', 'mae', 'rmse', 'r2'];
 
 function sortRows(rows, metric, direction) {
   return rows.slice().sort((a, b) => {
@@ -547,6 +551,9 @@ async function main() {
     document.getElementById('eyebrow').textContent =
       `OPEN BENCHMARK · ${TASK === 'ph' ? 'OPTIMAL-PH TASK' : 'TEMPERATURE TASK'} · DATASET ${lb.dataset_version.toUpperCase()} · PROTOCOL ${lb.protocol_version.toUpperCase()}`;
     DATA_VERSION = lb.dataset_version;
+    if (TASK === 'ph' && lb.score_definition.kind === 'activity_retention_macro') {
+      COLUMNS = ACTIVITY_COLUMNS;
+    }
     document.getElementById('formula').textContent = lb.score_definition.formula;
     // Shares are computed from the declared weights, so a task can re-weight without
     // this copy drifting. pH ph_v0.5 scores measured-activity retention (no weights);

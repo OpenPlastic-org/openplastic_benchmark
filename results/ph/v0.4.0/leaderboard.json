@@ -1,0 +1,2743 @@
+{
+  "task": "optimal_ph",
+  "generated_utc": "2026-12-03T19:49:16Z",
+  "results_version": "v0.4.0",
+  "dataset_version": "v0.2.0",
+  "protocol_version": "ph_v0.5",
+  "score_definition": {
+    "name": "OpenPlastic Score",
+    "scale": 100,
+    "kind": "activity_retention_macro",
+    "formula": "100 * mean over scoreable papers of mean retention   [retention_i = A_i(snap(pred_i)) / max(A_i) on record i's own measured curve; higher is better; 100 = always names the measured peak]"
+  },
+  "reference_model": {
+    "submission_id": "ph_baseline_prior",
+    "submission_name": "pH-Baseline-Prior",
+    "openplastic_score": 67.8452,
+    "by_ph_group": {
+      "acidic": {
+        "n": 36,
+        "mae": 4.291666666666667,
+        "rmse": 4.418238713937187
+      },
+      "alkaline": {
+        "n": 177,
+        "mae": 1.811864406779661,
+        "rmse": 1.9583014662631395
+      },
+      "middle": {
+        "n": 5736,
+        "mae": 0.7256520223152022,
+        "rmse": 0.9974668403656384
+      }
+    }
+  },
+  "skill_definition": "lift_over_prior = openplastic_score - reference score, on the same folds. skill_vs_prior = lift / (100 - reference score): the share of the headroom that remains above the polymer-only baseline that the model captures (100% would mean a perfect model). The reference is declared in benchmark/ph_config.yaml (leaderboard.reference_submission).",
+  "evaluation_protocol": {
+    "split": "cross_paper",
+    "group_by": "paper_id",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "prediction": {
+      "kind": "continuous",
+      "ph_min": 0.0,
+      "ph_max": 14.0
+    },
+    "n_recommendations": 1,
+    "aggregation": "pool_within_repeat_then_average",
+    "activity": {
+      "curve_min_points": 2,
+      "snap": "nearest_measured_ties_lower"
+    },
+    "balanced_groups": [
+      {
+        "name": "acidic",
+        "min": 0.0,
+        "max": 5.0,
+        "min_inclusive": true,
+        "max_inclusive": false
+      },
+      {
+        "name": "middle",
+        "min": 5.0,
+        "max": 9.0,
+        "min_inclusive": true,
+        "max_inclusive": true
+      },
+      {
+        "name": "alkaline",
+        "min": 9.0,
+        "max": 14.0,
+        "min_inclusive": false,
+        "max_inclusive": true
+      }
+    ]
+  },
+  "tie_break": [
+    "openplastic_score",
+    "mae",
+    "submission_name"
+  ],
+  "metric_direction": {
+    "openplastic_score": "desc",
+    "lift_over_prior": "desc",
+    "skill_vs_prior": "desc",
+    "macro_retention": "desc",
+    "micro_retention": "desc",
+    "r2": "desc",
+    "pearson": "desc",
+    "spearman": "desc",
+    "mae": "asc",
+    "rmse": "asc",
+    "balanced_mae": "asc",
+    "train_seconds": "asc",
+    "predict_seconds": "asc",
+    "peak_memory_mb": "asc"
+  },
+  "metric_labels": {
+    "openplastic_score": "OpenPlastic Score",
+    "lift_over_prior": "vs. baseline (lift)",
+    "skill_vs_prior": "Headroom captured",
+    "macro_retention": "Retention (paper-macro)",
+    "micro_retention": "Retention (micro)",
+    "mae": "MAE (pH)",
+    "rmse": "RMSE (pH)",
+    "balanced_mae": "Balanced MAE (pH)",
+    "r2": "R2",
+    "pearson": "Pearson correlation",
+    "spearman": "Spearman correlation",
+    "train_seconds": "Train time",
+    "predict_seconds": "Predict time"
+  },
+  "caveat": "All benchmark data is public. These results show performance under a declared protocol; they are not blind-test results. Optimal-pH labels are reported or sweep-derived values, not true physical optima; 47% of the PAZY sweep optima are boundary maxima, where the true peak may lie outside the swept range.",
+  "n_models": 4,
+  "overall": [
+    {
+      "submission_id": "ph_pairs_ensemble",
+      "submission_name": "pH-PairsEnsemble",
+      "model_version": "0.2.0",
+      "author": "OpenPlastic benchmark",
+      "affiliation": "OpenPlastic",
+      "description": "Optimal-pH ensemble blending three probability components: a kernel-smoothed per-polymer prior, a LightGBM point regressor with residual spread (pH-RegKernel design), and a pair-trained utility learned from the task's 21,443 within-setting pH comparisons (PAZY all-readouts + PlasticDB settings). Blend weights are selected on held-back training papers; the prediction is the blend's expected value, one continuous unrounded value under the ph_v0.5 continuous contract. No temperature weights are transferred.",
+      "github_url": null,
+      "publication_url": null,
+      "license": "MIT",
+      "external_data": [],
+      "pretrained_models": [
+        "ESM-2 (facebook/esm2_t12_35M_UR50D) \u2014 used upstream to compute the sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."
+      ],
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "split": "cross_paper",
+      "evaluations_run": 15,
+      "evaluated_utc": "2026-12-03T16:24:35Z",
+      "evaluator_commit": "ab6681e5895faa505a0e6bf9c2783ca21cc88bac",
+      "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+      "status": "completed",
+      "n_samples_per_repeat": 1983,
+      "openplastic_score": 74.4812,
+      "openplastic_score_sd": 1.073102,
+      "macro_retention": 0.744812,
+      "macro_retention_sd": 0.010731,
+      "micro_retention": 0.722783,
+      "micro_retention_sd": 0.00169,
+      "n_scored": 1514.0,
+      "n_scored_sd": 0.0,
+      "macro_retention_sd_papers": 0.25453,
+      "macro_retention_sd_papers_sd": 0.004343,
+      "mae": 0.831195,
+      "mae_sd": 0.015069,
+      "rmse": 1.110344,
+      "rmse_sd": 0.014563,
+      "balanced_mae": 2.247483,
+      "balanced_mae_sd": 0.017695,
+      "r2": -0.018548,
+      "r2_sd": 0.026646,
+      "pearson": 0.201559,
+      "pearson_sd": 0.033254,
+      "spearman": 0.189168,
+      "spearman_sd": 0.056337,
+      "train_seconds": 16.249,
+      "predict_seconds": 1.294,
+      "peak_memory_mb": 448.9,
+      "interior_mae": 1.087836,
+      "interior_rmse": 1.308394,
+      "interior_n": 2094,
+      "retention_per_paper": {
+        "paper_0074": {
+          "n": 1,
+          "retention": 0.9033872504957338
+        },
+        "paper_0205": {
+          "n": 293,
+          "retention": 0.6295771276798454
+        },
+        "paper_0209": {
+          "n": 5,
+          "retention": 0.9579232283568103
+        },
+        "paper_0223": {
+          "n": 4,
+          "retention": 0.5083508403361345
+        },
+        "paper_0241": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0245": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0259": {
+          "n": 300,
+          "retention": 0.5809257034609607
+        },
+        "paper_0289": {
+          "n": 2,
+          "retention": 0.6215040573266826
+        },
+        "paper_0292": {
+          "n": 15,
+          "retention": 0.5158905420504615
+        },
+        "paper_0307": {
+          "n": 1,
+          "retention": 0.56875
+        },
+        "paper_0335": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0345": {
+          "n": 1,
+          "retention": 0.14951407924246202
+        },
+        "paper_0405": {
+          "n": 1,
+          "retention": 0.6846354166666667
+        },
+        "paper_0410": {
+          "n": 1,
+          "retention": 0.35
+        },
+        "paper_0443": {
+          "n": 2,
+          "retention": 0.023529411764705882
+        },
+        "paper_0511": {
+          "n": 1,
+          "retention": 0.8029809359605911
+        },
+        "paper_0530": {
+          "n": 3,
+          "retention": 0.9356060606060606
+        },
+        "paper_0534": {
+          "n": 2,
+          "retention": 0.7597218833508956
+        },
+        "paper_0543": {
+          "n": 1,
+          "retention": 0.9780221953870546
+        },
+        "paper_0549": {
+          "n": 1,
+          "retention": 0.5762711864406779
+        },
+        "paper_0562": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0566": {
+          "n": 2,
+          "retention": 0.17401185312518735
+        },
+        "paper_0567": {
+          "n": 1,
+          "retention": 0.8649825844249657
+        },
+        "paper_0574": {
+          "n": 3,
+          "retention": 0.7866666666666666
+        },
+        "paper_0593": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0617": {
+          "n": 3,
+          "retention": 0.9063967136150235
+        },
+        "paper_0620": {
+          "n": 2,
+          "retention": 0.8256123535676252
+        },
+        "paper_0643": {
+          "n": 1,
+          "retention": 0.4784313725490196
+        },
+        "paper_0675": {
+          "n": 2,
+          "retention": 0.9239532808425179
+        },
+        "paper_0713": {
+          "n": 3,
+          "retention": 0.8737060041407867
+        },
+        "paper_0724": {
+          "n": 1,
+          "retention": 0.49019607843137253
+        },
+        "paper_0727": {
+          "n": 1,
+          "retention": 0.8767123287671232
+        },
+        "paper_0736": {
+          "n": 4,
+          "retention": 0.6599206349206349
+        },
+        "paper_0745": {
+          "n": 1,
+          "retention": 0.9255014326647564
+        },
+        "paper_0801": {
+          "n": 3,
+          "retention": 0.4525132293650794
+        },
+        "paper_0810": {
+          "n": 1,
+          "retention": 0.5805626598465473
+        },
+        "paper_0819": {
+          "n": 2,
+          "retention": 0.2468194106313384
+        },
+        "paper_0908": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0925": {
+          "n": 1,
+          "retention": 0.8467432988505748
+        },
+        "paper_0949": {
+          "n": 1,
+          "retention": 0.38
+        },
+        "paper_1038": {
+          "n": 2,
+          "retention": 0.9789682555555556
+        },
+        "paper_1041": {
+          "n": 1,
+          "retention": 0.8214874036749527
+        },
+        "paper_1060": {
+          "n": 2,
+          "retention": 0.47419947618418634
+        },
+        "paper_1062": {
+          "n": 2,
+          "retention": 0.9055859137826351
+        },
+        "paper_1084": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1087": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1094": {
+          "n": 8,
+          "retention": 0.5723483685130915
+        },
+        "paper_1121": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1145": {
+          "n": 1,
+          "retention": 0.475
+        },
+        "paper_1146": {
+          "n": 3,
+          "retention": 0.6233958263586653
+        },
+        "paper_1161": {
+          "n": 1,
+          "retention": 0.18716577540106955
+        },
+        "paper_1171": {
+          "n": 1,
+          "retention": 0.48325358851674644
+        },
+        "paper_1233": {
+          "n": 3,
+          "retention": 0.8559595959595959
+        },
+        "paper_1241": {
+          "n": 2,
+          "retention": 0.9838709677419355
+        },
+        "paper_1251": {
+          "n": 1,
+          "retention": 0.5267827628398698
+        },
+        "paper_1290": {
+          "n": 3,
+          "retention": 1.0
+        },
+        "paper_1306": {
+          "n": 1,
+          "retention": 0.86
+        },
+        "paper_1309": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1313": {
+          "n": 2,
+          "retention": 0.5664739884393064
+        },
+        "paper_1316": {
+          "n": 1,
+          "retention": 0.073224043715847
+        },
+        "paper_1353": {
+          "n": 1,
+          "retention": 0.4177777777777778
+        },
+        "paper_1367": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1370": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1383": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1407": {
+          "n": 3,
+          "retention": 0.14685988702053188
+        },
+        "paper_1417": {
+          "n": 1,
+          "retention": 0.6871002132196161
+        },
+        "paper_1426": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1427": {
+          "n": 7,
+          "retention": 0.4526441971420848
+        },
+        "paper_1432": {
+          "n": 2,
+          "retention": 0.9039809427825369
+        },
+        "paper_1451": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1486": {
+          "n": 2,
+          "retention": 0.9026752916116343
+        },
+        "paper_1502": {
+          "n": 1,
+          "retention": 0.89
+        },
+        "paper_1540": {
+          "n": 1,
+          "retention": 0.8266666666666667
+        },
+        "paper_1548": {
+          "n": 29,
+          "retention": 0.6861396581867681
+        },
+        "paper_1550": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1551": {
+          "n": 717,
+          "retention": 0.8243434159330288
+        },
+        "paper_1556": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1570": {
+          "n": 2,
+          "retention": 0.6376732673267327
+        },
+        "paper_1572": {
+          "n": 1,
+          "retention": 0.59375
+        },
+        "paper_1574": {
+          "n": 1,
+          "retention": 0.7473684210526316
+        },
+        "paper_1576": {
+          "n": 3,
+          "retention": 0.6766666666666667
+        },
+        "paper_1583": {
+          "n": 1,
+          "retention": 0.85
+        },
+        "paper_1584": {
+          "n": 1,
+          "retention": 0.4702702702702703
+        },
+        "paper_1586": {
+          "n": 4,
+          "retention": 0.9033009708737865
+        },
+        "paper_1597": {
+          "n": 3,
+          "retention": 0.5167297979797979
+        },
+        "paper_1601": {
+          "n": 3,
+          "retention": 1.0
+        },
+        "paper_1602": {
+          "n": 4,
+          "retention": 0.9757936507936508
+        },
+        "paper_1616": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1617": {
+          "n": 1,
+          "retention": 0.884308510638298
+        },
+        "paper_1619": {
+          "n": 2,
+          "retention": 0.465
+        },
+        "paper_1624": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1650": {
+          "n": 1,
+          "retention": 0.8963178294573643
+        },
+        "paper_pazy_004": {
+          "n": 1,
+          "retention": 0.9042553191489362
+        },
+        "paper_pazy_006": {
+          "n": 2,
+          "retention": 0.291228955819385
+        },
+        "paper_pazy_007": {
+          "n": 1,
+          "retention": 0.5795454545454546
+        }
+      },
+      "retention_per_label_source": {
+        "B_plasticdb_series": {
+          "n": 1149,
+          "retention": 0.7577308332853734
+        },
+        "C_pazy_series": {
+          "n": 365,
+          "retention": 0.6050744688351215
+        }
+      },
+      "balanced_mae_per_group": {
+        "acidic": {
+          "n": 12,
+          "mae": 4.187652659215388
+        },
+        "middle": {
+          "n": 1912,
+          "mae": 0.7822399406941022
+        },
+        "alkaline": {
+          "n": 59,
+          "mae": 1.7929530271384415
+        }
+      },
+      "by_polymer": {
+        "Impranil": {
+          "n": 42,
+          "mae": 0.7142533957945896,
+          "rmse": 1.001364539206862
+        },
+        "LDPE": {
+          "n": 15,
+          "mae": 1.3914839206356284,
+          "rmse": 1.755096159920624
+        },
+        "NR": {
+          "n": 42,
+          "mae": 0.6266883524926048,
+          "rmse": 0.7167072318717391
+        },
+        "PBAT": {
+          "n": 60,
+          "mae": 0.6609953862136784,
+          "rmse": 0.8307656763019905
+        },
+        "PBS": {
+          "n": 27,
+          "mae": 0.5271423507836923,
+          "rmse": 0.6799639075007352
+        },
+        "PBSA": {
+          "n": 33,
+          "mae": 0.9789191834289875,
+          "rmse": 1.188273701816949
+        },
+        "PCL": {
+          "n": 87,
+          "mae": 0.8302298911669116,
+          "rmse": 1.0664643272225471
+        },
+        "PE": {
+          "n": 15,
+          "mae": 2.024825043726172,
+          "rmse": 2.4244660275669427
+        },
+        "PET": {
+          "n": 5151,
+          "mae": 0.805839865854005,
+          "rmse": 1.0662322713293613
+        },
+        "PHB": {
+          "n": 129,
+          "mae": 1.1087922017467424,
+          "rmse": 1.4691337112083551
+        },
+        "PHO": {
+          "n": 24,
+          "mae": 0.8612281618677063,
+          "rmse": 1.0721691897862595
+        },
+        "PLA": {
+          "n": 72,
+          "mae": 0.8741430223420805,
+          "rmse": 1.0303011181233288
+        },
+        "PP": {
+          "n": 12,
+          "mae": 1.3680245881736972,
+          "rmse": 1.672171359187692
+        },
+        "PU": {
+          "n": 72,
+          "mae": 1.7451336990571127,
+          "rmse": 2.4096942529676086
+        },
+        "other": {
+          "n": 108,
+          "mae": 0.8895568277339156,
+          "rmse": 1.1226291782973181
+        }
+      },
+      "by_ph_group": {
+        "acidic": {
+          "n": 36,
+          "mae": 4.173747078953093,
+          "rmse": 4.270883541607121
+        },
+        "alkaline": {
+          "n": 177,
+          "mae": 1.7880102568136245,
+          "rmse": 1.8587123874495992
+        },
+        "middle": {
+          "n": 5736,
+          "mae": 0.7806917822019644,
+          "rmse": 1.0284825780695581
+        }
+      },
+      "by_label_source": {
+        "A_reported": {
+          "n": 1407,
+          "mae": 0.8788890506626681,
+          "rmse": 1.1459311592520804
+        },
+        "B_plasticdb_series": {
+          "n": 3447,
+          "mae": 0.7336700289955693,
+          "rmse": 1.0299618438927098
+        },
+        "C_pazy_series": {
+          "n": 1095,
+          "mae": 1.0769162454599899,
+          "rmse": 1.2932202084782343
+        }
+      },
+      "lift_over_prior": 6.636,
+      "skill_vs_prior": 0.2064,
+      "rank": 1
+    },
+    {
+      "submission_id": "ph_reg_kernel",
+      "submission_name": "pH-RegKernel",
+      "model_version": "0.2.0",
+      "author": "OpenPlastic benchmark",
+      "affiliation": "OpenPlastic",
+      "description": "Optimal-pH port of the temperature RegKernel: a LightGBM L1 (conditional-median) regressor on the pH task's features whose point prediction is returned directly as one continuous unrounded value under the ph_v0.5 continuous contract. Retrained from scratch on pH labels; no temperature weights are transferred.",
+      "github_url": null,
+      "publication_url": null,
+      "license": "MIT",
+      "external_data": [],
+      "pretrained_models": [
+        "ESM-2 (facebook/esm2_t12_35M_UR50D) \u2014 used upstream to compute the sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."
+      ],
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "split": "cross_paper",
+      "evaluations_run": 15,
+      "evaluated_utc": "2026-12-03T16:20:07Z",
+      "evaluator_commit": "ab6681e5895faa505a0e6bf9c2783ca21cc88bac",
+      "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+      "status": "completed",
+      "n_samples_per_repeat": 1983,
+      "openplastic_score": 74.1594,
+      "openplastic_score_sd": 1.44377,
+      "macro_retention": 0.741594,
+      "macro_retention_sd": 0.014438,
+      "micro_retention": 0.698358,
+      "micro_retention_sd": 0.010575,
+      "n_scored": 1514.0,
+      "n_scored_sd": 0.0,
+      "macro_retention_sd_papers": 0.251384,
+      "macro_retention_sd_papers_sd": 0.004712,
+      "mae": 0.865061,
+      "mae_sd": 0.010043,
+      "rmse": 1.096075,
+      "rmse_sd": 0.01124,
+      "balanced_mae": 2.21781,
+      "balanced_mae_sd": 0.039622,
+      "r2": 0.007528,
+      "r2_sd": 0.020425,
+      "pearson": 0.256443,
+      "pearson_sd": 0.010036,
+      "spearman": 0.262413,
+      "spearman_sd": 0.012784,
+      "train_seconds": 2.582,
+      "predict_seconds": 1.166,
+      "peak_memory_mb": 342.8,
+      "interior_mae": 0.958033,
+      "interior_rmse": 1.196017,
+      "interior_n": 2094,
+      "retention_per_paper": {
+        "paper_0074": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0205": {
+          "n": 293,
+          "retention": 0.63742373545795
+        },
+        "paper_0209": {
+          "n": 5,
+          "retention": 0.8266956837141821
+        },
+        "paper_0223": {
+          "n": 4,
+          "retention": 0.688992673992674
+        },
+        "paper_0241": {
+          "n": 1,
+          "retention": 0.932702418506835
+        },
+        "paper_0245": {
+          "n": 1,
+          "retention": 0.5883244882486731
+        },
+        "paper_0259": {
+          "n": 300,
+          "retention": 0.5485383231715909
+        },
+        "paper_0289": {
+          "n": 2,
+          "retention": 0.6215040573266826
+        },
+        "paper_0292": {
+          "n": 15,
+          "retention": 0.47612324609981144
+        },
+        "paper_0307": {
+          "n": 1,
+          "retention": 0.765
+        },
+        "paper_0335": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0345": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0405": {
+          "n": 1,
+          "retention": 0.6846354166666667
+        },
+        "paper_0410": {
+          "n": 1,
+          "retention": 0.35
+        },
+        "paper_0443": {
+          "n": 2,
+          "retention": 0.023529411764705882
+        },
+        "paper_0511": {
+          "n": 1,
+          "retention": 0.8768472906403941
+        },
+        "paper_0530": {
+          "n": 3,
+          "retention": 0.9356060606060606
+        },
+        "paper_0534": {
+          "n": 2,
+          "retention": 0.8592477000000001
+        },
+        "paper_0543": {
+          "n": 1,
+          "retention": 0.9780221953870546
+        },
+        "paper_0549": {
+          "n": 1,
+          "retention": 0.5762711864406779
+        },
+        "paper_0562": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0566": {
+          "n": 2,
+          "retention": 0.17401185312518735
+        },
+        "paper_0567": {
+          "n": 1,
+          "retention": 0.8649825844249657
+        },
+        "paper_0574": {
+          "n": 3,
+          "retention": 0.7866666666666666
+        },
+        "paper_0593": {
+          "n": 1,
+          "retention": 0.9580712788259959
+        },
+        "paper_0617": {
+          "n": 3,
+          "retention": 0.9063967136150235
+        },
+        "paper_0620": {
+          "n": 2,
+          "retention": 0.8256123535676252
+        },
+        "paper_0643": {
+          "n": 1,
+          "retention": 0.35294117647058826
+        },
+        "paper_0675": {
+          "n": 2,
+          "retention": 0.9239532808425179
+        },
+        "paper_0713": {
+          "n": 3,
+          "retention": 0.8737060041407867
+        },
+        "paper_0724": {
+          "n": 1,
+          "retention": 0.5742296918767507
+        },
+        "paper_0727": {
+          "n": 1,
+          "retention": 0.8116438356164384
+        },
+        "paper_0736": {
+          "n": 4,
+          "retention": 0.466258663089649
+        },
+        "paper_0745": {
+          "n": 1,
+          "retention": 0.9255014326647564
+        },
+        "paper_0801": {
+          "n": 3,
+          "retention": 0.4525132293650794
+        },
+        "paper_0810": {
+          "n": 1,
+          "retention": 0.5805626598465473
+        },
+        "paper_0819": {
+          "n": 2,
+          "retention": 0.7242841993637328
+        },
+        "paper_0908": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0925": {
+          "n": 1,
+          "retention": 0.8467432988505748
+        },
+        "paper_0949": {
+          "n": 1,
+          "retention": 0.38
+        },
+        "paper_1038": {
+          "n": 2,
+          "retention": 0.9649275362318841
+        },
+        "paper_1041": {
+          "n": 1,
+          "retention": 0.8557307621928235
+        },
+        "paper_1060": {
+          "n": 2,
+          "retention": 0.47419947618418634
+        },
+        "paper_1062": {
+          "n": 2,
+          "retention": 0.9055859137826351
+        },
+        "paper_1084": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1087": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1094": {
+          "n": 8,
+          "retention": 0.5167916747437586
+        },
+        "paper_1121": {
+          "n": 1,
+          "retention": 0.912707182320442
+        },
+        "paper_1145": {
+          "n": 1,
+          "retention": 0.4
+        },
+        "paper_1146": {
+          "n": 3,
+          "retention": 0.6233958263586653
+        },
+        "paper_1161": {
+          "n": 1,
+          "retention": 0.18716577540106955
+        },
+        "paper_1171": {
+          "n": 1,
+          "retention": 0.48325358851674644
+        },
+        "paper_1233": {
+          "n": 3,
+          "retention": 0.9266666666666667
+        },
+        "paper_1241": {
+          "n": 2,
+          "retention": 0.9838709677419355
+        },
+        "paper_1251": {
+          "n": 1,
+          "retention": 0.6049950507724269
+        },
+        "paper_1290": {
+          "n": 3,
+          "retention": 1.0
+        },
+        "paper_1306": {
+          "n": 1,
+          "retention": 0.86
+        },
+        "paper_1309": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1313": {
+          "n": 2,
+          "retention": 1.0
+        },
+        "paper_1316": {
+          "n": 1,
+          "retention": 0.073224043715847
+        },
+        "paper_1353": {
+          "n": 1,
+          "retention": 0.4177777777777778
+        },
+        "paper_1367": {
+          "n": 1,
+          "retention": 0.6507177072983678
+        },
+        "paper_1370": {
+          "n": 1,
+          "retention": 0.39030955585464333
+        },
+        "paper_1383": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1407": {
+          "n": 3,
+          "retention": 0.39225334269079787
+        },
+        "paper_1417": {
+          "n": 1,
+          "retention": 0.7014925373134329
+        },
+        "paper_1426": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1427": {
+          "n": 7,
+          "retention": 0.7081813120233441
+        },
+        "paper_1432": {
+          "n": 2,
+          "retention": 0.9904942965779467
+        },
+        "paper_1451": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1486": {
+          "n": 2,
+          "retention": 0.8194444444444444
+        },
+        "paper_1502": {
+          "n": 1,
+          "retention": 0.89
+        },
+        "paper_1540": {
+          "n": 1,
+          "retention": 0.35333333333333333
+        },
+        "paper_1548": {
+          "n": 29,
+          "retention": 0.596061632180247
+        },
+        "paper_1550": {
+          "n": 1,
+          "retention": 0.2753623188405797
+        },
+        "paper_1551": {
+          "n": 717,
+          "retention": 0.782609305291647
+        },
+        "paper_1556": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1570": {
+          "n": 2,
+          "retention": 0.9353465346534653
+        },
+        "paper_1572": {
+          "n": 1,
+          "retention": 0.59375
+        },
+        "paper_1574": {
+          "n": 1,
+          "retention": 0.7473684210526316
+        },
+        "paper_1576": {
+          "n": 3,
+          "retention": 0.73
+        },
+        "paper_1583": {
+          "n": 1,
+          "retention": 0.85
+        },
+        "paper_1584": {
+          "n": 1,
+          "retention": 0.2648648648648649
+        },
+        "paper_1586": {
+          "n": 4,
+          "retention": 0.9403640776699029
+        },
+        "paper_1597": {
+          "n": 3,
+          "retention": 0.5167297979797979
+        },
+        "paper_1601": {
+          "n": 3,
+          "retention": 1.0
+        },
+        "paper_1602": {
+          "n": 4,
+          "retention": 0.9702150537634409
+        },
+        "paper_1616": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1617": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1619": {
+          "n": 2,
+          "retention": 0.465
+        },
+        "paper_1624": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1650": {
+          "n": 1,
+          "retention": 0.8963178294573643
+        },
+        "paper_pazy_004": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_pazy_006": {
+          "n": 2,
+          "retention": 0.35646333081938497
+        },
+        "paper_pazy_007": {
+          "n": 1,
+          "retention": 0.5795454545454546
+        }
+      },
+      "retention_per_label_source": {
+        "B_plasticdb_series": {
+          "n": 1149,
+          "retention": 0.732408949403887
+        },
+        "C_pazy_series": {
+          "n": 365,
+          "retention": 0.581909118257586
+        }
+      },
+      "balanced_mae_per_group": {
+        "acidic": {
+          "n": 12,
+          "mae": 4.202440246678745
+        },
+        "middle": {
+          "n": 1912,
+          "mae": 0.8138392834961095
+        },
+        "alkaline": {
+          "n": 59,
+          "mae": 1.5996966752355721
+        }
+      },
+      "by_polymer": {
+        "Impranil": {
+          "n": 42,
+          "mae": 0.8690360372758212,
+          "rmse": 1.0600199395143624
+        },
+        "LDPE": {
+          "n": 15,
+          "mae": 1.8339234938224003,
+          "rmse": 2.1772694539178796
+        },
+        "NR": {
+          "n": 42,
+          "mae": 0.7184323636285731,
+          "rmse": 0.8396286979343986
+        },
+        "PBAT": {
+          "n": 60,
+          "mae": 0.7348012837420625,
+          "rmse": 0.9150758772693047
+        },
+        "PBS": {
+          "n": 27,
+          "mae": 0.5184800081351834,
+          "rmse": 0.6175671948108095
+        },
+        "PBSA": {
+          "n": 33,
+          "mae": 0.9131713866470968,
+          "rmse": 1.1576164122164638
+        },
+        "PCL": {
+          "n": 87,
+          "mae": 0.8049108671331553,
+          "rmse": 1.0684274102150144
+        },
+        "PE": {
+          "n": 15,
+          "mae": 2.143075208959329,
+          "rmse": 2.696973888031342
+        },
+        "PET": {
+          "n": 5151,
+          "mae": 0.8447285866954125,
+          "rmse": 1.0465558463615616
+        },
+        "PHB": {
+          "n": 129,
+          "mae": 1.0921770041896983,
+          "rmse": 1.4946292584118483
+        },
+        "PHO": {
+          "n": 24,
+          "mae": 0.8535655771109104,
+          "rmse": 1.087559247766362
+        },
+        "PLA": {
+          "n": 72,
+          "mae": 1.0264116736327762,
+          "rmse": 1.1842284751790035
+        },
+        "PP": {
+          "n": 12,
+          "mae": 1.2901865185411934,
+          "rmse": 1.5785912716601107
+        },
+        "PU": {
+          "n": 72,
+          "mae": 1.518804584955731,
+          "rmse": 2.232845353042796
+        },
+        "other": {
+          "n": 108,
+          "mae": 0.8579835807452838,
+          "rmse": 1.1372507341071798
+        }
+      },
+      "by_ph_group": {
+        "acidic": {
+          "n": 36,
+          "mae": 4.20529705622189,
+          "rmse": 4.279900169525507
+        },
+        "alkaline": {
+          "n": 177,
+          "mae": 1.6275647792431993,
+          "rmse": 1.7300127680866015
+        },
+        "middle": {
+          "n": 5736,
+          "mae": 0.8205683410972301,
+          "rmse": 1.0192175661806988
+        }
+      },
+      "by_label_source": {
+        "A_reported": {
+          "n": 1407,
+          "mae": 0.8704091365103525,
+          "rmse": 1.1377245799117275
+        },
+        "B_plasticdb_series": {
+          "n": 3447,
+          "mae": 0.7729644639271983,
+          "rmse": 0.9751377174041977
+        },
+        "C_pazy_series": {
+          "n": 1095,
+          "mae": 1.148105481512902,
+          "rmse": 1.3678600119737292
+        }
+      },
+      "lift_over_prior": 6.3142,
+      "skill_vs_prior": 0.1964,
+      "rank": 2
+    },
+    {
+      "submission_id": "ph_rlat",
+      "submission_name": "OpenPlastic-RLAT",
+      "model_version": "0.2.0",
+      "author": "OpenPlastic benchmark",
+      "affiliation": "OpenPlastic",
+      "description": "EpHod-inspired Residual Light Attention (RLAT) regressor. A frozen ESM-2 35M encoder's per-residue embeddings (shipped as a deterministic cache built from this benchmark's own sequences) pass through a freshly initialised light-attention + residual-dense network with a learned polymer-identity input, trained from scratch per fold on the benchmark's continuous optimal-pH labels with early stopping and hyperparameter selection on held-back training papers. Only the EpHod architecture is reused: no EpHod weights, training data, test sequences, or pipeline.",
+      "github_url": null,
+      "publication_url": "https://www.nature.com/articles/s42256-025-01026-6",
+      "license": "MIT",
+      "external_data": [],
+      "pretrained_models": [
+        "ESM-2 (facebook/esm2_t12_35M_UR50D) \u2014 frozen feature extractor applied to this benchmark's own enzyme sequences to precompute the shipped residue-embedding cache; no pH-regression weights from EpHod or any other source are loaded at training or evaluation time."
+      ],
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "split": "cross_paper",
+      "evaluations_run": 15,
+      "evaluated_utc": "2026-12-03T19:49:01Z",
+      "evaluator_commit": "ab6681e5895faa505a0e6bf9c2783ca21cc88bac",
+      "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+      "status": "completed",
+      "n_samples_per_repeat": 1983,
+      "openplastic_score": 70.6837,
+      "openplastic_score_sd": 2.488155,
+      "macro_retention": 0.706837,
+      "macro_retention_sd": 0.024881,
+      "micro_retention": 0.716889,
+      "micro_retention_sd": 0.015446,
+      "n_scored": 1514.0,
+      "n_scored_sd": 0.0,
+      "macro_retention_sd_papers": 0.270011,
+      "macro_retention_sd_papers_sd": 0.013968,
+      "mae": 1.133341,
+      "mae_sd": 0.103705,
+      "rmse": 1.398176,
+      "rmse_sd": 0.110303,
+      "balanced_mae": 2.334078,
+      "balanced_mae_sd": 0.095515,
+      "r2": -0.624839,
+      "r2_sd": 0.256324,
+      "pearson": 0.046816,
+      "pearson_sd": 0.027091,
+      "spearman": 0.034748,
+      "spearman_sd": 0.030753,
+      "train_seconds": 502.749,
+      "predict_seconds": 2.85,
+      "peak_memory_mb": 1363.3,
+      "interior_mae": 1.439922,
+      "interior_rmse": 1.673003,
+      "interior_n": 2094,
+      "retention_per_paper": {
+        "paper_0074": {
+          "n": 1,
+          "retention": 0.9033872504957338
+        },
+        "paper_0205": {
+          "n": 293,
+          "retention": 0.6588138545937465
+        },
+        "paper_0209": {
+          "n": 5,
+          "retention": 0.9579232283568103
+        },
+        "paper_0223": {
+          "n": 4,
+          "retention": 0.5509265244559363
+        },
+        "paper_0241": {
+          "n": 1,
+          "retention": 0.9348054679284964
+        },
+        "paper_0245": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0259": {
+          "n": 300,
+          "retention": 0.5231640141072285
+        },
+        "paper_0289": {
+          "n": 2,
+          "retention": 0.6215040573266826
+        },
+        "paper_0292": {
+          "n": 15,
+          "retention": 0.29441684066371454
+        },
+        "paper_0307": {
+          "n": 1,
+          "retention": 0.83
+        },
+        "paper_0335": {
+          "n": 1,
+          "retention": 0.9047619047619048
+        },
+        "paper_0345": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0405": {
+          "n": 1,
+          "retention": 0.4752604166666667
+        },
+        "paper_0410": {
+          "n": 1,
+          "retention": 0.31
+        },
+        "paper_0443": {
+          "n": 2,
+          "retention": 0.023529411764705882
+        },
+        "paper_0511": {
+          "n": 1,
+          "retention": 0.8768472906403941
+        },
+        "paper_0530": {
+          "n": 3,
+          "retention": 0.9356060606060606
+        },
+        "paper_0534": {
+          "n": 2,
+          "retention": 0.7597218833508956
+        },
+        "paper_0543": {
+          "n": 1,
+          "retention": 0.9780221953870546
+        },
+        "paper_0549": {
+          "n": 1,
+          "retention": 0.5762711864406779
+        },
+        "paper_0562": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0566": {
+          "n": 2,
+          "retention": 0.17401185312518735
+        },
+        "paper_0567": {
+          "n": 1,
+          "retention": 0.8649825844249657
+        },
+        "paper_0574": {
+          "n": 3,
+          "retention": 0.36999999999999994
+        },
+        "paper_0593": {
+          "n": 1,
+          "retention": 0.9580712788259959
+        },
+        "paper_0617": {
+          "n": 3,
+          "retention": 0.9063967136150235
+        },
+        "paper_0620": {
+          "n": 2,
+          "retention": 0.8256123535676252
+        },
+        "paper_0643": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0675": {
+          "n": 2,
+          "retention": 0.9962405996381932
+        },
+        "paper_0713": {
+          "n": 3,
+          "retention": 0.8737060041407867
+        },
+        "paper_0724": {
+          "n": 1,
+          "retention": 0.5742296918767507
+        },
+        "paper_0727": {
+          "n": 1,
+          "retention": 0.8767123287671232
+        },
+        "paper_0736": {
+          "n": 4,
+          "retention": 0.7056435837245696
+        },
+        "paper_0745": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0801": {
+          "n": 3,
+          "retention": 0.6944444444444443
+        },
+        "paper_0810": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0819": {
+          "n": 2,
+          "retention": 1.0
+        },
+        "paper_0908": {
+          "n": 1,
+          "retention": 0.9578947368421052
+        },
+        "paper_0925": {
+          "n": 1,
+          "retention": 0.8467432988505748
+        },
+        "paper_0949": {
+          "n": 1,
+          "retention": 0.38
+        },
+        "paper_1038": {
+          "n": 2,
+          "retention": 0.9789682555555556
+        },
+        "paper_1041": {
+          "n": 1,
+          "retention": 0.8214874036749527
+        },
+        "paper_1060": {
+          "n": 2,
+          "retention": 0.49591256393501004
+        },
+        "paper_1062": {
+          "n": 2,
+          "retention": 0.9055859137826351
+        },
+        "paper_1084": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1087": {
+          "n": 1,
+          "retention": 0.8753971055418284
+        },
+        "paper_1094": {
+          "n": 8,
+          "retention": 0.44354327532093774
+        },
+        "paper_1121": {
+          "n": 1,
+          "retention": 0.912707182320442
+        },
+        "paper_1145": {
+          "n": 1,
+          "retention": 0.92
+        },
+        "paper_1146": {
+          "n": 3,
+          "retention": 0.611901573485102
+        },
+        "paper_1161": {
+          "n": 1,
+          "retention": 0.18716577540106955
+        },
+        "paper_1171": {
+          "n": 1,
+          "retention": 0.48325358851674644
+        },
+        "paper_1233": {
+          "n": 3,
+          "retention": 0.8559595959595959
+        },
+        "paper_1241": {
+          "n": 2,
+          "retention": 0.9838709677419355
+        },
+        "paper_1251": {
+          "n": 1,
+          "retention": 0.6049950507724269
+        },
+        "paper_1290": {
+          "n": 3,
+          "retention": 1.0
+        },
+        "paper_1306": {
+          "n": 1,
+          "retention": 0.86
+        },
+        "paper_1309": {
+          "n": 1,
+          "retention": 0.5943462897526501
+        },
+        "paper_1313": {
+          "n": 2,
+          "retention": 0.5
+        },
+        "paper_1316": {
+          "n": 1,
+          "retention": 0.273224043715847
+        },
+        "paper_1353": {
+          "n": 1,
+          "retention": 0.4177777777777778
+        },
+        "paper_1367": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1370": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1383": {
+          "n": 1,
+          "retention": 0.6666666666666667
+        },
+        "paper_1407": {
+          "n": 3,
+          "retention": 0.39225334269079787
+        },
+        "paper_1417": {
+          "n": 1,
+          "retention": 0.6871002132196161
+        },
+        "paper_1426": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1427": {
+          "n": 7,
+          "retention": 0.5424442505234394
+        },
+        "paper_1432": {
+          "n": 2,
+          "retention": 0.9904942965779467
+        },
+        "paper_1451": {
+          "n": 1,
+          "retention": 0.9370199692780338
+        },
+        "paper_1486": {
+          "n": 2,
+          "retention": 0.8194444444444444
+        },
+        "paper_1502": {
+          "n": 1,
+          "retention": 0.81
+        },
+        "paper_1540": {
+          "n": 1,
+          "retention": 0.8266666666666667
+        },
+        "paper_1548": {
+          "n": 29,
+          "retention": 0.5981117650240326
+        },
+        "paper_1550": {
+          "n": 1,
+          "retention": 0.2608695652173913
+        },
+        "paper_1551": {
+          "n": 717,
+          "retention": 0.8183246106877637
+        },
+        "paper_1556": {
+          "n": 1,
+          "retention": 0.7307692307692307
+        },
+        "paper_1570": {
+          "n": 2,
+          "retention": 0.3648019801980198
+        },
+        "paper_1572": {
+          "n": 1,
+          "retention": 0.59375
+        },
+        "paper_1574": {
+          "n": 1,
+          "retention": 0.6631578947368421
+        },
+        "paper_1576": {
+          "n": 3,
+          "retention": 0.73
+        },
+        "paper_1583": {
+          "n": 1,
+          "retention": 0.85
+        },
+        "paper_1584": {
+          "n": 1,
+          "retention": 0.2648648648648649
+        },
+        "paper_1586": {
+          "n": 4,
+          "retention": 0.9033009708737865
+        },
+        "paper_1597": {
+          "n": 3,
+          "retention": 0.8715277777777778
+        },
+        "paper_1601": {
+          "n": 3,
+          "retention": 0.3884359903381642
+        },
+        "paper_1602": {
+          "n": 4,
+          "retention": 0.9702150537634409
+        },
+        "paper_1616": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1617": {
+          "n": 1,
+          "retention": 0.884308510638298
+        },
+        "paper_1619": {
+          "n": 2,
+          "retention": 0.465
+        },
+        "paper_1624": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1650": {
+          "n": 1,
+          "retention": 0.8963178294573643
+        },
+        "paper_pazy_004": {
+          "n": 1,
+          "retention": 0.30851063829787234
+        },
+        "paper_pazy_006": {
+          "n": 2,
+          "retention": 0.35646333081938497
+        },
+        "paper_pazy_007": {
+          "n": 1,
+          "retention": 0.45454545454545453
+        }
+      },
+      "retention_per_label_source": {
+        "B_plasticdb_series": {
+          "n": 1149,
+          "retention": 0.7480542160430098
+        },
+        "C_pazy_series": {
+          "n": 365,
+          "retention": 0.5837505078612439
+        }
+      },
+      "balanced_mae_per_group": {
+        "acidic": {
+          "n": 12,
+          "mae": 4.272883454958598
+        },
+        "middle": {
+          "n": 1912,
+          "mae": 1.107594267583791
+        },
+        "alkaline": {
+          "n": 59,
+          "mae": 1.8077879113666082
+        }
+      },
+      "by_polymer": {
+        "Impranil": {
+          "n": 42,
+          "mae": 0.9934808980850947,
+          "rmse": 1.562756823672844
+        },
+        "LDPE": {
+          "n": 15,
+          "mae": 1.5836342493693034,
+          "rmse": 2.02111193708643
+        },
+        "NR": {
+          "n": 42,
+          "mae": 0.8608767986297607,
+          "rmse": 1.0572432100911817
+        },
+        "PBAT": {
+          "n": 60,
+          "mae": 0.8439642270406087,
+          "rmse": 1.0544946384500484
+        },
+        "PBS": {
+          "n": 27,
+          "mae": 0.7176268718860768,
+          "rmse": 1.0990392463541316
+        },
+        "PBSA": {
+          "n": 33,
+          "mae": 1.177302411397298,
+          "rmse": 1.3497362701843967
+        },
+        "PCL": {
+          "n": 87,
+          "mae": 0.8441504029021867,
+          "rmse": 1.071695404572937
+        },
+        "PE": {
+          "n": 15,
+          "mae": 2.59458589553833,
+          "rmse": 3.142038210681498
+        },
+        "PET": {
+          "n": 5151,
+          "mae": 1.1386373593510526,
+          "rmse": 1.3843604777489071
+        },
+        "PHB": {
+          "n": 129,
+          "mae": 1.1817252003869345,
+          "rmse": 1.5629954302399016
+        },
+        "PHO": {
+          "n": 24,
+          "mae": 1.0796375234921773,
+          "rmse": 1.3255225953796228
+        },
+        "PLA": {
+          "n": 72,
+          "mae": 1.0137643411424424,
+          "rmse": 1.2577194715166822
+        },
+        "PP": {
+          "n": 12,
+          "mae": 1.9021908442179363,
+          "rmse": 2.3313402122117264
+        },
+        "PU": {
+          "n": 72,
+          "mae": 1.3044083184666104,
+          "rmse": 2.119601933739156
+        },
+        "other": {
+          "n": 108,
+          "mae": 1.0105028028841372,
+          "rmse": 1.3423904437139396
+        }
+      },
+      "by_ph_group": {
+        "acidic": {
+          "n": 36,
+          "mae": 4.092249049080743,
+          "rmse": 4.205870869437567
+        },
+        "alkaline": {
+          "n": 177,
+          "mae": 1.8162888456872628,
+          "rmse": 1.9630373393784253
+        },
+        "middle": {
+          "n": 5736,
+          "mae": 1.0936964195442997,
+          "rmse": 1.345428009930813
+        }
+      },
+      "by_label_source": {
+        "A_reported": {
+          "n": 1407,
+          "mae": 0.8700734075181604,
+          "rmse": 1.176976449456029
+        },
+        "B_plasticdb_series": {
+          "n": 3447,
+          "mae": 1.1817368665971304,
+          "rmse": 1.4080145909987687
+        },
+        "C_pazy_series": {
+          "n": 1095,
+          "mae": 1.319275333718078,
+          "rmse": 1.63279363516124
+        }
+      },
+      "lift_over_prior": 2.8385,
+      "skill_vs_prior": 0.0883,
+      "rank": 3
+    },
+    {
+      "submission_id": "ph_baseline_prior",
+      "submission_name": "pH-Baseline-Prior",
+      "model_version": "0.2.0",
+      "author": "OpenPlastic benchmark",
+      "affiliation": "OpenPlastic",
+      "description": "Optimal-pH reference baseline. Uses only the polymer: the median of the training best-pH labels for that polymer (one continuous unrounded value under the ph_v0.5 continuous contract), falling back to the global median when a polymer has fewer than eight training labels.",
+      "github_url": null,
+      "publication_url": null,
+      "license": "MIT",
+      "external_data": [],
+      "pretrained_models": [],
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "split": "cross_paper",
+      "evaluations_run": 15,
+      "evaluated_utc": "2026-12-03T16:19:05Z",
+      "evaluator_commit": "ab6681e5895faa505a0e6bf9c2783ca21cc88bac",
+      "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+      "status": "completed",
+      "n_samples_per_repeat": 1983,
+      "openplastic_score": 67.8452,
+      "openplastic_score_sd": 0.396032,
+      "macro_retention": 0.678452,
+      "macro_retention_sd": 0.00396,
+      "micro_retention": 0.714755,
+      "micro_retention_sd": 0.000977,
+      "n_scored": 1514.0,
+      "n_scored_sd": 0.0,
+      "macro_retention_sd_papers": 0.279265,
+      "macro_retention_sd_papers_sd": 0.001285,
+      "mae": 0.77955,
+      "mae_sd": 0.001939,
+      "rmse": 1.091577,
+      "rmse_sd": 0.002618,
+      "balanced_mae": 2.276394,
+      "balanced_mae_sd": 0.003518,
+      "r2": 0.015756,
+      "r2_sd": 0.00472,
+      "pearson": 0.174687,
+      "pearson_sd": 0.010587,
+      "spearman": 0.144922,
+      "spearman_sd": 0.003693,
+      "train_seconds": 0.188,
+      "predict_seconds": 0.014,
+      "peak_memory_mb": 296.2,
+      "interior_mae": 0.966547,
+      "interior_rmse": 1.182835,
+      "interior_n": 2094,
+      "retention_per_paper": {
+        "paper_0074": {
+          "n": 1,
+          "retention": 0.9033872504957338
+        },
+        "paper_0205": {
+          "n": 293,
+          "retention": 0.6235302326243023
+        },
+        "paper_0209": {
+          "n": 5,
+          "retention": 0.9579232283568103
+        },
+        "paper_0223": {
+          "n": 4,
+          "retention": 0.5083508403361345
+        },
+        "paper_0241": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0245": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0259": {
+          "n": 300,
+          "retention": 0.574964788139675
+        },
+        "paper_0289": {
+          "n": 2,
+          "retention": 0.6215040573266826
+        },
+        "paper_0292": {
+          "n": 15,
+          "retention": 0.27578623814320935
+        },
+        "paper_0307": {
+          "n": 1,
+          "retention": 0.56875
+        },
+        "paper_0335": {
+          "n": 1,
+          "retention": 0.9047619047619048
+        },
+        "paper_0345": {
+          "n": 1,
+          "retention": 0.14951407924246202
+        },
+        "paper_0405": {
+          "n": 1,
+          "retention": 0.7182291666666667
+        },
+        "paper_0410": {
+          "n": 1,
+          "retention": 0.58
+        },
+        "paper_0443": {
+          "n": 2,
+          "retention": 0.023529411764705882
+        },
+        "paper_0511": {
+          "n": 1,
+          "retention": 0.8029809359605911
+        },
+        "paper_0530": {
+          "n": 3,
+          "retention": 0.9217171717171717
+        },
+        "paper_0534": {
+          "n": 2,
+          "retention": 0.7597218833508956
+        },
+        "paper_0543": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_0549": {
+          "n": 1,
+          "retention": 0.5762711864406779
+        },
+        "paper_0562": {
+          "n": 1,
+          "retention": 0.92
+        },
+        "paper_0566": {
+          "n": 2,
+          "retention": 0.08498796697915209
+        },
+        "paper_0567": {
+          "n": 1,
+          "retention": 0.8649825844249657
+        },
+        "paper_0574": {
+          "n": 3,
+          "retention": 0.5366666666666666
+        },
+        "paper_0593": {
+          "n": 1,
+          "retention": 0.9580712788259959
+        },
+        "paper_0617": {
+          "n": 3,
+          "retention": 0.9063967136150235
+        },
+        "paper_0620": {
+          "n": 2,
+          "retention": 0.8191489361702128
+        },
+        "paper_0643": {
+          "n": 1,
+          "retention": 0.7450980392156863
+        },
+        "paper_0675": {
+          "n": 2,
+          "retention": 0.9962405996381932
+        },
+        "paper_0713": {
+          "n": 3,
+          "retention": 0.8737060041407867
+        },
+        "paper_0724": {
+          "n": 1,
+          "retention": 0.49019607843137253
+        },
+        "paper_0727": {
+          "n": 1,
+          "retention": 0.6438356164383562
+        },
+        "paper_0736": {
+          "n": 4,
+          "retention": 0.6599206349206349
+        },
+        "paper_0745": {
+          "n": 1,
+          "retention": 0.9255014326647564
+        },
+        "paper_0801": {
+          "n": 3,
+          "retention": 0.6398148166666667
+        },
+        "paper_0810": {
+          "n": 1,
+          "retention": 0.5805626598465473
+        },
+        "paper_0819": {
+          "n": 2,
+          "retention": 0.04145744029393754
+        },
+        "paper_0908": {
+          "n": 1,
+          "retention": 0.7721804526315789
+        },
+        "paper_0925": {
+          "n": 1,
+          "retention": 0.8160919540229885
+        },
+        "paper_0949": {
+          "n": 1,
+          "retention": 0.7
+        },
+        "paper_1038": {
+          "n": 2,
+          "retention": 0.9072463768115943
+        },
+        "paper_1041": {
+          "n": 1,
+          "retention": 0.8214874036749527
+        },
+        "paper_1060": {
+          "n": 2,
+          "retention": 0.47419947618418634
+        },
+        "paper_1062": {
+          "n": 2,
+          "retention": 0.9972677595628415
+        },
+        "paper_1084": {
+          "n": 1,
+          "retention": 0.6184347826086957
+        },
+        "paper_1087": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1094": {
+          "n": 8,
+          "retention": 0.5167916747437586
+        },
+        "paper_1121": {
+          "n": 1,
+          "retention": 0.912707182320442
+        },
+        "paper_1145": {
+          "n": 1,
+          "retention": 0.4
+        },
+        "paper_1146": {
+          "n": 3,
+          "retention": 0.35320416248186587
+        },
+        "paper_1161": {
+          "n": 1,
+          "retention": 0.016042780748663103
+        },
+        "paper_1171": {
+          "n": 1,
+          "retention": 0.48325358851674644
+        },
+        "paper_1233": {
+          "n": 3,
+          "retention": 0.8559595959595959
+        },
+        "paper_1241": {
+          "n": 2,
+          "retention": 0.12857984150632668
+        },
+        "paper_1251": {
+          "n": 1,
+          "retention": 0.5267827628398698
+        },
+        "paper_1290": {
+          "n": 3,
+          "retention": 0.7236467236467238
+        },
+        "paper_1306": {
+          "n": 1,
+          "retention": 0.3
+        },
+        "paper_1309": {
+          "n": 1,
+          "retention": 0.8784452296819788
+        },
+        "paper_1313": {
+          "n": 2,
+          "retention": 0.48265895953757226
+        },
+        "paper_1316": {
+          "n": 1,
+          "retention": 0.073224043715847
+        },
+        "paper_1353": {
+          "n": 1,
+          "retention": 0.2728888888888889
+        },
+        "paper_1367": {
+          "n": 1,
+          "retention": 0.43301435271056066
+        },
+        "paper_1370": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1383": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1407": {
+          "n": 3,
+          "retention": 0.05880868563372049
+        },
+        "paper_1417": {
+          "n": 1,
+          "retention": 0.5063965884861408
+        },
+        "paper_1426": {
+          "n": 1,
+          "retention": 0.28095237142857143
+        },
+        "paper_1427": {
+          "n": 7,
+          "retention": 0.968671679197995
+        },
+        "paper_1432": {
+          "n": 2,
+          "retention": 0.9039809427825369
+        },
+        "paper_1451": {
+          "n": 1,
+          "retention": 0.9370199692780338
+        },
+        "paper_1486": {
+          "n": 2,
+          "retention": 0.9026752916116343
+        },
+        "paper_1502": {
+          "n": 1,
+          "retention": 0.72
+        },
+        "paper_1540": {
+          "n": 1,
+          "retention": 0.8388888888888889
+        },
+        "paper_1548": {
+          "n": 29,
+          "retention": 0.8026176934053606
+        },
+        "paper_1550": {
+          "n": 1,
+          "retention": 0.2753623188405797
+        },
+        "paper_1551": {
+          "n": 717,
+          "retention": 0.8243434159330288
+        },
+        "paper_1556": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1570": {
+          "n": 2,
+          "retention": 0.9306930693069306
+        },
+        "paper_1572": {
+          "n": 1,
+          "retention": 0.7343749999999999
+        },
+        "paper_1574": {
+          "n": 1,
+          "retention": 0.6631578947368421
+        },
+        "paper_1576": {
+          "n": 3,
+          "retention": 0.5766666666666667
+        },
+        "paper_1583": {
+          "n": 1,
+          "retention": 0.85
+        },
+        "paper_1584": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1586": {
+          "n": 4,
+          "retention": 0.9253640776699029
+        },
+        "paper_1597": {
+          "n": 3,
+          "retention": 0.5167297979797979
+        },
+        "paper_1601": {
+          "n": 3,
+          "retention": 0.8659420289855073
+        },
+        "paper_1602": {
+          "n": 4,
+          "retention": 0.4670878136200717
+        },
+        "paper_1616": {
+          "n": 1,
+          "retention": 0.9255
+        },
+        "paper_1617": {
+          "n": 1,
+          "retention": 0.884308510638298
+        },
+        "paper_1619": {
+          "n": 2,
+          "retention": 0.465
+        },
+        "paper_1624": {
+          "n": 1,
+          "retention": 1.0
+        },
+        "paper_1650": {
+          "n": 1,
+          "retention": 0.8352713178294573
+        },
+        "paper_pazy_004": {
+          "n": 1,
+          "retention": 0.9042553191489362
+        },
+        "paper_pazy_006": {
+          "n": 2,
+          "retention": 0.2048140083690152
+        },
+        "paper_pazy_007": {
+          "n": 1,
+          "retention": 0.9545454545454546
+        }
+      },
+      "retention_per_label_source": {
+        "B_plasticdb_series": {
+          "n": 1149,
+          "retention": 0.7513179361348507
+        },
+        "C_pazy_series": {
+          "n": 365,
+          "retention": 0.5971942056480646
+        }
+      },
+      "balanced_mae_per_group": {
+        "acidic": {
+          "n": 12,
+          "mae": 4.291666666666667
+        },
+        "middle": {
+          "n": 1912,
+          "mae": 0.7276778242677824
+        },
+        "alkaline": {
+          "n": 59,
+          "mae": 1.8189830508474576
+        }
+      },
+      "by_polymer": {
+        "Impranil": {
+          "n": 42,
+          "mae": 0.7738095238095238,
+          "rmse": 1.0479571965086578
+        },
+        "LDPE": {
+          "n": 15,
+          "mae": 1.3,
+          "rmse": 1.6583123951777
+        },
+        "NR": {
+          "n": 42,
+          "mae": 0.4642857142857143,
+          "rmse": 0.6123724356957945
+        },
+        "PBAT": {
+          "n": 60,
+          "mae": 0.6,
+          "rmse": 0.8366600265340756
+        },
+        "PBS": {
+          "n": 27,
+          "mae": 0.8518518518518519,
+          "rmse": 0.9860132971832694
+        },
+        "PBSA": {
+          "n": 33,
+          "mae": 0.9290909090909091,
+          "rmse": 1.184746488673523
+        },
+        "PCL": {
+          "n": 87,
+          "mae": 0.7839080459770116,
+          "rmse": 1.0827805840074194
+        },
+        "PE": {
+          "n": 15,
+          "mae": 2.1,
+          "rmse": 2.5787593916455256
+        },
+        "PET": {
+          "n": 5151,
+          "mae": 0.7474199184624345,
+          "rmse": 1.0330447051517986
+        },
+        "PHB": {
+          "n": 129,
+          "mae": 1.0767441860465117,
+          "rmse": 1.5035616629917792
+        },
+        "PHO": {
+          "n": 24,
+          "mae": 1.225,
+          "rmse": 1.3665650368716449
+        },
+        "PLA": {
+          "n": 72,
+          "mae": 0.5655555555555556,
+          "rmse": 0.7914543574963752
+        },
+        "PP": {
+          "n": 12,
+          "mae": 1.25,
+          "rmse": 1.5
+        },
+        "PU": {
+          "n": 72,
+          "mae": 2.0555555555555554,
+          "rmse": 2.7054471801246547
+        },
+        "other": {
+          "n": 108,
+          "mae": 0.8296296296296297,
+          "rmse": 1.0675994185641535
+        }
+      },
+      "by_ph_group": {
+        "acidic": {
+          "n": 36,
+          "mae": 4.291666666666667,
+          "rmse": 4.418238713937187
+        },
+        "alkaline": {
+          "n": 177,
+          "mae": 1.811864406779661,
+          "rmse": 1.9583014662631395
+        },
+        "middle": {
+          "n": 5736,
+          "mae": 0.7256520223152022,
+          "rmse": 0.9974668403656384
+        }
+      },
+      "by_label_source": {
+        "A_reported": {
+          "n": 1407,
+          "mae": 0.9242288557213931,
+          "rmse": 1.2148061638121965
+        },
+        "B_plasticdb_series": {
+          "n": 3447,
+          "mae": 0.6701044386422977,
+          "rmse": 1.0009562732610064
+        },
+        "C_pazy_series": {
+          "n": 1095,
+          "mae": 0.9381735159817354,
+          "rmse": 1.1930276897428453
+        }
+      },
+      "lift_over_prior": 0.0,
+      "skill_vs_prior": 0.0,
+      "rank": 4
+    }
+  ],
+  "leaderboards": {
+    "openplastic_score": [
+      {
+        "rank": 1,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 74.4812
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 74.1594
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_rlat",
+        "submission_name": "OpenPlastic-RLAT",
+        "value": 70.6837
+      },
+      {
+        "rank": 4,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 67.8452
+      }
+    ],
+    "lift_over_prior": [
+      {
+        "rank": 1,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 6.636
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 6.3142
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_rlat",
+        "submission_name": "OpenPlastic-RLAT",
+        "value": 2.8385
+      },
+      {
+        "rank": 4,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.0
+      }
+    ],
+    "skill_vs_prior": [
+      {
+        "rank": 1,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.2064
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.1964
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_rlat",
+        "submission_name": "OpenPlastic-RLAT",
+        "value": 0.0883
+      },
+      {
+        "rank": 4,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.0
+      }
+    ],
+    "macro_retention": [
+      {
+        "rank": 1,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.744812
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.741594
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_rlat",
+        "submission_name": "OpenPlastic-RLAT",
+        "value": 0.706837
+      },
+      {
+        "rank": 4,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.678452
+      }
+    ],
+    "micro_retention": [
+      {
+        "rank": 1,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.722783
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_rlat",
+        "submission_name": "OpenPlastic-RLAT",
+        "value": 0.716889
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.714755
+      },
+      {
+        "rank": 4,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.698358
+      }
+    ],
+    "mae": [
+      {
+        "rank": 1,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.77955
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.831195
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.865061
+      },
+      {
+        "rank": 4,
+        "submission_id": "ph_rlat",
+        "submission_name": "OpenPlastic-RLAT",
+        "value": 1.133341
+      }
+    ],
+    "rmse": [
+      {
+        "rank": 1,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 1.091577
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 1.096075
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 1.110344
+      },
+      {
+        "rank": 4,
+        "submission_id": "ph_rlat",
+        "submission_name": "OpenPlastic-RLAT",
+        "value": 1.398176
+      }
+    ],
+    "balanced_mae": [
+      {
+        "rank": 1,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 2.21781
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 2.247483
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 2.276394
+      },
+      {
+        "rank": 4,
+        "submission_id": "ph_rlat",
+        "submission_name": "OpenPlastic-RLAT",
+        "value": 2.334078
+      }
+    ],
+    "r2": [
+      {
+        "rank": 1,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.015756
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.007528
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": -0.018548
+      },
+      {
+        "rank": 4,
+        "submission_id": "ph_rlat",
+        "submission_name": "OpenPlastic-RLAT",
+        "value": -0.624839
+      }
+    ],
+    "pearson": [
+      {
+        "rank": 1,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.256443
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.201559
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.174687
+      },
+      {
+        "rank": 4,
+        "submission_id": "ph_rlat",
+        "submission_name": "OpenPlastic-RLAT",
+        "value": 0.046816
+      }
+    ],
+    "spearman": [
+      {
+        "rank": 1,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 0.262413
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 0.189168
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.144922
+      },
+      {
+        "rank": 4,
+        "submission_id": "ph_rlat",
+        "submission_name": "OpenPlastic-RLAT",
+        "value": 0.034748
+      }
+    ],
+    "train_seconds": [
+      {
+        "rank": 1,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.188
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 2.582
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 16.249
+      },
+      {
+        "rank": 4,
+        "submission_id": "ph_rlat",
+        "submission_name": "OpenPlastic-RLAT",
+        "value": 502.749
+      }
+    ],
+    "predict_seconds": [
+      {
+        "rank": 1,
+        "submission_id": "ph_baseline_prior",
+        "submission_name": "pH-Baseline-Prior",
+        "value": 0.014
+      },
+      {
+        "rank": 2,
+        "submission_id": "ph_reg_kernel",
+        "submission_name": "pH-RegKernel",
+        "value": 1.166
+      },
+      {
+        "rank": 3,
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 1.294
+      },
+      {
+        "rank": 4,
+        "submission_id": "ph_rlat",
+        "submission_name": "OpenPlastic-RLAT",
+        "value": 2.85
+      }
+    ]
+  },
+  "skipped": []
+}
