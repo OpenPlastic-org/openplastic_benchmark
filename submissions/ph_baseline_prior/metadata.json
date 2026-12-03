@@ -4,7 +4,7 @@
   "version": "0.2.0",
   "author": "OpenPlastic benchmark",
   "affiliation": "OpenPlastic",
-  "description": "Optimal-pH reference baseline. Uses only the polymer: the median of the training best-pH labels for that polymer (one continuous unrounded value under the ph_v0.5 regression contract), falling back to the global median when a polymer has fewer than eight training labels.",
+  "description": "Optimal-pH reference baseline. Uses only the polymer: the median of the training best-pH labels for that polymer (one continuous unrounded value under the ph_v0.5 continuous contract), falling back to the global median when a polymer has fewer than eight training labels.",
   "external_data": [],
   "pretrained_models": [],
   "github_url": null,

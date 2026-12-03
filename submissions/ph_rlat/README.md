@@ -46,7 +46,7 @@ exact sequence match) are handled by the presence flag + zero embedding; unseen
 polymers map to a learned `<unk>` slot; missing polymers to a `<missing>` slot.
 
 The prediction is the network's raw continuous output — one unrounded, unclipped pH
-value evaluated exactly as returned under the ph_v0.5 regression contract (no grid, no
+value evaluated exactly as returned under the ph_v0.5 continuous contract (no grid, no
 snapping of any kind).
 
 ## Sequence embeddings
