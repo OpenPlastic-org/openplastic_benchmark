@@ -3,27 +3,34 @@
 The temperature benchmark's machinery is task-agnostic and is reused unchanged:
 `benchmark.metrics` (all metric math), `benchmark.splits` (fold assignment, leakage
 checks, partitioning), and `benchmark.dataset` (Record/Dataset containers, JSONL
-reading). The score blend is pH-specific since ph_v0.3 (`ph_openplastic_score` below;
-the generic `benchmark.scoring.openplastic_score` is unchanged and still serves the
-temperature task).
+reading). The score blend is pH-specific (the generic
+`benchmark.scoring.openplastic_score` is unchanged and still serves the temperature
+task).
 
 This module supplies only what IS task-specific:
 
   - the pH config (benchmark/ph_config.yaml; the temperature config is untouched),
   - dataset/split paths under `dataset/ph/<version>` and `splits/ph/<version>`,
   - the outcome fields stripped from prediction samples (best_ph and friends),
-  - metric computation with pH wording (the secondary-tolerance key is named after
-    the configured tolerance instead of the temperature task's acc_within_10c_*),
-  - prediction validation with pH wording (mirrors benchmark.validation).
+  - the ph_v0.5 continuous-regression metrics and score,
+  - prediction validation for the single unrounded pH value (mirrors
+    benchmark.validation's strictness, minus the grid the ph_v0.5 protocol removed).
 
-Nothing here imports the temperature config, and no temperature file is modified.
+`ph_openplastic_score` is kept ONLY so tools/verify_ph_results.py can re-verify the
+frozen ph_v0.4 archive (results/ph/v0.3.0) against the blend that produced it; the
+active protocol scores with `ph_regression_score`. Nothing here imports the
+temperature config, and no temperature file is modified.
 """
 from __future__ import annotations
 
 import json
 import math
+import numbers
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
+
+import numpy as np
 
 from benchmark import metrics as M
 from benchmark import ph_soft_metrics as SM
@@ -87,86 +94,105 @@ def to_prediction_sample(record: Record, keep_sequence: bool = True) -> dict[str
     return out
 
 
-def validate_ph_prediction(pred: Any, grid: Sequence[float], n: int,
-                           ph_min: float, ph_max: float, require_distinct: bool,
-                           where: str = "") -> list[float]:
-    """Check one model output against the pH task's rules and return plain floats.
+def validate_ph_continuous_prediction(pred: Any, ph_min: float, ph_max: float,
+                                      where: str = "") -> float:
+    """Check one model output under the ph_v0.5 contract and return a plain float.
 
-    Mirrors benchmark.validation.validate_prediction rule for rule; the wording says pH
-    so submission authors are not told their pH values are temperatures.
+    The prediction must be ONE continuous pH value: a single real number, finite,
+    inside the physical pH scale [ph_min, ph_max]. There is no grid, no rounding and
+    no distinctness rule - the value is evaluated exactly as returned, so returning
+    grid-snapped or rounded values only costs the model accuracy.
     """
     tag = f" ({where})" if where else ""
-    if isinstance(pred, (str, bytes)) or not isinstance(pred, Sequence):
-        raise ValidationError(f"prediction must be a sequence of {n} pH values{tag}, "
-                              f"got {type(pred).__name__}")
-    if len(pred) != n:
-        raise ValidationError(f"expected exactly {n} pH values, got {len(pred)}{tag}")
-    out: list[float] = []
-    for v in pred:
-        if isinstance(v, bool) or not isinstance(v, (int, float)):
-            raise ValidationError(f"pH value {v!r} is not a number{tag}")
-        v = float(v)
-        if v != v or v in (float("inf"), float("-inf")):
-            raise ValidationError(f"pH value {v} is not finite{tag}")
-        if not ph_min <= v <= ph_max:
-            raise ValidationError(f"pH value {v} outside [{ph_min}, {ph_max}]{tag}")
-        if grid and v not in set(float(g) for g in grid):
-            raise ValidationError(f"pH value {v} is not on the configured grid{tag}")
-        out.append(v)
-    if require_distinct and len(set(out)) != n:
-        raise ValidationError(f"the {n} pH values must be distinct, got {out}{tag}")
+    if isinstance(pred, (str, bytes, bool)) or isinstance(pred, (Sequence, np.ndarray)):
+        raise ValidationError(
+            f"prediction must be one continuous pH number{tag}, got "
+            f"{type(pred).__name__}: {pred!r}")
+    if not isinstance(pred, numbers.Real):
+        raise ValidationError(
+            f"prediction must be one continuous pH number{tag}, got "
+            f"{type(pred).__name__}: {pred!r}")
+    v = float(pred)
+    if not math.isfinite(v):
+        raise ValidationError(f"pH prediction {v} is not finite{tag}")
+    if not ph_min <= v <= ph_max:
+        raise ValidationError(
+            f"pH prediction {v} outside the physical pH scale "
+            f"[{ph_min}, {ph_max}]{tag}")
+    return v
+
+
+def compute_ph_regression_metrics(y_true, preds, cfg: dict[str, Any],
+                                  paper_ids: Sequence[Any] | None = None
+                                  ) -> dict[str, Any]:
+    """The ph_v0.5 leaderboard metrics for one pooled set of out-of-fold predictions.
+
+    Continuous regression only: MAE, RMSE, Balanced MAE (equal-weight mean of
+    per-group MAEs over cfg.macro_groups), R^2, Pearson and Spearman. Top-K, soft
+    accuracy and fixed tolerances are gone from the protocol. `paper_ids` is accepted
+    for signature parity with the ph_v0.4 metric computer and for future
+    paper-level reporting; no ph_v0.5 metric needs it.
+
+    Empty groups never enter Balanced MAE (they carry no information and are not
+    scored as failures), but they are reported explicitly in
+    balanced_mae_per_group / balanced_mae_empty_groups so nothing is silently
+    omitted. With the shipped folds, each pooled repeat covers every label exactly
+    once, so no group is ever empty in an official run.
+    """
+    y = np.asarray(y_true, dtype=float)
+    p = np.asarray(preds, dtype=float)
+    groups = cfg["macro_groups"]
+    out: dict[str, Any] = {
+        "mae": M.mae(y, p),
+        "rmse": M.rmse(y, p),
+        "r2": M.r_squared(y, p),
+        "pearson": M.pearson(y, p),
+        "spearman": M.spearman(y, p),
+        "n_samples": int(len(y)),
+    }
+    bm, per_group = M.balanced_mae(y, p, groups)
+    out["balanced_mae"] = bm
+    out["balanced_mae_per_group"] = per_group
+    out["balanced_mae_empty_groups"] = [k for k, d in per_group.items()
+                                        if d["mae"] is None]
     return out
 
 
-def _secondary_key(cfg: dict[str, Any]) -> str:
-    tol = float(cfg["evaluation"]["secondary_tolerance_ph"])
-    return f"acc_within_{tol:g}ph"
+def ph_regression_score(metrics: dict[str, Any], weights: dict[str, float],
+                        scale: float = 100.0, tau: float = 1.0) -> float:
+    """The ph_v0.5 OpenPlastic pH Score.
 
+        Score = scale * sum_k w_k * exp(-metric_k / tau)
 
-def compute_ph_metrics(y_true, preds, cfg: dict[str, Any],
-                       paper_ids: Sequence[Any] | None = None) -> dict[str, Any]:
-    """All leaderboard metrics for one pooled set of out-of-fold pH predictions.
-
-    Runs the shared benchmark.metrics.compute_all and renames the secondary-tolerance
-    keys to the pH task's naming (acc_within_1ph_* for the shipped 1.0 tolerance),
-    so leaderboard listings never inherit the temperature task's acc_within_10c_* name.
-
-    Since ph_v0.3 it also computes the Gaussian soft-accuracy family at the configured
-    sigma (score.soft_sigma_ph): micro_soft and soft_top3 need only the labels and
-    recommendations; paper_macro_soft additionally needs each record's paper id, so it
-    is computed only when paper_ids is supplied (the official evaluator always passes
-    them). Legacy hard top-K metrics are unchanged and remain reported.
+    with metrics MAE, RMSE and Balanced MAE in pH units. Every exponential lies in
+    (0, 1] for non-negative errors and the weights sum to 1, so the score is bounded
+    in (0, scale]: exactly `scale` only when every error is 0, monotonically worse
+    in each metric, approaching 0 as errors grow. A missing or NaN metric makes the
+    score undefined (NaN) rather than silently dropping the term; negative errors
+    are impossible and rejected.
     """
-    ev = cfg["evaluation"]
-    m = M.compute_all(y_true, preds, ev["tolerance_ph"], ev["secondary_tolerance_ph"],
-                      cfg["macro_groups"])
-    key = _secondary_key(cfg)
-    for suffix in ("top1", "top3"):
-        old = f"acc_within_10c_{suffix}"
-        if old in m:
-            m[f"{key}_{suffix}"] = m.pop(old)
-    sigma = float(cfg["score"].get("soft_sigma_ph", 0.5))
-    rows = [{"paper_id": pid, "y_true": float(t), "pred": [float(v) for v in p]}
-            for pid, t, p in zip(paper_ids if paper_ids is not None
-                                 else range(len(y_true)), y_true, preds)]
-    m["micro_soft"] = SM.micro_soft(rows, sigma, 1)
-    m["soft_top3"] = SM.micro_soft(rows, sigma, 3)
-    if paper_ids is not None:
-        m["paper_macro_soft"] = SM.paper_macro_soft(rows, sigma, 1)
-        m["group_macro_soft"] = SM.group_macro_soft(
-            rows, sigma, lambda v: M.group_of(v, cfg["macro_groups"]), 1)
-    return m
+    total = 0.0
+    for key, w in weights.items():
+        v = metrics.get(key)
+        if v is None or (isinstance(v, float) and math.isnan(v)):
+            return float("nan")
+        v = float(v)
+        if v < 0:
+            raise ValueError(f"{key} = {v} is negative; errors cannot be")
+        total += float(w) * math.exp(-v / float(tau))
+    return round(float(scale) * total, 4)
 
 
 def ph_openplastic_score(metrics: dict[str, Any], weights: dict[str, float],
                          scale: float = 100.0) -> float:
-    """The pH OpenPlastic Score (ph_v0.3): the soft-accuracy blend.
+    """The LEGACY ph_v0.3/ph_v0.4 soft-accuracy blend - kept only to re-verify the
+    frozen ph_v0.4 archive (results/ph/v0.3.0). The active protocol scores with
+    `ph_regression_score`.
 
     Same contract as benchmark.scoring.openplastic_score (drop-in for the verifier),
     with one pH-specific rule: a model whose recommendations resolve no held-out
     comparison has no pairwise evidence at all - that term is dropped and the rest
-    renormalise, instead of making the whole score undefined. The resolved share is
-    reported alongside as pairwise_resolved_share, so the drop is never silent.
+    renormalise, instead of making the whole score undefined.
     """
     weights = dict(weights)
     pw_key = "pairwise_accuracy_exp_balanced"
@@ -207,47 +233,28 @@ def load_ph_curves(root: Path | None = None) -> dict[str, tuple[list[float], lis
     return curves
 
 
-def compute_ph_context_metrics(rows: Sequence[dict[str, Any]],
-                               pairs: Sequence[Record],
-                               exp_of: dict[str, str | None],
-                               curves: dict[str, tuple[list[float], list[float]]],
-                               ) -> dict[str, Any]:
-    """Metrics that need dataset context beyond (label, prediction) arrays.
-
-    - Experiment-balanced pairwise ranking accuracy: the preference implied by the
-      recommendation order over each held-out comparison's two tested pH values,
-      weighted per comparison and averaged per experiment. Unresolvable pairs (neither
-      pH recommended) are excluded; the resolved share is reported with it.
-    - Activity retention / normalized regret of the top-1 recommendation on measured
-      curves, snapped to the nearest MEASURED pH (no interpolation, nothing fabricated).
-    """
-    pred_of: dict[str, Sequence[float]] = {}
-    for r in rows:
-        e = exp_of.get(r["id"])
-        if e:
-            pred_of[e] = r["pred"]
+def compute_ph_retention(rows: Sequence[dict[str, Any]],
+                         exp_of: dict[str, str | None],
+                         curves: dict[str, tuple[list[float], list[float]]],
+                         ) -> dict[str, Any]:
+    """Diagnostic that needs dataset context beyond (label, prediction) arrays:
+    activity retention / normalized regret of the single continuous prediction on
+    measured activity-vs-pH curves, snapped to the nearest MEASURED pH (no
+    interpolation, nothing fabricated). Reported but not scored under ph_v0.5."""
     out: dict[str, Any] = {}
-    if pairs:
-        pw = SM.experiment_balanced_pairwise(
-            [{"experiment_id": p["experiment_id"], "ph_1": p["ph_1"], "ph_2": p["ph_2"],
-              "preferred": p["preferred"], "comparison_weight": p["comparison_weight"]}
-             for p in pairs],
-            lambda p: pred_of.get(p["experiment_id"]))
-        out["pairwise_accuracy_exp_balanced"] = pw["pairwise_accuracy_exp_balanced"]
-        out["pairwise_resolved_share"] = pw["resolved_pair_share"]
-        out["pairwise_n_experiments"] = float(pw["n_experiments"])
-    if curves:
-        rets = []
-        for r in rows:
-            curve = curves.get(exp_of.get(r["id"]))
-            if not curve:
-                continue
-            res = SM.activity_retention(r["pred"][0], curve[0], curve[1])
-            if res:
-                rets.append(res)
-        if rets:
-            out["activity_retention"] = sum(x["retention"] for x in rets) / len(rets)
-            out["activity_regret_normalized"] = sum(
-                1.0 - x["retention"] for x in rets) / len(rets)
-            out["retention_n_curves"] = float(len(rets))
+    if not curves:
+        return out
+    rets = []
+    for r in rows:
+        curve = curves.get(exp_of.get(r["id"]))
+        if not curve:
+            continue
+        res = SM.activity_retention(float(r["pred"]), curve[0], curve[1])
+        if res:
+            rets.append(res)
+    if rets:
+        out["activity_retention"] = sum(x["retention"] for x in rets) / len(rets)
+        out["activity_regret_normalized"] = sum(
+            1.0 - x["retention"] for x in rets) / len(rets)
+        out["retention_n_curves"] = float(len(rets))
     return out

@@ -8,9 +8,12 @@ from BOTH pH datasets, predict for the held-out optimal-pH records, keep the
 predictions. Out-of-fold predictions are pooled within a repeat, metrics are computed
 on the pooled predictions, and per-repeat metrics are averaged across repeats.
 
-This is a separate runner (not a --task flag) so the frozen temperature evaluator is
-never touched; both share benchmark/metrics, benchmark/splits and the scoring blend.
-The model only ever receives training records and label-free prediction samples.
+ph_v0.5 contract: the model returns ONE continuous optimal-pH value per record; the
+evaluator applies no rounding and no grid, and scores with the regression-exp blend
+(MAE / RMSE / Balanced MAE). This is a separate runner (not a --task flag) so the
+frozen temperature evaluator is never touched; both share benchmark/metrics and
+benchmark/splits. The model only ever receives training records and label-free
+prediction samples.
 """
 from __future__ import annotations
 
@@ -29,10 +32,11 @@ import numpy as np
 
 from benchmark import metrics as M
 from benchmark.dataset import training_view
-from benchmark.ph_task import (PH_OUTCOME_FIELDS, compute_ph_context_metrics,
-                               compute_ph_metrics, load_ph_config, load_ph_curves,
-                               load_ph_dataset, load_ph_splits, ph_openplastic_score,
-                               to_prediction_sample, validate_ph_prediction)
+from benchmark.ph_task import (PH_OUTCOME_FIELDS, compute_ph_regression_metrics,
+                               compute_ph_retention, load_ph_config, load_ph_curves,
+                               load_ph_dataset, load_ph_splits, ph_regression_score,
+                               to_prediction_sample,
+                               validate_ph_continuous_prediction)
 from benchmark.splits import check_no_leakage, iter_folds, partition
 from benchmark.validation import (ValidationError, load_model_module,
                                   validate_metadata, validate_sample_is_clean,
@@ -65,17 +69,20 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
     data = load_ph_dataset(dataset_version, ROOT)
     splits = load_ph_splits(dataset_version, split_name, ROOT)
     task, ev = config["task"], config["evaluation"]
-    grid = task["ph_grid"]
+    pred_cfg = task["prediction"]
+    ph_min, ph_max = float(pred_cfg["ph_min"]), float(pred_cfg["ph_max"])
     groups = config["macro_groups"]
-    # Dataset context for the ph_v0.3 metrics: which experiment each optimum record
-    # belongs to (for the experiment-balanced pairwise accuracy) and the measured
-    # activity curves (for retention). Both are read-only provenance artifacts.
+    # Dataset context for the activity-retention diagnostic: which experiment each
+    # optimum record belongs to and the measured activity curves (read-only
+    # provenance artifact; retention is simply not reported when it is absent).
     exp_of = {rec.id: rec.get("experiment_id") for rec in data.optimal}
     curves = load_ph_curves(ROOT)
+    sc = config["score"]
+    score_weights = sc["weights"]
+    score_scale = float(sc["scale"])
+    tau = float(sc["tau_ph"])
 
-    has_score_fn = callable(getattr(module, "score_ph", None))
     per_repeat_rows: dict[int, list[dict[str, Any]]] = {}
-    pair_correct: dict[int, list[bool]] = {}
     train_times: list[float] = []
     predict_times: list[float] = []
     n_done = 0
@@ -86,7 +93,7 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
         n_done += 1
 
         train_opt, test_opt = partition(data.optimal, test_papers)
-        train_pair, test_pair = partition(data.pairs, test_papers)
+        train_pair, _ = partition(data.pairs, test_papers)
         if not test_opt:
             continue
         # Enforced every fold, not assumed: this is the benchmark's core guarantee.
@@ -102,32 +109,16 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
             sample = to_prediction_sample(rec)
             validate_sample_is_clean(sample, PH_OUTCOME_FIELDS)
             pred = module.predict(model, sample)
-            phs = validate_ph_prediction(pred, grid, task["n_recommendations"],
-                                         task["ph_min"], task["ph_max"],
-                                         task["require_distinct"],
-                                         where=f"repeat {repeat} fold {fold} {rec.id}")
+            ph = validate_ph_continuous_prediction(
+                pred, ph_min, ph_max, where=f"repeat {repeat} fold {fold} {rec.id}")
             rows.append({
                 "id": rec.id, "paper_id": rec.paper_id, "repeat": repeat, "fold": fold,
                 "polymer": rec.get("polymer"), "label_source": rec.get("label_source"),
                 "optimum_type": rec.get("optimum_type"),
-                "y_true": float(rec["best_ph"]), "pred": phs,
+                "y_true": float(rec["best_ph"]), "pred": ph,
             })
         predict_times.append(time.perf_counter() - t0)
         per_repeat_rows.setdefault(repeat, []).extend(rows)
-
-        if has_score_fn and test_pair:
-            correct = []
-            for rec in test_pair:
-                s = to_prediction_sample(rec)
-                try:
-                    s1 = float(module.score_ph(model, s, float(rec["ph_1"])))
-                    s2 = float(module.score_ph(model, s, float(rec["ph_2"])))
-                except Exception as exc:                      # optional interface
-                    raise ValidationError(f"score_ph failed: {exc}") from exc
-                if s1 == s2:
-                    continue
-                correct.append((1 if s1 > s2 else 2) == int(rec["preferred"]))
-            pair_correct.setdefault(repeat, []).extend(correct)
 
         if verbose:
             print(f"  repeat {repeat} fold {fold}: "
@@ -137,21 +128,24 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
     if not per_repeat_rows:
         raise ValidationError("no predictions were produced")
 
-    # Pool within a repeat, then average across repeats.
+    # Pool within a repeat, then average across repeats. Each pooled repeat carries
+    # every label exactly once (the folds partition all papers), so no balanced-MAE
+    # group can be empty in an official run.
     per_repeat_metrics = []
     for repeat in sorted(per_repeat_rows):
         rows = per_repeat_rows[repeat]
         y = np.array([r["y_true"] for r in rows], dtype=float)
         p = np.array([r["pred"] for r in rows], dtype=float)
-        m = compute_ph_metrics(y, p, config, paper_ids=[r["paper_id"] for r in rows])
-        m.update(compute_ph_context_metrics(rows, data.pairs, exp_of, curves))
+        m = compute_ph_regression_metrics(y, p, config,
+                                          paper_ids=[r["paper_id"] for r in rows])
+        m.update(compute_ph_retention(rows, exp_of, curves))
         m["repeat"] = repeat
-        if repeat in pair_correct:
-            m["pairwise_accuracy"] = M.pairwise_accuracy(pair_correct[repeat])
+        m["openplastic_score"] = ph_regression_score(m, score_weights, score_scale, tau)
         per_repeat_metrics.append(m)
 
     scalar_keys = [k for k, v in per_repeat_metrics[0].items()
-                   if isinstance(v, (int, float)) and k not in ("repeat", "n_samples")]
+                   if isinstance(v, (int, float))
+                   and k not in ("repeat", "n_samples", "openplastic_score")]
     summary: dict[str, Any] = {}
     for k in scalar_keys:
         mean, sd = M.mean_and_spread(per_repeat_metrics, k)
@@ -161,19 +155,22 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
     all_rows = [r for rows in per_repeat_rows.values() for r in rows]
     y_all = np.array([r["y_true"] for r in all_rows], dtype=float)
     p_all = np.array([r["pred"] for r in all_rows], dtype=float)
-    summary["openplastic_score"] = ph_openplastic_score(
-        summary, config["score"]["weights"], config["score"]["scale"])
+    # The reported score is the score of the averaged metrics (the protocol's
+    # aggregation rule); openplastic_score_sd is the spread of the per-repeat scores.
+    summary["openplastic_score"] = ph_regression_score(
+        summary, score_weights, score_scale, tau)
+    _, score_sd = M.mean_and_spread(per_repeat_metrics, "openplastic_score")
+    summary["openplastic_score_sd"] = round(score_sd, 6)
     summary["n_samples_per_repeat"] = int(per_repeat_metrics[0]["n_samples"])
     summary["train_seconds"] = round(float(np.mean(train_times)), 3)
     summary["predict_seconds"] = round(float(np.mean(predict_times)), 3)
     summary["peak_memory_mb"] = round(peak_memory_mb(), 1)
 
-    tol = ev["tolerance_ph"]
     otype = [r.get("optimum_type") for r in all_rows]
     interior = [i for i, t in enumerate(otype) if t == "interior"]
     interior_metrics = None
     if interior:                                # approved reporting rule: diagnostic
-        m_int = compute_ph_metrics(y_all[interior], p_all[interior], config)
+        m_int = compute_ph_regression_metrics(y_all[interior], p_all[interior], config)
         interior_metrics = {k: round(float(v), 6) for k, v in m_int.items()
                             if isinstance(v, (int, float))}
 
@@ -187,7 +184,6 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
             "license": meta.get("license"),
             "external_data": meta.get("external_data", []),
             "pretrained_models": meta.get("pretrained_models", []),
-            "implements_score_ph": has_score_fn,
         },
         "evaluation": {
             "task": "optimal_ph",
@@ -196,8 +192,9 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
             "split": split_name,
             "n_repeats": splits["n_repeats"], "n_folds": splits["n_folds"],
             "evaluations_run": n_done,
-            "tolerance_ph": tol,
-            "soft_sigma_ph": config["score"].get("soft_sigma_ph"),
+            "prediction": dict(pred_cfg),
+            "score": {"kind": sc["kind"], "tau_ph": tau,
+                      "weights": dict(score_weights)},
             "evaluated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "evaluator_commit": git_commit(ROOT),
             "dataset_sha256": data.metadata.get("files", {}).get(
@@ -210,17 +207,14 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
         "per_repeat": per_repeat_metrics,
         "interior_only": {"n": len(interior), "metrics": interior_metrics},
         "breakdown": {
-            "by_polymer": M.breakdown(y_all, p_all, [r["polymer"] for r in all_rows],
-                                      tol, min_n=10),
-            "by_label_source": M.breakdown(y_all, p_all,
-                                           [r["label_source"] for r in all_rows],
-                                           tol, min_n=10),
-            "by_optimum_type": M.breakdown(y_all, p_all,
-                                           ["none" if t is None else t for t in otype],
-                                           tol, min_n=10),
-            "by_ph_group": M.breakdown(
-                y_all, p_all,
-                [M.group_of(v, groups) for v in y_all], tol, min_n=10),
+            "by_polymer": M.breakdown_regression(
+                y_all, p_all, [r["polymer"] for r in all_rows], min_n=10),
+            "by_label_source": M.breakdown_regression(
+                y_all, p_all, [r["label_source"] for r in all_rows], min_n=10),
+            "by_optimum_type": M.breakdown_regression(
+                y_all, p_all, ["none" if t is None else t for t in otype], min_n=10),
+            "by_ph_group": M.breakdown_regression(
+                y_all, p_all, [M.group_of(v, groups) for v in y_all], min_n=1),
         },
         "predictions": all_rows,
     }
@@ -260,28 +254,20 @@ def main() -> int:
     out.write_text(json.dumps(result, indent=2))
 
     m = result["metrics"]
-    pw = m.get("pairwise_accuracy_exp_balanced")
-    cov = m.get("pairwise_resolved_share")
-    if isinstance(pw, (int, float)):
-        pw_s = (f"{pw:.3f}  ({cov:.0%} of comparisons resolvable)"
-                if isinstance(cov, (int, float)) else f"{pw:.3f}")
-    else:
-        pw_s = "none resolved"
+    pg = (result["per_repeat"][0].get("balanced_mae_per_group") or {})
+    groups_s = "  ".join(f"{name} n={d['n']}" for name, d in pg.items())
     print(f"\n{result['submission']['name']}  (dataset {dataset_version}, "
           f"results {results_version}, {split}, "
           f"{result['evaluation']['evaluations_run']} evaluations)")
-    print(f"  OpenPlastic Score   {m['openplastic_score']:.2f}")
-    print(f"  micro soft          {m['micro_soft']:.3f}   "
-          f"paper-macro soft    {m['paper_macro_soft']:.3f}")
-    print(f"  soft top-3          {m['soft_top3']:.3f}   "
-          f"pairwise exp-bal.   {pw_s}")
+    print(f"  OpenPlastic Score   {m['openplastic_score']:.2f} "
+          f"± {m.get('openplastic_score_sd', float('nan')):.2f}")
+    print(f"  MAE / RMSE          {m['mae']:.3f} / {m['rmse']:.3f} pH")
+    print(f"  Balanced MAE        {m['balanced_mae']:.3f}   ({groups_s})")
+    print(f"  R2 / Pearson        {m['r2']:.3f} / {m['pearson']:.3f}   "
+          f"Spearman {m['spearman']:.3f}")
     if m.get("activity_retention") is not None:
         print(f"  activity retention  {m['activity_retention']:.3f}   "
               f"(n={int(m['retention_n_curves'])} measured curves)")
-    print(f"  top-1 MAE / RMSE    {m['top1_mae']:.3f} / {m['top1_rmse']:.3f} pH "
-          f" (legacy: tol top-1 {m['micro_top1']:.3f})")
-    if "pairwise_accuracy" in m:
-        print(f"  pairwise accuracy   {m['pairwise_accuracy']:.3f}  (score_ph diagnostic)")
     print(f"  train / predict     {m['train_seconds']:.1f}s / {m['predict_seconds']:.1f}s")
     try:
         print(f"  -> {out.relative_to(ROOT)}")

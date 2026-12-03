@@ -1,96 +1,97 @@
 # OpenPlastic OPTIMAL-pH benchmark configuration (independent task).
 #
-# Same frozen-once-published semantics as benchmark/config.yaml: changing a pH grid,
-# a tolerance, a macro group or a scoring weight means publishing a new
-# ph protocol_version, so historical leaderboard entries stay comparable.
-# The temperature task's config.yaml is untouched by this file.
+# Same frozen-once-published semantics as benchmark/config.yaml: changing the
+# prediction contract, a metric definition, a balanced group or a scoring weight
+# means publishing a new ph protocol_version, so historical leaderboard entries stay
+# comparable. The temperature task's config.yaml is untouched by this file.
+#
+# ph_v0.5 (these settings) replaces the ph_v0.3/ph_v0.4 recommendation protocol with
+# continuous regression evaluation: ONE unrounded pH value per record, no prediction
+# grid, no tolerances, no top-K, no soft accuracy. The validation evidence behind
+# every frozen number (group counts, formula bounds and monotonicity, scheme
+# sensitivity) is recorded in research/ph_benchmark/PHASE12_REGRESSION_PROTOCOL_STUDY.md.
+# results/ph/v0.3.0/ (the ph_v0.4 archive) stays frozen and untouched.
 
 dataset_version: v0.2.0
-protocol_version: ph_v0.4
+protocol_version: ph_v0.5
 # Results have their own version axis (temperature precedent: results/v1.0 ->
 # results/v1.0.1): a results directory is bumped whenever the dataset OR the protocol
 # changes, and each directory is self-describing via the JSON inside it. Published
 # directories are immutable. results/ph/v0.1.0/ holds the frozen ph_v0.2 results;
-# results/ph/v0.2.0/ holds the frozen ph_v0.3 results (dataset v0.1.0, protocol bump
-# only); ph_v0.4 results live in results/ph/v0.3.0/ (combined dataset + 0.5 pH grid).
-results_version: v0.3.0
+# results/ph/v0.2.0/ the frozen ph_v0.3 results; results/ph/v0.3.0/ the frozen ph_v0.4
+# results; ph_v0.5 results live in results/ph/v0.4.0/ (same dataset, protocol change
+# only).
+results_version: v0.4.0
 
 # ---------------------------------------------------------------- prediction task
 task:
   name: optimal_ph_recommendation
-  n_recommendations: 3
-  # Candidate pH values a model may return. Half-unit spacing (protocol owner decision
-  # for ph_v0.4, superseding the ph_v0.1 argument for integer spacing): ~97% of labels
-  # are already quantized to 0.5 pH, so a 1.0 grid forced models to round the answer
-  # the data itself carries. With 0.5 spacing the three recommendations can come out
-  # adjacent (e.g. 7.0/7.5/8.0); that is accepted here rather than "dressed as one
-  # answer": the score's distinctness requirement is dropped to the evaluator's three
-  # distinct grid values, and adjacency is scored on its merits by the soft blend
-  # (sigma = 0.5 = one grid step) instead of by a spacing rule.
-  ph_grid: [3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5,
-            10.0, 10.5, 11.0]
-  ph_min: 3.0
-  ph_max: 11.0
-  require_distinct: true
+  n_recommendations: 1
+  # One continuous optimal-pH value per record. The evaluator applies NO rounding and
+  # NO grid: any finite real number inside the physical pH scale is accepted and is
+  # evaluated exactly as returned. [0, 14] is a validity window, not a scoring clamp:
+  # it exists so unit errors (e.g. a temperature in deg C) fail loudly at validation
+  # time instead of quietly polluting the metrics.
+  prediction:
+    kind: continuous
+    ph_min: 0.0
+    ph_max: 14.0
 
 # ------------------------------------------------------------------- evaluation
 evaluation:
-  # A recommendation is correct when it lands within this many pH units of the best
-  # pH. Tolerances are ABSOLUTE and unchanged from ph_v0.2/ph_v0.3: 0.5 pH = exactly
-  # one grid step now (was one full step under the 1.0 grid), secondary 1.0 pH = two
-  # grid steps. Unchanged tolerances keep scores comparable across protocols.
-  tolerance_ph: 0.5
-  secondary_tolerance_ph: 1.0
   split: cross_paper
   group_by: paper_id
   n_repeats: 3
   n_folds: 5
+  # Out-of-fold predictions are pooled within each repeat (one prediction per label
+  # per repeat), every metric is computed on the pooled set, and per-repeat values are
+  # averaged across repeats. The shipped folds partition every paper exactly once per
+  # repeat, so each pooled repeat covers all 1,983 labels.
   aggregation: pool_within_repeat_then_average
 
-# Macro groups: bounds frozen at ph_v0.1 (inherited from the temperature protocol's
-# >= 60 records / >= 30 papers policy) and unchanged through ph_v0.4; only the
-# underlying counts move with the dataset. Bounds are (min, max], matching
-# benchmark.metrics.group_of. Counts on the shipped v0.2.0 dataset (1,983 optima):
-#   acidic 532/47 papers, near_neutral 788/78, mildly_alkaline 339/129, alkaline 324/96.
-#   (v0.1.0 reference: acidic 167/32, near_neutral 227/60, mildly_alkaline 211/109,
-#   alkaline 229/76.)
+# Balanced-MAE groups, ph_v0.5. Membership is explicit per side: acidic is [0, 5),
+# middle is [5, 9] INCLUSIVE of both 5.0 and 9.0, alkaline is (9, 14]. Counts on the
+# shipped v0.2.0 dataset (1,983 optima):
+#   acidic  12 labels /  6 papers (0.6%)
+#   middle  1,912 labels / 239 papers (96.4%)
+#   alkaline   59 labels /  34 papers (3.0%)
+# These are the proposed cuts kept verbatim after the count audit: the tiny acidic
+# group is a property of the data (almost no reported optima below pH 5), and model
+# RANKING was verified identical under alternative cuts (6.5 / 8.5 boundaries) before
+# freezing - see PHASE12_REGRESSION_PROTOCOL_STUDY.md. Balanced MAE weighs each group
+# equally precisely so the 96% middle mass cannot dominate the score.
 macro_groups:
-  - {name: acidic,          min: 0.0, max: 6.5,  inclusive: upper}
-  - {name: near_neutral,    min: 6.5, max: 7.5,  inclusive: upper}
-  - {name: mildly_alkaline, min: 7.5, max: 8.5,  inclusive: upper}
-  - {name: alkaline,        min: 8.5, max: 14.0, inclusive: upper}
+  - {name: acidic,   min: 0.0,  max: 5.0,  min_inclusive: true,  max_inclusive: false}
+  - {name: middle,   min: 5.0,  max: 9.0,  min_inclusive: true,  max_inclusive: true}
+  - {name: alkaline, min: 9.0,  max: 14.0, min_inclusive: false, max_inclusive: true}
 
 # ---------------------------------------------------------------------- scoring
-# ph_v0.3 score blend, UNCHANGED in ph_v0.4 (research/ph_benchmark/PHASE11_METRIC_STUDY.md):
-# Gaussian soft accuracy. A recommendation p scores S = exp(-(p-y)^2 / 2sigma^2)
-# against the true pH y; Soft-Top-K takes the best S among the first K picks.
+# ph_v0.5 OpenPlastic pH Score - a continuous-regression blend written for this
+# benchmark, INSPIRED BY the EpHod-style move from top-K to regression metrics. It is
+# NOT the EpHod scoring formula, and no EpHod component (weights, data, code) enters
+# the benchmark:
 #
-#   0.40*micro_soft + 0.30*paper_macro_soft + 0.20*soft_top3
-#   + 0.10*pairwise_accuracy_exp_balanced                          (x 100)
+#   Score = 100 * ( 0.50*exp(-MAE/tau) + 0.30*exp(-RMSE/tau)
+#                   + 0.20*exp(-BalancedMAE/tau) ),   tau = 1.0 pH
 #
-# sigma = 0.5 pH = one label-grid step AND now also exactly one prediction-grid step:
-# the study's evidence is that sigma = 0.25 is narrower than the labels and reproduces
-# the exact-match pathology, while rankings are stable for any sigma in [0.5, 1.0] -
-# so the choice is set by label resolution, not by leaderboard scores. 70% of the
-# score rides on the first recommendation (micro + paper-macro; label-heavy papers
-# must not dominate, so papers weigh equally), the best-of-three carries 20% smoothly
-# instead of by cliff, and 10% goes to the experiment-balanced pairwise ranking
-# accuracy implied by the recommendation order (no score_ph needed; pairs where
-# neither tested pH is recommended are excluded and the resolved share is reported).
-# A model that resolves no comparison drops the pairwise term and the rest renormalise.
-# Legacy hard metrics (micro/macro top-K with tolerance) are still computed and
-# reported everywhere; they no longer enter the score.
-# Superseded blends: ph_v0.1 0.30/0.15/0.15/0.20/0.10/0.10 (temperature-identical),
-# ph_v0.2 0.35/0.15/0.05/0.25/0.15/0.05 (hard top-K, first-two-weighted).
+# Each exponential is in (0, 1] and the weights sum to 1.0, so the score is bounded
+# in (0, 100]: 100 only when every error is exactly 0, approaching 0 as errors grow,
+# monotonically worse in each metric. Higher is better. tau = 1.0 pH sets the scale
+# (an error of one pH unit decays a term to e^-1 ~ 0.37); it is frozen here and must
+# never be revisited per-model or after results exist. R2, Pearson and Spearman are
+# computed and reported but do not enter the score.
+# Superseded: the ph_v0.3/ph_v0.4 soft blend 0.40*micro_soft + 0.30*paper_macro_soft
+# + 0.20*soft_top3 + 0.10*pairwise_accuracy_exp_balanced (see git history of this
+# file and results/ph/v0.3.0/ for that protocol).
 score:
   name: OpenPlastic Score
   scale: 100
-  soft_sigma_ph: 0.5
+  kind: regression_exp
+  tau_ph: 1.0
   weights:
-    micro_soft: 0.40
-    paper_macro_soft: 0.30
-    soft_top3: 0.20
-    pairwise_accuracy_exp_balanced: 0.10
+    mae: 0.50
+    rmse: 0.30
+    balanced_mae: 0.20
 
 # ------------------------------------------------------------------ constraints
 limits:
@@ -99,19 +100,12 @@ limits:
   max_memory_mb: 8192
 
 leaderboard:
-  # Metric key names mirror the temperature leaderboard; acc_within_<tol>ph_* replaces
-  # acc_within_10c_* (the secondary-tolerance accuracy, named truthfully for pH).
-  # The reference model is 'par' for the lift / skill columns:
-  #   lift_over_prior = openplastic_score - reference score (same folds, same protocol)
-  #   skill_vs_prior  = lift / (100 - reference score): the share of the headroom that
-  #                     remains above the polymer-only baseline that the model captures.
+  # Columns: Rank | Model | pH Score | MAE | RMSE | Balanced MAE | R2. Pearson and
+  # Spearman are computed and ranked in the per-metric boards; lift/skill keep the
+  # temperature precedent of expressing results relative to the polymer-only prior.
   reference_submission: ph_baseline_prior
-  tie_break: [openplastic_score, micro_soft, micro_top1, top1_mae, submission_name]
+  tie_break: [openplastic_score, mae, submission_name]
   descending_metrics: [openplastic_score, lift_over_prior, skill_vs_prior,
-                       micro_soft, paper_macro_soft, soft_top3,
-                       pairwise_accuracy_exp_balanced,
-                       micro_top1, micro_top2, micro_top3,
-                       macro_top1, macro_top2, macro_top3, acc_within_1ph_top1,
-                       acc_within_1ph_top3, pairwise_accuracy]
-  ascending_metrics: [top1_mae, top1_rmse, macro_top1_mae, top2_min_mae,
-                      top3_min_mae, train_seconds, predict_seconds, peak_memory_mb]
+                       r2, pearson, spearman]
+  ascending_metrics: [mae, rmse, balanced_mae,
+                      train_seconds, predict_seconds, peak_memory_mb]
