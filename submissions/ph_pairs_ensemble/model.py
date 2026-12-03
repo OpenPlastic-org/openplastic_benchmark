@@ -20,12 +20,18 @@ The blend weights are NOT hand-picked: whole training papers are held back (neve
 individual rows), the three components are trained on the remaining papers, and the
 weight triple that maximises top-3 coverage on the held-back papers wins. Components
 are then retrained on all training data and the chosen weights frozen into the model.
-`score_ph` returns the blended probability at the nearest grid point.
+(The weight-selection criterion is unchanged from ph_v0.4 - it picks sensible blend
+weights and is part of this model's identity; only the readout changed.)
+
+ph_v0.5 readout: `predict` returns the EXPECTED VALUE of the blended distribution,
+one continuous unrounded value - sum_g p_g * g over the kernel grid. No rounding, no
+grid restriction; the expectation of the same blend that used to be argmax-ranked.
 
 Deterministic: fixed seeds, fixed weight-candidate order, ties broken by that order.
 """
 from __future__ import annotations
 
+from statistics import median
 from typing import Any
 
 import numpy as np
@@ -40,6 +46,7 @@ CAL_FRACTION = 0.3       # regressor residual holdback (share of training papers
 INNER_FRACTION = 0.25    # blend-weight holdback (share of training papers)
 SEED = 0
 MIN_PAIR_ROWS = 200      # below this the pairs component is not trustworthy
+DEFAULT_PH = 7.0         # only for a degenerate fold with no labels at all
 
 # Candidate blend weights (prior, reg, pairs); tried in order, first best wins.
 WEIGHT_GRID = [
@@ -287,10 +294,8 @@ def train(optimal_data: list[dict[str, Any]],
     reg, resid = _train_reg(rows, names, cat_names, cat_levels)
     pairs = _train_pairs(pairwise_data, names, cat_names, cat_levels)
 
-    counts = {g: 0 for g in GRID}
-    for r in rows:
-        counts[min(GRID, key=lambda g: abs(g - float(r["best_ph"])))] += 1
-    fallback = [float(g) for g in sorted(GRID, key=lambda g: -counts[g])[:3]]
+    labels = [float(r["best_ph"]) for r in rows]
+    fallback = float(median(labels)) if labels else DEFAULT_PH
 
     return {"prior": prior, "reg": reg, "resid": resid, "pairs": pairs,
             "names": names, "cat_levels": cat_levels,
@@ -313,20 +318,13 @@ def _blended(model: dict[str, Any], sample: dict[str, Any]) -> np.ndarray | None
         return None
 
 
-def predict(model: dict[str, Any], sample: dict[str, Any]) -> list[float]:
-    p = _blended(model, sample)
-    if p is None or not np.isfinite(p).all():
-        return list(model["fallback"])
-    return [float(GRID[i]) for i in np.argsort(-p)[:3]]
+def predict(model: dict[str, Any], sample: dict[str, Any]) -> float:
+    """Return one continuous optimal-pH value: the blend's expected value.
 
-
-def score_ph(model: dict[str, Any], sample: dict[str, Any], ph: float) -> float:
-    """Blended probability at the nearest candidate - higher means better.
-
-    Trained (in part) on comparisons, so this read is more meaningful than the
-    regressor-only models' score_temperature.
+    sum_g p_g * g over the kernel grid - continuous, unrounded, no grid restriction
+    (the grid lives only inside this model's kernel smoothing, never in the protocol).
     """
     p = _blended(model, sample)
-    if p is None:
-        return 0.0
-    return float(p[int(np.argmin(np.abs(GRID - float(ph))))])
+    if p is None or not np.isfinite(p).all():
+        return float(model["fallback"])
+    return float((p * GRID).sum())

@@ -1,7 +1,7 @@
 {
   "task": "optimal_ph",
   "name": "OpenPlastic-RLAT",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "OpenPlastic benchmark",
   "affiliation": "OpenPlastic",
   "description": "EpHod-inspired Residual Light Attention (RLAT) regressor. A frozen ESM-2 35M encoder's per-residue embeddings (shipped as a deterministic cache built from this benchmark's own sequences) pass through a freshly initialised light-attention + residual-dense network with a learned polymer-identity input, trained from scratch per fold on the benchmark's continuous optimal-pH labels with early stopping and hyperparameter selection on held-back training papers. Only the EpHod architecture is reused: no EpHod weights, training data, test sequences, or pipeline.",

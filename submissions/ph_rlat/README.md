@@ -45,10 +45,9 @@ main domain adaptation for OpenPlastic. Rows without a sequence (PAZY records wi
 exact sequence match) are handled by the presence flag + zero embedding; unseen
 polymers map to a learned `<unk>` slot; missing polymers to a `<missing>` slot.
 
-The point prediction is ranked against the official 0.5-step grid (3.0–11.0) and the
-three nearest distinct grid points are returned; `score_ph` scores any pH with a
-Gaussian plausibility (σ = 0.5, the protocol's soft sigma) around the same point, so
-the pairwise diagnostic uses the same ordering as the recommendations.
+The prediction is the network's raw continuous output — one unrounded, unclipped pH
+value evaluated exactly as returned under the ph_v0.5 regression contract (no grid, no
+snapping of any kind).
 
 ## Sequence embeddings
 
@@ -90,7 +89,7 @@ other preprocessing is learned inside `train()` on training rows only.
 
 | file | purpose |
 |---|---|
-| `model.py` | the submission (`train` / `predict` / `score_ph`) |
+| `model.py` | the submission (`train` / `predict`) |
 | `esm2_35m_residue_embeddings.npz` | shipped deterministic sequence-embedding cache |
 | `build_embedding_cache.py` | provenance: rebuilds the cache (offline, optional `fair-esm`) |
 | `metadata.json` | submission metadata (declares the frozen ESM-2 extractor) |

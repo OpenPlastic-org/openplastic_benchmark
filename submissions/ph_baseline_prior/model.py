@@ -6,20 +6,17 @@ This is the pH task's analogue of the temperature benchmark's Baseline-PlasticOn
 uses nothing but the polymer, so it is the bar a pH model has to clear. If yours cannot
 beat it, it has learned nothing from the enzyme, the sequence or the assay conditions.
 
-How it works
-------------
+How it works (ph_v0.5 continuous contract)
+------------------------------------------
 For each polymer, look at the best pH values reported for that polymer in the CURRENT
-TRAINING FOLD, and pick the three grid points that cover the most of them.
+TRAINING FOLD and return their MEDIAN — one continuous, unrounded value, evaluated
+exactly as returned. Under ph_v0.4 this baseline returned the three grid points
+covering the most labels; the single continuous centre of the same evidence is the
+median, so the model's identity is unchanged ("what does this polymer usually like?")
+while its output becomes what the regression protocol scores.
 
-The greedy part matters. The three *individually* most common grid points tend to be
-neighbours, and with a 0.5 pH tolerance on a 0.5-step grid (ph_v0.4) a recommendation
-covers exactly the labels at its own grid point (a label at 8.5 is covered only by 8.5).
-Choosing each recommendation by how many *still-uncovered* labels it adds therefore
-picks genuinely distinct masses of labels; the mechanism is unchanged from the 1.0-step
-grid, it just works harder now.
-
-Polymers with fewer than MIN_PER_POLYMER training labels fall back to the global order.
-In the pH dataset most PAZY optima are PET, so the fallback does real work.
+Polymers with fewer than MIN_PER_POLYMER training labels fall back to the global
+median. In the pH dataset most PAZY optima are PET, so the fallback does real work.
 
 Where to start when adapting it
 -------------------------------
@@ -34,38 +31,11 @@ Where to start when adapting it
 from __future__ import annotations
 
 from collections import defaultdict
+from statistics import median
 from typing import Any
 
-# Must match benchmark/ph_config.yaml. Returning anything off this grid is rejected.
-GRID = [3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5,
-        10.0, 10.5, 11.0]
-TOLERANCE = 0.5          # a recommendation counts as correct within this many pH units
-N = 3                    # exactly three, distinct, best first
-MIN_PER_POLYMER = 8      # below this, a polymer-specific order is not trustworthy
-
-
-def _greedy_cover(targets: list[float], n: int = N) -> list[float]:
-    """Pick n grid points covering as many targets as possible, best first."""
-    remaining = list(targets)
-    chosen: list[float] = []
-    for _ in range(n):
-        best, best_hits = None, -1
-        for g in GRID:
-            if g in chosen:
-                continue
-            hits = sum(1 for t in remaining if abs(t - g) <= TOLERANCE)
-            if hits > best_hits:
-                best, best_hits = g, hits
-        if best is None:
-            break
-        chosen.append(best)
-        remaining = [t for t in remaining if abs(t - best) > TOLERANCE]
-    for g in GRID:                       # pad if the training data was degenerate
-        if len(chosen) == n:
-            break
-        if g not in chosen:
-            chosen.append(g)
-    return chosen[:n]
+MIN_PER_POLYMER = 8      # below this, a polymer-specific centre is not trustworthy
+DEFAULT_PH = 7.0         # only for a degenerate fold with no labels at all
 
 
 def train(optimal_data: list[dict[str, Any]],
@@ -87,28 +57,23 @@ def train(optimal_data: list[dict[str, Any]],
             by_polymer[str(r["polymer"])].append(float(ph))
 
     return {
-        "orders": {p: _greedy_cover(v) for p, v in by_polymer.items()
-                   if len(v) >= MIN_PER_POLYMER},
+        "medians": {p: float(median(v)) for p, v in by_polymer.items()
+                    if len(v) >= MIN_PER_POLYMER},
         "counts": {p: len(v) for p, v in by_polymer.items()},
-        "fallback": _greedy_cover(everything),
+        "global_median": float(median(everything)) if everything else None,
     }
 
 
-def predict(model: dict[str, Any], sample: dict[str, Any]) -> list[float]:
-    """Return exactly three distinct grid pH values, best first.
+def predict(model: dict[str, Any], sample: dict[str, Any]) -> float:
+    """Return one continuous optimal-pH value (no rounding, no grid).
 
     `sample` carries polymer, enzyme_id, enzyme_sequence, organism and features. It does
     NOT carry the target, the paper id, or the pH values the author tested.
     """
     polymer = sample.get("polymer")
-    order = model["orders"].get(str(polymer)) if polymer else None
-    return list(order if order else model["fallback"])
-
-
-# Optional. Implementing it adds a pairwise-accuracy column to your result, which is a
-# diagnostic only - it does not affect the OpenPlastic Score. This baseline has no
-# notion of a per-pH score, so it does not implement it.
-#
-# def score_ph(model, sample, ph):
-#     """Relative degradation score at this pH - higher means better."""
-#     raise NotImplementedError
+    med = model["medians"].get(str(polymer)) if polymer else None
+    if med is None:
+        med = model["global_median"]
+    if med is None:
+        med = DEFAULT_PH
+    return float(med)

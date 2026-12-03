@@ -6,7 +6,8 @@ eligible readout, one experiment = one vote) plus PlasticDB condition-matched pH
 (the temperature benchmark's pairwise file never helped; here it is a first-class
 training signal).
 
-Three probability components over the pH grid 3–11, blended:
+Three probability components (the grid below is each component's internal smoothing
+device, never a protocol restriction), blended:
 
 1. **Prior** — kernel-smoothed per-polymer label distribution, shrunk toward the global
    distribution for rare polymers.
@@ -20,8 +21,10 @@ Three probability components over the pH grid 3–11, blended:
 back (whole papers only), components are trained on the rest, and the weight triple from
 a fixed candidate list that maximises top-3 coverage on the held-back papers wins.
 Components are then retrained on all training data. Deterministic (fixed seeds, fixed
-candidate order, ties broken by order).
+candidate order, ties broken by order). This weight-selection criterion is unchanged
+from ph_v0.4; only the readout changed.
 
-`score_ph` returns the blended probability at the nearest candidate — a more meaningful
-pairwise diagnostic than the regressor-only models, since this model was (in part)
-trained on comparisons.
+**ph_v0.5 readout:** `predict` returns the blended distribution's expected value,
+`sum_g p_g * g` over the model's internal kernel grid — one continuous, unrounded pH
+value evaluated exactly as returned (the grid is this model's smoothing device, never
+a protocol restriction).

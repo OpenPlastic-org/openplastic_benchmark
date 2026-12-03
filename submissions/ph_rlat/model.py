@@ -47,9 +47,6 @@ from typing import Any
 
 import numpy as np
 
-GRID = np.array([3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0,
-                 9.5, 10.0, 10.5, 11.0])
-SOFT_SIGMA = 0.5            # score_ph plausibility width = the protocol's soft sigma
 PAIR_MARGIN = 0.25          # pH units the point prediction must favour the preferred pH
 EMB_DIM = 128               # width of the cached per-residue embeddings
 NET_DIM = 64                # internal light-attention width after the projection
@@ -356,18 +353,10 @@ def _pair_batch(pair_groups, vocab, emb, g, torch):
     return batch, ph, pref, w
 
 
-def _fallback_top3(rows: list[dict[str, Any]]) -> list[float]:
-    """Top-3 grid points by snapped training-label frequency (per polymer -> global)."""
-    def snap(v):
-        return float(GRID[int(np.argmin(np.abs(GRID - v)))])
-
-    def counts_for(subset):
-        c: dict[float, int] = {float(g): 0 for g in GRID}
-        for r in subset:
-            c[snap(float(r["best_ph"]))] += 1
-        return [g for g, _ in sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[:3]]
-
-    return counts_for(rows)
+def _fallback_median(rows: list[dict[str, Any]]) -> float:
+    """Global median of the fold's training labels - the degenerate-net fallback."""
+    labels = [float(r["best_ph"]) for r in rows if r.get("best_ph") is not None]
+    return float(np.median(labels)) if labels else 7.0
 
 
 # ------------------------------------------------------------------ interface
@@ -377,7 +366,7 @@ def train(optimal_data: list[dict[str, Any]],
     emb = _load_embeddings()
 
     rows = [r for r in optimal_data if r.get("best_ph") is not None]
-    fallback = _fallback_top3(rows)
+    fallback = _fallback_median(rows)
     if len(rows) < 10:
         return {"net": None, "vocab": {}, "fallback": fallback, "config": None,
                 "selection": []}
@@ -466,23 +455,12 @@ def _predict_point(model: dict[str, Any], sample: dict[str, Any]) -> float:
     return float(pred[0].item())
 
 
-def predict(model: dict[str, Any], sample: dict[str, Any]) -> list[float]:
+def predict(model: dict[str, Any], sample: dict[str, Any]) -> float:
+    """Return the network's continuous optimal-pH value, unrounded and unclipped.
+
+    The ph_v0.5 contract is one continuous value evaluated exactly as returned, so
+    the raw regression output is the answer (no grid, no snapping of any kind)."""
     try:
-        y = _predict_point(model, sample)
+        return _predict_point(model, sample)
     except Exception:
-        return list(model["fallback"])
-    order = sorted(range(len(GRID)), key=lambda i: (abs(float(GRID[i]) - y),
-                                                    float(GRID[i])))
-    return [float(GRID[i]) for i in order[:3]]
-
-
-def score_ph(model: dict[str, Any], sample: dict[str, Any], ph: float) -> float:
-    """Gaussian plausibility of a pH under the predicted optimum (relative score).
-
-    Consistent with the recommendations, which are the three grid points nearest the
-    prediction: the same ordering, on the protocol's soft scale."""
-    try:
-        y = _predict_point(model, sample)
-    except Exception:
-        y = float(model["fallback"][0])
-    return float(math.exp(-((float(ph) - y) ** 2) / (2.0 * SOFT_SIGMA ** 2)))
+        return float(model["fallback"])
