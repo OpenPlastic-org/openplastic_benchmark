@@ -1,10 +1,10 @@
 """Tests for the optimal-pH evaluation protocol (benchmark/ph_config.yaml + ph_task).
 
 The pH task reuses the temperature machinery's metric and split code unchanged; these
-tests pin the pH-specific bindings: config sanity for the ph_v0.5 continuous-regression
-protocol, dataset/config consistency, the audited balanced-group counts, prediction-
-sample cleanliness, full-split leakage, and regression-metric/validator behaviour in
-pH units. The frozen temperature config must not change.
+tests pin the pH-specific bindings: config sanity for the ph_v0.5 activity-retention
+protocol, dataset/config consistency (balanced groups, curve coverage), prediction-
+sample cleanliness, full-split leakage, and metric/validator behaviour in pH units.
+The frozen temperature config must not change.
 """
 from __future__ import annotations
 
@@ -20,10 +20,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from benchmark import metrics as M                                    # noqa: E402
-from benchmark.ph_task import (PH_OUTCOME_FIELDS,  # noqa: E402
+from benchmark.ph_task import (PH_OUTCOME_FIELDS, build_ph_curves,  # noqa: E402
+                               compute_ph_activity_metrics,
                                compute_ph_regression_metrics, load_ph_config,
-                               load_ph_dataset, load_ph_splits, ph_openplastic_score,
-                               ph_regression_score, to_prediction_sample,
+                               load_ph_dataset, load_ph_splits, ph_activity_score,
+                               ph_openplastic_score, to_prediction_sample,
                                validate_ph_continuous_prediction)
 from benchmark.splits import check_no_leakage, iter_folds, partition  # noqa: E402
 from benchmark.validation import ValidationError                      # noqa: E402
@@ -32,25 +33,25 @@ PH_DIR = ROOT / "dataset" / "ph" / "v0.2.0"
 requires_ph = pytest.mark.skipif(not PH_DIR.exists(), reason="pH dataset not built")
 
 CFG = load_ph_config()
-TAU = CFG["score"]["tau_ph"]
 
 # results directory -> the protocol that published it (immutability pins).
 PUBLISHED_PROTOCOLS = {
     "v0.1.0": "ph_v0.2", "v0.2.0": "ph_v0.3", "v0.3.0": "ph_v0.4", "v0.4.0": "ph_v0.5",
 }
 
-# Audited on dataset v0.2.0 (research/ph_benchmark/PHASE12_REGRESSION_PROTOCOL_STUDY.md);
-# the user confirmed these cuts after seeing the counts.
+# Audited on dataset v0.2.0 (research/ph_benchmark/PHASE12_ACTIVITY_PROTOCOL_STUDY.md).
+# Label-side groups (diagnostics only under ph_v0.5), confirmed by the user.
 AUDITED_GROUPS = {
     "acidic": (12, 6), "middle": (1912, 239), "alkaline": (59, 34),
 }
+# Curve-coverage audit: every B_plasticdb_series row ships its own measured series
+# in-row and every C_pazy_series row joins the PAZY provenance artifact; A_reported
+# rows have none. Frozen with the protocol.
+AUDITED_CURVES = {"n_scoreable": 1514, "n_papers": 95, "n_unscored": 469}
 
 
 # --------------------------------------------------------------------- config sanity
 class TestPhConfig:
-    def test_weights_sum_to_one(self):
-        assert math.isclose(sum(CFG["score"]["weights"].values()), 1.0)
-
     def test_results_version_is_its_own_axis(self):
         # Results directories are versioned independently of the dataset (a protocol
         # change bumps results even on an unchanged dataset).
@@ -78,6 +79,16 @@ class TestPhConfig:
         assert "tolerance_ph" not in CFG["evaluation"], "ph_v0.5 removed tolerances"
         assert "soft_sigma_ph" not in CFG["score"], "ph_v0.5 removed soft accuracy"
 
+    def test_activity_score_contract(self):
+        sc = CFG["score"]
+        assert sc["kind"] == "activity_retention_macro"
+        assert sc["scale"] == 100
+        # The score has NO weights and NO tau: it is a plain paper-balanced mean.
+        assert "weights" not in sc and "tau_ph" not in sc
+        act = CFG["activity"]
+        assert act["curve_min_points"] == 2
+        assert act["snap"] == "nearest_measured_ties_lower"
+
     def test_groups_tile_the_ph_range_with_explicit_boundaries(self):
         groups = CFG["macro_groups"]
         assert groups[0]["min"] == 0.0
@@ -85,7 +96,7 @@ class TestPhConfig:
             assert a["max"] == b["min"], "groups must be contiguous"
         assert groups[-1]["max"] >= 14.0
         assert len({g["name"] for g in groups}) == len(groups)
-        # The candidate cuts: Acidic < 5, Middle 5-9 INCLUSIVE, Alkaline > 9.
+        # Acidic < 5, Middle 5-9 INCLUSIVE, Alkaline > 9 (diagnostic groups).
         assert [g["name"] for g in groups] == ["acidic", "middle", "alkaline"]
         assert groups[0]["max_inclusive"] is False
         assert groups[1]["min_inclusive"] is True and groups[1]["max_inclusive"] is True
@@ -104,7 +115,9 @@ class TestPhConfig:
         y = rng.uniform(4.0, 10.0, size=30)
         p = y + rng.normal(0, 1.0, size=30)
         keys = set(compute_ph_regression_metrics(y, p, CFG))
-        # Added by the evaluator itself, not by compute_ph_regression_metrics:
+        keys |= set(compute_ph_activity_metrics(
+            [{"id": "x", "paper_id": "p", "pred": 7.0}], {}))
+        # Added by the evaluator itself, not by the metric computers:
         #   openplastic_score - run-level; lift_over_prior / skill_vs_prior - derived
         #   by tools/make_ph_leaderboard.py from leaderboard.reference_submission.
         keys |= {"openplastic_score", "submission_name",
@@ -124,6 +137,7 @@ class TestPhConfig:
 class TestDatasetAgainstConfig:
     def setup_method(self):
         self.data = load_ph_dataset(CFG["dataset_version"])
+        self.curves = build_ph_curves(self.data)
 
     def test_every_label_lands_in_exactly_one_group(self):
         for r in self.data.optimal:
@@ -140,10 +154,8 @@ class TestDatasetAgainstConfig:
         assert g(9.001) == "alkaline" and g(14.0) == "alkaline"
 
     def test_balanced_group_counts_match_the_audit(self):
-        """The ph_v0.5 groups were frozen AFTER this count audit (the user confirmed
-        the cuts once the true label/paper counts were known - the tiny acidic group
-        is a property of the data, and model ranking was verified invariant under
-        alternative cuts)."""
+        """The diagnostic groups were frozen AFTER this count audit (the user
+        confirmed the cuts once the true label/paper counts were known)."""
         by_group: dict[str, list] = {g["name"]: [] for g in CFG["macro_groups"]}
         for r in self.data.optimal:
             by_group[M.group_of(float(r["best_ph"]), CFG["macro_groups"])].append(r)
@@ -152,6 +164,36 @@ class TestDatasetAgainstConfig:
             assert len(rows) == n_labels, (name, len(rows))
             assert len({r.paper_id for r in rows}) == n_papers, name
 
+    def test_curve_coverage_matches_the_audit(self):
+        """The scoreable subset is frozen with the protocol: every B row carries its
+        measured series in-row, every C row joins the PAZY artifact, A rows have
+        none. If this ever drifts, the dataset or the join changed and the protocol
+        must be re-versioned, not silently rescored."""
+        assert len(self.curves) == AUDITED_CURVES["n_scoreable"]
+        papers = {r.paper_id for r in self.data.optimal if r.id in self.curves}
+        assert len(papers) == AUDITED_CURVES["n_papers"]
+        unscored = sum(1 for r in self.data.optimal if r.id not in self.curves)
+        assert unscored == AUDITED_CURVES["n_unscored"]
+        # Only B and C rows are scoreable; only A rows are not.
+        by_src = {}
+        for r in self.data.optimal:
+            by_src.setdefault(r["label_source"], [0, 0])
+            by_src[r["label_source"]][r.id in self.curves] += 1
+        assert by_src["B_plasticdb_series"] == [0, 1149]
+        assert by_src["C_pazy_series"] == [0, 365]
+        assert by_src["A_reported"] == [469, 0]
+
+    def test_curves_carry_their_own_labels(self):
+        """B/C labels are the argmax of their own measured series by construction;
+        if a curve's peak no longer matches its label, the dataset changed."""
+        for r in self.data.optimal[:400]:
+            curve = self.curves.get(r.id)
+            if curve is None:
+                continue
+            phs, vals = curve
+            peak_ph = max(zip(phs, vals), key=lambda pv: (pv[1], -pv[0]))[0]
+            assert peak_ph == pytest.approx(float(r["best_ph"])), r.id
+
     def test_prediction_samples_are_clean(self):
         for r in self.data.optimal[:200] + self.data.pairs[:200]:
             sample = to_prediction_sample(r)
@@ -159,6 +201,14 @@ class TestDatasetAgainstConfig:
             for ident in ("id", "paper_id", "doi", "paper_year", "experiment_id"):
                 assert ident not in sample
             assert "features" in sample
+            # The measured curve must never reach a model, through any field: under
+            # ph_v0.5 the score is computed from that curve, so seeing it would let a
+            # model name the measured peak and score a guaranteed 100.
+            blob = json.dumps(sample, default=str)
+            assert "provenance" not in sample
+            assert "experiment_ph_values" not in blob
+            assert "experiment_mean_values" not in blob
+            assert "tested_ph_values" not in blob
 
     def test_pazy_sweep_not_leaked_through_features(self):
         schema = set(json.loads((PH_DIR / "feature_schema.json").read_text())
@@ -171,6 +221,7 @@ class TestDatasetAgainstConfig:
 class TestSplits:
     def setup_method(self):
         self.data = load_ph_dataset(CFG["dataset_version"])
+        self.curves = build_ph_curves(self.data)
         self.splits = load_ph_splits(CFG["dataset_version"])
 
     def test_every_fold_is_leak_free_on_real_data(self):
@@ -189,24 +240,20 @@ class TestSplits:
             assert sorted(seen) == sorted(papers)
 
     @requires_ph
-    def test_pooled_repeat_covers_every_label_so_no_group_is_empty(self):
+    def test_pooled_repeat_covers_every_curve_so_the_score_is_stable(self):
         """The shipped folds partition all papers once per repeat, so each pooled
-        repeat covers every label - the balanced-MAE groups cannot be empty in an
-        official run (the empty-group policy exists for defensive robustness only)."""
+        repeat scores the same 1,514 records across the same 95 papers."""
         for rep in self.splits["repeats"]:
             tp = set()
             for f in rep["folds"]:
                 tp |= set(f["test_papers"])
             rows = [r for r in self.data.optimal if r.paper_id in tp]
             assert len(rows) == len(self.data.optimal)
-            counts = {g["name"]: sum(1 for r in rows
-                                     if M.group_of(float(r["best_ph"]),
-                                                   [g]) is not None)
-                      for g in CFG["macro_groups"]}
-            assert all(v > 0 for v in counts.values()), counts
+            scored = sum(1 for r in rows if r.id in self.curves)
+            assert scored == AUDITED_CURVES["n_scoreable"]
 
 
-# --------------------------------------------------------------------------- metrics
+# ------------------------------------------------------------------- pH diagnostics
 class TestRegressionMetrics:
     y = np.array([7.0, 9.0, 5.0, 8.0])
     p = np.array([8.0, 10.0, 5.5, 7.0])
@@ -256,7 +303,7 @@ class TestRegressionMetrics:
         m = compute_ph_regression_metrics(y, p, CFG)
         assert sorted(m["balanced_mae_empty_groups"]) == ["acidic", "alkaline"]
 
-    def test_regression_metric_keys(self):
+    def test_diagnostic_metric_keys(self):
         m = compute_ph_regression_metrics(self.y, self.p, CFG)
         for k in ("mae", "rmse", "balanced_mae", "r2", "pearson", "spearman",
                   "n_samples", "balanced_mae_per_group", "balanced_mae_empty_groups"):
@@ -266,49 +313,98 @@ class TestRegressionMetrics:
             assert gone not in m, "ph_v0.5 removed " + gone
 
 
-class TestRegressionScore:
-    def test_perfect_predictions_score_100(self):
-        m = {"mae": 0.0, "rmse": 0.0, "balanced_mae": 0.0}
-        assert ph_regression_score(m, CFG["score"]["weights"], CFG["score"]["scale"],
-                                   TAU) == 100.0
+# ------------------------------------------------------------------ activity scoring
+class TestActivityMetrics:
+    # Two papers, three scoreable records, one record without a curve (A-style).
+    CURVES = {
+        "r1": ([6.0, 7.0, 8.0, 9.0], [10.0, 50.0, 100.0, 25.0]),   # peak at 8.0
+        "r2": ([7.0, 8.0], [40.0, 80.0]),                          # peak at 8.0
+        "r3": ([5.0, 6.0, 7.0], [20.0, 60.0, 30.0]),               # peak at 6.0
+        "bad": ([6.0], [5.0]),                                     # <2 points: unusable
+        "dead": ([6.0, 8.0], [0.0, 0.0]),                          # non-positive peak
+    }
 
-    def test_bounded_and_positive(self):
-        w = CFG["score"]["weights"]
-        for errs in [(0.1, 0.2, 0.15), (1.0, 1.3, 1.5), (10.0, 20.0, 15.0),
-                     (100.0, 200.0, 150.0)]:
-            s = ph_regression_score(dict(zip(("mae", "rmse", "balanced_mae"), errs)),
-                                    w, 100.0, TAU)
-            # Mathematically in (0, 100]; the 4-decimal reporting round can reach
-            # exactly 0.0 only for absurd errors (exp(-100) and smaller).
-            assert 0.0 <= s <= 100.0
-            assert s > 0.0 or min(errs) >= 100.0
+    def rows(self, preds):
+        base = {"r1": ("p1", 8.0), "r2": ("p1", 8.0), "r3": ("p2", 6.0),
+                "bad": ("p2", 6.0), "dead": ("p3", 7.0), "ra": ("p3", 7.0)}
+        out = []
+        for rid, pred in preds.items():
+            paper, y = base[rid]
+            out.append({"id": rid, "paper_id": paper, "pred": pred, "y_true": y})
+        return out
 
-    def test_monotonically_worse_in_each_metric(self):
-        w = CFG["score"]["weights"]
-        base = {"mae": 0.8, "rmse": 1.1, "balanced_mae": 1.4}
-        s0 = ph_regression_score(base, w, 100.0, TAU)
-        for k in base:
-            worse = dict(base, **{k: base[k] + 0.05})
-            assert ph_regression_score(worse, w, 100.0, TAU) < s0, k
+    def test_retention_is_read_at_measured_ph_only(self):
+        m = compute_ph_activity_metrics(self.rows({"r1": 8.4}), self.CURVES)
+        # 8.4 snaps to the measured 8.0 (peak) -> retention exactly 1.0. Nothing is
+        # interpolated: a hypothetical 8.4 value never enters.
+        assert m["micro_retention"] == pytest.approx(1.0)
 
-    def test_constant_predictions_cannot_reach_100(self):
-        rng = np.random.default_rng(0)
-        y = rng.uniform(4.0, 10.0, size=200)
-        p = np.full_like(y, 7.5)
-        m = compute_ph_regression_metrics(y, p, CFG)
-        s = ph_regression_score(m, CFG["score"]["weights"], CFG["score"]["scale"], TAU)
-        assert 0.0 < s < 60.0
+    def test_snap_ties_resolve_to_lower_ph(self):
+        # r1's curve: exactly midway between 7.0 and 8.0 is 7.5 -> the lower pH (7.0).
+        m = compute_ph_activity_metrics(self.rows({"r1": 7.5}), self.CURVES)
+        assert m["micro_retention"] == pytest.approx(0.5)
 
-    def test_missing_metric_is_undefined_not_dropped(self):
-        w = CFG["score"]["weights"]
-        assert math.isnan(ph_regression_score({"mae": 1.0, "rmse": 1.0}, w, 100.0, TAU))
+    def test_paper_macro_mean_hand_value(self):
+        # p1: r1 pred 7.5 -> 0.5, r2 pred 8.0 -> 1.0  => paper mean 0.75.
+        # p2: r3 pred 5.0 -> 20/60 = 1/3              => paper mean 1/3.
+        # p3: only the curve-less 'ra' -> no scoreable records. 'bad' and 'dead'
+        # have curves that cannot support scoring and are counted, not scored.
+        m = compute_ph_activity_metrics(
+            self.rows({"r1": 7.5, "r2": 8.0, "r3": 5.0,
+                       "bad": 6.0, "dead": 7.0, "ra": 7.0}), self.CURVES)
+        assert m["macro_retention"] == pytest.approx((0.75 + 1.0 / 3.0) / 2)
+        assert m["micro_retention"] == pytest.approx((0.5 + 1.0 + 1.0 / 3.0) / 3)
+        assert m["n_scored"] == 3
+        assert m["n_unscored"] == 1                      # 'ra' has no curve
+        assert m["n_curves_unusable"] == 2               # 'bad' (<2 pts), 'dead' (peak 0)
+        assert m["retention_per_paper"] == {
+            "p1": {"n": 2, "retention": 0.75}, "p2": {"n": 1, "retention": 1.0 / 3.0}}
 
-    def test_negative_error_rejected(self):
+    def test_one_paper_one_vote_regardless_of_size(self):
+        # p1 holds 99 records at retention 0.5, p2 holds 1 record at 1.0.
+        rows = [{"id": f"a{i}", "paper_id": "p1", "pred": 7.5, "y_true": 8.0}
+                for i in range(99)]
+        rows.append({"id": "b0", "paper_id": "p2", "pred": 6.0, "y_true": 6.0})
+        curves = {**{f"a{i}": self.CURVES["r1"] for i in range(99)},
+                  "b0": self.CURVES["r3"]}
+        m = compute_ph_activity_metrics(rows, curves)
+        assert m["macro_retention"] == pytest.approx((0.5 + 1.0) / 2)
+        assert m["micro_retention"] == pytest.approx((99 * 0.5 + 1.0) / 100)
+
+    def test_score_is_100x_macro(self):
+        m = compute_ph_activity_metrics(
+            self.rows({"r1": 8.0, "r2": 8.0, "r3": 6.0}), self.CURVES)
+        assert m["macro_retention"] == 1.0
+        assert ph_activity_score(m) == 100.0
+        m2 = compute_ph_activity_metrics(
+            self.rows({"r1": 7.5, "r2": 8.0, "r3": 5.0}), self.CURVES)
+        assert ph_activity_score(m2) == round(100 * m2["macro_retention"], 4)
+
+    def test_score_bounds_and_nan_discipline(self):
+        assert math.isnan(ph_activity_score({}))                # missing -> undefined
+        assert math.isnan(ph_activity_score({"macro_retention": float("nan")}))
+        assert ph_activity_score({"macro_retention": 0.0}) == 0.0
         with pytest.raises(ValueError):
-            ph_regression_score({"mae": -1.0, "rmse": 1.0, "balanced_mae": 1.0},
-                                CFG["score"]["weights"], 100.0, TAU)
+            ph_activity_score({"macro_retention": 1.5})         # not a fraction
 
-    def test_legacy_ph_v04_score_still_verifies_the_frozen_archive(self):
+    def test_no_curves_makes_the_score_undefined(self):
+        m = compute_ph_activity_metrics(self.rows({"ra": 7.0}), {})
+        assert m["n_scored"] == 0 and math.isnan(m["macro_retention"])
+        assert math.isnan(ph_activity_score(m))
+
+    def test_oracle_and_floor_on_toy_curves(self):
+        # Naming each curve's peak scores 100.
+        m = compute_ph_activity_metrics(
+            self.rows({"r1": 8.0, "r2": 8.0, "r3": 6.0}), self.CURVES)
+        assert ph_activity_score(m) == 100.0
+        # A constant can never score 100 on curves whose peaks differ.
+        m2 = compute_ph_activity_metrics(
+            self.rows({"r1": 8.0, "r2": 8.0, "r3": 8.0}), self.CURVES)
+        assert ph_activity_score(m2) < 100.0
+
+
+class TestLegacyPhV04Score:
+    def test_still_verifies_the_frozen_archive(self):
         # The ph_v0.4 blend is retained ONLY for re-verifying results/ph/v0.3.0; it
         # must keep its exact published semantics.
         m = {"micro_soft": 0.5, "paper_macro_soft": 0.5, "soft_top3": 0.5,
@@ -342,7 +438,8 @@ class TestPhValidator:
 
     def test_no_grid_no_rounding(self):
         # The ph_v0.4 grid points are gone from validation: any continuous value in
-        # the physical scale is legal, and nothing is snapped.
+        # the physical scale is legal, and nothing is snapped by the VALIDATOR (the
+        # score snaps only onto measured curve points, evaluator-side).
         assert validate_ph_continuous_prediction(7.3333, 0.0, 14.0) == 7.3333
         assert validate_ph_continuous_prediction(7.0, 0.0, 14.0) == 7.0
 
