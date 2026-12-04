@@ -101,7 +101,11 @@ jobs:
           # Drop anything that no longer exists (a deleted submission shows up in a diff).
           kept=""
           for d in $dirs; do
-            [ -d "$d" ] && kept="$kept $d"
+            [ -d "$d" ] || continue
+            task=$(python -c "import json;print(json.load(open('$d/metadata.json')).get('task','temperature'))")
+            # Independent percentage task has its own evaluator and results tree.
+            [ "$task" = "biodegradation_percentage" ] && continue
+            kept="$kept $d"
           done
           echo "dirs=$(echo $kept)" >> "$GITHUB_OUTPUT"
           echo "Will evaluate:${kept:- nothing}"

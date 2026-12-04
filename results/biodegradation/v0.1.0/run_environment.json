@@ -1,0 +1,13 @@
+{
+  "python": "3.9.6",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.0.2",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.3.3",
+    "pyarrow": "21.0.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "numerical_threads": 1,
+  "new_model_downloads": false
+}

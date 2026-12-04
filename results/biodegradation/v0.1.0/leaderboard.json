@@ -1,0 +1,76 @@
+{
+  "task": "biodegradation_percentage",
+  "protocol_version": "biodegradation_v0.1",
+  "dataset_version": "v0.1.0",
+  "score_definition": "100 - MAE (percentage points)",
+  "generated_utc": "2026-12-04T20:32:31.443778+00:00",
+  "endpoints": {
+    "mass_loss_percent": [
+      {
+        "submission_id": "biodegradation_seqpoly",
+        "name": "Biodegradation-SeqPoly",
+        "mae": 28.27835402372918,
+        "mae_sd": 0.5738916872743167,
+        "rmse": 34.1134777451503,
+        "rmse_sd": 0.607177882350298,
+        "r2": -0.1062149628642323,
+        "r2_sd": 0.039174421152088565,
+        "score": 71.72164597627082,
+        "score_sd": 0.5738916872743134,
+        "paper_macro_mae": 27.00576812049533,
+        "paper_macro_mae_sd": 0.546124550466184,
+        "n_records": 2151,
+        "n_papers": 138,
+        "largest_paper_fraction": 0.0701999070199907,
+        "exploratory": false,
+        "evaluations_run": 15,
+        "rank": 1
+      }
+    ],
+    "depolymerization_percent": [
+      {
+        "submission_id": "biodegradation_seqpoly",
+        "name": "Biodegradation-SeqPoly",
+        "mae": 28.155860799244067,
+        "mae_sd": 0.4404400185719861,
+        "rmse": 33.48725082936857,
+        "rmse_sd": 0.4061902334339899,
+        "r2": -0.021631801882006158,
+        "r2_sd": 0.024868089510476133,
+        "score": 71.84413920075593,
+        "score_sd": 0.4404400185719854,
+        "paper_macro_mae": 28.52898450716025,
+        "paper_macro_mae_sd": 0.4806202143623087,
+        "n_records": 1782,
+        "n_papers": 118,
+        "largest_paper_fraction": 0.12177328843995511,
+        "exploratory": false,
+        "evaluations_run": 15,
+        "rank": 1
+      }
+    ],
+    "conversion_percent": [
+      {
+        "submission_id": "biodegradation_seqpoly",
+        "name": "Biodegradation-SeqPoly",
+        "mae": 34.39741707354783,
+        "mae_sd": 0.005669306509186789,
+        "rmse": 35.00098039805527,
+        "rmse_sd": 0.0009481057175872206,
+        "r2": -56.87187006281689,
+        "r2_sd": 0.0031352881716748427,
+        "score": 65.60258292645217,
+        "score_sd": 0.005669306509188839,
+        "paper_macro_mae": 30.35033605049745,
+        "paper_macro_mae_sd": 0.3632230162805763,
+        "n_records": 1310,
+        "n_papers": 6,
+        "largest_paper_fraction": 0.9893129770992366,
+        "exploratory": true,
+        "evaluations_run": 15,
+        "rank": 1
+      }
+    ]
+  },
+  "caveat": "Separate endpoint models; assay conditions are omitted. Conversion has only six papers and is exploratory. Paper splits are not sequence-disjoint."
+}

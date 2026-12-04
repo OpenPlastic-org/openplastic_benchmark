@@ -1,0 +1,12 @@
+{
+  "task": "biodegradation_percentage",
+  "name": "Biodegradation-SeqPoly",
+  "version": "1.0.0",
+  "author": "OpenPlastic",
+  "description": "Sequence and polymer-only regression with nested paper-grouped selection of Ridge, Extra Trees, gradient boosting and a training-median fallback; separate endpoint fits.",
+  "external_data": [],
+  "pretrained_models": [
+    "Existing ESM-2 35M sequence components shipped by the benchmark; no new model weights downloaded."
+  ],
+  "license": "MIT"
+}

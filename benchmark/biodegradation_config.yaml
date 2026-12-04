@@ -1,0 +1,24 @@
+dataset_version: v0.1.0
+results_version: v0.1.0
+protocol_version: biodegradation_v0.1
+task:
+  name: biodegradation_percentage
+  prediction_min: 0.0
+  prediction_max: 100.0
+  endpoints: [mass_loss_percent, depolymerization_percent, conversion_percent]
+evaluation:
+  split: cross_paper
+  group_by: paper_id
+  n_repeats: 3
+  n_folds: 5
+  seeds: [2026, 2027, 2028]
+  aggregation: pool_within_repeat_then_average
+  metric_weighting: record_micro_with_paper_macro_diagnostics
+  separate_endpoint_models: true
+score:
+  formula: 100 - MAE
+  unit: percentage_points
+  combine_endpoints: false
+limits:
+  train_seconds_per_fold: 1800
+  max_memory_mb: 8192

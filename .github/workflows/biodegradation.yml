@@ -1,0 +1,71 @@
+name: Evaluate biodegradation percentage
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'submissions/biodegradation_seqpoly/**'
+      - 'benchmark/biodegradation*'
+      - 'dataset/biodegradation/**'
+      - 'splits/biodegradation/**'
+      - 'tools/*biodegradation*'
+      - '.github/workflows/biodegradation.yml'
+permissions:
+  contents: read
+concurrency:
+  group: biodegradation-evaluate-publish
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  LOKY_MAX_CPU_COUNT: '1'
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt -r submissions/biodegradation_seqpoly/requirements.txt
+      - run: python -m pytest tests/test_biodegradation.py -q
+      - run: python tools/validate_biodegradation_submission.py --model submissions/biodegradation_seqpoly
+      - run: python -m benchmark.biodegradation_evaluate --model submissions/biodegradation_seqpoly
+      - uses: actions/upload-artifact@v4
+        with:
+          name: biodegradation-results
+          path: results/biodegradation/v0.1.0/models/biodegradation_seqpoly.json
+          if-no-files-found: error
+  publish:
+    needs: evaluate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: biodegradation-results
+          path: results/biodegradation/v0.1.0/models/
+      - run: python tools/verify_biodegradation_results.py
+      - run: python tools/make_biodegradation_leaderboard.py
+      - name: Publish verified percentage results only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/biodegradation/
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m 'Evaluate biodegradation percentage and update its leaderboard'
+          git pull --rebase origin main
+          git push origin HEAD:main

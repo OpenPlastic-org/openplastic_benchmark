@@ -307,3 +307,20 @@ PAZY export has no licence declaration; no combined licence is asserted —
 > Gambarini V, Pantos O, Kingsbury JM, Weaver L, Handley KM, Lear G (2022). PlasticDB: a
 > database of microorganisms and proteins linked to plastic biodegradation. *Database*,
 > 2022:baac008.
+
+## Biodegradation percentage task
+
+The independent [biodegradation leaderboard](biodegradation.html) uses enzyme
+sequence and polymer information only, with separate mass-loss, depolymerization
+and conversion percentage tracks. It excludes temperature, pH, buffer, reaction
+time and enzyme concentration. Each track runs three repeats of five paper-held-out
+folds; model selection uses only inner training-paper validation. MAE and RMSE are
+in percentage points, R² is reported, and Score = 100 − MAE. No aggregate score
+combines incompatible endpoints. Conversion is exploratory because only six papers
+remain after conservative extraction and overlap checks.
+
+See the [dataset card](dataset/biodegradation/v0.1.0/dataset_card.md),
+[input schema](dataset/biodegradation/v0.1.0/feature_schema.json), and
+[model](submissions/biodegradation_seqpoly/README.md). This task has its own evaluator,
+splits, results and CI workflow; temperature and pH benchmark data and scores stay
+unchanged.

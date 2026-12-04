@@ -85,6 +85,8 @@ jobs:
             task=$(python -c "import json;print(json.load(open('$d/metadata.json')).get('task','temperature'))" 2>/dev/null || echo temperature)
             if [ "$task" = "optimal_ph" ]; then
               python tools/validate_ph_submission.py --model "$d"
+            elif [ "$task" = "biodegradation_percentage" ]; then
+              python tools/validate_biodegradation_submission.py --model "$d"
             else
               python tools/validate_submission.py --model "$d"
             fi

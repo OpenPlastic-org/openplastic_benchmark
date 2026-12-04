@@ -1,0 +1,65 @@
+{
+  "version": "v0.1.0",
+  "source_sha256": {
+    "/Users/cola/GitHub/openplastic/dataset/observations.csv": "2e3644a8c7ebe553afbf36a7bc553e3dca36b1ed25c56464fc96562536dc92f0",
+    "/Users/cola/GitHub/openplastic/dataset/experiments.csv": "5f9adcd04c5bbb9bc158f75ab729303f8b9548d7aadee2ffb844ef68a5786a49",
+    "/Users/cola/GitHub/openplastic/dataset/interactions.csv": "dccbe6f9d988980b8ed2b795bf2910bf8a62b29e85a22b9948b60df95daaa38f",
+    "/Users/cola/GitHub/openplastic/dataset/proteins.csv": "b7f21b744216564ef6798163dd915985239fa1b7fde0842105ff7f96744299de",
+    "/Users/cola/GitHub/openplastic/dataset/protein_variants.csv": "af4a2af5f5dd805d96f6c8a773e30bfa7ed17b9da508b3bb5091ab2bdc3f978c",
+    "/Users/cola/GitHub/openplastic/dataset/plastics.csv": "4366bb08d90f5842565dd77958cc771355dafc348be965281eb78aeb6994b03f",
+    "/Users/cola/GitHub/openplastic/dataset/references.csv": "5aa7938627b2ca083cb9b48f9ed81277c89c74ad54bfe2f8a2d88bba005369ea"
+  },
+  "pazy_source": "dataset/ph/v0.2.0/ph_assays.jsonl",
+  "pazy_sha256": "9bae12657293519f06d29fbb44cd0f2ec7613c27a8c668ba13a4e880ce26a9e8",
+  "embeddings_sha256": "715f7a636c40bb1fe89520048f4bc4936c4034128f3a5952ff2d8fb492befa81",
+  "records": 5243,
+  "papers": 241,
+  "endpoints": {
+    "conversion_percent": {
+      "records": 1310,
+      "papers": 6,
+      "sources": {
+        "PAzY": 1310
+      }
+    },
+    "depolymerization_percent": {
+      "records": 1782,
+      "papers": 118,
+      "sources": {
+        "PAzY": 2,
+        "PlasticDB": 1780
+      }
+    },
+    "mass_loss_percent": {
+      "records": 2151,
+      "papers": 138,
+      "sources": {
+        "PAzY": 4,
+        "PlasticDB": 2147
+      }
+    }
+  },
+  "exclusions": {
+    "PlasticDB:incompatible_measurement_type": 94117,
+    "PlasticDB:not_identified_cell_free_enzyme": 2817,
+    "PlasticDB:missing_or_non_numeric": 306,
+    "PlasticDB:control_or_ambiguous_control": 1264,
+    "PlasticDB:censored_or_bound": 401,
+    "PlasticDB:incompatible_unit": 1037,
+    "PlasticDB:relative_or_product_fraction": 9,
+    "PlasticDB:outside_0_100": 28,
+    "PAzY:incompatible_measurement_type": 9817,
+    "PAzY:missing_or_ambiguous_sequence_match": 325,
+    "PAzY:incompatible_unit": 14,
+    "PAzY:shared_paper_polymer_policy": 106,
+    "PAzY:unknown_or_ambiguous_polymer": 111,
+    "PAzY:censored_or_bound": 11,
+    "PAzY:control_or_ambiguous_control": 1,
+    "PlasticDB:exact_assay_label_duplicate": 86,
+    "PAzY:exact_assay_label_duplicate": 500
+  },
+  "files": {
+    "measurements.jsonl": "35d49e6a42dec6c20e11aa609885a43db904fb43c610a0ea7829d02e41854606",
+    "exclusions.jsonl": "464ce066c3c0f5fb6ce75a4d6491aa2ec0471848dd3f7399b6f9db11b8ba63bc"
+  }
+}
