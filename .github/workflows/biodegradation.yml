@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'submissions/biodegradation_seqpoly/**'
+      - 'submissions/biodegradation_*/**'
       - 'benchmark/biodegradation*'
       - 'dataset/biodegradation/**'
       - 'splits/biodegradation/**'
@@ -23,25 +23,89 @@ jobs:
   evaluate:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    outputs:
+      evaluated: ${{ steps.run.outputs.evaluated }}
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
           cache: pip
-      - run: pip install -r requirements.txt -r submissions/biodegradation_seqpoly/requirements.txt
+      - run: pip install -r requirements.txt
+
+      - name: Decide what to evaluate
+        id: pick
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            dirs=$(find submissions -mindepth 1 -maxdepth 1 -type d | sort)
+          else
+            before="${{ github.event.before }}"
+            if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ]; then
+              before=$(git rev-parse HEAD~1)
+            fi
+            changed=$(git diff --name-only "$before" "${{ github.sha }}" || true)
+            dirs=$(printf '%s\n' "$changed" | grep '^submissions/' \
+                   | cut -d/ -f1,2 | sort -u || true)
+            # Evaluator, dataset, split or tool changes invalidate every published result.
+            if printf '%s\n' "$changed" | grep -Eq '^(benchmark/biodegradation|dataset/biodegradation|splits/biodegradation|tools/[^/]*biodegradation)'; then
+              dirs=$(find submissions -mindepth 1 -maxdepth 1 -type d | sort)
+            fi
+          fi
+          kept=""
+          for d in $dirs; do
+            [ -d "$d" ] || continue
+            task=$(python -c "import json;print(json.load(open('$d/metadata.json')).get('task','temperature'))" 2>/dev/null || echo temperature)
+            [ "$task" = "biodegradation_percentage" ] && kept="$kept $d"
+          done
+          echo "dirs=$(echo $kept)" >> "$GITHUB_OUTPUT"
+          echo "Will evaluate:${kept:- nothing}"
+
+      - name: Install submission dependencies
+        if: steps.pick.outputs.dirs != ''
+        run: |
+          for d in ${{ steps.pick.outputs.dirs }}; do
+            [ -f "$d/requirements.txt" ] && pip install -r "$d/requirements.txt" || true
+          done
+
       - run: python -m pytest tests/test_biodegradation.py -q
-      - run: python tools/validate_biodegradation_submission.py --model submissions/biodegradation_seqpoly
-      - run: python -m benchmark.biodegradation_evaluate --model submissions/biodegradation_seqpoly
+
+      - name: Validate before running
+        if: steps.pick.outputs.dirs != ''
+        run: |
+          for d in ${{ steps.pick.outputs.dirs }}; do
+            echo "::group::validate $d"
+            python tools/validate_biodegradation_submission.py --model "$d"
+            echo "::endgroup::"
+          done
+
+      - name: Evaluate
+        id: run
+        if: steps.pick.outputs.dirs != ''
+        run: |
+          set -euo pipefail
+          names=""
+          for d in ${{ steps.pick.outputs.dirs }}; do
+            name=$(basename "$d")
+            echo "::group::$name"
+            python -m benchmark.biodegradation_evaluate --model "$d"
+            echo "::endgroup::"
+            names="$names $name"
+          done
+          echo "evaluated=$(echo $names)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/upload-artifact@v4
+        if: steps.run.outputs.evaluated != ''
         with:
           name: biodegradation-results
-          path: results/biodegradation/v0.1.0/models/biodegradation_seqpoly.json
+          path: results/biodegradation/v0.1.0/models/*.json
           if-no-files-found: error
   publish:
     needs: evaluate
+    if: needs.evaluate.outputs.evaluated != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -320,7 +320,9 @@ combines incompatible endpoints. Conversion is exploratory because only six pape
 remain after conservative extraction and overlap checks.
 
 See the [dataset card](dataset/biodegradation/v0.1.0/dataset_card.md),
-[input schema](dataset/biodegradation/v0.1.0/feature_schema.json), and
-[model](submissions/biodegradation_seqpoly/README.md). This task has its own evaluator,
-splits, results and CI workflow; temperature and pH benchmark data and scores stay
-unchanged.
+[input schema](dataset/biodegradation/v0.1.0/feature_schema.json), the
+[sequence-and-polymer model](submissions/biodegradation_seqpoly/README.md), and the
+[polymer-only baseline](submissions/biodegradation_baseline_polymer_only/README.md).
+The baseline predicts each polymer's training median and is the bar a model has to
+clear. This task has its own evaluator, splits, results and CI workflow; temperature
+and pH benchmark data and scores stay unchanged.

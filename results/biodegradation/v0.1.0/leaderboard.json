@@ -3,7 +3,7 @@
   "protocol_version": "biodegradation_v0.1",
   "dataset_version": "v0.1.0",
   "score_definition": "100 - MAE (percentage points)",
-  "generated_utc": "2026-12-04T20:43:13.939423+00:00",
+  "generated_utc": "2026-12-04T21:00:22.623212+00:00",
   "endpoints": {
     "mass_loss_percent": [
       {
@@ -25,6 +25,26 @@
         "exploratory": false,
         "evaluations_run": 15,
         "rank": 1
+      },
+      {
+        "submission_id": "biodegradation_baseline_polymer_only",
+        "name": "Baseline-PolymerOnly",
+        "mae": 28.58950240198357,
+        "mae_sd": 0.42803999120713015,
+        "rmse": 34.870785590968374,
+        "rmse_sd": 0.4611544245709024,
+        "r2": -0.15576601496487355,
+        "r2_sd": 0.030636878640864475,
+        "score": 71.41049759801643,
+        "score_sd": 0.4280399912071251,
+        "paper_macro_mae": 28.07494879758632,
+        "paper_macro_mae_sd": 0.2082407419951343,
+        "n_records": 2151,
+        "n_papers": 138,
+        "largest_paper_fraction": 0.0701999070199907,
+        "exploratory": false,
+        "evaluations_run": 15,
+        "rank": 2
       }
     ],
     "depolymerization_percent": [
@@ -47,9 +67,49 @@
         "exploratory": false,
         "evaluations_run": 15,
         "rank": 1
+      },
+      {
+        "submission_id": "biodegradation_baseline_polymer_only",
+        "name": "Baseline-PolymerOnly",
+        "mae": 30.189078307145532,
+        "mae_sd": 0.31003897699832844,
+        "rmse": 34.63105521135139,
+        "rmse_sd": 0.21183443610754732,
+        "r2": -0.09253434740486699,
+        "r2_sd": 0.013382477328979412,
+        "score": 69.81092169285448,
+        "score_sd": 0.3100389769983336,
+        "paper_macro_mae": 29.593155606234287,
+        "paper_macro_mae_sd": 0.3127523384901304,
+        "n_records": 1782,
+        "n_papers": 118,
+        "largest_paper_fraction": 0.12177328843995511,
+        "exploratory": false,
+        "evaluations_run": 15,
+        "rank": 2
       }
     ],
     "conversion_percent": [
+      {
+        "submission_id": "biodegradation_baseline_polymer_only",
+        "name": "Baseline-PolymerOnly",
+        "mae": 20.78878244274809,
+        "mae_sd": 0.0,
+        "rmse": 21.002253051165507,
+        "rmse_sd": 0.0,
+        "r2": -19.837176535497193,
+        "r2_sd": 3.552713678800501e-15,
+        "score": 79.21121755725191,
+        "score_sd": 0.0,
+        "paper_macro_mae": 22.500772890946504,
+        "paper_macro_mae_sd": 0.0,
+        "n_records": 1310,
+        "n_papers": 6,
+        "largest_paper_fraction": 0.9893129770992366,
+        "exploratory": true,
+        "evaluations_run": 15,
+        "rank": 1
+      },
       {
         "submission_id": "biodegradation_seqpoly",
         "name": "Biodegradation-SeqPoly",
@@ -68,7 +128,7 @@
         "largest_paper_fraction": 0.9893129770992366,
         "exploratory": true,
         "evaluations_run": 15,
-        "rank": 1
+        "rank": 2
       }
     ]
   },

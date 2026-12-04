@@ -60,6 +60,25 @@ def test_only_sequence_and_polymer_reach_model():
     assert set(training_view([row])[0])==set(prediction_view(row))|{'paper_id','degradation_percent'}
 
 
+def test_baseline_reads_only_polymer_and_falls_back_to_global_median():
+    path=ROOT/'submissions/biodegradation_baseline_polymer_only/model.py'
+    spec=importlib.util.spec_from_file_location('bio_baseline_test',path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+    rows=[{'enzyme_sequence':'ACDEFGHIKLMNPQRSTVWY','sequence_embedding':[None]*16,
+           'polymer':'PET' if i%2==0 else 'PCL','polymer_class':'polyester',
+           'paper_id':'p'+str(i%6),'degradation_percent':float((i*11)%101)} for i in range(24)]
+    model=m.train(rows,[])
+    assert model['medians']=={'PET':42.0,'PCL':46.5}
+    pet=rows[0];pcl=rows[1]
+    assert m.predict(model,pet)==42.0 and m.predict(model,pcl)==46.5
+    unseen=dict(pet,polymer='UNSEEN')
+    assert m.predict(model,unseen)==43.0 and m.predict(model,{'polymer':None})==43.0
+    modified=dict(pet,temperature=999,pH=0,buffer='Tris',duration=999,
+                  enzyme_concentration=999,endpoint='conversion_percent',paper_id='other')
+    assert m.predict(model,modified)==m.predict(model,pet)
+    rare=[dict(r,polymer='PLA') for r in rows[:3]]
+    assert m.predict(m.train(rare,[]),rare[0])==float(np.median([r['degradation_percent'] for r in rare]))
+
+
 def test_selection_uses_disjoint_training_papers_and_ignores_excluded_fields():
     pytest.importorskip("sklearn")
     path=ROOT/'submissions/biodegradation_seqpoly/model.py'

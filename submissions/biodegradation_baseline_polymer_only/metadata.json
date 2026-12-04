@@ -1,0 +1,13 @@
+{
+  "task": "biodegradation_percentage",
+  "name": "Baseline-PolymerOnly",
+  "version": "1.0.0",
+  "author": "OpenPlastic benchmark",
+  "affiliation": "OpenPlastic",
+  "description": "Uses only the polymer. Predicts the median reported degradation percentage for that polymer in the current training fold, falling back to the global training median when a polymer has fewer than eight labels or is unseen.",
+  "external_data": [],
+  "pretrained_models": [],
+  "github_url": null,
+  "publication_url": null,
+  "license": "MIT"
+}
