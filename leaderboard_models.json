@@ -1,0 +1,23 @@
+{
+  "temperature": {
+    "v1.0.1": {
+      "openplastic_coverage_ensemble_v1_0_1": "OpenPlastic-CoverageEnsemble",
+      "openplastic_reg_kernel": "OpenPlastic-RegKernel",
+      "baseline_plastic_only": "Baseline-PlasticOnly",
+      "enzyme_only_ridge": "EnzymeOnly-Ridge",
+      "enzyme_only_gradient_boosting": "EnzymeOnly-GradientBoosting",
+      "enzyme_only_mlp": "EnzymeOnly-MLP"
+    }
+  },
+  "optimal_ph": {
+    "v0.4.0": {
+      "ph_pairs_ensemble": "pH-PairsEnsemble",
+      "ph_reg_kernel": "pH-RegKernel",
+      "ph_rlat": "OpenPlastic-RLAT",
+      "ph_baseline_prior": "pH-Baseline-Prior",
+      "ph_enzyme_only_ridge": "pH-EnzymeOnly-Ridge",
+      "ph_enzyme_only_gradient_boosting": "pH-EnzymeOnly-GradientBoosting",
+      "ph_enzyme_only_mlp": "pH-EnzymeOnly-MLP"
+    }
+  }
+}

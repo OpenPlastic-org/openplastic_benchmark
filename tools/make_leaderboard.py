@@ -19,6 +19,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from tools.leaderboard_selection import select_entries  # noqa: E402
+
 from benchmark.scoring import leaderboard_metrics, load_config, rank_entries  # noqa: E402
 
 FLAT_METRICS = [
@@ -88,6 +90,8 @@ def main() -> int:
             entries.append(flatten(result))
         except Exception as exc:
             skipped.append((f.name, str(exc)))
+
+    entries = select_entries(entries, 'temperature', version)
 
     boards: dict[str, Any] = {m: [
         {"rank": e["rank"], "submission_id": e["submission_id"],

@@ -23,6 +23,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from tools.leaderboard_selection import select_entries  # noqa: E402
+
 from benchmark.ph_task import load_ph_config               # noqa: E402
 from benchmark.scoring import rank_entries                  # noqa: E402
 
@@ -127,6 +129,8 @@ def main() -> int:
             entries.append(flatten(result))
         except Exception as exc:
             skipped.append((f.name, str(exc)))
+
+    entries = select_entries(entries, 'optimal_ph', version)
 
     # Skill vs. the declared reference baseline ('par'): the polymer-only prior.
     # lift = score difference on the same folds; skill = lift as a share of the
