@@ -1,6 +1,6 @@
 {
   "task": "optimal_ph",
-  "generated_utc": "2026-12-03T23:45:48Z",
+  "generated_utc": "2026-12-04T00:14:29Z",
   "results_version": "v0.4.0",
   "dataset_version": "v0.2.0",
   "protocol_version": "ph_v0.5",
@@ -1274,38 +1274,38 @@
       "protocol_version": "ph_v0.5",
       "split": "cross_paper",
       "evaluations_run": 15,
-      "evaluated_utc": "2026-12-03T23:38:42Z",
-      "evaluator_commit": "7ba95a182f358234903fcf3f9aa5a8b9493758b6",
+      "evaluated_utc": "2026-12-04T00:12:28Z",
+      "evaluator_commit": "3075e8fffb62b81dd18d0d8c25d8efdb3ced4774",
       "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
       "status": "completed",
       "n_samples_per_repeat": 1983,
-      "openplastic_score": 73.558,
-      "openplastic_score_sd": 0.382548,
-      "macro_retention": 0.73558,
-      "macro_retention_sd": 0.003826,
-      "micro_retention": 0.721645,
-      "micro_retention_sd": 0.001933,
+      "openplastic_score": 73.2265,
+      "openplastic_score_sd": 0.385843,
+      "macro_retention": 0.732265,
+      "macro_retention_sd": 0.003858,
+      "micro_retention": 0.721608,
+      "micro_retention_sd": 0.00239,
       "n_scored": 1514.0,
       "n_scored_sd": 0.0,
-      "macro_retention_sd_papers": 0.255147,
-      "macro_retention_sd_papers_sd": 0.004198,
-      "mae": 0.830968,
-      "mae_sd": 0.005807,
-      "rmse": 1.117393,
-      "rmse_sd": 0.006844,
-      "balanced_mae": 2.251041,
-      "balanced_mae_sd": 0.027976,
-      "r2": -0.031384,
-      "r2_sd": 0.012614,
-      "pearson": 0.253541,
-      "pearson_sd": 0.010607,
-      "spearman": 0.294749,
-      "spearman_sd": 0.009845,
-      "train_seconds": 1.577,
-      "predict_seconds": 3.364,
-      "peak_memory_mb": 393.4,
-      "interior_mae": 1.09905,
-      "interior_rmse": 1.30695,
+      "macro_retention_sd_papers": 0.255075,
+      "macro_retention_sd_papers_sd": 0.002916,
+      "mae": 0.831705,
+      "mae_sd": 0.003649,
+      "rmse": 1.117686,
+      "rmse_sd": 0.003375,
+      "balanced_mae": 2.247448,
+      "balanced_mae_sd": 0.023674,
+      "r2": -0.031896,
+      "r2_sd": 0.006226,
+      "pearson": 0.255536,
+      "pearson_sd": 0.005292,
+      "spearman": 0.296851,
+      "spearman_sd": 0.004532,
+      "train_seconds": 1.428,
+      "predict_seconds": 2.804,
+      "peak_memory_mb": 512.6,
+      "interior_mae": 1.104029,
+      "interior_rmse": 1.310907,
       "interior_n": 2094,
       "retention_per_paper": {
         "paper_0074": {
@@ -1314,7 +1314,7 @@
         },
         "paper_0205": {
           "n": 293,
-          "retention": 0.6363972106098286
+          "retention": 0.6391896400234184
         },
         "paper_0209": {
           "n": 5,
@@ -1330,11 +1330,11 @@
         },
         "paper_0245": {
           "n": 1,
-          "retention": 1.0
+          "retention": 0.5883244882486731
         },
         "paper_0259": {
           "n": 300,
-          "retention": 0.5614862191889199
+          "retention": 0.5576752298353301
         },
         "paper_0289": {
           "n": 2,
@@ -1398,7 +1398,7 @@
         },
         "paper_0567": {
           "n": 1,
-          "retention": 0.919860633587879
+          "retention": 0.8649825844249657
         },
         "paper_0574": {
           "n": 3,
@@ -1426,7 +1426,7 @@
         },
         "paper_0713": {
           "n": 3,
-          "retention": 0.8737060041407867
+          "retention": 0.7097857556935817
         },
         "paper_0724": {
           "n": 1,
@@ -1498,7 +1498,7 @@
         },
         "paper_1121": {
           "n": 1,
-          "retention": 0.912707182320442
+          "retention": 1.0
         },
         "paper_1145": {
           "n": 1,
@@ -1610,7 +1610,7 @@
         },
         "paper_1551": {
           "n": 717,
-          "retention": 0.827189631580694
+          "retention": 0.8269470839889692
         },
         "paper_1556": {
           "n": 1,
@@ -1618,7 +1618,7 @@
         },
         "paper_1570": {
           "n": 2,
-          "retention": 0.4691089108910891
+          "retention": 0.6126732673267327
         },
         "paper_1572": {
           "n": 1,
@@ -1642,7 +1642,7 @@
         },
         "paper_1586": {
           "n": 4,
-          "retention": 0.9228640776699029
+          "retention": 0.9253640776699029
         },
         "paper_1597": {
           "n": 3,
@@ -1692,87 +1692,87 @@
       "retention_per_label_source": {
         "B_plasticdb_series": {
           "n": 1149,
-          "retention": 0.7522052516238976
+          "retention": 0.7516297608709686
         },
         "C_pazy_series": {
           "n": 365,
-          "retention": 0.6142076397030728
+          "retention": 0.6130797615886857
         }
       },
       "balanced_mae_per_group": {
         "acidic": {
           "n": 12,
-          "mae": 4.408051844369707
+          "mae": 4.385397734032276
         },
         "middle": {
           "n": 1912,
-          "mae": 0.788504960782846
+          "mae": 0.7861431457105192
         },
         "alkaline": {
           "n": 59,
-          "mae": 1.6661980905437177
+          "mae": 1.6633348503977636
         }
       },
       "by_polymer": {
         "Impranil": {
           "n": 42,
-          "mae": 0.7681979602049486,
-          "rmse": 1.0695382321077045
+          "mae": 0.7624554505753794,
+          "rmse": 1.0717200799197804
         },
         "LDPE": {
           "n": 15,
-          "mae": 1.450059838194235,
-          "rmse": 1.8693163022504338
+          "mae": 1.4191553373259296,
+          "rmse": 1.8477625715738644
         },
         "NR": {
           "n": 42,
-          "mae": 0.611139526174824,
-          "rmse": 0.696843289347328
+          "mae": 0.5947138976378386,
+          "rmse": 0.6809246503709896
         },
         "PBAT": {
           "n": 60,
-          "mae": 0.620106977361044,
-          "rmse": 0.8139917531190163
+          "mae": 0.6252887191770323,
+          "rmse": 0.8170887697770866
         },
         "PBS": {
           "n": 27,
-          "mae": 0.5051422240244722,
-          "rmse": 0.5853734077864645
+          "mae": 0.501631859574746,
+          "rmse": 0.5907034091388093
         },
         "PBSA": {
           "n": 33,
-          "mae": 0.703128112788385,
-          "rmse": 1.006653652944882
+          "mae": 0.7147489713928632,
+          "rmse": 1.0141390094779545
         },
         "PCL": {
           "n": 87,
-          "mae": 0.8022398186840641,
-          "rmse": 1.0069123328409615
+          "mae": 0.797301111649329,
+          "rmse": 1.0024702878859533
         },
         "PE": {
           "n": 15,
-          "mae": 2.07410848967025,
-          "rmse": 2.706852269432471
+          "mae": 2.0795369670833415,
+          "rmse": 2.7156422487248357
         },
         "PET": {
           "n": 5151,
-          "mae": 0.8039020894716385,
-          "rmse": 1.066224476305478
+          "mae": 0.8053517123035242,
+          "rmse": 1.0674025003544467
         },
         "PHB": {
           "n": 129,
-          "mae": 1.1973215878850614,
-          "rmse": 1.5821483445601714
+          "mae": 1.2041442529095268,
+          "rmse": 1.5896581637828804
         },
         "PHO": {
           "n": 24,
-          "mae": 1.1815174677303808,
-          "rmse": 1.3530888576215998
+          "mae": 1.1819497594100647,
+          "rmse": 1.3486377259315145
         },
         "PLA": {
           "n": 72,
-          "mae": 1.0540098261179671,
-          "rmse": 1.1977699211896993
+          "mae": 1.0418180815680946,
+          "rmse": 1.1862111575948018
         },
         "PP": {
           "n": 12,
@@ -1781,51 +1781,51 @@
         },
         "PU": {
           "n": 72,
-          "mae": 1.4178619834554762,
-          "rmse": 2.2740101499338317
+          "mae": 1.4046416736070637,
+          "rmse": 2.2611292649697767
         },
         "other": {
           "n": 108,
-          "mae": 1.0094737968156504,
-          "rmse": 1.299109805396174
+          "mae": 1.0041757262532358,
+          "rmse": 1.28554437349673
         }
       },
       "by_ph_group": {
         "acidic": {
           "n": 36,
-          "mae": 4.260675822853902,
-          "rmse": 4.368437045992091
+          "mae": 4.24914845457076,
+          "rmse": 4.357066527185339
         },
         "alkaline": {
           "n": 177,
-          "mae": 1.7101346028026048,
-          "rmse": 1.8544145359163562
+          "mae": 1.7100418874041337,
+          "rmse": 1.8523174267670601
         },
         "middle": {
           "n": 5736,
-          "mae": 0.7823132718614528,
-          "rmse": 1.033971043327005
+          "mae": 0.7831532592847351,
+          "rmse": 1.0346986023999072
         }
       },
       "by_label_source": {
         "A_reported": {
           "n": 1407,
-          "mae": 0.8612092920578752,
-          "rmse": 1.1701252596562128
+          "mae": 0.8574430656734774,
+          "rmse": 1.1658780661961488
         },
         "B_plasticdb_series": {
           "n": 3447,
-          "mae": 0.7622638484632943,
-          "rmse": 1.058099587267681
+          "mae": 0.7660113432386944,
+          "rmse": 1.0622966258224782
         },
         "C_pazy_series": {
           "n": 1095,
-          "mae": 1.0083854996691224,
-          "rmse": 1.2247002216317742
+          "mae": 1.0054341188547558,
+          "rmse": 1.2198319777674598
         }
       },
-      "lift_over_prior": 5.7128,
-      "skill_vs_prior": 0.1777,
+      "lift_over_prior": 5.3813,
+      "skill_vs_prior": 0.1674,
       "rank": 3
     },
     {
@@ -1846,8 +1846,8 @@
       "protocol_version": "ph_v0.5",
       "split": "cross_paper",
       "evaluations_run": 15,
-      "evaluated_utc": "2026-12-03T23:44:45Z",
-      "evaluator_commit": "7ba95a182f358234903fcf3f9aa5a8b9493758b6",
+      "evaluated_utc": "2026-12-04T00:12:57Z",
+      "evaluator_commit": "3075e8fffb62b81dd18d0d8c25d8efdb3ced4774",
       "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
       "status": "completed",
       "n_samples_per_repeat": 1983,
@@ -1861,23 +1861,23 @@
       "n_scored_sd": 0.0,
       "macro_retention_sd_papers": 0.253344,
       "macro_retention_sd_papers_sd": 0.002281,
-      "mae": 0.828957,
-      "mae_sd": 0.011548,
-      "rmse": 1.105759,
-      "rmse_sd": 0.009021,
-      "balanced_mae": 2.319053,
-      "balanced_mae_sd": 0.03442,
-      "r2": -0.010047,
-      "r2_sd": 0.016437,
-      "pearson": 0.206381,
-      "pearson_sd": 0.019038,
-      "spearman": 0.198408,
-      "spearman_sd": 0.028012,
-      "train_seconds": 2.399,
-      "predict_seconds": 0.247,
-      "peak_memory_mb": 397.8,
-      "interior_mae": 1.057058,
-      "interior_rmse": 1.258889,
+      "mae": 0.829429,
+      "mae_sd": 0.011791,
+      "rmse": 1.106164,
+      "rmse_sd": 0.009237,
+      "balanced_mae": 2.319216,
+      "balanced_mae_sd": 0.03456,
+      "r2": -0.010791,
+      "r2_sd": 0.016832,
+      "pearson": 0.205711,
+      "pearson_sd": 0.019423,
+      "spearman": 0.197725,
+      "spearman_sd": 0.028201,
+      "train_seconds": 1.566,
+      "predict_seconds": 0.174,
+      "peak_memory_mb": 513.1,
+      "interior_mae": 1.057952,
+      "interior_rmse": 1.259811,
       "interior_n": 2094,
       "retention_per_paper": {
         "paper_0074": {
@@ -2278,7 +2278,7 @@
         },
         "middle": {
           "n": 1912,
-          "mae": 0.7798926249751758
+          "mae": 0.7813932103162591
         },
         "alkaline": {
           "n": 59,
@@ -2294,22 +2294,22 @@
         "LDPE": {
           "n": 15,
           "mae": 1.5730077311374038,
-          "rmse": 1.9037205406666369
+          "rmse": 1.903720540666637
         },
         "NR": {
           "n": 42,
-          "mae": 0.5197478929926662,
+          "mae": 0.5197478929926664,
           "rmse": 0.64641793610472
         },
         "PBAT": {
           "n": 60,
-          "mae": 0.7079156653580522,
-          "rmse": 0.8405678139211239
+          "mae": 0.7060589535794777,
+          "rmse": 0.8392501482359055
         },
         "PBS": {
           "n": 27,
           "mae": 0.7038559369806373,
-          "rmse": 0.7762294285387424
+          "rmse": 0.7762294285387425
         },
         "PBSA": {
           "n": 33,
@@ -2318,7 +2318,7 @@
         },
         "PCL": {
           "n": 87,
-          "mae": 0.7255767024376728,
+          "mae": 0.7255767024376729,
           "rmse": 0.9796772111321843
         },
         "PE": {
@@ -2328,8 +2328,8 @@
         },
         "PET": {
           "n": 5151,
-          "mae": 0.7973389474454663,
-          "rmse": 1.054572103156594
+          "mae": 0.797905165846428,
+          "rmse": 1.0550774110576857
         },
         "PHB": {
           "n": 129,
@@ -2358,8 +2358,8 @@
         },
         "other": {
           "n": 108,
-          "mae": 1.0187253125580884,
-          "rmse": 1.2640332233457718
+          "mae": 1.018725312558088,
+          "rmse": 1.2640332233457716
         }
       },
       "by_ph_group": {
@@ -2375,20 +2375,20 @@
         },
         "middle": {
           "n": 5736,
-          "mae": 0.7741655167317508,
-          "rmse": 1.013082723686591
+          "mae": 0.774654566291834,
+          "rmse": 1.0135436613965685
         }
       },
       "by_label_source": {
         "A_reported": {
           "n": 1407,
-          "mae": 0.8517115463360337,
-          "rmse": 1.1553358385308365
+          "mae": 0.8517436223130809,
+          "rmse": 1.155337820177437
         },
         "B_plasticdb_series": {
           "n": 3447,
-          "mae": 0.7578093095166131,
-          "rmse": 1.0384017938761643
+          "mae": 0.7586100224196978,
+          "rmse": 1.0391491190716975
         },
         "C_pazy_series": {
           "n": 1095,
@@ -2418,8 +2418,8 @@
       "protocol_version": "ph_v0.5",
       "split": "cross_paper",
       "evaluations_run": 15,
-      "evaluated_utc": "2026-12-03T23:45:22Z",
-      "evaluator_commit": "7ba95a182f358234903fcf3f9aa5a8b9493758b6",
+      "evaluated_utc": "2026-12-04T00:13:35Z",
+      "evaluator_commit": "3075e8fffb62b81dd18d0d8c25d8efdb3ced4774",
       "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
       "status": "completed",
       "n_samples_per_repeat": 1983,
@@ -2445,9 +2445,9 @@
       "pearson_sd": 0.03186,
       "spearman": 0.22977,
       "spearman_sd": 0.045825,
-      "train_seconds": 1.99,
-      "predict_seconds": 0.134,
-      "peak_memory_mb": 400.4,
+      "train_seconds": 2.179,
+      "predict_seconds": 0.119,
+      "peak_memory_mb": 512.7,
       "interior_mae": 0.998176,
       "interior_rmse": 1.2469,
       "interior_n": 2094,
@@ -2854,29 +2854,29 @@
         },
         "alkaline": {
           "n": 59,
-          "mae": 1.788717951836092
+          "mae": 1.7887179518360925
         }
       },
       "by_polymer": {
         "Impranil": {
           "n": 42,
           "mae": 0.8889988852620664,
-          "rmse": 1.1056652285870345
+          "rmse": 1.1056652285870348
         },
         "LDPE": {
           "n": 15,
-          "mae": 1.5183534995341816,
-          "rmse": 1.7595539836280902
+          "mae": 1.5183534995341814,
+          "rmse": 1.75955398362809
         },
         "NR": {
           "n": 42,
           "mae": 0.8033578187572604,
-          "rmse": 0.9759819226532193
+          "rmse": 0.9759819226532191
         },
         "PBAT": {
           "n": 60,
           "mae": 0.7369313078956184,
-          "rmse": 0.863274334776869
+          "rmse": 0.8632743347768692
         },
         "PBS": {
           "n": 27,
@@ -2885,12 +2885,12 @@
         },
         "PBSA": {
           "n": 33,
-          "mae": 0.8924380004647687,
-          "rmse": 1.132167622075482
+          "mae": 0.8924380004647686,
+          "rmse": 1.1321676220754817
         },
         "PCL": {
           "n": 87,
-          "mae": 1.0208263430721063,
+          "mae": 1.020826343072106,
           "rmse": 1.1634888113208481
         },
         "PE": {
@@ -2905,18 +2905,18 @@
         },
         "PHB": {
           "n": 129,
-          "mae": 1.2495190135339782,
+          "mae": 1.249519013533978,
           "rmse": 1.584839194026651
         },
         "PHO": {
           "n": 24,
-          "mae": 1.1147953100163415,
-          "rmse": 1.3143349205853216
+          "mae": 1.1147953100163412,
+          "rmse": 1.3143349205853214
         },
         "PLA": {
           "n": 72,
           "mae": 1.0789076915400555,
-          "rmse": 1.2578976607670551
+          "rmse": 1.2578976607670556
         },
         "PP": {
           "n": 12,
@@ -2925,13 +2925,13 @@
         },
         "PU": {
           "n": 72,
-          "mae": 1.444127956706921,
-          "rmse": 2.257209391319927
+          "mae": 1.4441279567069207,
+          "rmse": 2.2572093913199267
         },
         "other": {
           "n": 108,
           "mae": 1.1012558344323868,
-          "rmse": 1.3985131851676713
+          "rmse": 1.398513185167671
         }
       },
       "by_ph_group": {
@@ -2947,14 +2947,14 @@
         },
         "middle": {
           "n": 5736,
-          "mae": 0.8702360299577394,
+          "mae": 0.8702360299577392,
           "rmse": 1.0908338766993833
         }
       },
       "by_label_source": {
         "A_reported": {
           "n": 1407,
-          "mae": 0.9337730652832343,
+          "mae": 0.9337730652832342,
           "rmse": 1.2400077497646356
         },
         "B_plasticdb_series": {
@@ -2965,7 +2965,7 @@
         "C_pazy_series": {
           "n": 1095,
           "mae": 1.0679445408765327,
-          "rmse": 1.274511509535963
+          "rmse": 1.2745115095359631
         }
       },
       "lift_over_prior": 3.9858,
@@ -3562,8 +3562,8 @@
       "protocol_version": "ph_v0.5",
       "split": "cross_paper",
       "evaluations_run": 15,
-      "evaluated_utc": "2026-12-03T23:43:57Z",
-      "evaluator_commit": "7ba95a182f358234903fcf3f9aa5a8b9493758b6",
+      "evaluated_utc": "2026-12-04T00:13:41Z",
+      "evaluator_commit": "3075e8fffb62b81dd18d0d8c25d8efdb3ced4774",
       "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
       "status": "completed",
       "n_samples_per_repeat": 1983,
@@ -3589,9 +3589,9 @@
       "pearson_sd": 0.002994,
       "spearman": -0.051783,
       "spearman_sd": 0.007003,
-      "train_seconds": 0.31,
-      "predict_seconds": 0.144,
-      "peak_memory_mb": 399.6,
+      "train_seconds": 0.13,
+      "predict_seconds": 0.111,
+      "peak_memory_mb": 513.1,
       "interior_mae": 1.398346,
       "interior_rmse": 1.686437,
       "interior_n": 2094,
@@ -3990,11 +3990,11 @@
       "balanced_mae_per_group": {
         "acidic": {
           "n": 12,
-          "mae": 4.011005992718185
+          "mae": 4.011005992718181
         },
         "middle": {
           "n": 1912,
-          "mae": 1.1733278687412518
+          "mae": 1.1733278687412507
         },
         "alkaline": {
           "n": 59,
@@ -4004,63 +4004,63 @@
       "by_polymer": {
         "Impranil": {
           "n": 42,
-          "mae": 0.8394223040494693,
-          "rmse": 1.112659903210573
+          "mae": 0.8394223040494706,
+          "rmse": 1.1126599032105735
         },
         "LDPE": {
           "n": 15,
-          "mae": 1.394019365775595,
-          "rmse": 1.6747269301643792
+          "mae": 1.3940193657755948,
+          "rmse": 1.6747269301643806
         },
         "NR": {
           "n": 42,
-          "mae": 0.6040180267873709,
-          "rmse": 0.7405928376551231
+          "mae": 0.6040180267873697,
+          "rmse": 0.7405928376551226
         },
         "PBAT": {
           "n": 60,
-          "mae": 0.8213243025243195,
-          "rmse": 0.9300056746936246
+          "mae": 0.8213243025243199,
+          "rmse": 0.9300056746936247
         },
         "PBS": {
           "n": 27,
-          "mae": 0.7899762649609529,
-          "rmse": 1.021287422275676
+          "mae": 0.789976264960952,
+          "rmse": 1.0212874222756758
         },
         "PBSA": {
           "n": 33,
-          "mae": 1.0941144190296797,
-          "rmse": 1.3047308745361605
+          "mae": 1.0941144190296808,
+          "rmse": 1.3047308745361612
         },
         "PCL": {
           "n": 87,
-          "mae": 0.9959414687855199,
-          "rmse": 1.1585042836800346
+          "mae": 0.9959414687855183,
+          "rmse": 1.158504283680033
         },
         "PE": {
           "n": 15,
-          "mae": 2.0425653538873396,
-          "rmse": 2.46868538991521
+          "mae": 2.04256535388734,
+          "rmse": 2.4686853899152106
         },
         "PET": {
           "n": 5151,
-          "mae": 1.184828957862636,
-          "rmse": 1.4160440231453761
+          "mae": 1.1848289578626345,
+          "rmse": 1.4160440231453746
         },
         "PHB": {
           "n": 129,
-          "mae": 1.2568604444829277,
-          "rmse": 1.5871465956471666
+          "mae": 1.2568604444829274,
+          "rmse": 1.5871465956471664
         },
         "PHO": {
           "n": 24,
-          "mae": 1.0822749468917674,
-          "rmse": 1.2650317531787107
+          "mae": 1.0822749468917656,
+          "rmse": 1.265031753178709
         },
         "PLA": {
           "n": 72,
-          "mae": 0.9258215060188824,
-          "rmse": 1.1771633052100887
+          "mae": 0.9258215060188815,
+          "rmse": 1.1771633052100872
         },
         "PP": {
           "n": 12,
@@ -4069,47 +4069,47 @@
         },
         "PU": {
           "n": 72,
-          "mae": 1.6899637663575002,
+          "mae": 1.689963766357501,
           "rmse": 2.3691266198363854
         },
         "other": {
           "n": 108,
-          "mae": 1.0225833651127547,
-          "rmse": 1.292449406658794
+          "mae": 1.0225833651127556,
+          "rmse": 1.2924494066587946
         }
       },
       "by_ph_group": {
         "acidic": {
           "n": 36,
           "mae": 4.059319315791917,
-          "rmse": 4.181203002944686
+          "rmse": 4.181203002944685
         },
         "alkaline": {
           "n": 177,
-          "mae": 1.8513191301356582,
-          "rmse": 1.9836664403833961
+          "mae": 1.8513191301356577,
+          "rmse": 1.983666440383396
         },
         "middle": {
           "n": 5736,
-          "mae": 1.134400292497741,
-          "rmse": 1.3636055892491987
+          "mae": 1.1344002924977397,
+          "rmse": 1.3636055892491974
         }
       },
       "by_label_source": {
         "A_reported": {
           "n": 1407,
-          "mae": 0.9087539406502373,
+          "mae": 0.9087539406502374,
           "rmse": 1.2038700741820052
         },
         "B_plasticdb_series": {
           "n": 3447,
-          "mae": 1.327725929980394,
-          "rmse": 1.551435200358125
+          "mae": 1.327725929980392,
+          "rmse": 1.5514352003581229
         },
         "C_pazy_series": {
           "n": 1095,
-          "mae": 1.0278091178376811,
-          "rmse": 1.2296027471577047
+          "mae": 1.0278091178376807,
+          "rmse": 1.2296027471577045
         }
       },
       "lift_over_prior": 2.6113,
@@ -4705,7 +4705,7 @@
         "rank": 3,
         "submission_id": "ph_enzyme_only",
         "submission_name": "pH-EnzymeOnly",
-        "value": 73.558
+        "value": 73.2265
       },
       {
         "rank": 4,
@@ -4755,7 +4755,7 @@
         "rank": 3,
         "submission_id": "ph_enzyme_only",
         "submission_name": "pH-EnzymeOnly",
-        "value": 5.7128
+        "value": 5.3813
       },
       {
         "rank": 4,
@@ -4805,7 +4805,7 @@
         "rank": 3,
         "submission_id": "ph_enzyme_only",
         "submission_name": "pH-EnzymeOnly",
-        "value": 0.1777
+        "value": 0.1674
       },
       {
         "rank": 4,
@@ -4855,7 +4855,7 @@
         "rank": 3,
         "submission_id": "ph_enzyme_only",
         "submission_name": "pH-EnzymeOnly",
-        "value": 0.73558
+        "value": 0.732265
       },
       {
         "rank": 4,
@@ -4905,7 +4905,7 @@
         "rank": 3,
         "submission_id": "ph_enzyme_only",
         "submission_name": "pH-EnzymeOnly",
-        "value": 0.721645
+        "value": 0.721608
       },
       {
         "rank": 4,
@@ -4949,19 +4949,19 @@
         "rank": 2,
         "submission_id": "ph_enzyme_only_gradient_boosting",
         "submission_name": "pH-EnzymeOnly-GradientBoosting",
-        "value": 0.828957
+        "value": 0.829429
       },
       {
         "rank": 3,
-        "submission_id": "ph_enzyme_only",
-        "submission_name": "pH-EnzymeOnly",
-        "value": 0.830968
-      },
-      {
-        "rank": 4,
         "submission_id": "ph_pairs_ensemble",
         "submission_name": "pH-PairsEnsemble",
         "value": 0.831195
+      },
+      {
+        "rank": 4,
+        "submission_id": "ph_enzyme_only",
+        "submission_name": "pH-EnzymeOnly",
+        "value": 0.831705
       },
       {
         "rank": 5,
@@ -5005,7 +5005,7 @@
         "rank": 3,
         "submission_id": "ph_enzyme_only_gradient_boosting",
         "submission_name": "pH-EnzymeOnly-GradientBoosting",
-        "value": 1.105759
+        "value": 1.106164
       },
       {
         "rank": 4,
@@ -5017,7 +5017,7 @@
         "rank": 5,
         "submission_id": "ph_enzyme_only",
         "submission_name": "pH-EnzymeOnly",
-        "value": 1.117393
+        "value": 1.117686
       },
       {
         "rank": 6,
@@ -5047,15 +5047,15 @@
       },
       {
         "rank": 2,
-        "submission_id": "ph_pairs_ensemble",
-        "submission_name": "pH-PairsEnsemble",
-        "value": 2.247483
+        "submission_id": "ph_enzyme_only",
+        "submission_name": "pH-EnzymeOnly",
+        "value": 2.247448
       },
       {
         "rank": 3,
-        "submission_id": "ph_enzyme_only",
-        "submission_name": "pH-EnzymeOnly",
-        "value": 2.251041
+        "submission_id": "ph_pairs_ensemble",
+        "submission_name": "pH-PairsEnsemble",
+        "value": 2.247483
       },
       {
         "rank": 4,
@@ -5073,7 +5073,7 @@
         "rank": 6,
         "submission_id": "ph_enzyme_only_gradient_boosting",
         "submission_name": "pH-EnzymeOnly-GradientBoosting",
-        "value": 2.319053
+        "value": 2.319216
       },
       {
         "rank": 7,
@@ -5105,7 +5105,7 @@
         "rank": 3,
         "submission_id": "ph_enzyme_only_gradient_boosting",
         "submission_name": "pH-EnzymeOnly-GradientBoosting",
-        "value": -0.010047
+        "value": -0.010791
       },
       {
         "rank": 4,
@@ -5117,7 +5117,7 @@
         "rank": 5,
         "submission_id": "ph_enzyme_only",
         "submission_name": "pH-EnzymeOnly",
-        "value": -0.031384
+        "value": -0.031896
       },
       {
         "rank": 6,
@@ -5149,7 +5149,7 @@
         "rank": 2,
         "submission_id": "ph_enzyme_only",
         "submission_name": "pH-EnzymeOnly",
-        "value": 0.253541
+        "value": 0.255536
       },
       {
         "rank": 3,
@@ -5161,7 +5161,7 @@
         "rank": 4,
         "submission_id": "ph_enzyme_only_gradient_boosting",
         "submission_name": "pH-EnzymeOnly-GradientBoosting",
-        "value": 0.206381
+        "value": 0.205711
       },
       {
         "rank": 5,
@@ -5193,7 +5193,7 @@
         "rank": 1,
         "submission_id": "ph_enzyme_only",
         "submission_name": "pH-EnzymeOnly",
-        "value": 0.294749
+        "value": 0.296851
       },
       {
         "rank": 2,
@@ -5211,7 +5211,7 @@
         "rank": 4,
         "submission_id": "ph_enzyme_only_gradient_boosting",
         "submission_name": "pH-EnzymeOnly-GradientBoosting",
-        "value": 0.198408
+        "value": 0.197725
       },
       {
         "rank": 5,
@@ -5241,33 +5241,33 @@
     "train_seconds": [
       {
         "rank": 1,
+        "submission_id": "ph_enzyme_only_ridge",
+        "submission_name": "pH-EnzymeOnly-Ridge",
+        "value": 0.13
+      },
+      {
+        "rank": 2,
         "submission_id": "ph_baseline_prior",
         "submission_name": "pH-Baseline-Prior",
         "value": 0.188
       },
       {
-        "rank": 2,
-        "submission_id": "ph_enzyme_only_ridge",
-        "submission_name": "pH-EnzymeOnly-Ridge",
-        "value": 0.31
-      },
-      {
         "rank": 3,
         "submission_id": "ph_enzyme_only",
         "submission_name": "pH-EnzymeOnly",
-        "value": 1.577
+        "value": 1.428
       },
       {
         "rank": 4,
-        "submission_id": "ph_enzyme_only_mlp",
-        "submission_name": "pH-EnzymeOnly-MLP",
-        "value": 1.99
+        "submission_id": "ph_enzyme_only_gradient_boosting",
+        "submission_name": "pH-EnzymeOnly-GradientBoosting",
+        "value": 1.566
       },
       {
         "rank": 5,
-        "submission_id": "ph_enzyme_only_gradient_boosting",
-        "submission_name": "pH-EnzymeOnly-GradientBoosting",
-        "value": 2.399
+        "submission_id": "ph_enzyme_only_mlp",
+        "submission_name": "pH-EnzymeOnly-MLP",
+        "value": 2.179
       },
       {
         "rank": 6,
@@ -5297,21 +5297,21 @@
       },
       {
         "rank": 2,
-        "submission_id": "ph_enzyme_only_mlp",
-        "submission_name": "pH-EnzymeOnly-MLP",
-        "value": 0.134
+        "submission_id": "ph_enzyme_only_ridge",
+        "submission_name": "pH-EnzymeOnly-Ridge",
+        "value": 0.111
       },
       {
         "rank": 3,
-        "submission_id": "ph_enzyme_only_ridge",
-        "submission_name": "pH-EnzymeOnly-Ridge",
-        "value": 0.144
+        "submission_id": "ph_enzyme_only_mlp",
+        "submission_name": "pH-EnzymeOnly-MLP",
+        "value": 0.119
       },
       {
         "rank": 4,
         "submission_id": "ph_enzyme_only_gradient_boosting",
         "submission_name": "pH-EnzymeOnly-GradientBoosting",
-        "value": 0.247
+        "value": 0.174
       },
       {
         "rank": 5,
@@ -5327,15 +5327,15 @@
       },
       {
         "rank": 7,
-        "submission_id": "ph_rlat",
-        "submission_name": "OpenPlastic-RLAT",
-        "value": 2.85
+        "submission_id": "ph_enzyme_only",
+        "submission_name": "pH-EnzymeOnly",
+        "value": 2.804
       },
       {
         "rank": 8,
-        "submission_id": "ph_enzyme_only",
-        "submission_name": "pH-EnzymeOnly",
-        "value": 3.364
+        "submission_id": "ph_rlat",
+        "submission_name": "OpenPlastic-RLAT",
+        "value": 2.85
       }
     ]
   },
