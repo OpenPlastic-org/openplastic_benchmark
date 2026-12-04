@@ -3,7 +3,7 @@
   "protocol_version": "biodegradation_v0.1",
   "dataset_version": "v0.1.0",
   "score_definition": "100 - MAE (percentage points)",
-  "generated_utc": "2026-12-04T21:00:22.623212+00:00",
+  "generated_utc": "2026-12-04T21:14:54.056862+00:00",
   "endpoints": {
     "mass_loss_percent": [
       {
