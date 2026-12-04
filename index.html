@@ -174,7 +174,7 @@ const TASK = PARAMS.get('task') === 'ph' ? 'ph' : 'temperature';
 // pH dataset param selects the RESULTS version (results/ph/<version>/): v0.4.0 is the
 // current ph_v0.5 board (measured-activity protocol); v0.3.0 is the frozen ph_v0.4
 // archive; v0.2.0 is the frozen ph_v0.3 archive; v0.1.0 is the frozen ph_v0.2 archive.
-const DATASET = PARAMS.get('dataset') || (TASK === 'ph' ? 'v0.4.0' : 'v0.0.1');
+const DATASET = PARAMS.get('dataset') || (TASK === 'ph' ? 'v0.4.0' : 'v1.0.1');
 // For pH, DATASET selects a RESULTS version (results/ph/<v>/); the dataset files the
 // page links to live under dataset/ph/<dataset_version>, which the leaderboard JSON
 // declares. Updated once the leaderboard loads.
@@ -266,7 +266,7 @@ document.getElementById('dataset-links').innerHTML = TASK === 'ph'
      <a href="?task=ph&amp;dataset=v0.2.0">ph_v0.3 archive</a> ·
      <a href="?task=ph&amp;dataset=v0.1.0">ph_v0.2 archive</a> ·
      <a href="?task=temperature">← temperature task</a>`
-  : `<a href="?dataset=${esc(DATASET)}">v0.0.1 (trial)</a> · <a href="?dataset=v1.0">v1.0 archive</a> ·
+  : `<a href="?dataset=v1.0.1">v1.0.1 (current)</a> · <a href="?dataset=v0.0.1">v0.0.1 archive</a> · <a href="?dataset=v1.0">v1.0 archive</a> ·
      <a href="?task=ph">optimal-pH task →</a>`;
 document.querySelectorAll('.tasklink').forEach(a =>
   a.classList.toggle('active', a.dataset.task === TASK));

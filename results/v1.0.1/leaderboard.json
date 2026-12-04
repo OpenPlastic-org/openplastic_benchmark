@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-01T20:21:56Z",
+  "generated_utc": "2026-12-03T23:45:47Z",
   "dataset_version": "v1.0.1",
   "protocol_version": "v1.0",
   "score_definition": {
@@ -96,7 +96,7 @@
     "predict_seconds": "Predict time"
   },
   "caveat": "All benchmark data is public. These results show performance under a declared protocol; they are not blind-test results.",
-  "n_models": 8,
+  "n_models": 12,
   "overall": [
     {
       "submission_id": "openplastic_coverage_ensemble_pazy",
@@ -1461,6 +1461,778 @@
       "rank": 7
     },
     {
+      "submission_id": "enzyme_only",
+      "submission_name": "EnzymeOnly",
+      "model_version": "1.0.0",
+      "author": "OpenPlastic",
+      "affiliation": null,
+      "description": "Sequence-only Extra Trees using amino-acid composition, sequence length and supplied ESM-2 components; no polymer, organism, assay conditions or measured melting temperature. All fitting is fold-local.",
+      "github_url": null,
+      "publication_url": null,
+      "license": "MIT",
+      "external_data": [],
+      "pretrained_models": [
+        "ESM-2 (facebook/esm2_t12_35M_UR50D), https://huggingface.co/facebook/esm2_t12_35M_UR50D \u2014 only the precomputed benchmark components are reused; no model weights downloaded or loaded."
+      ],
+      "implements_score_temperature": false,
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "split": "cross_paper",
+      "evaluations_run": 15,
+      "evaluated_utc": "2026-12-03T23:37:54Z",
+      "evaluator_commit": "7ba95a182f358234903fcf3f9aa5a8b9493758b6",
+      "dataset_sha256": "a706315e7c981a57550d0d52bc89537b2d2eda72198ffc87b2d855a82d78f3c6",
+      "status": "completed",
+      "n_samples_per_repeat": 903,
+      "openplastic_score": 54.2687,
+      "micro_top1": 0.445183,
+      "micro_top1_sd": 0.009042,
+      "micro_top2": 0.644149,
+      "micro_top2_sd": 0.00261,
+      "micro_top3": 0.767811,
+      "micro_top3_sd": 0.014076,
+      "macro_top1": 0.365615,
+      "macro_top1_sd": 0.008505,
+      "macro_top2": 0.563109,
+      "macro_top2_sd": 0.006593,
+      "macro_top3": 0.679047,
+      "macro_top3_sd": 0.021457,
+      "top1_mae": 9.727785,
+      "top1_mae_sd": 0.063346,
+      "top1_rmse": 13.510161,
+      "top1_rmse_sd": 0.031944,
+      "macro_top1_mae": 12.161062,
+      "macro_top1_mae_sd": 0.130368,
+      "top2_min_mae": 5.566397,
+      "top2_min_mae_sd": 0.018995,
+      "top3_min_mae": 3.765954,
+      "top3_min_mae_sd": 0.192894,
+      "acc_within_10c_top1": 0.727944,
+      "acc_within_10c_top1_sd": 0.004176,
+      "acc_within_10c_top3": 0.955334,
+      "acc_within_10c_top3_sd": 0.007023,
+      "pairwise_accuracy": null,
+      "train_seconds": 0.611,
+      "predict_seconds": 1.338,
+      "peak_memory_mb": 241.1,
+      "macro_top1_per_group": {
+        "low": 0.1349206349206349,
+        "moderate": 0.521978021978022,
+        "high": 0.5114285714285715,
+        "very_high": 0.25396825396825395
+      },
+      "by_polymer": {
+        "Impranil": {
+          "n": 36,
+          "top1": 0.3611111111111111,
+          "top3": 0.4166666666666667,
+          "top1_mae": 16.0
+        },
+        "LDPE": {
+          "n": 18,
+          "top1": 0.16666666666666666,
+          "top3": 0.3888888888888889,
+          "top1_mae": 19.166666666666668
+        },
+        "NR": {
+          "n": 24,
+          "top1": 0.7083333333333334,
+          "top3": 0.75,
+          "top1_mae": 5.166666666666667
+        },
+        "None": {
+          "n": 12,
+          "top1": 0.0,
+          "top3": 0.25,
+          "top1_mae": 17.5
+        },
+        "Nylon 6": {
+          "n": 39,
+          "top1": 0.20512820512820512,
+          "top3": 0.717948717948718,
+          "top1_mae": 13.974358974358974
+        },
+        "Nylon oligomer": {
+          "n": 30,
+          "top1": 0.26666666666666666,
+          "top3": 0.7666666666666667,
+          "top1_mae": 11.033333333333333
+        },
+        "PBAT": {
+          "n": 108,
+          "top1": 0.2962962962962963,
+          "top3": 0.46296296296296297,
+          "top1_mae": 16.83425925925926
+        },
+        "PBS": {
+          "n": 30,
+          "top1": 0.3333333333333333,
+          "top3": 0.6333333333333333,
+          "top1_mae": 10.366666666666667
+        },
+        "PBSA": {
+          "n": 30,
+          "top1": 0.4666666666666667,
+          "top3": 0.7666666666666667,
+          "top1_mae": 8.666666666666666
+        },
+        "PCL": {
+          "n": 141,
+          "top1": 0.5035460992907801,
+          "top3": 0.7375886524822695,
+          "top1_mae": 8.388652482269505
+        },
+        "PET": {
+          "n": 1743,
+          "top1": 0.48422260470453243,
+          "top3": 0.8336201950659782,
+          "top1_mae": 8.360585197934595
+        },
+        "PHB": {
+          "n": 117,
+          "top1": 0.3333333333333333,
+          "top3": 0.6752136752136753,
+          "top1_mae": 14.282051282051283
+        },
+        "PHO": {
+          "n": 21,
+          "top1": 0.3333333333333333,
+          "top3": 0.5714285714285714,
+          "top1_mae": 8.142857142857142
+        },
+        "PLA": {
+          "n": 102,
+          "top1": 0.23529411764705882,
+          "top3": 0.6372549019607843,
+          "top1_mae": 14.011470588235294
+        },
+        "PP": {
+          "n": 12,
+          "top1": 1.0,
+          "top3": 1.0,
+          "top1_mae": 0.0
+        },
+        "PU": {
+          "n": 66,
+          "top1": 0.5151515151515151,
+          "top3": 0.6818181818181818,
+          "top1_mae": 10.272727272727273
+        },
+        "other": {
+          "n": 138,
+          "top1": 0.41304347826086957,
+          "top3": 0.7028985507246377,
+          "top1_mae": 11.826086956521738
+        }
+      },
+      "by_temperature_group": {
+        "high": {
+          "n": 1050,
+          "top1": 0.5133333333333333,
+          "top3": 0.8457142857142858,
+          "top1_mae": 7.833142857142857
+        },
+        "low": {
+          "n": 378,
+          "top1": 0.15608465608465608,
+          "top3": 0.4417989417989418,
+          "top1_mae": 18.425396825396824
+        },
+        "moderate": {
+          "n": 1092,
+          "top1": 0.5073260073260073,
+          "top3": 0.8360805860805861,
+          "top1_mae": 7.676712454212454
+        },
+        "very_high": {
+          "n": 189,
+          "top1": 0.2857142857142857,
+          "top3": 0.5925925925925926,
+          "top1_mae": 14.708994708994709
+        }
+      },
+      "rank": 8
+    },
+    {
+      "submission_id": "enzyme_only_mlp",
+      "submission_name": "EnzymeOnly-MLP",
+      "model_version": "1.0.0",
+      "author": "OpenPlastic",
+      "affiliation": null,
+      "description": "MLP scalar regression from amino-acid composition, sequence length and supplied ESM-2 features only. No polymer, organism or assay information. Training-fold imputation and scaling; fixed hyperparameters.",
+      "github_url": null,
+      "publication_url": null,
+      "license": "MIT",
+      "external_data": [],
+      "pretrained_models": [
+        "ESM-2 (facebook/esm2_t12_35M_UR50D), https://huggingface.co/facebook/esm2_t12_35M_UR50D \u2014 only the precomputed benchmark components are reused; no model weights downloaded or loaded."
+      ],
+      "implements_score_temperature": false,
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "split": "cross_paper",
+      "evaluations_run": 15,
+      "evaluated_utc": "2026-12-03T23:44:45Z",
+      "evaluator_commit": "7ba95a182f358234903fcf3f9aa5a8b9493758b6",
+      "dataset_sha256": "a706315e7c981a57550d0d52bc89537b2d2eda72198ffc87b2d855a82d78f3c6",
+      "status": "completed",
+      "n_samples_per_repeat": 903,
+      "openplastic_score": 54.112,
+      "micro_top1": 0.425618,
+      "micro_top1_sd": 0.010402,
+      "micro_top2": 0.650055,
+      "micro_top2_sd": 0.004521,
+      "micro_top3": 0.805094,
+      "micro_top3_sd": 0.008287,
+      "macro_top1": 0.342129,
+      "macro_top1_sd": 0.016993,
+      "macro_top2": 0.561198,
+      "macro_top2_sd": 0.009951,
+      "macro_top3": 0.706171,
+      "macro_top3_sd": 0.024041,
+      "top1_mae": 9.350472,
+      "top1_mae_sd": 0.125733,
+      "top1_rmse": 12.670249,
+      "top1_rmse_sd": 0.232309,
+      "macro_top1_mae": 11.645996,
+      "macro_top1_mae_sd": 0.341287,
+      "top2_min_mae": 6.012178,
+      "top2_min_mae_sd": 0.100881,
+      "top3_min_mae": 3.647608,
+      "top3_min_mae_sd": 0.141611,
+      "acc_within_10c_top1": 0.746032,
+      "acc_within_10c_top1_sd": 0.008205,
+      "acc_within_10c_top3": 0.936139,
+      "acc_within_10c_top3_sd": 0.006787,
+      "pairwise_accuracy": null,
+      "train_seconds": 1.477,
+      "predict_seconds": 0.076,
+      "peak_memory_mb": 239.0,
+      "macro_top1_per_group": {
+        "low": 0.1349206349206349,
+        "moderate": 0.5302197802197802,
+        "high": 0.4342857142857143,
+        "very_high": 0.1746031746031746
+      },
+      "by_polymer": {
+        "Impranil": {
+          "n": 36,
+          "top1": 0.3611111111111111,
+          "top3": 0.4444444444444444,
+          "top1_mae": 14.61111111111111
+        },
+        "LDPE": {
+          "n": 18,
+          "top1": 0.2222222222222222,
+          "top3": 0.5,
+          "top1_mae": 18.055555555555557
+        },
+        "NR": {
+          "n": 24,
+          "top1": 0.5833333333333334,
+          "top3": 0.9583333333333334,
+          "top1_mae": 6.0
+        },
+        "None": {
+          "n": 12,
+          "top1": 0.0,
+          "top3": 0.6666666666666666,
+          "top1_mae": 17.5
+        },
+        "Nylon 6": {
+          "n": 39,
+          "top1": 0.28205128205128205,
+          "top3": 0.8205128205128205,
+          "top1_mae": 9.615384615384615
+        },
+        "Nylon oligomer": {
+          "n": 30,
+          "top1": 0.36666666666666664,
+          "top3": 0.7666666666666667,
+          "top1_mae": 10.766666666666667
+        },
+        "PBAT": {
+          "n": 108,
+          "top1": 0.26851851851851855,
+          "top3": 0.48148148148148145,
+          "top1_mae": 13.586111111111112
+        },
+        "PBS": {
+          "n": 30,
+          "top1": 0.06666666666666667,
+          "top3": 0.7333333333333333,
+          "top1_mae": 13.7
+        },
+        "PBSA": {
+          "n": 30,
+          "top1": 0.43333333333333335,
+          "top3": 0.8666666666666667,
+          "top1_mae": 10.0
+        },
+        "PCL": {
+          "n": 141,
+          "top1": 0.3900709219858156,
+          "top3": 0.7446808510638298,
+          "top1_mae": 11.651063829787235
+        },
+        "PET": {
+          "n": 1743,
+          "top1": 0.47274813539873783,
+          "top3": 0.868043602983362,
+          "top1_mae": 8.007171543316122
+        },
+        "PHB": {
+          "n": 117,
+          "top1": 0.41025641025641024,
+          "top3": 0.7264957264957265,
+          "top1_mae": 10.957264957264957
+        },
+        "PHO": {
+          "n": 21,
+          "top1": 0.7142857142857143,
+          "top3": 0.9523809523809523,
+          "top1_mae": 4.333333333333333
+        },
+        "PLA": {
+          "n": 102,
+          "top1": 0.21568627450980393,
+          "top3": 0.5882352941176471,
+          "top1_mae": 13.929705882352941
+        },
+        "PP": {
+          "n": 12,
+          "top1": 0.0,
+          "top3": 1.0,
+          "top1_mae": 10.0
+        },
+        "PU": {
+          "n": 66,
+          "top1": 0.5303030303030303,
+          "top3": 0.8484848484848485,
+          "top1_mae": 7.9393939393939394
+        },
+        "other": {
+          "n": 138,
+          "top1": 0.34057971014492755,
+          "top3": 0.6376811594202898,
+          "top1_mae": 12.507246376811594
+        }
+      },
+      "by_temperature_group": {
+        "high": {
+          "n": 1050,
+          "top1": 0.4438095238095238,
+          "top3": 0.8809523809523809,
+          "top1_mae": 8.04742857142857
+        },
+        "low": {
+          "n": 378,
+          "top1": 0.13756613756613756,
+          "top3": 0.4708994708994709,
+          "top1_mae": 16.626455026455023
+        },
+        "moderate": {
+          "n": 1092,
+          "top1": 0.5384615384615384,
+          "top3": 0.8855311355311355,
+          "top1_mae": 7.148195970695971
+        },
+        "very_high": {
+          "n": 189,
+          "top1": 0.24867724867724866,
+          "top3": 0.5873015873015873,
+          "top1_mae": 14.761904761904763
+        }
+      },
+      "rank": 9
+    },
+    {
+      "submission_id": "enzyme_only_gradient_boosting",
+      "submission_name": "EnzymeOnly-GradientBoosting",
+      "model_version": "1.0.0",
+      "author": "OpenPlastic",
+      "affiliation": null,
+      "description": "GradientBoosting scalar regression from amino-acid composition, sequence length and supplied ESM-2 features only. No polymer, organism or assay information. Training-fold imputation and scaling; fixed hyperparameters.",
+      "github_url": null,
+      "publication_url": null,
+      "license": "MIT",
+      "external_data": [],
+      "pretrained_models": [
+        "ESM-2 (facebook/esm2_t12_35M_UR50D), https://huggingface.co/facebook/esm2_t12_35M_UR50D \u2014 only the precomputed benchmark components are reused; no model weights downloaded or loaded."
+      ],
+      "implements_score_temperature": false,
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "split": "cross_paper",
+      "evaluations_run": 15,
+      "evaluated_utc": "2026-12-03T23:44:17Z",
+      "evaluator_commit": "7ba95a182f358234903fcf3f9aa5a8b9493758b6",
+      "dataset_sha256": "a706315e7c981a57550d0d52bc89537b2d2eda72198ffc87b2d855a82d78f3c6",
+      "status": "completed",
+      "n_samples_per_repeat": 903,
+      "openplastic_score": 52.2359,
+      "micro_top1": 0.396087,
+      "micro_top1_sd": 0.013176,
+      "micro_top2": 0.670727,
+      "micro_top2_sd": 0.003175,
+      "micro_top3": 0.810262,
+      "micro_top3_sd": 0.00545,
+      "macro_top1": 0.297758,
+      "macro_top1_sd": 0.02248,
+      "macro_top2": 0.534431,
+      "macro_top2_sd": 0.00175,
+      "macro_top3": 0.683902,
+      "macro_top3_sd": 0.015935,
+      "top1_mae": 9.339317,
+      "top1_mae_sd": 0.09342,
+      "top1_rmse": 12.221777,
+      "top1_rmse_sd": 0.036585,
+      "macro_top1_mae": 12.012556,
+      "macro_top1_mae_sd": 0.18036,
+      "top2_min_mae": 5.578283,
+      "top2_min_mae_sd": 0.046693,
+      "top3_min_mae": 3.407962,
+      "top3_min_mae_sd": 0.038912,
+      "acc_within_10c_top1": 0.73828,
+      "acc_within_10c_top1_sd": 0.002907,
+      "acc_within_10c_top3": 0.94869,
+      "acc_within_10c_top3_sd": 0.002088,
+      "pairwise_accuracy": null,
+      "train_seconds": 1.248,
+      "predict_seconds": 0.117,
+      "peak_memory_mb": 238.5,
+      "macro_top1_per_group": {
+        "low": 0.007936507936507936,
+        "moderate": 0.5467032967032966,
+        "high": 0.3914285714285714,
+        "very_high": 0.14285714285714285
+      },
+      "by_polymer": {
+        "Impranil": {
+          "n": 36,
+          "top1": 0.027777777777777776,
+          "top3": 0.3611111111111111,
+          "top1_mae": 18.77777777777778
+        },
+        "LDPE": {
+          "n": 18,
+          "top1": 0.16666666666666666,
+          "top3": 0.5,
+          "top1_mae": 19.72222222222222
+        },
+        "NR": {
+          "n": 24,
+          "top1": 0.375,
+          "top3": 0.9166666666666666,
+          "top1_mae": 8.083333333333334
+        },
+        "None": {
+          "n": 12,
+          "top1": 0.0,
+          "top3": 0.08333333333333333,
+          "top1_mae": 21.666666666666668
+        },
+        "Nylon 6": {
+          "n": 39,
+          "top1": 0.28205128205128205,
+          "top3": 0.9230769230769231,
+          "top1_mae": 8.333333333333334
+        },
+        "Nylon oligomer": {
+          "n": 30,
+          "top1": 0.26666666666666666,
+          "top3": 0.8666666666666667,
+          "top1_mae": 9.366666666666667
+        },
+        "PBAT": {
+          "n": 108,
+          "top1": 0.25925925925925924,
+          "top3": 0.5092592592592593,
+          "top1_mae": 13.308333333333334
+        },
+        "PBS": {
+          "n": 30,
+          "top1": 0.03333333333333333,
+          "top3": 0.7333333333333333,
+          "top1_mae": 12.366666666666667
+        },
+        "PBSA": {
+          "n": 30,
+          "top1": 0.3333333333333333,
+          "top3": 0.8666666666666667,
+          "top1_mae": 10.0
+        },
+        "PCL": {
+          "n": 141,
+          "top1": 0.3829787234042553,
+          "top3": 0.7872340425531915,
+          "top1_mae": 10.090780141843974
+        },
+        "PET": {
+          "n": 1743,
+          "top1": 0.45611015490533563,
+          "top3": 0.876649454962708,
+          "top1_mae": 7.9417670682730925
+        },
+        "PHB": {
+          "n": 117,
+          "top1": 0.41025641025641024,
+          "top3": 0.7350427350427351,
+          "top1_mae": 10.606837606837606
+        },
+        "PHO": {
+          "n": 21,
+          "top1": 0.6666666666666666,
+          "top3": 1.0,
+          "top1_mae": 4.333333333333333
+        },
+        "PLA": {
+          "n": 102,
+          "top1": 0.22549019607843138,
+          "top3": 0.6764705882352942,
+          "top1_mae": 12.388333333333335
+        },
+        "PP": {
+          "n": 12,
+          "top1": 0.0,
+          "top3": 1.0,
+          "top1_mae": 10.0
+        },
+        "PU": {
+          "n": 66,
+          "top1": 0.3939393939393939,
+          "top3": 0.6666666666666666,
+          "top1_mae": 11.93939393939394
+        },
+        "other": {
+          "n": 138,
+          "top1": 0.2318840579710145,
+          "top3": 0.6304347826086957,
+          "top1_mae": 13.231884057971014
+        }
+      },
+      "by_temperature_group": {
+        "high": {
+          "n": 1050,
+          "top1": 0.3980952380952381,
+          "top3": 0.8771428571428571,
+          "top1_mae": 8.423619047619047
+        },
+        "low": {
+          "n": 378,
+          "top1": 0.03439153439153439,
+          "top3": 0.3888888888888889,
+          "top1_mae": 17.684656084656083
+        },
+        "moderate": {
+          "n": 1092,
+          "top1": 0.5521978021978022,
+          "top3": 0.9404761904761905,
+          "top1_mae": 6.227664835164836
+        },
+        "very_high": {
+          "n": 189,
+          "top1": 0.20634920634920634,
+          "top3": 0.5291005291005291,
+          "top1_mae": 15.714285714285714
+        }
+      },
+      "rank": 10
+    },
+    {
+      "submission_id": "enzyme_only_ridge",
+      "submission_name": "EnzymeOnly-Ridge",
+      "model_version": "1.0.0",
+      "author": "OpenPlastic",
+      "affiliation": null,
+      "description": "Ridge scalar regression from amino-acid composition, sequence length and supplied ESM-2 features only. No polymer, organism or assay information. Training-fold imputation and scaling; fixed hyperparameters.",
+      "github_url": null,
+      "publication_url": null,
+      "license": "MIT",
+      "external_data": [],
+      "pretrained_models": [
+        "ESM-2 (facebook/esm2_t12_35M_UR50D), https://huggingface.co/facebook/esm2_t12_35M_UR50D \u2014 only the precomputed benchmark components are reused; no model weights downloaded or loaded."
+      ],
+      "implements_score_temperature": false,
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "split": "cross_paper",
+      "evaluations_run": 15,
+      "evaluated_utc": "2026-12-03T23:43:51Z",
+      "evaluator_commit": "7ba95a182f358234903fcf3f9aa5a8b9493758b6",
+      "dataset_sha256": "a706315e7c981a57550d0d52bc89537b2d2eda72198ffc87b2d855a82d78f3c6",
+      "status": "completed",
+      "n_samples_per_repeat": 903,
+      "openplastic_score": 49.6006,
+      "micro_top1": 0.363603,
+      "micro_top1_sd": 0.008104,
+      "micro_top2": 0.628276,
+      "micro_top2_sd": 0.006541,
+      "micro_top3": 0.782946,
+      "micro_top3_sd": 0.006329,
+      "macro_top1": 0.284656,
+      "macro_top1_sd": 0.007039,
+      "macro_top2": 0.504278,
+      "macro_top2_sd": 0.010528,
+      "macro_top3": 0.678826,
+      "macro_top3_sd": 0.012486,
+      "top1_mae": 10.132606,
+      "top1_mae_sd": 0.211565,
+      "top1_rmse": 13.134451,
+      "top1_rmse_sd": 0.227512,
+      "macro_top1_mae": 12.515754,
+      "macro_top1_mae_sd": 0.35625,
+      "top2_min_mae": 6.255434,
+      "top2_min_mae_sd": 0.062757,
+      "top3_min_mae": 3.838896,
+      "top3_min_mae_sd": 0.122911,
+      "acc_within_10c_top1": 0.70801,
+      "acc_within_10c_top1_sd": 0.001381,
+      "acc_within_10c_top3": 0.935401,
+      "acc_within_10c_top3_sd": 0.007252,
+      "pairwise_accuracy": null,
+      "train_seconds": 0.121,
+      "predict_seconds": 0.07,
+      "peak_memory_mb": 237.8,
+      "macro_top1_per_group": {
+        "low": 0.10317460317460317,
+        "moderate": 0.46703296703296704,
+        "high": 0.4057142857142857,
+        "very_high": 0.12698412698412698
+      },
+      "by_polymer": {
+        "Impranil": {
+          "n": 36,
+          "top1": 0.25,
+          "top3": 0.4166666666666667,
+          "top1_mae": 16.833333333333332
+        },
+        "LDPE": {
+          "n": 18,
+          "top1": 0.1111111111111111,
+          "top3": 0.5,
+          "top1_mae": 20.27777777777778
+        },
+        "NR": {
+          "n": 24,
+          "top1": 0.25,
+          "top3": 0.875,
+          "top1_mae": 10.166666666666666
+        },
+        "None": {
+          "n": 12,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top1_mae": 25.0
+        },
+        "Nylon 6": {
+          "n": 39,
+          "top1": 0.46153846153846156,
+          "top3": 0.8717948717948718,
+          "top1_mae": 7.564102564102564
+        },
+        "Nylon oligomer": {
+          "n": 30,
+          "top1": 0.13333333333333333,
+          "top3": 0.5333333333333333,
+          "top1_mae": 14.9
+        },
+        "PBAT": {
+          "n": 108,
+          "top1": 0.21296296296296297,
+          "top3": 0.4537037037037037,
+          "top1_mae": 14.241666666666665
+        },
+        "PBS": {
+          "n": 30,
+          "top1": 0.16666666666666666,
+          "top3": 0.7,
+          "top1_mae": 13.033333333333333
+        },
+        "PBSA": {
+          "n": 30,
+          "top1": 0.5,
+          "top3": 0.9,
+          "top1_mae": 9.666666666666666
+        },
+        "PCL": {
+          "n": 141,
+          "top1": 0.4397163120567376,
+          "top3": 0.75177304964539,
+          "top1_mae": 11.01276595744681
+        },
+        "PET": {
+          "n": 1743,
+          "top1": 0.40160642570281124,
+          "top3": 0.8382099827882961,
+          "top1_mae": 8.915949512335054
+        },
+        "PHB": {
+          "n": 117,
+          "top1": 0.3247863247863248,
+          "top3": 0.7435897435897436,
+          "top1_mae": 11.538461538461538
+        },
+        "PHO": {
+          "n": 21,
+          "top1": 0.3333333333333333,
+          "top3": 0.9523809523809523,
+          "top1_mae": 8.142857142857142
+        },
+        "PLA": {
+          "n": 102,
+          "top1": 0.20588235294117646,
+          "top3": 0.7450980392156863,
+          "top1_mae": 12.066960784313725
+        },
+        "PP": {
+          "n": 12,
+          "top1": 0.0,
+          "top3": 1.0,
+          "top1_mae": 10.0
+        },
+        "PU": {
+          "n": 66,
+          "top1": 0.5,
+          "top3": 0.9393939393939394,
+          "top1_mae": 7.424242424242424
+        },
+        "other": {
+          "n": 138,
+          "top1": 0.2391304347826087,
+          "top3": 0.5869565217391305,
+          "top1_mae": 14.289855072463768
+        }
+      },
+      "by_temperature_group": {
+        "high": {
+          "n": 1050,
+          "top1": 0.3952380952380952,
+          "top3": 0.8571428571428571,
+          "top1_mae": 8.716
+        },
+        "low": {
+          "n": 378,
+          "top1": 0.1111111111111111,
+          "top3": 0.37566137566137564,
+          "top1_mae": 17.869841269841267
+        },
+        "moderate": {
+          "n": 1092,
+          "top1": 0.4523809523809524,
+          "top3": 0.8846153846153846,
+          "top1_mae": 7.8687087912087925
+        },
+        "very_high": {
+          "n": 189,
+          "top1": 0.17989417989417988,
+          "top3": 0.5978835978835979,
+          "top1_mae": 15.60846560846561
+        }
+      },
+      "rank": 11
+    },
+    {
       "submission_id": "baseline_plastic_only",
       "submission_name": "Baseline-PlasticOnly",
       "model_version": "1.0.0",
@@ -1649,7 +2421,7 @@
           "top1_mae": 21.904761904761905
         }
       },
-      "rank": 8
+      "rank": 12
     }
   ],
   "leaderboards": {
@@ -1698,6 +2470,30 @@
       },
       {
         "rank": 8,
+        "submission_id": "enzyme_only",
+        "submission_name": "EnzymeOnly",
+        "value": 54.2687
+      },
+      {
+        "rank": 9,
+        "submission_id": "enzyme_only_mlp",
+        "submission_name": "EnzymeOnly-MLP",
+        "value": 54.112
+      },
+      {
+        "rank": 10,
+        "submission_id": "enzyme_only_gradient_boosting",
+        "submission_name": "EnzymeOnly-GradientBoosting",
+        "value": 52.2359
+      },
+      {
+        "rank": 11,
+        "submission_id": "enzyme_only_ridge",
+        "submission_name": "EnzymeOnly-Ridge",
+        "value": 49.6006
+      },
+      {
+        "rank": 12,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 41.6912
@@ -1748,6 +2544,30 @@
       },
       {
         "rank": 8,
+        "submission_id": "enzyme_only",
+        "submission_name": "EnzymeOnly",
+        "value": 0.445183
+      },
+      {
+        "rank": 9,
+        "submission_id": "enzyme_only_mlp",
+        "submission_name": "EnzymeOnly-MLP",
+        "value": 0.425618
+      },
+      {
+        "rank": 10,
+        "submission_id": "enzyme_only_gradient_boosting",
+        "submission_name": "EnzymeOnly-GradientBoosting",
+        "value": 0.396087
+      },
+      {
+        "rank": 11,
+        "submission_id": "enzyme_only_ridge",
+        "submission_name": "EnzymeOnly-Ridge",
+        "value": 0.363603
+      },
+      {
+        "rank": 12,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.306386
@@ -1798,6 +2618,30 @@
       },
       {
         "rank": 8,
+        "submission_id": "enzyme_only_gradient_boosting",
+        "submission_name": "EnzymeOnly-GradientBoosting",
+        "value": 0.670727
+      },
+      {
+        "rank": 9,
+        "submission_id": "enzyme_only_mlp",
+        "submission_name": "EnzymeOnly-MLP",
+        "value": 0.650055
+      },
+      {
+        "rank": 10,
+        "submission_id": "enzyme_only",
+        "submission_name": "EnzymeOnly",
+        "value": 0.644149
+      },
+      {
+        "rank": 11,
+        "submission_id": "enzyme_only_ridge",
+        "submission_name": "EnzymeOnly-Ridge",
+        "value": 0.628276
+      },
+      {
+        "rank": 12,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.507567
@@ -1848,6 +2692,30 @@
       },
       {
         "rank": 8,
+        "submission_id": "enzyme_only_gradient_boosting",
+        "submission_name": "EnzymeOnly-GradientBoosting",
+        "value": 0.810262
+      },
+      {
+        "rank": 9,
+        "submission_id": "enzyme_only_mlp",
+        "submission_name": "EnzymeOnly-MLP",
+        "value": 0.805094
+      },
+      {
+        "rank": 10,
+        "submission_id": "enzyme_only_ridge",
+        "submission_name": "EnzymeOnly-Ridge",
+        "value": 0.782946
+      },
+      {
+        "rank": 11,
+        "submission_id": "enzyme_only",
+        "submission_name": "EnzymeOnly",
+        "value": 0.767811
+      },
+      {
+        "rank": 12,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.717608
@@ -1898,6 +2766,30 @@
       },
       {
         "rank": 8,
+        "submission_id": "enzyme_only",
+        "submission_name": "EnzymeOnly",
+        "value": 0.365615
+      },
+      {
+        "rank": 9,
+        "submission_id": "enzyme_only_mlp",
+        "submission_name": "EnzymeOnly-MLP",
+        "value": 0.342129
+      },
+      {
+        "rank": 10,
+        "submission_id": "enzyme_only_gradient_boosting",
+        "submission_name": "EnzymeOnly-GradientBoosting",
+        "value": 0.297758
+      },
+      {
+        "rank": 11,
+        "submission_id": "enzyme_only_ridge",
+        "submission_name": "EnzymeOnly-Ridge",
+        "value": 0.284656
+      },
+      {
+        "rank": 12,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.236825
@@ -1948,6 +2840,30 @@
       },
       {
         "rank": 8,
+        "submission_id": "enzyme_only",
+        "submission_name": "EnzymeOnly",
+        "value": 0.563109
+      },
+      {
+        "rank": 9,
+        "submission_id": "enzyme_only_mlp",
+        "submission_name": "EnzymeOnly-MLP",
+        "value": 0.561198
+      },
+      {
+        "rank": 10,
+        "submission_id": "enzyme_only_gradient_boosting",
+        "submission_name": "EnzymeOnly-GradientBoosting",
+        "value": 0.534431
+      },
+      {
+        "rank": 11,
+        "submission_id": "enzyme_only_ridge",
+        "submission_name": "EnzymeOnly-Ridge",
+        "value": 0.504278
+      },
+      {
+        "rank": 12,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.396322
@@ -1998,6 +2914,30 @@
       },
       {
         "rank": 8,
+        "submission_id": "enzyme_only_mlp",
+        "submission_name": "EnzymeOnly-MLP",
+        "value": 0.706171
+      },
+      {
+        "rank": 9,
+        "submission_id": "enzyme_only_gradient_boosting",
+        "submission_name": "EnzymeOnly-GradientBoosting",
+        "value": 0.683902
+      },
+      {
+        "rank": 10,
+        "submission_id": "enzyme_only",
+        "submission_name": "EnzymeOnly",
+        "value": 0.679047
+      },
+      {
+        "rank": 11,
+        "submission_id": "enzyme_only_ridge",
+        "submission_name": "EnzymeOnly-Ridge",
+        "value": 0.678826
+      },
+      {
+        "rank": 12,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.542229
@@ -2048,6 +2988,30 @@
       },
       {
         "rank": 8,
+        "submission_id": "enzyme_only_gradient_boosting",
+        "submission_name": "EnzymeOnly-GradientBoosting",
+        "value": 9.339317
+      },
+      {
+        "rank": 9,
+        "submission_id": "enzyme_only_mlp",
+        "submission_name": "EnzymeOnly-MLP",
+        "value": 9.350472
+      },
+      {
+        "rank": 10,
+        "submission_id": "enzyme_only",
+        "submission_name": "EnzymeOnly",
+        "value": 9.727785
+      },
+      {
+        "rank": 11,
+        "submission_id": "enzyme_only_ridge",
+        "submission_name": "EnzymeOnly-Ridge",
+        "value": 10.132606
+      },
+      {
+        "rank": 12,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 13.642078
@@ -2098,6 +3062,30 @@
       },
       {
         "rank": 8,
+        "submission_id": "enzyme_only_mlp",
+        "submission_name": "EnzymeOnly-MLP",
+        "value": 11.645996
+      },
+      {
+        "rank": 9,
+        "submission_id": "enzyme_only_gradient_boosting",
+        "submission_name": "EnzymeOnly-GradientBoosting",
+        "value": 12.012556
+      },
+      {
+        "rank": 10,
+        "submission_id": "enzyme_only",
+        "submission_name": "EnzymeOnly",
+        "value": 12.161062
+      },
+      {
+        "rank": 11,
+        "submission_id": "enzyme_only_ridge",
+        "submission_name": "EnzymeOnly-Ridge",
+        "value": 12.515754
+      },
+      {
+        "rank": 12,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 16.903285
@@ -2148,6 +3136,30 @@
       },
       {
         "rank": 8,
+        "submission_id": "enzyme_only_gradient_boosting",
+        "submission_name": "EnzymeOnly-GradientBoosting",
+        "value": 12.221777
+      },
+      {
+        "rank": 9,
+        "submission_id": "enzyme_only_mlp",
+        "submission_name": "EnzymeOnly-MLP",
+        "value": 12.670249
+      },
+      {
+        "rank": 10,
+        "submission_id": "enzyme_only_ridge",
+        "submission_name": "EnzymeOnly-Ridge",
+        "value": 13.134451
+      },
+      {
+        "rank": 11,
+        "submission_id": "enzyme_only",
+        "submission_name": "EnzymeOnly",
+        "value": 13.510161
+      },
+      {
+        "rank": 12,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 17.874811
@@ -2198,6 +3210,30 @@
       },
       {
         "rank": 8,
+        "submission_id": "enzyme_only",
+        "submission_name": "EnzymeOnly",
+        "value": 5.566397
+      },
+      {
+        "rank": 9,
+        "submission_id": "enzyme_only_gradient_boosting",
+        "submission_name": "EnzymeOnly-GradientBoosting",
+        "value": 5.578283
+      },
+      {
+        "rank": 10,
+        "submission_id": "enzyme_only_mlp",
+        "submission_name": "EnzymeOnly-MLP",
+        "value": 6.012178
+      },
+      {
+        "rank": 11,
+        "submission_id": "enzyme_only_ridge",
+        "submission_name": "EnzymeOnly-Ridge",
+        "value": 6.255434
+      },
+      {
+        "rank": 12,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 7.195714
@@ -2248,6 +3284,30 @@
       },
       {
         "rank": 8,
+        "submission_id": "enzyme_only_gradient_boosting",
+        "submission_name": "EnzymeOnly-GradientBoosting",
+        "value": 3.407962
+      },
+      {
+        "rank": 9,
+        "submission_id": "enzyme_only_mlp",
+        "submission_name": "EnzymeOnly-MLP",
+        "value": 3.647608
+      },
+      {
+        "rank": 10,
+        "submission_id": "enzyme_only",
+        "submission_name": "EnzymeOnly",
+        "value": 3.765954
+      },
+      {
+        "rank": 11,
+        "submission_id": "enzyme_only_ridge",
+        "submission_name": "EnzymeOnly-Ridge",
+        "value": 3.838896
+      },
+      {
+        "rank": 12,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 4.568701
@@ -2298,6 +3358,30 @@
       },
       {
         "rank": 8,
+        "submission_id": "enzyme_only_mlp",
+        "submission_name": "EnzymeOnly-MLP",
+        "value": 0.746032
+      },
+      {
+        "rank": 9,
+        "submission_id": "enzyme_only_gradient_boosting",
+        "submission_name": "EnzymeOnly-GradientBoosting",
+        "value": 0.73828
+      },
+      {
+        "rank": 10,
+        "submission_id": "enzyme_only",
+        "submission_name": "EnzymeOnly",
+        "value": 0.727944
+      },
+      {
+        "rank": 11,
+        "submission_id": "enzyme_only_ridge",
+        "submission_name": "EnzymeOnly-Ridge",
+        "value": 0.70801
+      },
+      {
+        "rank": 12,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.568475
@@ -2306,48 +3390,72 @@
     "acc_within_10c_top3": [
       {
         "rank": 1,
+        "submission_id": "enzyme_only",
+        "submission_name": "EnzymeOnly",
+        "value": 0.955334
+      },
+      {
+        "rank": 2,
         "submission_id": "openplastic_coverage_ensemble",
         "submission_name": "OpenPlastic-CoverageEnsemble",
         "value": 0.954227
       },
       {
-        "rank": 2,
+        "rank": 3,
         "submission_id": "openplastic_coverage_ensemble_v1_0_1",
         "submission_name": "OpenPlastic-CoverageEnsemble-v1.0.1",
         "value": 0.953858
       },
       {
-        "rank": 3,
+        "rank": 4,
         "submission_id": "openplastic_coverage_ensemble_pazy",
         "submission_name": "OpenPlastic-CoverageEnsemble-PAZy",
         "value": 0.95275
       },
       {
-        "rank": 4,
+        "rank": 5,
         "submission_id": "openplastic_coverage_ensemble_v2",
         "submission_name": "OpenPlastic-CoverageEnsemble-v2",
         "value": 0.952012
       },
       {
-        "rank": 5,
+        "rank": 6,
         "submission_id": "openplastic_coverage_ensemble_pazy_inner4",
         "submission_name": "OpenPlastic-CoverageEnsemble-PAZy-Inner4",
         "value": 0.951643
       },
       {
-        "rank": 6,
+        "rank": 7,
+        "submission_id": "enzyme_only_gradient_boosting",
+        "submission_name": "EnzymeOnly-GradientBoosting",
+        "value": 0.94869
+      },
+      {
+        "rank": 8,
         "submission_id": "openplastic_coverage_ensemble_inner4",
         "submission_name": "OpenPlastic-CoverageEnsemble-Inner4",
         "value": 0.947213
       },
       {
-        "rank": 7,
+        "rank": 9,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 0.944998
       },
       {
-        "rank": 8,
+        "rank": 10,
+        "submission_id": "enzyme_only_mlp",
+        "submission_name": "EnzymeOnly-MLP",
+        "value": 0.936139
+      },
+      {
+        "rank": 11,
+        "submission_id": "enzyme_only_ridge",
+        "submission_name": "EnzymeOnly-Ridge",
+        "value": 0.935401
+      },
+      {
+        "rank": 12,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.894426
@@ -2370,42 +3478,66 @@
       },
       {
         "rank": 2,
+        "submission_id": "enzyme_only_ridge",
+        "submission_name": "EnzymeOnly-Ridge",
+        "value": 0.121
+      },
+      {
+        "rank": 3,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 0.324
       },
       {
-        "rank": 3,
+        "rank": 4,
+        "submission_id": "enzyme_only",
+        "submission_name": "EnzymeOnly",
+        "value": 0.611
+      },
+      {
+        "rank": 5,
+        "submission_id": "enzyme_only_gradient_boosting",
+        "submission_name": "EnzymeOnly-GradientBoosting",
+        "value": 1.248
+      },
+      {
+        "rank": 6,
+        "submission_id": "enzyme_only_mlp",
+        "submission_name": "EnzymeOnly-MLP",
+        "value": 1.477
+      },
+      {
+        "rank": 7,
         "submission_id": "openplastic_coverage_ensemble_v2",
         "submission_name": "OpenPlastic-CoverageEnsemble-v2",
         "value": 19.651
       },
       {
-        "rank": 4,
+        "rank": 8,
         "submission_id": "openplastic_coverage_ensemble",
         "submission_name": "OpenPlastic-CoverageEnsemble",
         "value": 21.419
       },
       {
-        "rank": 5,
+        "rank": 9,
         "submission_id": "openplastic_coverage_ensemble_pazy",
         "submission_name": "OpenPlastic-CoverageEnsemble-PAZy",
         "value": 25.566
       },
       {
-        "rank": 6,
+        "rank": 10,
         "submission_id": "openplastic_coverage_ensemble_v1_0_1",
         "submission_name": "OpenPlastic-CoverageEnsemble-v1.0.1",
         "value": 28.982
       },
       {
-        "rank": 7,
+        "rank": 11,
         "submission_id": "openplastic_coverage_ensemble_inner4",
         "submission_name": "OpenPlastic-CoverageEnsemble-Inner4",
         "value": 36.763
       },
       {
-        "rank": 8,
+        "rank": 12,
         "submission_id": "openplastic_coverage_ensemble_pazy_inner4",
         "submission_name": "OpenPlastic-CoverageEnsemble-PAZy-Inner4",
         "value": 36.911
@@ -2426,36 +3558,60 @@
       },
       {
         "rank": 3,
+        "submission_id": "enzyme_only_ridge",
+        "submission_name": "EnzymeOnly-Ridge",
+        "value": 0.07
+      },
+      {
+        "rank": 4,
+        "submission_id": "enzyme_only_mlp",
+        "submission_name": "EnzymeOnly-MLP",
+        "value": 0.076
+      },
+      {
+        "rank": 5,
+        "submission_id": "enzyme_only_gradient_boosting",
+        "submission_name": "EnzymeOnly-GradientBoosting",
+        "value": 0.117
+      },
+      {
+        "rank": 6,
+        "submission_id": "enzyme_only",
+        "submission_name": "EnzymeOnly",
+        "value": 1.338
+      },
+      {
+        "rank": 7,
         "submission_id": "openplastic_coverage_ensemble_v2",
         "submission_name": "OpenPlastic-CoverageEnsemble-v2",
         "value": 4.267
       },
       {
-        "rank": 4,
+        "rank": 8,
         "submission_id": "openplastic_coverage_ensemble_inner4",
         "submission_name": "OpenPlastic-CoverageEnsemble-Inner4",
         "value": 8.796
       },
       {
-        "rank": 5,
+        "rank": 9,
         "submission_id": "openplastic_coverage_ensemble_pazy_inner4",
         "submission_name": "OpenPlastic-CoverageEnsemble-PAZy-Inner4",
         "value": 9.243
       },
       {
-        "rank": 6,
+        "rank": 10,
         "submission_id": "openplastic_coverage_ensemble_pazy",
         "submission_name": "OpenPlastic-CoverageEnsemble-PAZy",
         "value": 9.323
       },
       {
-        "rank": 7,
+        "rank": 11,
         "submission_id": "openplastic_coverage_ensemble_v1_0_1",
         "submission_name": "OpenPlastic-CoverageEnsemble-v1.0.1",
         "value": 10.303
       },
       {
-        "rank": 8,
+        "rank": 12,
         "submission_id": "openplastic_coverage_ensemble",
         "submission_name": "OpenPlastic-CoverageEnsemble",
         "value": 10.981

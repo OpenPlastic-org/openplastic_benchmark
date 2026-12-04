@@ -1,0 +1,11 @@
+{
+  "name": "EnzymeOnly-GradientBoosting",
+  "version": "1.0.0",
+  "author": "OpenPlastic",
+  "description": "GradientBoosting scalar regression from amino-acid composition, sequence length and supplied ESM-2 features only. No polymer, organism or assay information. Training-fold imputation and scaling; fixed hyperparameters.",
+  "external_data": [],
+  "pretrained_models": [
+    "ESM-2 (facebook/esm2_t12_35M_UR50D), https://huggingface.co/facebook/esm2_t12_35M_UR50D \u2014 only the precomputed benchmark components are reused; no model weights downloaded or loaded."
+  ],
+  "license": "MIT"
+}

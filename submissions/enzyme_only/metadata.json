@@ -1,0 +1,11 @@
+{
+  "name": "EnzymeOnly",
+  "version": "1.0.0",
+  "author": "OpenPlastic",
+  "description": "Sequence-only Extra Trees using amino-acid composition, sequence length and supplied ESM-2 components; no polymer, organism, assay conditions or measured melting temperature. All fitting is fold-local.",
+  "external_data": [],
+  "pretrained_models": [
+    "ESM-2 (facebook/esm2_t12_35M_UR50D), https://huggingface.co/facebook/esm2_t12_35M_UR50D \u2014 only the precomputed benchmark components are reused; no model weights downloaded or loaded."
+  ],
+  "license": "MIT"
+}
