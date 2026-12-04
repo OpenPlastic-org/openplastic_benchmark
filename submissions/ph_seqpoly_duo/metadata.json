@@ -1,0 +1,15 @@
+{
+  "task": "optimal_ph",
+  "name": "pH-SeqPoly-Duo",
+  "version": "1.0.0",
+  "author": "OpenPlastic benchmark",
+  "affiliation": "OpenPlastic",
+  "description": "Sequence+polymer optimal-pH model (ph_v0.5 continuous contract): bagged LightGBM L1 point regressor over schema features (incl. shipped ESM-2 PCs) plus a training-fitted engineered block (raw-sequence composition descriptors that also cover the enzyme_id-less PAZY rows, per-polymer centred ESM PCs, shrunk per-polymer target encoding), its residual spread, a shrunk per-polymer kernel prior, and a pair-trained utility from the 21,443 within-setting comparisons. The blend's expected value is returned as one continuous pH. Blend weights and the regressor configuration are selected per fold on held-back training papers (MAE proxy); final components are refitted on all training rows.",
+  "external_data": [],
+  "pretrained_models": [
+    "ESM-2 (facebook/esm2_t12_35M_UR50D) — used upstream to compute the sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."
+  ],
+  "github_url": null,
+  "publication_url": null,
+  "license": "MIT"
+}
