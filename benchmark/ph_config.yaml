@@ -22,7 +22,9 @@ protocol_version: ph_v0.5
 # results/ph/v0.2.0/ the frozen ph_v0.3 results; results/ph/v0.3.0/ the frozen ph_v0.4
 # results; ph_v0.5 results live in results/ph/v0.4.0/ (same dataset, protocol change
 # only).
-results_version: v0.4.0
+# Input-leakage correction only: same data, labels, splits and ph_v0.5 scoring.
+# v0.4.0 is preserved; v0.5.0 uses benchmark/ph_feature_schema.json (no buffers).
+results_version: v0.5.0
 
 # ---------------------------------------------------------------- prediction task
 task:

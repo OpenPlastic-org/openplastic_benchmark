@@ -19,8 +19,10 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from benchmark.ph_task import (PH_OUTCOME_FIELDS, load_ph_config,  # noqa: E402
-                               load_ph_dataset, validate_ph_continuous_prediction)
+from benchmark.ph_task import (load_ph_config, model_input_view,  # noqa: E402
+                               to_prediction_sample, load_ph_dataset,
+                               validate_ph_continuous_prediction)
+from benchmark.dataset import Record  # noqa: E402
 from benchmark.validation import (ValidationError, load_model_module,  # noqa: E402
                                   validate_metadata, validate_structure)
 
@@ -110,13 +112,12 @@ def main() -> int:
         opt = synthetic_records(args.n, schema, "optimal", LABELS, seed=0)
         prs = synthetic_records(args.n * 2, schema, "pair", LABELS, seed=1)
 
-        model = module.train(opt, prs)
+        model = module.train([model_input_view(r, training=True) for r in opt],
+                             [model_input_view(r, training=True) for r in prs])
         print(f"  train() returned {type(model).__name__}")
 
         for rec in opt[:20]:
-            s = {k: v for k, v in rec.items() if k not in PH_OUTCOME_FIELDS}
-            for ident in ("id", "paper_id", "doi", "paper_year", "experiment_id"):
-                s.pop(ident, None)
+            s = to_prediction_sample(Record(rec))
             pred = module.predict(model, s)
             validate_ph_continuous_prediction(
                 pred, task["prediction"]["ph_min"], task["prediction"]["ph_max"],

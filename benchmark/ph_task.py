@@ -25,10 +25,12 @@ config, and no temperature file is modified.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import numbers
 from collections.abc import Sequence
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -36,7 +38,7 @@ import numpy as np
 
 from benchmark import metrics as M
 from benchmark import ph_soft_metrics as SM
-from benchmark.dataset import IDENTIFIER_FIELDS, Dataset, Record, read_jsonl
+from benchmark.dataset import Dataset, Record, read_jsonl
 from benchmark.validation import ValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +53,44 @@ PH_OUTCOME_FIELDS = frozenset({
 })
 
 PH_CONFIG_PATH = ROOT / "benchmark" / "ph_config.yaml"
+PH_FEATURE_SCHEMA_PATH = ROOT / "benchmark" / "ph_feature_schema.json"
+
+
+@lru_cache(maxsize=1)
+def load_ph_feature_schema() -> dict[str, Any]:
+    """Current model-facing schema; stored dataset schemas remain archival."""
+    return json.loads(PH_FEATURE_SCHEMA_PATH.read_text())
+
+
+def ph_input_schema_identity() -> dict[str, str]:
+    return {"version": load_ph_feature_schema()["schema_version"],
+            "path": "benchmark/ph_feature_schema.json",
+            "sha256": hashlib.sha256(PH_FEATURE_SCHEMA_PATH.read_bytes()).hexdigest()}
+
+
+def model_input_view(raw: dict[str, Any], training: bool = False) -> dict[str, Any]:
+    """Allow only declared fields, never raw buffer payloads or derived encodings.
+
+    Training keeps labels, comparison candidates and paper grouping identifiers.
+    Provenance stays evaluator-side so measured curves and raw conditions cannot
+    be smuggled into features. Source records are never modified.
+    """
+    schema = load_ph_feature_schema()
+    fields = list(schema["input_record_fields"])
+    if training:
+        fields += schema["training_record_fields"]
+    out = {k: raw[k] for k in fields if k in raw}
+    feats = raw.get("features") or {}
+    out["features"] = {
+        k: v for k, v in feats.items() if k in schema["input_features"]
+        and (v is None or isinstance(v, (str, int, float, bool)))
+    }
+    return out
+
+
+def training_view(records: list[Record]) -> list[dict[str, Any]]:
+    """pH-specific training boundary, shared by optimal and pairwise records."""
+    return [model_input_view(r.raw, training=True) for r in records]
 
 
 def load_ph_config(path: Path | None = None) -> dict[str, Any]:
@@ -68,7 +108,7 @@ def load_ph_dataset(version: str | None = None, root: Path | None = None) -> Dat
         raise FileNotFoundError(f"no pH dataset version at {base}")
     opt = [Record(r) for r in read_jsonl(base / "optimal_ph.jsonl")]
     prs = [Record(r) for r in read_jsonl(base / "ph_pairs.jsonl")]
-    schema = json.loads((base / "feature_schema.json").read_text())
+    schema = load_ph_feature_schema()
     meta = json.loads((base / "metadata.json").read_text())
     return Dataset(version=version, optimal=opt, pairs=prs, schema=schema, metadata=meta)
 
@@ -93,15 +133,12 @@ def to_prediction_sample(record: Record, keep_sequence: bool = True) -> dict[str
     B_plasticdb_series provenance ships exactly that curve (experiment_ph_values /
     experiment_mean_values). A model that could read it would name the measured peak
     and score a guaranteed 100. Every legitimate pre-experiment signal lives in
-    `features` (governed by dataset/ph/<v>/feature_schema.json) or the top-level
+    `features` (governed by benchmark/ph_feature_schema.json) or the top-level
     enzyme/polymer/organism fields; `assay_temperature_c` is already a schema feature.
     """
-    out = {k: v for k, v in record.raw.items()
-           if k not in PH_OUTCOME_FIELDS and k not in IDENTIFIER_FIELDS
-           and k != "provenance"}
+    out = model_input_view(record.raw)
     if not keep_sequence:
         out.pop("enzyme_sequence", None)
-    out["features"] = dict(record.features)
     return out
 
 

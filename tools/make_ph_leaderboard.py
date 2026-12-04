@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 
 from tools.leaderboard_selection import select_entries  # noqa: E402
 
-from benchmark.ph_task import load_ph_config               # noqa: E402
+from benchmark.ph_task import load_ph_config, ph_input_schema_identity               # noqa: E402
 from benchmark.scoring import rank_entries                  # noqa: E402
 
 FLAT_METRICS = [
@@ -119,6 +119,9 @@ def main() -> int:
     for f in files:
         try:
             result = json.loads(f.read_text())
+            if (version == config["results_version"]
+                    and result["evaluation"].get("input_schema") != ph_input_schema_identity()):
+                raise ValueError("missing or mismatched buffer-free input schema identity")
             if result["evaluation"].get("status") != "completed":
                 skipped.append((f.name, "status is not 'completed'"))
                 continue
@@ -180,6 +183,7 @@ def main() -> int:
         "task": "optimal_ph",
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "results_version": version,
+        "input_schema": ph_input_schema_identity() if version == config["results_version"] else None,
         "dataset_version": dataset_version,
         "protocol_version": config["protocol_version"],
         "score_definition": {

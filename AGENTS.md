@@ -71,11 +71,15 @@ weights, splits, or past results to move a number.
 - Published pH results are frozen in place: `results/ph/v0.1.0/` (ph_v0.2 archive),
   `results/ph/v0.2.0/` (ph_v0.3 archive) and `results/ph/v0.3.0/` (ph_v0.4 archive)
   must never be overwritten — the evaluator, verifier and leaderboard builder default to
-  `results_version` from `benchmark/ph_config.yaml` (currently `v0.4.0`), and a protocol
+  `results_version` from `benchmark/ph_config.yaml` (currently `v0.5.0`), and a protocol
   change means a new results directory, not a rewrite. Same rule for datasets:
   `dataset/ph/v0.1.0/` is frozen; corrections land in a new version with its own
   anchored splits (`tools/make_ph_splits.py --anchor-from <old>` keeps every existing
   paper's fold).
+- pH inputs use `benchmark/ph_feature_schema.json`, enforced for optimal and pairwise
+  training and prediction. Never expose buffer text/type/concentration/derived pH.
+  The dataset files and their archival schemas stay unchanged; `results/ph/v0.4.0/`
+  is archived and buffer-free evaluations live in `results/ph/v0.5.0/`.
 - Missing values are `null`, never zero-filled. PAZY assays in `combined.jsonl` are
   excluded from training and scoring. Pairwise comparisons are not optima (12,418 pairs
   from 1,588 experiments). Field semantics, including which features are known before an

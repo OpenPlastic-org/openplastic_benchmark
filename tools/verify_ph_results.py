@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from benchmark.ph_task import (load_ph_config,  # noqa: E402
+from benchmark.ph_task import (load_ph_config, ph_input_schema_identity,  # noqa: E402
                                ph_activity_score, ph_openplastic_score)
 
 # The ph_v0.4 blend, frozen (score weights of benchmark/ph_config.yaml at protocol
@@ -44,7 +44,8 @@ def _is_num(v) -> bool:
     return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
-def verify_ph(path: Path, config: dict, protocol_version: str) -> list[str]:
+def verify_ph(path: Path, config: dict, protocol_version: str,
+              results_version: str | None = None) -> list[str]:
     """Verify one pH result file under its own protocol version."""
     problems: list[str] = []
     try:
@@ -59,6 +60,10 @@ def verify_ph(path: Path, config: dict, protocol_version: str) -> list[str]:
         return problems
 
     ev, m = r["evaluation"], r["metrics"]
+    if (results_version == config["results_version"]
+            or ev.get("results_version") == config["results_version"]):
+        if ev.get("input_schema") != ph_input_schema_identity():
+            problems.append("missing or mismatched buffer-free input schema identity")
     if ev.get("protocol_version") != protocol_version:
         problems.append(f"protocol {ev.get('protocol_version')} != {protocol_version} "
                         f"claimed by the file's own history")
@@ -136,7 +141,7 @@ def main() -> int:
             print("       no protocol_version in the file's evaluation block")
             bad += 1
             continue
-        problems = verify_ph(f, config, protocol)
+        problems = verify_ph(f, config, protocol, results_version=version)
         if problems:
             bad += 1
             print(f"FAIL {f.name}")

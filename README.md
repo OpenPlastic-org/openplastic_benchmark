@@ -42,9 +42,17 @@ The task is fully independent of the temperature benchmark — its own files
 and results tree (`results/ph/`). No temperature file, split, score or workflow default
 is modified. On the site, switch tasks with the pills next to the logo (`?task=ph`).
 Results are versioned independently of the dataset (as with temperature): the current
-board is `results/ph/v0.4.0/` (protocol `ph_v0.5`), and the published ph_v0.4
+board is `results/ph/v0.5.0/` (protocol `ph_v0.5`, buffer-free inputs). The previous
+`results/ph/v0.4.0/` board and the published ph_v0.4
 (`results/ph/v0.3.0/`), ph_v0.3 (`results/ph/v0.2.0/`) and ph_v0.2 (`results/ph/v0.1.0/`)
 results are frozen archives (each still verified under its own protocol).
+
+The model-facing [pH feature schema](benchmark/ph_feature_schema.json) excludes all
+buffer information: raw text, type, composition, concentration and buffer-derived
+pH. Both optimal-label and pairwise training inputs, plus prediction inputs, pass
+through the same allowlist. Stored datasets, experimental labels, paper splits and
+scoring are unchanged. All existing pH models are retrained on all 15 folds; the
+leaderboard keeps its established model lineup. Previous results remain archived.
 
 Trial status (protocol `ph_v0.5`, dataset `ph v0.2.0`): 1,983 optima over 301 papers
 (469 PlasticDB reported + 1,149 from PlasticDB condition-matched pH series + 365 PAZY

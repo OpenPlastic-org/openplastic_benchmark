@@ -35,8 +35,8 @@ from typing import Any
 import numpy as np
 
 from benchmark import metrics as M
-from benchmark.dataset import training_view
 from benchmark.ph_task import (PH_OUTCOME_FIELDS, build_ph_curves,
+                               training_view, ph_input_schema_identity,
                                compute_ph_activity_metrics,
                                compute_ph_regression_metrics, load_ph_config,
                                load_ph_dataset, load_ph_splits, ph_activity_score,
@@ -185,6 +185,8 @@ def evaluate_ph_model(model_dir: Path, dataset_version: str, split_name: str,
         },
         "evaluation": {
             "task": "optimal_ph",
+            "results_version": config["results_version"],
+            "input_schema": ph_input_schema_identity(),
             "dataset_version": dataset_version,
             "protocol_version": config["protocol_version"],
             "split": split_name,

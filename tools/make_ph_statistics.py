@@ -43,7 +43,8 @@ def main() -> int:
     sequences = {r.get("enzyme_sequence") for r in opt + prs} - {None}
 
     def completeness(records):
-        names = sorted({k for r in records for k in r.features})
+        names = sorted({k for r in records for k in r.features
+                        if k in data.schema["input_features"]})
         n = len(records)
         return {k: round(sum(1 for r in records if r.features.get(k) is not None) / n, 4)
                 for k in names} if n else {}

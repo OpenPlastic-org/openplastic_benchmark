@@ -20,6 +20,16 @@
       "ph_enzyme_only_ridge": "pH-EnzymeOnly-Ridge",
       "ph_enzyme_only_gradient_boosting": "pH-EnzymeOnly-GradientBoosting",
       "ph_enzyme_only_mlp": "pH-EnzymeOnly-MLP"
+    },
+    "v0.5.0": {
+      "ph_seqpoly_duo": "pH-SeqPoly-Duo",
+      "ph_pairs_ensemble": "pH-PairsEnsemble",
+      "ph_reg_kernel": "pH-RegKernel",
+      "ph_rlat": "OpenPlastic-RLAT",
+      "ph_baseline_prior": "pH-Baseline-Prior",
+      "ph_enzyme_only_ridge": "pH-EnzymeOnly-Ridge",
+      "ph_enzyme_only_gradient_boosting": "pH-EnzymeOnly-GradientBoosting",
+      "ph_enzyme_only_mlp": "pH-EnzymeOnly-MLP"
     }
   }
 }

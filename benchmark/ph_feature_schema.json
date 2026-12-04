@@ -1,0 +1,637 @@
+{
+  "description": "Model-facing input schema for optimal-pH prediction. Buffer information is forbidden. Missing values remain null. Stored dataset records and labels are unchanged.",
+  "note_on_assay_fields": "method_category, measurement_type and log_time_h describe how the planned experiment will be run, not its outcome; they are marked available_before_experiment = false so that models targeting a purely prospective setting can exclude them.",
+  "input_features": {
+    "actor_type": {
+      "type": "categorical",
+      "unit": null,
+      "description": "Whether the tested agent is a wild-type enzyme, an engineered variant, or a whole organism.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "allowed_values": [
+        "organism",
+        "variant",
+        "wild_type"
+      ],
+      "completeness_optimal": 0.8159,
+      "completeness_pairs": 0.7938
+    },
+    "experimental_system": {
+      "type": "categorical",
+      "unit": null,
+      "description": "Cell-free purified enzyme versus a whole living organism.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "allowed_values": [
+        "cell_free_enzyme",
+        "whole_organism"
+      ],
+      "completeness_optimal": 0.8159,
+      "completeness_pairs": 0.7938
+    },
+    "enzyme_preparation": {
+      "type": "categorical",
+      "unit": null,
+      "description": "How the enzyme was prepared (purified, crude extract, immobilised, ...).",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "allowed_values": [
+        "commercial HiC preparation from Novozymes, used as received",
+        "commercial_preparation",
+        "crude_extract",
+        "immobilized",
+        "not_reported",
+        "partially_purified",
+        "purified"
+      ],
+      "completeness_optimal": 0.9859,
+      "completeness_pairs": 0.9749
+    },
+    "family": {
+      "type": "categorical",
+      "unit": null,
+      "description": "Parent protein group; rare groups are collapsed into 'other'.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "allowed_values": [
+        "1055",
+        "1060",
+        "16",
+        "167",
+        "1871",
+        "1976",
+        "1977",
+        "1979",
+        "29",
+        "3",
+        "4",
+        "465",
+        "468",
+        "474",
+        "5",
+        "511",
+        "518",
+        "54",
+        "556",
+        "608",
+        "61",
+        "612",
+        "613",
+        "640",
+        "663",
+        "701",
+        "724",
+        "725",
+        "779",
+        "850",
+        "851",
+        "888",
+        "other"
+      ],
+      "completeness_optimal": 0.8018,
+      "completeness_pairs": 0.7687
+    },
+    "plastic": {
+      "type": "categorical",
+      "unit": null,
+      "description": "Polymer abbreviation; rare polymers are collapsed into 'other'.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "allowed_values": [
+        "Impranil",
+        "LDPE",
+        "NR",
+        "Nylon 6",
+        "Nylon oligomer",
+        "PA",
+        "PBAT",
+        "PBS",
+        "PBSA",
+        "PC",
+        "PCL",
+        "PE",
+        "PEF",
+        "PET",
+        "PHA",
+        "PHB",
+        "PHBV",
+        "PHO",
+        "PLA",
+        "PLA Blend",
+        "PLLA",
+        "PP",
+        "PS",
+        "PU",
+        "PVC",
+        "other"
+      ],
+      "completeness_optimal": 0.9985,
+      "completeness_pairs": 0.9935
+    },
+    "substrate_form": {
+      "type": "categorical",
+      "unit": null,
+      "description": "Physical form of the polymer substrate (film, powder, emulsion, ...).",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "allowed_values": [
+        "amorphous_film",
+        "crystalline_film",
+        "emulsion",
+        "film",
+        "granule",
+        "granules",
+        "ground/shredded material",
+        "latex",
+        "latex emulsion",
+        "model_substrate",
+        "nanoparticles",
+        "particle",
+        "particle suspension",
+        "powder",
+        "whole_polymer"
+      ],
+      "completeness_optimal": 0.9939,
+      "completeness_pairs": 0.9944
+    },
+    "method_category": {
+      "type": "categorical",
+      "unit": null,
+      "description": "Assay family used to measure degradation.",
+      "missing_value": null,
+      "available_before_experiment": false,
+      "allowed_values": [
+        "chemical_analysis",
+        "chromatography",
+        "culture",
+        "enzymatic",
+        "gravimetric",
+        "optical",
+        "plate_assay",
+        "radiotracer",
+        "respirometry",
+        "spectroscopy",
+        "surface"
+      ],
+      "completeness_optimal": 0.8159,
+      "completeness_pairs": 0.7938
+    },
+    "measurement_type": {
+      "type": "categorical",
+      "unit": null,
+      "description": "The specific readout recorded.",
+      "missing_value": null,
+      "available_before_experiment": false,
+      "allowed_values": [
+        "activity_detected",
+        "clear_zone_diameter",
+        "co2_evolved",
+        "depolymerization_extent",
+        "depolymerization_rate",
+        "growth_observed",
+        "monomer_released",
+        "product_identified",
+        "soluble_carbon_released",
+        "weight_loss"
+      ],
+      "completeness_optimal": 0.8159,
+      "completeness_pairs": 0.7938
+    },
+    "domain": {
+      "type": "categorical",
+      "unit": null,
+      "description": "Taxonomic domain of the source organism.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "allowed_values": [
+        "Archaea",
+        "Bacteria",
+        "Eukaryota"
+      ],
+      "completeness_optimal": 0.3429,
+      "completeness_pairs": 0.2515
+    },
+    "phylum": {
+      "type": "categorical",
+      "unit": null,
+      "description": "Taxonomic phylum of the source organism.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "allowed_values": [
+        "Actinomycetota",
+        "Ascomycota",
+        "Bacillota",
+        "Bacteroidota",
+        "Basidiomycota",
+        "Bdellovibrionota",
+        "Chloroflexota",
+        "Deinococcota",
+        "Methanobacteriota",
+        "Mucoromycota",
+        "Myxococcota",
+        "Pseudomonadota",
+        "other"
+      ],
+      "completeness_optimal": 0.2965,
+      "completeness_pairs": 0.2154
+    },
+    "genus": {
+      "type": "categorical",
+      "unit": null,
+      "description": "Taxonomic genus of the source organism; rare genera collapsed into 'other'.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "allowed_values": [
+        "Acidovorax",
+        "Acinetobacter",
+        "Actinomadura",
+        "Alcanivorax",
+        "Alternaria",
+        "Alteromonas",
+        "Amycolatopsis",
+        "Arthrobacter",
+        "Aspergillus",
+        "Bacillus",
+        "Brevibacillus",
+        "Burkholderia",
+        "Caldimonas",
+        "Cladosporium",
+        "Cupriavidus",
+        "Delftia",
+        "Ectopseudomonas",
+        "Escherichia",
+        "Fusarium",
+        "Gordonia",
+        "Halopseudomonas",
+        "Micromonospora",
+        "Moesziomyces",
+        "Mycobacterium",
+        "Mycothermus",
+        "Nocardia",
+        "Paenibacillus",
+        "Parengyodontium",
+        "Paucimonas",
+        "Penicillium",
+        "Priestia",
+        "Pseudideonella",
+        "Pseudoalteromonas",
+        "Pseudomonas",
+        "Rhizopus",
+        "Rhodococcus",
+        "Serratia",
+        "Streptomyces",
+        "Stutzerimonas",
+        "Thermobifida",
+        "Thermomonospora",
+        "Vibrio",
+        "other"
+      ],
+      "completeness_optimal": 0.2819,
+      "completeness_pairs": 0.2017
+    },
+    "assay_temperature_c": {
+      "type": "number",
+      "unit": "degrees Celsius",
+      "description": "Assay temperature in degrees Celsius. Known before the experiment runs; the dual of the temperature benchmark's `ph` field.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.94,
+      "completeness_pairs": 0.9801
+    },
+    "log_time_h": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Natural log of assay duration in hours.",
+      "missing_value": null,
+      "available_before_experiment": false,
+      "completeness_optimal": 0.9128,
+      "completeness_pairs": 0.9626
+    },
+    "crystallinity": {
+      "type": "number",
+      "unit": "percent",
+      "description": "Crystallinity of the polymer substrate (percent).",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7322,
+      "completeness_pairs": 0.808
+    },
+    "tm_self": {
+      "type": "number",
+      "unit": "degrees Celsius",
+      "description": "Measured melting temperature of this protein.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.6021,
+      "completeness_pairs": 0.6557
+    },
+    "tm_parent": {
+      "type": "number",
+      "unit": "degrees Celsius",
+      "description": "Measured melting temperature of the parent wild type.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.6505,
+      "completeness_pairs": 0.6826
+    },
+    "tm_filled": {
+      "type": "number",
+      "unit": "degrees Celsius",
+      "description": "tm_self, else tm_parent, else the temperature release's sequence-based estimate.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7963,
+      "completeness_pairs": 0.7674
+    },
+    "tm_known": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "1 when tm_filled is a measured value, 0 when estimated.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.8159,
+      "completeness_pairs": 0.7938
+    },
+    "n_mutations": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Number of point mutations relative to the parent.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.8018,
+      "completeness_pairs": 0.7687
+    },
+    "seq_len": {
+      "type": "number",
+      "unit": "residues",
+      "description": "Protein sequence length in residues.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.8815,
+      "completeness_pairs": 0.8576
+    },
+    "thermo_lineage": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "1 when the source organism's lineage contains 'therm'.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.3464,
+      "completeness_pairs": 0.2548
+    },
+    "esm_pc0": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_pc1": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_pc2": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_pc3": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_pc4": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_pc5": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_pc6": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_pc7": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_pc8": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_pc9": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_pc10": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_pc11": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_pc12": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_pc13": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_pc14": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_pc15": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the mean-pooled ESM-2 (35M) sequence embedding.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_dpc0": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the variant-minus-parent ESM-2 embedding shift; 0 for wild types.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_dpc1": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the variant-minus-parent ESM-2 embedding shift; 0 for wild types.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_dpc2": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the variant-minus-parent ESM-2 embedding shift; 0 for wild types.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_dpc3": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Principal component of the variant-minus-parent ESM-2 embedding shift; 0 for wild types.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    },
+    "esm_delta_norm": {
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "Magnitude of the variant-minus-parent ESM-2 embedding shift.",
+      "missing_value": null,
+      "available_before_experiment": true,
+      "completeness_optimal": 0.7231,
+      "completeness_pairs": 0.7415
+    }
+  },
+  "targets": {
+    "best_ph": {
+      "type": "number",
+      "unit": "pH",
+      "dataset": "optimal_ph",
+      "description": "The best pH for the recorded readout: reported by the source study (A_reported), or the unique maximum of a replicate-averaged activity-vs-pH series with at least three distinct pH values (B_plasticdb_series from PlasticDB observations, C_pazy_series from PAZY sweeps). This is not the true physical optimum."
+    },
+    "preferred": {
+      "type": "integer",
+      "unit": null,
+      "dataset": "ph_pairs",
+      "allowed_values": [
+        1,
+        2
+      ],
+      "description": "Which of ph_1 / ph_2 produced the better degradation readout in the same experimental setting. It does not imply either value is optimal."
+    }
+  },
+  "outcome_metadata_not_for_input": [
+    "best_ph",
+    "preferred",
+    "tested_ph_values",
+    "label_source",
+    "comparison_weight",
+    "optimum_type",
+    "near_tie",
+    "provenance"
+  ],
+  "identifiers": {
+    "id": "Record identifier, unique within a dataset file.",
+    "paper_id": "Source publication; the grouping unit for cross-validation.",
+    "experiment_id": "Source experiment: a PlasticDB interaction (A_reported, B_plasticdb_series) or one PAZY pH series (C_pazy_series).",
+    "enzyme_id": "Stable PlasticDB enzyme identifier; joins features/enzyme_embeddings.parquet. Null for PAZY rows."
+  },
+  "sequence_policy": "PAZY payloads carry no sequences. A PAZY row carries enzyme_sequence only when its normalized protein name matches exactly one PlasticDB protein sequence within the same DOI (provenance.sequence_source); everything else is null. No fuzzy matching is used.",
+  "schema_version": "ph_buffer_free_v1",
+  "source_schema": "dataset/ph/v0.2.0/feature_schema.json",
+  "input_record_fields": [
+    "enzyme_id",
+    "enzyme_sequence",
+    "organism",
+    "polymer",
+    "polymer_full_name"
+  ],
+  "training_record_fields": [
+    "id",
+    "paper_id",
+    "doi",
+    "paper_year",
+    "experiment_id",
+    "best_ph",
+    "tested_ph_values",
+    "label_source",
+    "optimum_type",
+    "near_tie",
+    "ph_1",
+    "ph_2",
+    "preferred",
+    "comparison_weight"
+  ],
+  "excluded_inputs": {
+    "buffer_information": "All buffer information, including raw text, identity/type, composition, concentration, capacity, pKa, and buffer-derived pH; no encodings or derived proxies of these fields are allowed.",
+    "unknown_fields": "Only explicitly listed scalar input features and input record fields are admitted. Arbitrary raw/nested payloads and provenance are excluded from both training and prediction.",
+    "assay_ph": "Assay pH and derived pH are not input features. best_ph remains a training label; ph_1 and ph_2 remain pairwise training candidates."
+  }
+}
