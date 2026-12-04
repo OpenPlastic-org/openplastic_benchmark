@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-04T00:17:17Z",
+  "generated_utc": "2026-12-04T01:04:58Z",
   "dataset_version": "v1.0.1",
   "protocol_version": "v1.0",
   "score_definition": {
@@ -96,7 +96,7 @@
     "predict_seconds": "Predict time"
   },
   "caveat": "All benchmark data is public. These results show performance under a declared protocol; they are not blind-test results.",
-  "n_models": 6,
+  "n_models": 7,
   "overall": [
     {
       "submission_id": "openplastic_coverage_ensemble_v1_0_1",
@@ -488,6 +488,200 @@
       "rank": 2
     },
     {
+      "submission_id": "seqpoly_duo",
+      "submission_name": "SeqPoly-Duo",
+      "model_version": "1.0.0",
+      "author": "OpenPlastic benchmark",
+      "affiliation": "OpenPlastic",
+      "description": "Sequence+polymer temperature model: bagged LightGBM L1 point regressor over schema features (incl. shipped ESM-2 PCs) plus a training-fitted engineered block (raw-sequence composition descriptors, per-polymer centred ESM PCs, shrunk per-polymer target encoding), its residual spread over the candidate grid, a shrunk per-polymer kernel prior, the greedy per-polymer label-coverage set as a soft distribution, and a pair-trained utility from the within-setting comparisons. Blend weights and the regressor configuration are selected per fold on held-back training papers by the official top-3 score; final components are refitted on all training rows.",
+      "github_url": null,
+      "publication_url": null,
+      "license": "MIT",
+      "external_data": [],
+      "pretrained_models": [
+        "ESM-2 (facebook/esm2_t12_35M_UR50D) \u2014 used upstream to compute the sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."
+      ],
+      "implements_score_temperature": true,
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "split": "cross_paper",
+      "evaluations_run": 15,
+      "evaluated_utc": "2026-12-04T01:04:45Z",
+      "evaluator_commit": "ae4b7a3aea8f4356119a7aab559ac7f149317a63",
+      "dataset_sha256": "a706315e7c981a57550d0d52bc89537b2d2eda72198ffc87b2d855a82d78f3c6",
+      "status": "completed",
+      "n_samples_per_repeat": 903,
+      "openplastic_score": 57.0689,
+      "micro_top1": 0.451458,
+      "micro_top1_sd": 0.009057,
+      "micro_top2": 0.689184,
+      "micro_top2_sd": 0.013693,
+      "micro_top3": 0.830934,
+      "micro_top3_sd": 0.00769,
+      "macro_top1": 0.367818,
+      "macro_top1_sd": 0.022153,
+      "macro_top2": 0.594484,
+      "macro_top2_sd": 0.02528,
+      "macro_top3": 0.742215,
+      "macro_top3_sd": 0.01385,
+      "top1_mae": 8.501148,
+      "top1_mae_sd": 0.102682,
+      "top1_rmse": 11.520386,
+      "top1_rmse_sd": 0.084461,
+      "macro_top1_mae": 10.404328,
+      "macro_top1_mae_sd": 0.148131,
+      "top2_min_mae": 4.941451,
+      "top2_min_mae_sd": 0.258589,
+      "top3_min_mae": 3.112429,
+      "top3_min_mae_sd": 0.150622,
+      "acc_within_10c_top1": 0.780731,
+      "acc_within_10c_top1_sd": 0.003941,
+      "acc_within_10c_top3": 0.950535,
+      "acc_within_10c_top3_sd": 0.007796,
+      "pairwise_accuracy": 0.703644,
+      "pairwise_accuracy_sd": 0.020908,
+      "train_seconds": 17.38,
+      "predict_seconds": 0.848,
+      "peak_memory_mb": 370.6,
+      "macro_top1_per_group": {
+        "low": 0.1984126984126984,
+        "moderate": 0.510989010989011,
+        "high": 0.5171428571428571,
+        "very_high": 0.12698412698412698
+      },
+      "by_polymer": {
+        "Impranil": {
+          "n": 36,
+          "top1": 0.3333333333333333,
+          "top3": 0.6388888888888888,
+          "top1_mae": 11.0
+        },
+        "LDPE": {
+          "n": 18,
+          "top1": 0.16666666666666666,
+          "top3": 0.5555555555555556,
+          "top1_mae": 17.5
+        },
+        "NR": {
+          "n": 24,
+          "top1": 0.6666666666666666,
+          "top3": 0.875,
+          "top1_mae": 5.166666666666667
+        },
+        "None": {
+          "n": 12,
+          "top1": 0.08333333333333333,
+          "top3": 0.16666666666666666,
+          "top1_mae": 16.666666666666668
+        },
+        "Nylon 6": {
+          "n": 39,
+          "top1": 0.358974358974359,
+          "top3": 0.9230769230769231,
+          "top1_mae": 8.076923076923077
+        },
+        "Nylon oligomer": {
+          "n": 30,
+          "top1": 0.5,
+          "top3": 0.9,
+          "top1_mae": 6.366666666666666
+        },
+        "PBAT": {
+          "n": 108,
+          "top1": 0.6296296296296297,
+          "top3": 0.9074074074074074,
+          "top1_mae": 5.950925925925926
+        },
+        "PBS": {
+          "n": 30,
+          "top1": 0.1,
+          "top3": 0.8,
+          "top1_mae": 11.366666666666667
+        },
+        "PBSA": {
+          "n": 30,
+          "top1": 0.36666666666666664,
+          "top3": 0.8666666666666667,
+          "top1_mae": 8.666666666666666
+        },
+        "PCL": {
+          "n": 141,
+          "top1": 0.375886524822695,
+          "top3": 0.75177304964539,
+          "top1_mae": 9.622695035460994
+        },
+        "PET": {
+          "n": 1743,
+          "top1": 0.4911072862880092,
+          "top3": 0.8777969018932874,
+          "top1_mae": 7.673264486517499
+        },
+        "PHB": {
+          "n": 117,
+          "top1": 0.46153846153846156,
+          "top3": 0.7692307692307693,
+          "top1_mae": 10.076923076923077
+        },
+        "PHO": {
+          "n": 21,
+          "top1": 0.6666666666666666,
+          "top3": 1.0,
+          "top1_mae": 5.190476190476191
+        },
+        "PLA": {
+          "n": 102,
+          "top1": 0.1568627450980392,
+          "top3": 0.6078431372549019,
+          "top1_mae": 12.682450980392158
+        },
+        "PP": {
+          "n": 12,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top1_mae": 20.0
+        },
+        "PU": {
+          "n": 66,
+          "top1": 0.3939393939393939,
+          "top3": 0.7424242424242424,
+          "top1_mae": 10.696969696969697
+        },
+        "other": {
+          "n": 138,
+          "top1": 0.35507246376811596,
+          "top3": 0.7608695652173914,
+          "top1_mae": 10.73913043478261
+        }
+      },
+      "by_temperature_group": {
+        "high": {
+          "n": 1050,
+          "top1": 0.5123809523809524,
+          "top3": 0.8438095238095238,
+          "top1_mae": 7.901714285714285
+        },
+        "low": {
+          "n": 378,
+          "top1": 0.2328042328042328,
+          "top3": 0.5687830687830688,
+          "top1_mae": 12.26137566137566
+        },
+        "moderate": {
+          "n": 1092,
+          "top1": 0.5091575091575091,
+          "top3": 0.9478021978021978,
+          "top1_mae": 6.69231684981685
+        },
+        "very_high": {
+          "n": 189,
+          "top1": 0.21693121693121692,
+          "top3": 0.6084656084656085,
+          "top1_mae": 14.761904761904763
+        }
+      },
+      "rank": 3
+    },
+    {
       "submission_id": "enzyme_only_mlp",
       "submission_name": "EnzymeOnly-MLP",
       "model_version": "1.0.0",
@@ -678,7 +872,7 @@
           "top1_mae": 14.761904761904763
         }
       },
-      "rank": 3
+      "rank": 4
     },
     {
       "submission_id": "enzyme_only_gradient_boosting",
@@ -871,7 +1065,7 @@
           "top1_mae": 15.714285714285714
         }
       },
-      "rank": 4
+      "rank": 5
     },
     {
       "submission_id": "enzyme_only_ridge",
@@ -1064,7 +1258,7 @@
           "top1_mae": 15.60846560846561
         }
       },
-      "rank": 5
+      "rank": 6
     },
     {
       "submission_id": "baseline_plastic_only",
@@ -1255,7 +1449,7 @@
           "top1_mae": 21.904761904761905
         }
       },
-      "rank": 6
+      "rank": 7
     }
   ],
   "leaderboards": {
@@ -1274,24 +1468,30 @@
       },
       {
         "rank": 3,
+        "submission_id": "seqpoly_duo",
+        "submission_name": "SeqPoly-Duo",
+        "value": 57.0689
+      },
+      {
+        "rank": 4,
         "submission_id": "enzyme_only_mlp",
         "submission_name": "EnzymeOnly-MLP",
         "value": 54.112
       },
       {
-        "rank": 4,
+        "rank": 5,
         "submission_id": "enzyme_only_gradient_boosting",
         "submission_name": "EnzymeOnly-GradientBoosting",
         "value": 52.2082
       },
       {
-        "rank": 5,
+        "rank": 6,
         "submission_id": "enzyme_only_ridge",
         "submission_name": "EnzymeOnly-Ridge",
         "value": 49.6006
       },
       {
-        "rank": 6,
+        "rank": 7,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 41.6912
@@ -1312,24 +1512,30 @@
       },
       {
         "rank": 3,
+        "submission_id": "seqpoly_duo",
+        "submission_name": "SeqPoly-Duo",
+        "value": 0.451458
+      },
+      {
+        "rank": 4,
         "submission_id": "enzyme_only_mlp",
         "submission_name": "EnzymeOnly-MLP",
         "value": 0.425618
       },
       {
-        "rank": 4,
+        "rank": 5,
         "submission_id": "enzyme_only_gradient_boosting",
         "submission_name": "EnzymeOnly-GradientBoosting",
         "value": 0.395718
       },
       {
-        "rank": 5,
+        "rank": 6,
         "submission_id": "enzyme_only_ridge",
         "submission_name": "EnzymeOnly-Ridge",
         "value": 0.363603
       },
       {
-        "rank": 6,
+        "rank": 7,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.306386
@@ -1350,24 +1556,30 @@
       },
       {
         "rank": 3,
+        "submission_id": "seqpoly_duo",
+        "submission_name": "SeqPoly-Duo",
+        "value": 0.689184
+      },
+      {
+        "rank": 4,
         "submission_id": "enzyme_only_gradient_boosting",
         "submission_name": "EnzymeOnly-GradientBoosting",
         "value": 0.670727
       },
       {
-        "rank": 4,
+        "rank": 5,
         "submission_id": "enzyme_only_mlp",
         "submission_name": "EnzymeOnly-MLP",
         "value": 0.650055
       },
       {
-        "rank": 5,
+        "rank": 6,
         "submission_id": "enzyme_only_ridge",
         "submission_name": "EnzymeOnly-Ridge",
         "value": 0.628276
       },
       {
-        "rank": 6,
+        "rank": 7,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.507567
@@ -1382,30 +1594,36 @@
       },
       {
         "rank": 2,
+        "submission_id": "seqpoly_duo",
+        "submission_name": "SeqPoly-Duo",
+        "value": 0.830934
+      },
+      {
+        "rank": 3,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 0.830565
       },
       {
-        "rank": 3,
+        "rank": 4,
         "submission_id": "enzyme_only_gradient_boosting",
         "submission_name": "EnzymeOnly-GradientBoosting",
         "value": 0.809893
       },
       {
-        "rank": 4,
+        "rank": 5,
         "submission_id": "enzyme_only_mlp",
         "submission_name": "EnzymeOnly-MLP",
         "value": 0.805094
       },
       {
-        "rank": 5,
+        "rank": 6,
         "submission_id": "enzyme_only_ridge",
         "submission_name": "EnzymeOnly-Ridge",
         "value": 0.782946
       },
       {
-        "rank": 6,
+        "rank": 7,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.717608
@@ -1426,24 +1644,30 @@
       },
       {
         "rank": 3,
+        "submission_id": "seqpoly_duo",
+        "submission_name": "SeqPoly-Duo",
+        "value": 0.367818
+      },
+      {
+        "rank": 4,
         "submission_id": "enzyme_only_mlp",
         "submission_name": "EnzymeOnly-MLP",
         "value": 0.342129
       },
       {
-        "rank": 4,
+        "rank": 5,
         "submission_id": "enzyme_only_gradient_boosting",
         "submission_name": "EnzymeOnly-GradientBoosting",
         "value": 0.29753
       },
       {
-        "rank": 5,
+        "rank": 6,
         "submission_id": "enzyme_only_ridge",
         "submission_name": "EnzymeOnly-Ridge",
         "value": 0.284656
       },
       {
-        "rank": 6,
+        "rank": 7,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.236825
@@ -1458,30 +1682,36 @@
       },
       {
         "rank": 2,
+        "submission_id": "seqpoly_duo",
+        "submission_name": "SeqPoly-Duo",
+        "value": 0.594484
+      },
+      {
+        "rank": 3,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 0.594166
       },
       {
-        "rank": 3,
+        "rank": 4,
         "submission_id": "enzyme_only_mlp",
         "submission_name": "EnzymeOnly-MLP",
         "value": 0.561198
       },
       {
-        "rank": 4,
+        "rank": 5,
         "submission_id": "enzyme_only_gradient_boosting",
         "submission_name": "EnzymeOnly-GradientBoosting",
         "value": 0.534431
       },
       {
-        "rank": 5,
+        "rank": 6,
         "submission_id": "enzyme_only_ridge",
         "submission_name": "EnzymeOnly-Ridge",
         "value": 0.504278
       },
       {
-        "rank": 6,
+        "rank": 7,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.396322
@@ -1502,24 +1732,30 @@
       },
       {
         "rank": 3,
+        "submission_id": "seqpoly_duo",
+        "submission_name": "SeqPoly-Duo",
+        "value": 0.742215
+      },
+      {
+        "rank": 4,
         "submission_id": "enzyme_only_mlp",
         "submission_name": "EnzymeOnly-MLP",
         "value": 0.706171
       },
       {
-        "rank": 4,
+        "rank": 5,
         "submission_id": "enzyme_only_gradient_boosting",
         "submission_name": "EnzymeOnly-GradientBoosting",
         "value": 0.683241
       },
       {
-        "rank": 5,
+        "rank": 6,
         "submission_id": "enzyme_only_ridge",
         "submission_name": "EnzymeOnly-Ridge",
         "value": 0.678826
       },
       {
-        "rank": 6,
+        "rank": 7,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.542229
@@ -1534,30 +1770,36 @@
       },
       {
         "rank": 2,
+        "submission_id": "seqpoly_duo",
+        "submission_name": "SeqPoly-Duo",
+        "value": 8.501148
+      },
+      {
+        "rank": 3,
         "submission_id": "openplastic_coverage_ensemble_v1_0_1",
         "submission_name": "OpenPlastic-CoverageEnsemble",
         "value": 8.502853
       },
       {
-        "rank": 3,
+        "rank": 4,
         "submission_id": "enzyme_only_gradient_boosting",
         "submission_name": "EnzymeOnly-GradientBoosting",
         "value": 9.3467
       },
       {
-        "rank": 4,
+        "rank": 5,
         "submission_id": "enzyme_only_mlp",
         "submission_name": "EnzymeOnly-MLP",
         "value": 9.350472
       },
       {
-        "rank": 5,
+        "rank": 6,
         "submission_id": "enzyme_only_ridge",
         "submission_name": "EnzymeOnly-Ridge",
         "value": 10.132606
       },
       {
-        "rank": 6,
+        "rank": 7,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 13.642078
@@ -1578,24 +1820,30 @@
       },
       {
         "rank": 3,
+        "submission_id": "seqpoly_duo",
+        "submission_name": "SeqPoly-Duo",
+        "value": 10.404328
+      },
+      {
+        "rank": 4,
         "submission_id": "enzyme_only_mlp",
         "submission_name": "EnzymeOnly-MLP",
         "value": 11.645996
       },
       {
-        "rank": 4,
+        "rank": 5,
         "submission_id": "enzyme_only_gradient_boosting",
         "submission_name": "EnzymeOnly-GradientBoosting",
         "value": 12.02146
       },
       {
-        "rank": 5,
+        "rank": 6,
         "submission_id": "enzyme_only_ridge",
         "submission_name": "EnzymeOnly-Ridge",
         "value": 12.515754
       },
       {
-        "rank": 6,
+        "rank": 7,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 16.903285
@@ -1604,36 +1852,42 @@
     "top1_rmse": [
       {
         "rank": 1,
+        "submission_id": "seqpoly_duo",
+        "submission_name": "SeqPoly-Duo",
+        "value": 11.520386
+      },
+      {
+        "rank": 2,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 11.585229
       },
       {
-        "rank": 2,
+        "rank": 3,
         "submission_id": "openplastic_coverage_ensemble_v1_0_1",
         "submission_name": "OpenPlastic-CoverageEnsemble",
         "value": 11.780986
       },
       {
-        "rank": 3,
+        "rank": 4,
         "submission_id": "enzyme_only_gradient_boosting",
         "submission_name": "EnzymeOnly-GradientBoosting",
         "value": 12.227819
       },
       {
-        "rank": 4,
+        "rank": 5,
         "submission_id": "enzyme_only_mlp",
         "submission_name": "EnzymeOnly-MLP",
         "value": 12.670249
       },
       {
-        "rank": 5,
+        "rank": 6,
         "submission_id": "enzyme_only_ridge",
         "submission_name": "EnzymeOnly-Ridge",
         "value": 13.134451
       },
       {
-        "rank": 6,
+        "rank": 7,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 17.874811
@@ -1648,30 +1902,36 @@
       },
       {
         "rank": 2,
+        "submission_id": "seqpoly_duo",
+        "submission_name": "SeqPoly-Duo",
+        "value": 4.941451
+      },
+      {
+        "rank": 3,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 5.087187
       },
       {
-        "rank": 3,
+        "rank": 4,
         "submission_id": "enzyme_only_gradient_boosting",
         "submission_name": "EnzymeOnly-GradientBoosting",
         "value": 5.578283
       },
       {
-        "rank": 4,
+        "rank": 5,
         "submission_id": "enzyme_only_mlp",
         "submission_name": "EnzymeOnly-MLP",
         "value": 6.012178
       },
       {
-        "rank": 5,
+        "rank": 6,
         "submission_id": "enzyme_only_ridge",
         "submission_name": "EnzymeOnly-Ridge",
         "value": 6.255434
       },
       {
-        "rank": 6,
+        "rank": 7,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 7.195714
@@ -1686,30 +1946,36 @@
       },
       {
         "rank": 2,
+        "submission_id": "seqpoly_duo",
+        "submission_name": "SeqPoly-Duo",
+        "value": 3.112429
+      },
+      {
+        "rank": 3,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 3.216748
       },
       {
-        "rank": 3,
+        "rank": 4,
         "submission_id": "enzyme_only_gradient_boosting",
         "submission_name": "EnzymeOnly-GradientBoosting",
         "value": 3.411654
       },
       {
-        "rank": 4,
+        "rank": 5,
         "submission_id": "enzyme_only_mlp",
         "submission_name": "EnzymeOnly-MLP",
         "value": 3.647608
       },
       {
-        "rank": 5,
+        "rank": 6,
         "submission_id": "enzyme_only_ridge",
         "submission_name": "EnzymeOnly-Ridge",
         "value": 3.838896
       },
       {
-        "rank": 6,
+        "rank": 7,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 4.568701
@@ -1730,24 +1996,30 @@
       },
       {
         "rank": 3,
+        "submission_id": "seqpoly_duo",
+        "submission_name": "SeqPoly-Duo",
+        "value": 0.780731
+      },
+      {
+        "rank": 4,
         "submission_id": "enzyme_only_mlp",
         "submission_name": "EnzymeOnly-MLP",
         "value": 0.746032
       },
       {
-        "rank": 4,
+        "rank": 5,
         "submission_id": "enzyme_only_gradient_boosting",
         "submission_name": "EnzymeOnly-GradientBoosting",
         "value": 0.737911
       },
       {
-        "rank": 5,
+        "rank": 6,
         "submission_id": "enzyme_only_ridge",
         "submission_name": "EnzymeOnly-Ridge",
         "value": 0.70801
       },
       {
-        "rank": 6,
+        "rank": 7,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.568475
@@ -1762,30 +2034,36 @@
       },
       {
         "rank": 2,
+        "submission_id": "seqpoly_duo",
+        "submission_name": "SeqPoly-Duo",
+        "value": 0.950535
+      },
+      {
+        "rank": 3,
         "submission_id": "enzyme_only_gradient_boosting",
         "submission_name": "EnzymeOnly-GradientBoosting",
         "value": 0.94869
       },
       {
-        "rank": 3,
+        "rank": 4,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 0.944998
       },
       {
-        "rank": 4,
+        "rank": 5,
         "submission_id": "enzyme_only_mlp",
         "submission_name": "EnzymeOnly-MLP",
         "value": 0.936139
       },
       {
-        "rank": 5,
+        "rank": 6,
         "submission_id": "enzyme_only_ridge",
         "submission_name": "EnzymeOnly-Ridge",
         "value": 0.935401
       },
       {
-        "rank": 6,
+        "rank": 7,
         "submission_id": "baseline_plastic_only",
         "submission_name": "Baseline-PlasticOnly",
         "value": 0.894426
@@ -1794,6 +2072,12 @@
     "pairwise_accuracy": [
       {
         "rank": 1,
+        "submission_id": "seqpoly_duo",
+        "submission_name": "SeqPoly-Duo",
+        "value": 0.703644
+      },
+      {
+        "rank": 2,
         "submission_id": "openplastic_reg_kernel",
         "submission_name": "OpenPlastic-RegKernel",
         "value": 0.702403
@@ -1832,6 +2116,12 @@
       },
       {
         "rank": 6,
+        "submission_id": "seqpoly_duo",
+        "submission_name": "SeqPoly-Duo",
+        "value": 17.38
+      },
+      {
+        "rank": 7,
         "submission_id": "openplastic_coverage_ensemble_v1_0_1",
         "submission_name": "OpenPlastic-CoverageEnsemble",
         "value": 28.982
@@ -1870,6 +2160,12 @@
       },
       {
         "rank": 6,
+        "submission_id": "seqpoly_duo",
+        "submission_name": "SeqPoly-Duo",
+        "value": 0.848
+      },
+      {
+        "rank": 7,
         "submission_id": "openplastic_coverage_ensemble_v1_0_1",
         "submission_name": "OpenPlastic-CoverageEnsemble",
         "value": 10.303
