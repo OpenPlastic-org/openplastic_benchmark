@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "run_id": "legacy-ph-v0.5.0-ph_pairs_ensemble",
+  "task": "ph",
+  "model": "ph_pairs_ensemble",
+  "submission_name": "pH-PairsEnsemble",
+  "status": "completed",
+  "legacy": true,
+  "created_utc": "2026-12-04T15:16:02Z",
+  "finished_utc": "2026-12-04T15:16:02Z",
+  "timestamp_source": "evaluation.evaluated_utc",
+  "source_result": "results/ph/v0.5.0/models/ph_pairs_ensemble.json",
+  "results_version": "v0.5.0",
+  "dataset_version": "v0.2.0",
+  "protocol_version": "ph_v0.5",
+  "metrics": {
+    "mae": 0.832825,
+    "mae_sd": 0.006194,
+    "rmse": 1.111834,
+    "rmse_sd": 0.004736,
+    "r2": -0.021127,
+    "r2_sd": 0.008686,
+    "pearson": 0.180765,
+    "pearson_sd": 0.046102,
+    "spearman": 0.152968,
+    "spearman_sd": 0.059021,
+    "balanced_mae": 2.250639,
+    "balanced_mae_sd": 0.006168,
+    "n_scored": 1514.0,
+    "n_scored_sd": 0.0,
+    "n_unscored": 469.0,
+    "n_unscored_sd": 0.0,
+    "n_curves_unusable": 0.0,
+    "n_curves_unusable_sd": 0.0,
+    "micro_retention": 0.720927,
+    "micro_retention_sd": 0.001163,
+    "macro_retention": 0.734808,
+    "macro_retention_sd": 0.006062,
+    "macro_retention_sd_papers": 0.257308,
+    "macro_retention_sd_papers_sd": 0.004442,
+    "openplastic_score": 73.4808,
+    "openplastic_score_sd": 0.606247,
+    "n_samples_per_repeat": 1983,
+    "train_seconds": 9.204,
+    "predict_seconds": 1.067,
+    "peak_memory_mb": 516.7
+  },
+  "metrics_summary": {
+    "openplastic_score": 73.4808
+  },
+  "evaluation": {
+    "split": "cross_paper",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "evaluations_run": 15,
+    "evaluated_utc": "2026-12-04T15:16:02Z",
+    "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+    "evaluator_commit": "7f519a58ac4b73f18466ab99e632c5b82e9ef0ca"
+  },
+  "config": {
+    "available": false,
+    "reason": "Historical evaluation predates unified run configuration storage."
+  },
+  "predictions": {
+    "available": true,
+    "storage": "embedded_in_source_result",
+    "path": "results/ph/v0.5.0/models/ph_pairs_ensemble.json"
+  },
+  "model_artifact": {
+    "available": false,
+    "reason": "Historical submissions contain model code, not a serialized trained artifact.",
+    "source_code": "src/models/ph_pairs_ensemble"
+  },
+  "source_result_sha256": "ebefeb9964a7b53f765c55922fdcebeffe8428e5381d07e87c0e4d1b18f60ae3",
+  "source_result_bytes": 1628632,
+  "note": "Imported from published results; not a v0.0.1 tracked run."
+}

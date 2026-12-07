@@ -1,4 +1,4 @@
-"""Tests for the optimal-pH evaluation protocol (benchmark/ph_config.yaml + ph_task).
+"""Tests for the optimal-pH evaluation protocol (configs/ph_config.yaml + ph_task).
 
 The pH task reuses the temperature machinery's metric and split code unchanged; these
 tests pin the pH-specific bindings: config sanity for the ph_v0.5 activity-retention
@@ -29,7 +29,7 @@ from benchmark.ph_task import (PH_OUTCOME_FIELDS, build_ph_curves,  # noqa: E402
 from benchmark.splits import check_no_leakage, iter_folds, partition  # noqa: E402
 from benchmark.validation import ValidationError                      # noqa: E402
 
-PH_DIR = ROOT / "dataset" / "ph" / "v0.2.0"
+PH_DIR = ROOT / "data" / "dataset" / "ph" / "v0.2.0"
 requires_ph = pytest.mark.skipif(not PH_DIR.exists(), reason="pH dataset not built")
 
 CFG = load_ph_config()
@@ -39,7 +39,7 @@ PUBLISHED_PROTOCOLS = {
     "v0.1.0": "ph_v0.2", "v0.2.0": "ph_v0.3", "v0.3.0": "ph_v0.4", "v0.4.0": "ph_v0.5",
 }
 
-# Audited on dataset v0.2.0 (research/ph_benchmark/PHASE12_ACTIVITY_PROTOCOL_STUDY.md).
+# Audited on dataset v0.2.0 (src/research/ph_benchmark/PHASE12_ACTIVITY_PROTOCOL_STUDY.md).
 # Label-side groups (diagnostics only under ph_v0.5), confirmed by the user.
 AUDITED_GROUPS = {
     "acidic": (12, 6), "middle": (1912, 239), "alkaline": (59, 34),
@@ -103,7 +103,7 @@ class TestPhConfig:
         assert groups[2]["min_inclusive"] is False
 
     def test_temperature_config_untouched_by_ph_block(self):
-        temp_cfg = (ROOT / "benchmark" / "config.yaml").read_text()
+        temp_cfg = (ROOT / "configs" / "config.yaml").read_text()
         assert "ph_grid" not in temp_cfg and "tolerance_ph" not in temp_cfg
         # The shared group_of default must stay (min, max] - the temperature protocol
         # relies on it.
@@ -119,7 +119,7 @@ class TestPhConfig:
             [{"id": "x", "paper_id": "p", "pred": 7.0}], {}))
         # Added by the evaluator itself, not by the metric computers:
         #   openplastic_score - run-level; lift_over_prior / skill_vs_prior - derived
-        #   by tools/make_ph_leaderboard.py from leaderboard.reference_submission.
+        #   by scripts/make_ph_leaderboard.py from leaderboard.reference_submission.
         keys |= {"openplastic_score", "submission_name",
                  "train_seconds", "predict_seconds", "peak_memory_mb"}
         derived = {"lift_over_prior", "skill_vs_prior"}

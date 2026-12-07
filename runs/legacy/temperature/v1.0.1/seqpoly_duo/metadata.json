@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "run_id": "legacy-temperature-v1.0.1-seqpoly_duo",
+  "task": "temperature",
+  "model": "seqpoly_duo",
+  "submission_name": "SeqPoly-Duo",
+  "status": "completed",
+  "legacy": true,
+  "created_utc": "2026-12-04T01:04:45Z",
+  "finished_utc": "2026-12-04T01:04:45Z",
+  "timestamp_source": "evaluation.evaluated_utc",
+  "source_result": "results/v1.0.1/models/seqpoly_duo.json",
+  "results_version": "v1.0.1",
+  "dataset_version": "v1.0.1",
+  "protocol_version": "v1.0",
+  "metrics": {
+    "micro_top1": 0.451458,
+    "micro_top1_sd": 0.009057,
+    "macro_top1": 0.367818,
+    "macro_top1_sd": 0.022153,
+    "micro_top2": 0.689184,
+    "micro_top2_sd": 0.013693,
+    "macro_top2": 0.594484,
+    "macro_top2_sd": 0.02528,
+    "micro_top3": 0.830934,
+    "micro_top3_sd": 0.00769,
+    "macro_top3": 0.742215,
+    "macro_top3_sd": 0.01385,
+    "top1_mae": 8.501148,
+    "top1_mae_sd": 0.102682,
+    "top1_rmse": 11.520386,
+    "top1_rmse_sd": 0.084461,
+    "macro_top1_mae": 10.404328,
+    "macro_top1_mae_sd": 0.148131,
+    "top2_min_mae": 4.941451,
+    "top2_min_mae_sd": 0.258589,
+    "top3_min_mae": 3.112429,
+    "top3_min_mae_sd": 0.150622,
+    "acc_within_10c_top1": 0.780731,
+    "acc_within_10c_top1_sd": 0.003941,
+    "acc_within_10c_top3": 0.950535,
+    "acc_within_10c_top3_sd": 0.007796,
+    "pairwise_accuracy": 0.703644,
+    "pairwise_accuracy_sd": 0.020908,
+    "openplastic_score": 57.0689,
+    "n_samples_per_repeat": 903,
+    "train_seconds": 17.38,
+    "predict_seconds": 0.848,
+    "peak_memory_mb": 370.6
+  },
+  "metrics_summary": {
+    "openplastic_score": 57.0689
+  },
+  "evaluation": {
+    "split": "cross_paper",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "evaluations_run": 15,
+    "evaluated_utc": "2026-12-04T01:04:45Z",
+    "dataset_sha256": "a706315e7c981a57550d0d52bc89537b2d2eda72198ffc87b2d855a82d78f3c6",
+    "evaluator_commit": "ae4b7a3aea8f4356119a7aab559ac7f149317a63"
+  },
+  "config": {
+    "available": false,
+    "reason": "Historical evaluation predates unified run configuration storage."
+  },
+  "predictions": {
+    "available": true,
+    "storage": "embedded_in_source_result",
+    "path": "results/v1.0.1/models/seqpoly_duo.json"
+  },
+  "model_artifact": {
+    "available": false,
+    "reason": "Historical submissions contain model code, not a serialized trained artifact.",
+    "source_code": "src/models/seqpoly_duo"
+  },
+  "source_result_sha256": "0b7a86d80814ff016644ae8de9c5f0bd6315e4c7e9887688dfe13c1da9a5d1bc",
+  "source_result_bytes": 706448,
+  "note": "Imported from published results; not a v0.0.1 tracked run."
+}

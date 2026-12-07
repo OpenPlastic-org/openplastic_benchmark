@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "run_id": "legacy-ph-v0.1.0-ph_pairs_ensemble",
+  "task": "ph",
+  "model": "ph_pairs_ensemble",
+  "submission_name": "pH-PairsEnsemble",
+  "status": "completed",
+  "legacy": true,
+  "created_utc": "2026-12-02T12:20:00Z",
+  "finished_utc": "2026-12-02T12:20:00Z",
+  "timestamp_source": "evaluation.evaluated_utc",
+  "source_result": "results/ph/v0.1.0/models/ph_pairs_ensemble.json",
+  "results_version": "v0.1.0",
+  "dataset_version": "v0.1.0",
+  "protocol_version": "ph_v0.2",
+  "metrics": {
+    "micro_top1": 0.410871,
+    "micro_top1_sd": 0.005567,
+    "macro_top1": 0.392093,
+    "macro_top1_sd": 0.006112,
+    "micro_top2": 0.61231,
+    "micro_top2_sd": 0.036056,
+    "macro_top2": 0.583453,
+    "macro_top2_sd": 0.035533,
+    "micro_top3": 0.823741,
+    "micro_top3_sd": 0.017946,
+    "macro_top3": 0.79568,
+    "macro_top3_sd": 0.016355,
+    "top1_mae": 0.976954,
+    "top1_mae_sd": 0.020125,
+    "top1_rmse": 1.27493,
+    "top1_rmse_sd": 0.023159,
+    "macro_top1_mae": 1.033959,
+    "macro_top1_mae_sd": 0.015702,
+    "top2_min_mae": 0.639081,
+    "top2_min_mae_sd": 0.028394,
+    "top3_min_mae": 0.367218,
+    "top3_min_mae_sd": 0.01817,
+    "acc_within_1ph_top1": 0.740608,
+    "acc_within_1ph_top1_sd": 0.015209,
+    "acc_within_1ph_top3": 0.940048,
+    "acc_within_1ph_top3_sd": 0.00259,
+    "pairwise_accuracy": 0.658919,
+    "pairwise_accuracy_sd": 0.021058,
+    "openplastic_score": 50.2164,
+    "n_samples_per_repeat": 834,
+    "train_seconds": 0.961,
+    "predict_seconds": 0.206,
+    "peak_memory_mb": 243.4
+  },
+  "metrics_summary": {
+    "openplastic_score": 50.2164
+  },
+  "evaluation": {
+    "split": "cross_paper",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "evaluations_run": 15,
+    "evaluated_utc": "2026-12-02T12:20:00Z",
+    "dataset_sha256": "621fbf1dc1128a86f62bdfc37891fb8f4fd0e10b5646cf605d137bb637816b1f",
+    "evaluator_commit": "d4e33a4726611976ad4012e0d08eb375055bdd08"
+  },
+  "config": {
+    "available": false,
+    "reason": "Historical evaluation predates unified run configuration storage."
+  },
+  "predictions": {
+    "available": true,
+    "storage": "embedded_in_source_result",
+    "path": "results/ph/v0.1.0/models/ph_pairs_ensemble.json"
+  },
+  "model_artifact": {
+    "available": false,
+    "reason": "Historical submissions contain model code, not a serialized trained artifact.",
+    "source_code": "src/models/ph_pairs_ensemble"
+  },
+  "source_result_sha256": "afab237ad9d9178558fef090f42634e45553770c4382953070c3e5dc32ac05fe",
+  "source_result_bytes": 739057,
+  "note": "Imported from published results; not a v0.0.1 tracked run."
+}

@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 from benchmark.biodegradation import (ROOT,load_config,load_records,training_view,
                                       prediction_view,metrics,file_sha,validate_prediction)
-from tools.build_biodegradation_dataset import label,clean_seq,norm_doi
+from scripts.build_biodegradation_dataset import label,clean_seq,norm_doi
 
 
 @pytest.mark.parametrize('value,unit,qualifier,text',[
@@ -37,8 +37,8 @@ def test_metrics_are_in_percentage_points():
 
 
 def test_all_folds_group_cross_source_papers_and_cover_every_record():
-    rows=load_records();c=load_config();path=ROOT/'splits/biodegradation/v0.1.0/cross_paper.json'
-    s=json.loads(path.read_text());assert s['dataset_sha256']==file_sha(ROOT/'dataset/biodegradation/v0.1.0/measurements.jsonl')
+    rows=load_records();c=load_config();path=ROOT/'data/splits/biodegradation/v0.1.0/cross_paper.json'
+    s=json.loads(path.read_text());assert s['dataset_sha256']==file_sha(ROOT/'data/dataset/biodegradation/v0.1.0/measurements.jsonl')
     assert len({r['id'] for r in rows})==len(rows)
     for r in rows:
         assert 0<=r['degradation_percent']<=100 and clean_seq(r['enzyme_sequence'])
@@ -61,7 +61,7 @@ def test_only_sequence_and_polymer_reach_model():
 
 
 def test_baseline_reads_only_polymer_and_falls_back_to_global_median():
-    path=ROOT/'submissions/biodegradation_baseline_polymer_only/model.py'
+    path=ROOT/'src/models/biodegradation_baseline_polymer_only/model.py'
     spec=importlib.util.spec_from_file_location('bio_baseline_test',path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
     rows=[{'enzyme_sequence':'ACDEFGHIKLMNPQRSTVWY','sequence_embedding':[None]*16,
            'polymer':'PET' if i%2==0 else 'PCL','polymer_class':'polyester',
@@ -81,7 +81,7 @@ def test_baseline_reads_only_polymer_and_falls_back_to_global_median():
 
 def test_selection_uses_disjoint_training_papers_and_ignores_excluded_fields():
     pytest.importorskip("sklearn")
-    path=ROOT/'submissions/biodegradation_seqpoly/model.py'
+    path=ROOT/'src/models/biodegradation_seqpoly/model.py'
     spec=importlib.util.spec_from_file_location('ratio_model_test',path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
     rows=[{'enzyme_sequence':'ACDEFGHIKLMNPQRSTVWY'*(i%4+2),'sequence_embedding':[None]*16,
            'polymer':'PET' if i%2 else 'PCL','polymer_class':'polyester','paper_id':'p'+str(i%6),

@@ -67,7 +67,7 @@ def test_buffer_changes_do_not_change_model_inputs():
 
 def test_verifier_rejects_results_without_current_input_schema(tmp_path):
     from benchmark.ph_task import load_ph_config, ph_input_schema_identity
-    from tools.verify_ph_results import verify_ph
+    from scripts.verify_ph_results import verify_ph
     cfg = load_ph_config()
     archived = Path("results/ph/v0.4.0/models/ph_baseline_prior.json")
     result = json.loads(archived.read_text())

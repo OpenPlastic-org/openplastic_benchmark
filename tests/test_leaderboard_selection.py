@@ -1,5 +1,5 @@
 """Current boards keep the previous lineup plus three requested regressors."""
-from tools.leaderboard_selection import select_entries
+from scripts.leaderboard_selection import select_entries
 
 
 def rows(ids):

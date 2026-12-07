@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "run_id": "legacy-temperature-v1.0.1-enzyme_only_ridge",
+  "task": "temperature",
+  "model": "enzyme_only_ridge",
+  "submission_name": "EnzymeOnly-Ridge",
+  "status": "completed",
+  "legacy": true,
+  "created_utc": "2026-12-04T00:11:22Z",
+  "finished_utc": "2026-12-04T00:11:22Z",
+  "timestamp_source": "evaluation.evaluated_utc",
+  "source_result": "results/v1.0.1/models/enzyme_only_ridge.json",
+  "results_version": "v1.0.1",
+  "dataset_version": "v1.0.1",
+  "protocol_version": "v1.0",
+  "metrics": {
+    "micro_top1": 0.363603,
+    "micro_top1_sd": 0.008104,
+    "macro_top1": 0.284656,
+    "macro_top1_sd": 0.007039,
+    "micro_top2": 0.628276,
+    "micro_top2_sd": 0.006541,
+    "macro_top2": 0.504278,
+    "macro_top2_sd": 0.010528,
+    "micro_top3": 0.782946,
+    "micro_top3_sd": 0.006329,
+    "macro_top3": 0.678826,
+    "macro_top3_sd": 0.012486,
+    "top1_mae": 10.132606,
+    "top1_mae_sd": 0.211565,
+    "top1_rmse": 13.134451,
+    "top1_rmse_sd": 0.227512,
+    "macro_top1_mae": 12.515754,
+    "macro_top1_mae_sd": 0.35625,
+    "top2_min_mae": 6.255434,
+    "top2_min_mae_sd": 0.062757,
+    "top3_min_mae": 3.838896,
+    "top3_min_mae_sd": 0.122911,
+    "acc_within_10c_top1": 0.70801,
+    "acc_within_10c_top1_sd": 0.001381,
+    "acc_within_10c_top3": 0.935401,
+    "acc_within_10c_top3_sd": 0.007252,
+    "openplastic_score": 49.6006,
+    "n_samples_per_repeat": 903,
+    "train_seconds": 0.063,
+    "predict_seconds": 0.055,
+    "peak_memory_mb": 344.8
+  },
+  "metrics_summary": {
+    "openplastic_score": 49.6006
+  },
+  "evaluation": {
+    "split": "cross_paper",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "evaluations_run": 15,
+    "evaluated_utc": "2026-12-04T00:11:22Z",
+    "dataset_sha256": "a706315e7c981a57550d0d52bc89537b2d2eda72198ffc87b2d855a82d78f3c6",
+    "evaluator_commit": "3075e8fffb62b81dd18d0d8c25d8efdb3ced4774"
+  },
+  "config": {
+    "available": false,
+    "reason": "Historical evaluation predates unified run configuration storage."
+  },
+  "predictions": {
+    "available": true,
+    "storage": "embedded_in_source_result",
+    "path": "results/v1.0.1/models/enzyme_only_ridge.json"
+  },
+  "model_artifact": {
+    "available": false,
+    "reason": "Historical submissions contain model code, not a serialized trained artifact.",
+    "source_code": "src/models/enzyme_only_ridge"
+  },
+  "source_result_sha256": "2895b63ef4f6fa4d3aa869cc8d611dfe1420353811a7401c33dd5f3b30167797",
+  "source_result_bytes": 705762,
+  "note": "Imported from published results; not a v0.0.1 tracked run."
+}

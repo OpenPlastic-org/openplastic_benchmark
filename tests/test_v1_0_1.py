@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_release_checksums_and_frozen_releases():
     for version in ['v1.0', 'v1.0.1', 'v1.0.1-prepazy']:
-        base = ROOT / 'dataset' / version
+        base = ROOT / 'data' / 'dataset' / version
         meta = json.loads((base / 'metadata.json').read_text())
         for name, info in meta['files'].items():
             assert hashlib.sha256((base / name).read_bytes()).hexdigest() == info['sha256']
@@ -37,7 +37,7 @@ def test_v1_0_1_is_prepazy_plus_pazy_series_labels():
 
 def test_v1_0_1_supplement_and_union_partition():
     new = load_dataset('v1.0.1')
-    base = ROOT / 'dataset/v1.0.1'
+    base = ROOT / 'data/dataset/v1.0.1'
     supplement = list(read_jsonl(base / 'pazy_assays.jsonl'))
     union = list(read_jsonl(base / 'combined.jsonl'))
     assert len(supplement) == 1489

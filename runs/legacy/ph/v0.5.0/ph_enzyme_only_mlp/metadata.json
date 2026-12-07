@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "run_id": "legacy-ph-v0.5.0-ph_enzyme_only_mlp",
+  "task": "ph",
+  "model": "ph_enzyme_only_mlp",
+  "submission_name": "pH-EnzymeOnly-MLP",
+  "status": "completed",
+  "legacy": true,
+  "created_utc": "2026-12-04T14:53:38Z",
+  "finished_utc": "2026-12-04T14:53:38Z",
+  "timestamp_source": "evaluation.evaluated_utc",
+  "source_result": "results/ph/v0.5.0/models/ph_enzyme_only_mlp.json",
+  "results_version": "v0.5.0",
+  "dataset_version": "v0.2.0",
+  "protocol_version": "ph_v0.5",
+  "metrics": {
+    "mae": 0.918926,
+    "mae_sd": 0.014302,
+    "rmse": 1.171932,
+    "rmse_sd": 0.020718,
+    "r2": -0.134834,
+    "r2_sd": 0.040245,
+    "pearson": 0.222626,
+    "pearson_sd": 0.03186,
+    "spearman": 0.22977,
+    "spearman_sd": 0.045825,
+    "balanced_mae": 2.267383,
+    "balanced_mae_sd": 0.037907,
+    "n_scored": 1514.0,
+    "n_scored_sd": 0.0,
+    "n_unscored": 469.0,
+    "n_unscored_sd": 0.0,
+    "n_curves_unusable": 0.0,
+    "n_curves_unusable_sd": 0.0,
+    "micro_retention": 0.713133,
+    "micro_retention_sd": 0.013018,
+    "macro_retention": 0.71831,
+    "macro_retention_sd": 0.010941,
+    "macro_retention_sd_papers": 0.256091,
+    "macro_retention_sd_papers_sd": 0.006726,
+    "openplastic_score": 71.831,
+    "openplastic_score_sd": 1.094102,
+    "n_samples_per_repeat": 1983,
+    "train_seconds": 2.482,
+    "predict_seconds": 0.128,
+    "peak_memory_mb": 479.8
+  },
+  "metrics_summary": {
+    "openplastic_score": 71.831
+  },
+  "evaluation": {
+    "split": "cross_paper",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "evaluations_run": 15,
+    "evaluated_utc": "2026-12-04T14:53:38Z",
+    "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+    "evaluator_commit": "7f519a58ac4b73f18466ab99e632c5b82e9ef0ca"
+  },
+  "config": {
+    "available": false,
+    "reason": "Historical evaluation predates unified run configuration storage."
+  },
+  "predictions": {
+    "available": true,
+    "storage": "embedded_in_source_result",
+    "path": "results/ph/v0.5.0/models/ph_enzyme_only_mlp.json"
+  },
+  "model_artifact": {
+    "available": false,
+    "reason": "Historical submissions contain model code, not a serialized trained artifact.",
+    "source_code": "src/models/ph_enzyme_only_mlp"
+  },
+  "source_result_sha256": "103a17e040b7454c5cf1c892a7bde3da4ed08329105c0f7f0b83982cfa1829a3",
+  "source_result_bytes": 1629425,
+  "note": "Imported from published results; not a v0.0.1 tracked run."
+}

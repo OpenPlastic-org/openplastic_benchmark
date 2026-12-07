@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "run_id": "legacy-ph-v0.1.0-ph_baseline_prior",
+  "task": "ph",
+  "model": "ph_baseline_prior",
+  "submission_name": "pH-Baseline-Prior",
+  "status": "completed",
+  "legacy": true,
+  "created_utc": "2026-12-02T12:19:01Z",
+  "finished_utc": "2026-12-02T12:19:01Z",
+  "timestamp_source": "evaluation.evaluated_utc",
+  "source_result": "results/ph/v0.1.0/models/ph_baseline_prior.json",
+  "results_version": "v0.1.0",
+  "dataset_version": "v0.1.0",
+  "protocol_version": "ph_v0.2",
+  "metrics": {
+    "micro_top1": 0.405675,
+    "micro_top1_sd": 0.007216,
+    "macro_top1": 0.388517,
+    "macro_top1_sd": 0.00726,
+    "micro_top2": 0.591527,
+    "micro_top2_sd": 0.033706,
+    "macro_top2": 0.57555,
+    "macro_top2_sd": 0.018904,
+    "micro_top3": 0.834532,
+    "micro_top3_sd": 0.028188,
+    "macro_top3": 0.831494,
+    "macro_top3_sd": 0.040191,
+    "top1_mae": 0.985779,
+    "top1_mae_sd": 0.026345,
+    "top1_rmse": 1.339604,
+    "top1_rmse_sd": 0.05845,
+    "macro_top1_mae": 1.05095,
+    "macro_top1_mae_sd": 0.025009,
+    "top2_min_mae": 0.699832,
+    "top2_min_mae_sd": 0.006735,
+    "top3_min_mae": 0.346115,
+    "top3_min_mae_sd": 0.02733,
+    "acc_within_1ph_top1": 0.764588,
+    "acc_within_1ph_top1_sd": 0.010916,
+    "acc_within_1ph_top3": 0.970424,
+    "acc_within_1ph_top3_sd": 0.020683,
+    "openplastic_score": 49.7478,
+    "n_samples_per_repeat": 834,
+    "train_seconds": 0.003,
+    "predict_seconds": 0.001,
+    "peak_memory_mb": 72.2
+  },
+  "metrics_summary": {
+    "openplastic_score": 49.7478
+  },
+  "evaluation": {
+    "split": "cross_paper",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "evaluations_run": 15,
+    "evaluated_utc": "2026-12-02T12:19:01Z",
+    "dataset_sha256": "621fbf1dc1128a86f62bdfc37891fb8f4fd0e10b5646cf605d137bb637816b1f",
+    "evaluator_commit": "d4e33a4726611976ad4012e0d08eb375055bdd08"
+  },
+  "config": {
+    "available": false,
+    "reason": "Historical evaluation predates unified run configuration storage."
+  },
+  "predictions": {
+    "available": true,
+    "storage": "embedded_in_source_result",
+    "path": "results/ph/v0.1.0/models/ph_baseline_prior.json"
+  },
+  "model_artifact": {
+    "available": false,
+    "reason": "Historical submissions contain model code, not a serialized trained artifact.",
+    "source_code": "src/models/ph_baseline_prior"
+  },
+  "source_result_sha256": "040d36f12b881f34b502cd7c017d7a661e9edf631934a9446ff58b2edc91fcdb",
+  "source_result_bytes": 738384,
+  "note": "Imported from published results; not a v0.0.1 tracked run."
+}

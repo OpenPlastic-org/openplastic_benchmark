@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "run_id": "legacy-ph-v0.5.0-ph_enzyme_only_gradient_boosting",
+  "task": "ph",
+  "model": "ph_enzyme_only_gradient_boosting",
+  "submission_name": "pH-EnzymeOnly-GradientBoosting",
+  "status": "completed",
+  "legacy": true,
+  "created_utc": "2026-12-04T14:52:53Z",
+  "finished_utc": "2026-12-04T14:52:53Z",
+  "timestamp_source": "evaluation.evaluated_utc",
+  "source_result": "results/ph/v0.5.0/models/ph_enzyme_only_gradient_boosting.json",
+  "results_version": "v0.5.0",
+  "dataset_version": "v0.2.0",
+  "protocol_version": "ph_v0.5",
+  "metrics": {
+    "mae": 0.828957,
+    "mae_sd": 0.011548,
+    "rmse": 1.105759,
+    "rmse_sd": 0.009021,
+    "r2": -0.010047,
+    "r2_sd": 0.016437,
+    "pearson": 0.206381,
+    "pearson_sd": 0.019038,
+    "spearman": 0.198408,
+    "spearman_sd": 0.028012,
+    "balanced_mae": 2.319053,
+    "balanced_mae_sd": 0.03442,
+    "n_scored": 1514.0,
+    "n_scored_sd": 0.0,
+    "n_unscored": 469.0,
+    "n_unscored_sd": 0.0,
+    "n_curves_unusable": 0.0,
+    "n_curves_unusable_sd": 0.0,
+    "micro_retention": 0.718861,
+    "micro_retention_sd": 0.001049,
+    "macro_retention": 0.723328,
+    "macro_retention_sd": 0.007594,
+    "macro_retention_sd_papers": 0.253344,
+    "macro_retention_sd_papers_sd": 0.002281,
+    "openplastic_score": 72.3328,
+    "openplastic_score_sd": 0.759402,
+    "n_samples_per_repeat": 1983,
+    "train_seconds": 3.073,
+    "predict_seconds": 0.249,
+    "peak_memory_mb": 478.4
+  },
+  "metrics_summary": {
+    "openplastic_score": 72.3328
+  },
+  "evaluation": {
+    "split": "cross_paper",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "evaluations_run": 15,
+    "evaluated_utc": "2026-12-04T14:52:53Z",
+    "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+    "evaluator_commit": "7f519a58ac4b73f18466ab99e632c5b82e9ef0ca"
+  },
+  "config": {
+    "available": false,
+    "reason": "Historical evaluation predates unified run configuration storage."
+  },
+  "predictions": {
+    "available": true,
+    "storage": "embedded_in_source_result",
+    "path": "results/ph/v0.5.0/models/ph_enzyme_only_gradient_boosting.json"
+  },
+  "model_artifact": {
+    "available": false,
+    "reason": "Historical submissions contain model code, not a serialized trained artifact.",
+    "source_code": "src/models/ph_enzyme_only_gradient_boosting"
+  },
+  "source_result_sha256": "d406788b9622eb824a915e61c7164c8bf5840a0851e711e8f83121c039aa2175",
+  "source_result_bytes": 1629436,
+  "note": "Imported from published results; not a v0.0.1 tracked run."
+}

@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_v0_0_1_release_checksums():
-    base = ROOT / 'dataset/v0.0.1'
+    base = ROOT / 'data/dataset/v0.0.1'
     meta = json.loads((base / 'metadata.json').read_text())
     assert meta['dataset_version'] == 'v0.0.1'
     for name, info in meta['files'].items():
@@ -44,13 +44,13 @@ def test_v0_0_1_new_papers_have_distinct_identities():
     new = load_dataset('v0.0.1')
     old_dois = set()
     for version in ('v1.0', 'v1.0.1-prepazy'):
-        for r in read_jsonl(ROOT / f'dataset/{version}/optimal_temperature.jsonl'):
+        for r in read_jsonl(ROOT / f'data/dataset/{version}/optimal_temperature.jsonl'):
             if r.get('doi'):
                 old_dois.add(r['doi'].strip().lower())
-        for r in read_jsonl(ROOT / f'dataset/{version}/temperature_pairs.jsonl'):
+        for r in read_jsonl(ROOT / f'data/dataset/{version}/temperature_pairs.jsonl'):
             if r.get('doi'):
                 old_dois.add(r['doi'].strip().lower())
-    meta = json.loads((ROOT / 'dataset/v0.0.1/metadata.json').read_text())
+    meta = json.loads((ROOT / 'data/dataset/v0.0.1/metadata.json').read_text())
     new_paper_dois = set(meta['new_paper_map'])
     # a new paper id never shares a DOI with an inherited paper (no split identities)
     assert new_paper_dois.isdisjoint(old_dois)
@@ -62,7 +62,7 @@ def test_v0_0_1_new_papers_have_distinct_identities():
 
 
 def test_v0_0_1_supplement_and_union_partition():
-    base = ROOT / 'dataset/v0.0.1'
+    base = ROOT / 'data/dataset/v0.0.1'
     new = load_dataset('v0.0.1')
     supplement = list(read_jsonl(base / 'pazy_assays.jsonl'))
     union = list(read_jsonl(base / 'combined.jsonl'))

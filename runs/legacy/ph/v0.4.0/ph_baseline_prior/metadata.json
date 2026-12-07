@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "run_id": "legacy-ph-v0.4.0-ph_baseline_prior",
+  "task": "ph",
+  "model": "ph_baseline_prior",
+  "submission_name": "pH-Baseline-Prior",
+  "status": "completed",
+  "legacy": true,
+  "created_utc": "2026-12-03T16:19:05Z",
+  "finished_utc": "2026-12-03T16:19:05Z",
+  "timestamp_source": "evaluation.evaluated_utc",
+  "source_result": "results/ph/v0.4.0/models/ph_baseline_prior.json",
+  "results_version": "v0.4.0",
+  "dataset_version": "v0.2.0",
+  "protocol_version": "ph_v0.5",
+  "metrics": {
+    "mae": 0.77955,
+    "mae_sd": 0.001939,
+    "rmse": 1.091577,
+    "rmse_sd": 0.002618,
+    "r2": 0.015756,
+    "r2_sd": 0.00472,
+    "pearson": 0.174687,
+    "pearson_sd": 0.010587,
+    "spearman": 0.144922,
+    "spearman_sd": 0.003693,
+    "balanced_mae": 2.276394,
+    "balanced_mae_sd": 0.003518,
+    "n_scored": 1514.0,
+    "n_scored_sd": 0.0,
+    "n_unscored": 469.0,
+    "n_unscored_sd": 0.0,
+    "n_curves_unusable": 0.0,
+    "n_curves_unusable_sd": 0.0,
+    "micro_retention": 0.714755,
+    "micro_retention_sd": 0.000977,
+    "macro_retention": 0.678452,
+    "macro_retention_sd": 0.00396,
+    "macro_retention_sd_papers": 0.279265,
+    "macro_retention_sd_papers_sd": 0.001285,
+    "openplastic_score": 67.8452,
+    "openplastic_score_sd": 0.396032,
+    "n_samples_per_repeat": 1983,
+    "train_seconds": 0.188,
+    "predict_seconds": 0.014,
+    "peak_memory_mb": 296.2
+  },
+  "metrics_summary": {
+    "openplastic_score": 67.8452
+  },
+  "evaluation": {
+    "split": "cross_paper",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "evaluations_run": 15,
+    "evaluated_utc": "2026-12-03T16:19:05Z",
+    "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+    "evaluator_commit": "ab6681e5895faa505a0e6bf9c2783ca21cc88bac"
+  },
+  "config": {
+    "available": false,
+    "reason": "Historical evaluation predates unified run configuration storage."
+  },
+  "predictions": {
+    "available": true,
+    "storage": "embedded_in_source_result",
+    "path": "results/ph/v0.4.0/models/ph_baseline_prior.json"
+  },
+  "model_artifact": {
+    "available": false,
+    "reason": "Historical submissions contain model code, not a serialized trained artifact.",
+    "source_code": "src/models/ph_baseline_prior"
+  },
+  "source_result_sha256": "dbeaf5cc9a64df382984fdc7712daca83aa8fa75622c49772877ef6f570cf1c1",
+  "source_result_bytes": 1545918,
+  "note": "Imported from published results; not a v0.0.1 tracked run."
+}

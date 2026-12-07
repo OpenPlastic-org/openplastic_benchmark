@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "run_id": "legacy-temperature-v1.0.1-prepazy-openplastic_coverage_ensemble_v1_0_1",
+  "task": "temperature",
+  "model": "openplastic_coverage_ensemble_v1_0_1",
+  "submission_name": "OpenPlastic-CoverageEnsemble-v1.0.1",
+  "status": "completed",
+  "legacy": true,
+  "created_utc": "2026-12-01T10:03:02Z",
+  "finished_utc": "2026-12-01T10:03:02Z",
+  "timestamp_source": "evaluation.evaluated_utc",
+  "source_result": "results/v1.0.1-prepazy/models/openplastic_coverage_ensemble_v1_0_1.json",
+  "results_version": "v1.0.1-prepazy",
+  "dataset_version": "v1.0.1",
+  "protocol_version": "v1.0",
+  "metrics": {
+    "micro_top1": 0.463849,
+    "micro_top1_sd": 0.013744,
+    "macro_top1": 0.436014,
+    "macro_top1_sd": 0.020759,
+    "micro_top2": 0.697442,
+    "micro_top2_sd": 0.015006,
+    "macro_top2": 0.636541,
+    "macro_top2_sd": 0.010421,
+    "micro_top3": 0.837227,
+    "micro_top3_sd": 0.010487,
+    "macro_top3": 0.793506,
+    "macro_top3_sd": 0.019348,
+    "top1_mae": 8.569236,
+    "top1_mae_sd": 0.21068,
+    "top1_rmse": 11.893284,
+    "top1_rmse_sd": 0.18658,
+    "macro_top1_mae": 9.473923,
+    "macro_top1_mae_sd": 0.526857,
+    "top2_min_mae": 5.084972,
+    "top2_min_mae_sd": 0.20929,
+    "top3_min_mae": 3.154753,
+    "top3_min_mae_sd": 0.117808,
+    "acc_within_10c_top1": 0.783463,
+    "acc_within_10c_top1_sd": 0.016,
+    "acc_within_10c_top3": 0.94772,
+    "acc_within_10c_top3_sd": 0.003146,
+    "openplastic_score": 59.9563,
+    "n_samples_per_repeat": 899,
+    "train_seconds": 43.311,
+    "predict_seconds": 18.69,
+    "peak_memory_mb": 707.9
+  },
+  "metrics_summary": {
+    "openplastic_score": 59.9563
+  },
+  "evaluation": {
+    "split": "cross_paper",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "evaluations_run": 15,
+    "evaluated_utc": "2026-12-01T10:03:02Z",
+    "dataset_sha256": "f3528375d2235d5d4981a315f3e24b2094eca7129e74ad943f10968eb83c920e",
+    "evaluator_commit": "543ce1f424fbe8423e7d2e913a432f1ae973ff33"
+  },
+  "config": {
+    "available": false,
+    "reason": "Historical evaluation predates unified run configuration storage."
+  },
+  "predictions": {
+    "available": true,
+    "storage": "embedded_in_source_result",
+    "path": "results/v1.0.1-prepazy/models/openplastic_coverage_ensemble_v1_0_1.json"
+  },
+  "model_artifact": {
+    "available": false,
+    "reason": "Historical submissions contain model code, not a serialized trained artifact.",
+    "source_code": "src/models/openplastic_coverage_ensemble_v1_0_1"
+  },
+  "source_result_sha256": "e75c018fd387f5955037864db0e0e74095105c97e303493c6101d4c68d417132",
+  "source_result_bytes": 702966,
+  "note": "Imported from published results; not a v0.0.1 tracked run."
+}

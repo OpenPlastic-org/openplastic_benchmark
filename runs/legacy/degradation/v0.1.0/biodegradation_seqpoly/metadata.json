@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "run_id": "legacy-degradation-v0.1.0-biodegradation_seqpoly",
+  "task": "degradation",
+  "model": "biodegradation_seqpoly",
+  "submission_name": "Biodegradation-SeqPoly",
+  "status": "completed",
+  "legacy": true,
+  "created_utc": "2026-12-04T20:42:45Z",
+  "finished_utc": "2026-12-04T20:42:45Z",
+  "timestamp_source": "evaluation.evaluated_utc",
+  "source_result": "results/biodegradation/v0.1.0/models/biodegradation_seqpoly.json",
+  "results_version": "v0.1.0",
+  "dataset_version": "v0.1.0",
+  "protocol_version": "biodegradation_v0.1",
+  "metrics": {
+    "endpoints": {
+      "mass_loss_percent": {
+        "metrics": {
+          "mae": 28.50416412799477,
+          "mae_sd": 0.9499712238213721,
+          "rmse": 34.603705072841485,
+          "rmse_sd": 0.9478432428824776,
+          "r2": -0.1385659810381119,
+          "r2_sd": 0.061932156875775794,
+          "score": 71.49583587200523,
+          "score_sd": 0.9499712238213702,
+          "paper_macro_mae": 26.99137846192494,
+          "paper_macro_mae_sd": 0.6298671043822733
+        },
+        "n_records": 2151,
+        "n_papers": 138
+      },
+      "depolymerization_percent": {
+        "metrics": {
+          "mae": 28.277455605707658,
+          "mae_sd": 0.2520081171822001,
+          "rmse": 33.380541971908414,
+          "rmse_sd": 0.28817512854772354,
+          "r2": -0.015082082641030245,
+          "r2_sd": 0.017482058065020938,
+          "score": 71.72254439429234,
+          "score_sd": 0.25200811718219635,
+          "paper_macro_mae": 28.8606002701291,
+          "paper_macro_mae_sd": 0.11521405664097968
+        },
+        "n_records": 1782,
+        "n_papers": 118
+      },
+      "conversion_percent": {
+        "metrics": {
+          "mae": 34.39741707354782,
+          "mae_sd": 0.005669306509184737,
+          "rmse": 35.000980398055255,
+          "rmse_sd": 0.0009481057175872206,
+          "r2": -56.871870062816846,
+          "r2_sd": 0.0031352881716748423,
+          "score": 65.60258292645217,
+          "score_sd": 0.005669306509180635,
+          "paper_macro_mae": 30.350336050497447,
+          "paper_macro_mae_sd": 0.3632230162805763
+        },
+        "n_records": 1310,
+        "n_papers": 6
+      }
+    }
+  },
+  "metrics_summary": {
+    "endpoints": {
+      "mass_loss_percent": {
+        "mae": 28.50416412799477,
+        "rmse": 34.603705072841485,
+        "r2": -0.1385659810381119,
+        "score": 71.49583587200523
+      },
+      "depolymerization_percent": {
+        "mae": 28.277455605707658,
+        "rmse": 33.380541971908414,
+        "r2": -0.015082082641030245,
+        "score": 71.72254439429234
+      },
+      "conversion_percent": {
+        "mae": 34.39741707354782,
+        "rmse": 35.000980398055255,
+        "r2": -56.871870062816846,
+        "score": 65.60258292645217
+      }
+    }
+  },
+  "evaluation": {
+    "n_repeats": 3,
+    "n_folds": 5,
+    "evaluations_run": 45,
+    "evaluated_utc": "2026-12-04T20:42:45.911640+00:00",
+    "dataset_sha256": "35d49e6a42dec6c20e11aa609885a43db904fb43c610a0ea7829d02e41854606",
+    "splits_sha256": "f1ad82ac94ecaadc8142f780f48c37a5377453a95771cf28651ca5dd589b1676",
+    "model_sha256": "0a3915702baa4903262daa90e244616e2f4d98325bdfa17f9f8d4842c2bcdcfd",
+    "input_schema_sha256": "c5d6c157ae4ea5dd08ee53612b5b4706a4ac62ad62ece35d04b157d29440eb6f"
+  },
+  "config": {
+    "available": false,
+    "reason": "Historical evaluation predates unified run configuration storage."
+  },
+  "predictions": {
+    "available": true,
+    "storage": "embedded_in_source_result",
+    "path": "results/biodegradation/v0.1.0/models/biodegradation_seqpoly.json"
+  },
+  "model_artifact": {
+    "available": false,
+    "reason": "Historical submissions contain model code, not a serialized trained artifact.",
+    "source_code": "src/models/biodegradation_seqpoly"
+  },
+  "source_result_sha256": "1a1d98dd84e9e67103a6977b70cad00a293932970edf8040f3db15bb0e991899",
+  "source_result_bytes": 4710292,
+  "note": "Imported from published results; not a v0.0.1 tracked run."
+}

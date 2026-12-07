@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "run_id": "legacy-ph-v0.1.0-ph_reg_kernel",
+  "task": "ph",
+  "model": "ph_reg_kernel",
+  "submission_name": "pH-RegKernel",
+  "status": "completed",
+  "legacy": true,
+  "created_utc": "2026-12-02T12:19:17Z",
+  "finished_utc": "2026-12-02T12:19:17Z",
+  "timestamp_source": "evaluation.evaluated_utc",
+  "source_result": "results/ph/v0.1.0/models/ph_reg_kernel.json",
+  "results_version": "v0.1.0",
+  "dataset_version": "v0.1.0",
+  "protocol_version": "ph_v0.2",
+  "metrics": {
+    "micro_top1": 0.38689,
+    "micro_top1_sd": 0.029652,
+    "macro_top1": 0.370975,
+    "macro_top1_sd": 0.028161,
+    "micro_top2": 0.617506,
+    "micro_top2_sd": 0.046097,
+    "macro_top2": 0.5891,
+    "macro_top2_sd": 0.045775,
+    "micro_top3": 0.795763,
+    "micro_top3_sd": 0.025005,
+    "macro_top3": 0.770288,
+    "macro_top3_sd": 0.0153,
+    "top1_mae": 1.000552,
+    "top1_mae_sd": 0.051641,
+    "top1_rmse": 1.29778,
+    "top1_rmse_sd": 0.06029,
+    "macro_top1_mae": 1.06358,
+    "macro_top1_mae_sd": 0.053441,
+    "top2_min_mae": 0.639001,
+    "top2_min_mae_sd": 0.044783,
+    "top3_min_mae": 0.405667,
+    "top3_min_mae_sd": 0.026962,
+    "acc_within_1ph_top1": 0.735811,
+    "acc_within_1ph_top1_sd": 0.028548,
+    "acc_within_1ph_top3": 0.930456,
+    "acc_within_1ph_top3_sd": 0.006853,
+    "pairwise_accuracy": 0.642304,
+    "pairwise_accuracy_sd": 0.019561,
+    "openplastic_score": 48.7449,
+    "n_samples_per_repeat": 834,
+    "train_seconds": 0.357,
+    "predict_seconds": 0.075,
+    "peak_memory_mb": 214.7
+  },
+  "metrics_summary": {
+    "openplastic_score": 48.7449
+  },
+  "evaluation": {
+    "split": "cross_paper",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "evaluations_run": 15,
+    "evaluated_utc": "2026-12-02T12:19:17Z",
+    "dataset_sha256": "621fbf1dc1128a86f62bdfc37891fb8f4fd0e10b5646cf605d137bb637816b1f",
+    "evaluator_commit": "d4e33a4726611976ad4012e0d08eb375055bdd08"
+  },
+  "config": {
+    "available": false,
+    "reason": "Historical evaluation predates unified run configuration storage."
+  },
+  "predictions": {
+    "available": true,
+    "storage": "embedded_in_source_result",
+    "path": "results/ph/v0.1.0/models/ph_reg_kernel.json"
+  },
+  "model_artifact": {
+    "available": false,
+    "reason": "Historical submissions contain model code, not a serialized trained artifact.",
+    "source_code": "src/models/ph_reg_kernel"
+  },
+  "source_result_sha256": "67e7a019bb624b2d9a9d5c7a9713ee7e9660afd86760f2bab6ddd1127cfeba58",
+  "source_result_bytes": 739114,
+  "note": "Imported from published results; not a v0.0.1 tracked run."
+}

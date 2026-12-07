@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "run_id": "legacy-ph-v0.4.0-ph_rlat",
+  "task": "ph",
+  "model": "ph_rlat",
+  "submission_name": "OpenPlastic-RLAT",
+  "status": "completed",
+  "legacy": true,
+  "created_utc": "2026-12-03T19:49:01Z",
+  "finished_utc": "2026-12-03T19:49:01Z",
+  "timestamp_source": "evaluation.evaluated_utc",
+  "source_result": "results/ph/v0.4.0/models/ph_rlat.json",
+  "results_version": "v0.4.0",
+  "dataset_version": "v0.2.0",
+  "protocol_version": "ph_v0.5",
+  "metrics": {
+    "mae": 1.133341,
+    "mae_sd": 0.103705,
+    "rmse": 1.398176,
+    "rmse_sd": 0.110303,
+    "r2": -0.624839,
+    "r2_sd": 0.256324,
+    "pearson": 0.046816,
+    "pearson_sd": 0.027091,
+    "spearman": 0.034748,
+    "spearman_sd": 0.030753,
+    "balanced_mae": 2.334078,
+    "balanced_mae_sd": 0.095515,
+    "n_scored": 1514.0,
+    "n_scored_sd": 0.0,
+    "n_unscored": 469.0,
+    "n_unscored_sd": 0.0,
+    "n_curves_unusable": 0.0,
+    "n_curves_unusable_sd": 0.0,
+    "micro_retention": 0.716889,
+    "micro_retention_sd": 0.015446,
+    "macro_retention": 0.706837,
+    "macro_retention_sd": 0.024881,
+    "macro_retention_sd_papers": 0.270011,
+    "macro_retention_sd_papers_sd": 0.013968,
+    "openplastic_score": 70.6837,
+    "openplastic_score_sd": 2.488155,
+    "n_samples_per_repeat": 1983,
+    "train_seconds": 502.749,
+    "predict_seconds": 2.85,
+    "peak_memory_mb": 1363.3
+  },
+  "metrics_summary": {
+    "openplastic_score": 70.6837
+  },
+  "evaluation": {
+    "split": "cross_paper",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "evaluations_run": 15,
+    "evaluated_utc": "2026-12-03T19:49:01Z",
+    "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+    "evaluator_commit": "ab6681e5895faa505a0e6bf9c2783ca21cc88bac"
+  },
+  "config": {
+    "available": false,
+    "reason": "Historical evaluation predates unified run configuration storage."
+  },
+  "predictions": {
+    "available": true,
+    "storage": "embedded_in_source_result",
+    "path": "results/ph/v0.4.0/models/ph_rlat.json"
+  },
+  "model_artifact": {
+    "available": false,
+    "reason": "Historical submissions contain model code, not a serialized trained artifact.",
+    "source_code": "src/models/ph_rlat"
+  },
+  "source_result_sha256": "1369bc138ba3d76268ac9666556dd6202fdd342df6353dc5277908f1969b71ce",
+  "source_result_bytes": 1629533,
+  "note": "Imported from published results; not a v0.0.1 tracked run."
+}

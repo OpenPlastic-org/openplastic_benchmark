@@ -1,0 +1,912 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-12-07T15:42:39Z",
+  "runs": [
+    {
+      "run_id": "legacy-temperature-v1.0-baseline_plastic_only",
+      "task": "temperature",
+      "model": "baseline_plastic_only",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0/baseline_plastic_only",
+      "created_utc": "2026-11-30T11:17:15Z",
+      "finished_utc": "2026-11-30T11:17:15Z",
+      "dataset_version": "v1.0",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0",
+      "metrics": {
+        "openplastic_score": 41.6152
+      },
+      "source_result": "results/v1.0/models/baseline_plastic_only.json"
+    },
+    {
+      "run_id": "legacy-temperature-v1.0-openplastic_reg_kernel",
+      "task": "temperature",
+      "model": "openplastic_reg_kernel",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0/openplastic_reg_kernel",
+      "created_utc": "2026-11-30T11:34:34Z",
+      "finished_utc": "2026-11-30T11:34:34Z",
+      "dataset_version": "v1.0",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0",
+      "metrics": {
+        "openplastic_score": 58.0372
+      },
+      "source_result": "results/v1.0/models/openplastic_reg_kernel.json"
+    },
+    {
+      "run_id": "legacy-temperature-v1.0.1-prepazy-baseline_plastic_only",
+      "task": "temperature",
+      "model": "baseline_plastic_only",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0.1-prepazy/baseline_plastic_only",
+      "created_utc": "2026-11-30T15:16:35Z",
+      "finished_utc": "2026-11-30T15:16:35Z",
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0.1-prepazy",
+      "metrics": {
+        "openplastic_score": 41.6152
+      },
+      "source_result": "results/v1.0.1-prepazy/models/baseline_plastic_only.json"
+    },
+    {
+      "run_id": "legacy-temperature-v1.0.1-prepazy-openplastic_reg_kernel",
+      "task": "temperature",
+      "model": "openplastic_reg_kernel",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0.1-prepazy/openplastic_reg_kernel",
+      "created_utc": "2026-11-30T15:18:14Z",
+      "finished_utc": "2026-11-30T15:18:14Z",
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0.1-prepazy",
+      "metrics": {
+        "openplastic_score": 58.0372
+      },
+      "source_result": "results/v1.0.1-prepazy/models/openplastic_reg_kernel.json"
+    },
+    {
+      "run_id": "legacy-temperature-v1.0.1-prepazy-openplastic_coverage_ensemble_v1_0_1",
+      "task": "temperature",
+      "model": "openplastic_coverage_ensemble_v1_0_1",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0.1-prepazy/openplastic_coverage_ensemble_v1_0_1",
+      "created_utc": "2026-12-01T10:03:02Z",
+      "finished_utc": "2026-12-01T10:03:02Z",
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0.1-prepazy",
+      "metrics": {
+        "openplastic_score": 59.9563
+      },
+      "source_result": "results/v1.0.1-prepazy/models/openplastic_coverage_ensemble_v1_0_1.json"
+    },
+    {
+      "run_id": "legacy-temperature-v1.0.1-baseline_plastic_only",
+      "task": "temperature",
+      "model": "baseline_plastic_only",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0.1/baseline_plastic_only",
+      "created_utc": "2026-12-01T18:18:00Z",
+      "finished_utc": "2026-12-01T18:18:00Z",
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0.1",
+      "metrics": {
+        "openplastic_score": 41.6912
+      },
+      "source_result": "results/v1.0.1/models/baseline_plastic_only.json"
+    },
+    {
+      "run_id": "legacy-temperature-v1.0.1-openplastic_coverage_ensemble_v1_0_1",
+      "task": "temperature",
+      "model": "openplastic_coverage_ensemble_v1_0_1",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0.1/openplastic_coverage_ensemble_v1_0_1",
+      "created_utc": "2026-12-01T18:27:50Z",
+      "finished_utc": "2026-12-01T18:27:50Z",
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0.1",
+      "metrics": {
+        "openplastic_score": 60.2127
+      },
+      "source_result": "results/v1.0.1/models/openplastic_coverage_ensemble_v1_0_1.json"
+    },
+    {
+      "run_id": "legacy-temperature-v1.0.1-openplastic_reg_kernel",
+      "task": "temperature",
+      "model": "openplastic_reg_kernel",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0.1/openplastic_reg_kernel",
+      "created_utc": "2026-12-01T18:28:20Z",
+      "finished_utc": "2026-12-01T18:28:20Z",
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0.1",
+      "metrics": {
+        "openplastic_score": 58.2032
+      },
+      "source_result": "results/v1.0.1/models/openplastic_reg_kernel.json"
+    },
+    {
+      "run_id": "legacy-temperature-v1.0.1-openplastic_coverage_ensemble",
+      "task": "temperature",
+      "model": "openplastic_coverage_ensemble",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0.1/openplastic_coverage_ensemble",
+      "created_utc": "2026-12-01T19:43:49Z",
+      "finished_utc": "2026-12-01T19:43:49Z",
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0.1",
+      "metrics": {
+        "openplastic_score": 60.4639
+      },
+      "source_result": "results/v1.0.1/models/openplastic_coverage_ensemble.json"
+    },
+    {
+      "run_id": "legacy-temperature-v1.0.1-openplastic_coverage_ensemble_inner4",
+      "task": "temperature",
+      "model": "openplastic_coverage_ensemble_inner4",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0.1/openplastic_coverage_ensemble_inner4",
+      "created_utc": "2026-12-01T19:55:13Z",
+      "finished_utc": "2026-12-01T19:55:13Z",
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0.1",
+      "metrics": {
+        "openplastic_score": 59.9289
+      },
+      "source_result": "results/v1.0.1/models/openplastic_coverage_ensemble_inner4.json"
+    },
+    {
+      "run_id": "legacy-temperature-v1.0.1-openplastic_coverage_ensemble_pazy",
+      "task": "temperature",
+      "model": "openplastic_coverage_ensemble_pazy",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0.1/openplastic_coverage_ensemble_pazy",
+      "created_utc": "2026-12-01T20:03:57Z",
+      "finished_utc": "2026-12-01T20:03:57Z",
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0.1",
+      "metrics": {
+        "openplastic_score": 60.6944
+      },
+      "source_result": "results/v1.0.1/models/openplastic_coverage_ensemble_pazy.json"
+    },
+    {
+      "run_id": "legacy-temperature-v1.0.1-openplastic_coverage_ensemble_pazy_inner4",
+      "task": "temperature",
+      "model": "openplastic_coverage_ensemble_pazy_inner4",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0.1/openplastic_coverage_ensemble_pazy_inner4",
+      "created_utc": "2026-12-01T20:15:30Z",
+      "finished_utc": "2026-12-01T20:15:30Z",
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0.1",
+      "metrics": {
+        "openplastic_score": 60.68
+      },
+      "source_result": "results/v1.0.1/models/openplastic_coverage_ensemble_pazy_inner4.json"
+    },
+    {
+      "run_id": "legacy-temperature-v1.0.1-openplastic_coverage_ensemble_v2",
+      "task": "temperature",
+      "model": "openplastic_coverage_ensemble_v2",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0.1/openplastic_coverage_ensemble_v2",
+      "created_utc": "2026-12-01T20:21:29Z",
+      "finished_utc": "2026-12-01T20:21:29Z",
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0.1",
+      "metrics": {
+        "openplastic_score": 59.8137
+      },
+      "source_result": "results/v1.0.1/models/openplastic_coverage_ensemble_v2.json"
+    },
+    {
+      "run_id": "legacy-temperature-v0.0.1-baseline_plastic_only",
+      "task": "temperature",
+      "model": "baseline_plastic_only",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v0.0.1/baseline_plastic_only",
+      "created_utc": "2026-12-01T23:09:59Z",
+      "finished_utc": "2026-12-01T23:09:59Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v0.0.1",
+      "metrics": {
+        "openplastic_score": 40.3894
+      },
+      "source_result": "results/v0.0.1/models/baseline_plastic_only.json"
+    },
+    {
+      "run_id": "legacy-temperature-v0.0.1-openplastic_reg_kernel",
+      "task": "temperature",
+      "model": "openplastic_reg_kernel",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v0.0.1/openplastic_reg_kernel",
+      "created_utc": "2026-12-01T23:11:38Z",
+      "finished_utc": "2026-12-01T23:11:38Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v0.0.1",
+      "metrics": {
+        "openplastic_score": 56.6218
+      },
+      "source_result": "results/v0.0.1/models/openplastic_reg_kernel.json"
+    },
+    {
+      "run_id": "legacy-temperature-v0.0.1-openplastic_coverage_ensemble_v1_0_1",
+      "task": "temperature",
+      "model": "openplastic_coverage_ensemble_v1_0_1",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v0.0.1/openplastic_coverage_ensemble_v1_0_1",
+      "created_utc": "2026-12-01T23:29:47Z",
+      "finished_utc": "2026-12-01T23:29:47Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v0.0.1",
+      "metrics": {
+        "openplastic_score": 59.876
+      },
+      "source_result": "results/v0.0.1/models/openplastic_coverage_ensemble_v1_0_1.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.1.0-ph_baseline_prior",
+      "task": "ph",
+      "model": "ph_baseline_prior",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.1.0/ph_baseline_prior",
+      "created_utc": "2026-12-02T12:19:01Z",
+      "finished_utc": "2026-12-02T12:19:01Z",
+      "dataset_version": "v0.1.0",
+      "protocol_version": "ph_v0.2",
+      "results_version": "v0.1.0",
+      "metrics": {
+        "openplastic_score": 49.7478
+      },
+      "source_result": "results/ph/v0.1.0/models/ph_baseline_prior.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.1.0-ph_reg_kernel",
+      "task": "ph",
+      "model": "ph_reg_kernel",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.1.0/ph_reg_kernel",
+      "created_utc": "2026-12-02T12:19:17Z",
+      "finished_utc": "2026-12-02T12:19:17Z",
+      "dataset_version": "v0.1.0",
+      "protocol_version": "ph_v0.2",
+      "results_version": "v0.1.0",
+      "metrics": {
+        "openplastic_score": 48.7449
+      },
+      "source_result": "results/ph/v0.1.0/models/ph_reg_kernel.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.1.0-ph_pairs_ensemble",
+      "task": "ph",
+      "model": "ph_pairs_ensemble",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.1.0/ph_pairs_ensemble",
+      "created_utc": "2026-12-02T12:20:00Z",
+      "finished_utc": "2026-12-02T12:20:00Z",
+      "dataset_version": "v0.1.0",
+      "protocol_version": "ph_v0.2",
+      "results_version": "v0.1.0",
+      "metrics": {
+        "openplastic_score": 50.2164
+      },
+      "source_result": "results/ph/v0.1.0/models/ph_pairs_ensemble.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.2.0-ph_baseline_prior",
+      "task": "ph",
+      "model": "ph_baseline_prior",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.2.0/ph_baseline_prior",
+      "created_utc": "2026-12-02T14:12:40Z",
+      "finished_utc": "2026-12-02T14:12:40Z",
+      "dataset_version": "v0.1.0",
+      "protocol_version": "ph_v0.3",
+      "results_version": "v0.2.0",
+      "metrics": {
+        "openplastic_score": 49.2682
+      },
+      "source_result": "results/ph/v0.2.0/models/ph_baseline_prior.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.2.0-ph_reg_kernel",
+      "task": "ph",
+      "model": "ph_reg_kernel",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.2.0/ph_reg_kernel",
+      "created_utc": "2026-12-02T14:12:58Z",
+      "finished_utc": "2026-12-02T14:12:58Z",
+      "dataset_version": "v0.1.0",
+      "protocol_version": "ph_v0.3",
+      "results_version": "v0.2.0",
+      "metrics": {
+        "openplastic_score": 47.8103
+      },
+      "source_result": "results/ph/v0.2.0/models/ph_reg_kernel.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.2.0-ph_pairs_ensemble",
+      "task": "ph",
+      "model": "ph_pairs_ensemble",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.2.0/ph_pairs_ensemble",
+      "created_utc": "2026-12-02T14:14:08Z",
+      "finished_utc": "2026-12-02T14:14:08Z",
+      "dataset_version": "v0.1.0",
+      "protocol_version": "ph_v0.3",
+      "results_version": "v0.2.0",
+      "metrics": {
+        "openplastic_score": 49.1777
+      },
+      "source_result": "results/ph/v0.2.0/models/ph_pairs_ensemble.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.3.0-ph_baseline_prior",
+      "task": "ph",
+      "model": "ph_baseline_prior",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.3.0/ph_baseline_prior",
+      "created_utc": "2026-12-02T15:54:50Z",
+      "finished_utc": "2026-12-02T15:54:50Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.4",
+      "results_version": "v0.3.0",
+      "metrics": {
+        "openplastic_score": 47.9724
+      },
+      "source_result": "results/ph/v0.3.0/models/ph_baseline_prior.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.3.0-ph_reg_kernel",
+      "task": "ph",
+      "model": "ph_reg_kernel",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.3.0/ph_reg_kernel",
+      "created_utc": "2026-12-02T15:56:40Z",
+      "finished_utc": "2026-12-02T15:56:40Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.4",
+      "results_version": "v0.3.0",
+      "metrics": {
+        "openplastic_score": 50.311
+      },
+      "source_result": "results/ph/v0.3.0/models/ph_reg_kernel.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.3.0-ph_pairs_ensemble",
+      "task": "ph",
+      "model": "ph_pairs_ensemble",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.3.0/ph_pairs_ensemble",
+      "created_utc": "2026-12-02T16:00:46Z",
+      "finished_utc": "2026-12-02T16:00:46Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.4",
+      "results_version": "v0.3.0",
+      "metrics": {
+        "openplastic_score": 50.8087
+      },
+      "source_result": "results/ph/v0.3.0/models/ph_pairs_ensemble.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.3.0-ph_rlat",
+      "task": "ph",
+      "model": "ph_rlat",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.3.0/ph_rlat",
+      "created_utc": "2026-12-02T23:36:08Z",
+      "finished_utc": "2026-12-02T23:36:08Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.4",
+      "results_version": "v0.3.0",
+      "metrics": {
+        "openplastic_score": 45.5356
+      },
+      "source_result": "results/ph/v0.3.0/models/ph_rlat.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.4.0-ph_baseline_prior",
+      "task": "ph",
+      "model": "ph_baseline_prior",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.4.0/ph_baseline_prior",
+      "created_utc": "2026-12-03T16:19:05Z",
+      "finished_utc": "2026-12-03T16:19:05Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.4.0",
+      "metrics": {
+        "openplastic_score": 67.8452
+      },
+      "source_result": "results/ph/v0.4.0/models/ph_baseline_prior.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.4.0-ph_reg_kernel",
+      "task": "ph",
+      "model": "ph_reg_kernel",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.4.0/ph_reg_kernel",
+      "created_utc": "2026-12-03T16:20:07Z",
+      "finished_utc": "2026-12-03T16:20:07Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.4.0",
+      "metrics": {
+        "openplastic_score": 74.1594
+      },
+      "source_result": "results/ph/v0.4.0/models/ph_reg_kernel.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.4.0-ph_pairs_ensemble",
+      "task": "ph",
+      "model": "ph_pairs_ensemble",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.4.0/ph_pairs_ensemble",
+      "created_utc": "2026-12-03T16:24:35Z",
+      "finished_utc": "2026-12-03T16:24:35Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.4.0",
+      "metrics": {
+        "openplastic_score": 74.4812
+      },
+      "source_result": "results/ph/v0.4.0/models/ph_pairs_ensemble.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.4.0-ph_rlat",
+      "task": "ph",
+      "model": "ph_rlat",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.4.0/ph_rlat",
+      "created_utc": "2026-12-03T19:49:01Z",
+      "finished_utc": "2026-12-03T19:49:01Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.4.0",
+      "metrics": {
+        "openplastic_score": 70.6837
+      },
+      "source_result": "results/ph/v0.4.0/models/ph_rlat.json"
+    },
+    {
+      "run_id": "legacy-temperature-v1.0.1-enzyme_only",
+      "task": "temperature",
+      "model": "enzyme_only",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0.1/enzyme_only",
+      "created_utc": "2026-12-04T00:10:42Z",
+      "finished_utc": "2026-12-04T00:10:42Z",
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0.1",
+      "metrics": {
+        "openplastic_score": 54.2899
+      },
+      "source_result": "results/v1.0.1/models/enzyme_only.json"
+    },
+    {
+      "run_id": "legacy-temperature-v1.0.1-enzyme_only_gradient_boosting",
+      "task": "temperature",
+      "model": "enzyme_only_gradient_boosting",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0.1/enzyme_only_gradient_boosting",
+      "created_utc": "2026-12-04T00:10:57Z",
+      "finished_utc": "2026-12-04T00:10:57Z",
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0.1",
+      "metrics": {
+        "openplastic_score": 52.2082
+      },
+      "source_result": "results/v1.0.1/models/enzyme_only_gradient_boosting.json"
+    },
+    {
+      "run_id": "legacy-temperature-v1.0.1-enzyme_only_mlp",
+      "task": "temperature",
+      "model": "enzyme_only_mlp",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0.1/enzyme_only_mlp",
+      "created_utc": "2026-12-04T00:11:18Z",
+      "finished_utc": "2026-12-04T00:11:18Z",
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0.1",
+      "metrics": {
+        "openplastic_score": 54.112
+      },
+      "source_result": "results/v1.0.1/models/enzyme_only_mlp.json"
+    },
+    {
+      "run_id": "legacy-temperature-v1.0.1-enzyme_only_ridge",
+      "task": "temperature",
+      "model": "enzyme_only_ridge",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0.1/enzyme_only_ridge",
+      "created_utc": "2026-12-04T00:11:22Z",
+      "finished_utc": "2026-12-04T00:11:22Z",
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0.1",
+      "metrics": {
+        "openplastic_score": 49.6006
+      },
+      "source_result": "results/v1.0.1/models/enzyme_only_ridge.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.4.0-ph_enzyme_only",
+      "task": "ph",
+      "model": "ph_enzyme_only",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.4.0/ph_enzyme_only",
+      "created_utc": "2026-12-04T00:12:28Z",
+      "finished_utc": "2026-12-04T00:12:28Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.4.0",
+      "metrics": {
+        "openplastic_score": 73.2265
+      },
+      "source_result": "results/ph/v0.4.0/models/ph_enzyme_only.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.4.0-ph_enzyme_only_gradient_boosting",
+      "task": "ph",
+      "model": "ph_enzyme_only_gradient_boosting",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.4.0/ph_enzyme_only_gradient_boosting",
+      "created_utc": "2026-12-04T00:12:57Z",
+      "finished_utc": "2026-12-04T00:12:57Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.4.0",
+      "metrics": {
+        "openplastic_score": 72.3328
+      },
+      "source_result": "results/ph/v0.4.0/models/ph_enzyme_only_gradient_boosting.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.4.0-ph_enzyme_only_mlp",
+      "task": "ph",
+      "model": "ph_enzyme_only_mlp",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.4.0/ph_enzyme_only_mlp",
+      "created_utc": "2026-12-04T00:13:35Z",
+      "finished_utc": "2026-12-04T00:13:35Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.4.0",
+      "metrics": {
+        "openplastic_score": 71.831
+      },
+      "source_result": "results/ph/v0.4.0/models/ph_enzyme_only_mlp.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.4.0-ph_enzyme_only_ridge",
+      "task": "ph",
+      "model": "ph_enzyme_only_ridge",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.4.0/ph_enzyme_only_ridge",
+      "created_utc": "2026-12-04T00:13:41Z",
+      "finished_utc": "2026-12-04T00:13:41Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.4.0",
+      "metrics": {
+        "openplastic_score": 70.4565
+      },
+      "source_result": "results/ph/v0.4.0/models/ph_enzyme_only_ridge.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.4.0-ph_seqpoly_duo",
+      "task": "ph",
+      "model": "ph_seqpoly_duo",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.4.0/ph_seqpoly_duo",
+      "created_utc": "2026-12-04T00:51:43Z",
+      "finished_utc": "2026-12-04T00:51:43Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.4.0",
+      "metrics": {
+        "openplastic_score": 74.8521
+      },
+      "source_result": "results/ph/v0.4.0/models/ph_seqpoly_duo.json"
+    },
+    {
+      "run_id": "legacy-temperature-v1.0.1-seqpoly_duo",
+      "task": "temperature",
+      "model": "seqpoly_duo",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/temperature/v1.0.1/seqpoly_duo",
+      "created_utc": "2026-12-04T01:04:45Z",
+      "finished_utc": "2026-12-04T01:04:45Z",
+      "dataset_version": "v1.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v1.0.1",
+      "metrics": {
+        "openplastic_score": 57.0689
+      },
+      "source_result": "results/v1.0.1/models/seqpoly_duo.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.5.0-ph_baseline_prior",
+      "task": "ph",
+      "model": "ph_baseline_prior",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.5.0/ph_baseline_prior",
+      "created_utc": "2026-12-04T14:49:48Z",
+      "finished_utc": "2026-12-04T14:49:48Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.5.0",
+      "metrics": {
+        "openplastic_score": 67.8452
+      },
+      "source_result": "results/ph/v0.5.0/models/ph_baseline_prior.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.5.0-ph_enzyme_only",
+      "task": "ph",
+      "model": "ph_enzyme_only",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.5.0/ph_enzyme_only",
+      "created_utc": "2026-12-04T14:51:43Z",
+      "finished_utc": "2026-12-04T14:51:43Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.5.0",
+      "metrics": {
+        "openplastic_score": 73.558
+      },
+      "source_result": "results/ph/v0.5.0/models/ph_enzyme_only.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.5.0-ph_enzyme_only_ridge",
+      "task": "ph",
+      "model": "ph_enzyme_only_ridge",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.5.0/ph_enzyme_only_ridge",
+      "created_utc": "2026-12-04T14:51:58Z",
+      "finished_utc": "2026-12-04T14:51:58Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.5.0",
+      "metrics": {
+        "openplastic_score": 70.4565
+      },
+      "source_result": "results/ph/v0.5.0/models/ph_enzyme_only_ridge.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.5.0-ph_enzyme_only_gradient_boosting",
+      "task": "ph",
+      "model": "ph_enzyme_only_gradient_boosting",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.5.0/ph_enzyme_only_gradient_boosting",
+      "created_utc": "2026-12-04T14:52:53Z",
+      "finished_utc": "2026-12-04T14:52:53Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.5.0",
+      "metrics": {
+        "openplastic_score": 72.3328
+      },
+      "source_result": "results/ph/v0.5.0/models/ph_enzyme_only_gradient_boosting.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.5.0-ph_enzyme_only_mlp",
+      "task": "ph",
+      "model": "ph_enzyme_only_mlp",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.5.0/ph_enzyme_only_mlp",
+      "created_utc": "2026-12-04T14:53:38Z",
+      "finished_utc": "2026-12-04T14:53:38Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.5.0",
+      "metrics": {
+        "openplastic_score": 71.831
+      },
+      "source_result": "results/ph/v0.5.0/models/ph_enzyme_only_mlp.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.5.0-ph_reg_kernel",
+      "task": "ph",
+      "model": "ph_reg_kernel",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.5.0/ph_reg_kernel",
+      "created_utc": "2026-12-04T14:54:34Z",
+      "finished_utc": "2026-12-04T14:54:34Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.5.0",
+      "metrics": {
+        "openplastic_score": 73.7176
+      },
+      "source_result": "results/ph/v0.5.0/models/ph_reg_kernel.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.5.0-ph_seqpoly_duo",
+      "task": "ph",
+      "model": "ph_seqpoly_duo",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.5.0/ph_seqpoly_duo",
+      "created_utc": "2026-12-04T15:13:25Z",
+      "finished_utc": "2026-12-04T15:13:25Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.5.0",
+      "metrics": {
+        "openplastic_score": 74.5566
+      },
+      "source_result": "results/ph/v0.5.0/models/ph_seqpoly_duo.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.5.0-ph_pairs_ensemble",
+      "task": "ph",
+      "model": "ph_pairs_ensemble",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.5.0/ph_pairs_ensemble",
+      "created_utc": "2026-12-04T15:16:02Z",
+      "finished_utc": "2026-12-04T15:16:02Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.5.0",
+      "metrics": {
+        "openplastic_score": 73.4808
+      },
+      "source_result": "results/ph/v0.5.0/models/ph_pairs_ensemble.json"
+    },
+    {
+      "run_id": "legacy-ph-v0.5.0-ph_rlat",
+      "task": "ph",
+      "model": "ph_rlat",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/ph/v0.5.0/ph_rlat",
+      "created_utc": "2026-12-04T18:23:11Z",
+      "finished_utc": "2026-12-04T18:23:11Z",
+      "dataset_version": "v0.2.0",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.5.0",
+      "metrics": {
+        "openplastic_score": 72.035
+      },
+      "source_result": "results/ph/v0.5.0/models/ph_rlat.json"
+    },
+    {
+      "run_id": "legacy-degradation-v0.1.0-biodegradation_seqpoly",
+      "task": "degradation",
+      "model": "biodegradation_seqpoly",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/degradation/v0.1.0/biodegradation_seqpoly",
+      "created_utc": "2026-12-04T20:42:45Z",
+      "finished_utc": "2026-12-04T20:42:45Z",
+      "dataset_version": "v0.1.0",
+      "protocol_version": "biodegradation_v0.1",
+      "results_version": "v0.1.0",
+      "metrics": {
+        "endpoints": {
+          "mass_loss_percent": {
+            "mae": 28.50416412799477,
+            "rmse": 34.603705072841485,
+            "r2": -0.1385659810381119,
+            "score": 71.49583587200523
+          },
+          "depolymerization_percent": {
+            "mae": 28.277455605707658,
+            "rmse": 33.380541971908414,
+            "r2": -0.015082082641030245,
+            "score": 71.72254439429234
+          },
+          "conversion_percent": {
+            "mae": 34.39741707354782,
+            "rmse": 35.000980398055255,
+            "r2": -56.871870062816846,
+            "score": 65.60258292645217
+          }
+        }
+      },
+      "source_result": "results/biodegradation/v0.1.0/models/biodegradation_seqpoly.json"
+    },
+    {
+      "run_id": "legacy-degradation-v0.1.0-biodegradation_baseline_polymer_only",
+      "task": "degradation",
+      "model": "biodegradation_baseline_polymer_only",
+      "status": "completed",
+      "legacy": true,
+      "path": "runs/legacy/degradation/v0.1.0/biodegradation_baseline_polymer_only",
+      "created_utc": "2026-12-04T21:14:30Z",
+      "finished_utc": "2026-12-04T21:14:30Z",
+      "dataset_version": "v0.1.0",
+      "protocol_version": "biodegradation_v0.1",
+      "results_version": "v0.1.0",
+      "metrics": {
+        "endpoints": {
+          "mass_loss_percent": {
+            "mae": 28.58950240198357,
+            "rmse": 34.870785590968374,
+            "r2": -0.15576601496487355,
+            "score": 71.41049759801643
+          },
+          "depolymerization_percent": {
+            "mae": 30.189078307145532,
+            "rmse": 34.63105521135139,
+            "r2": -0.09253434740486699,
+            "score": 69.81092169285448
+          },
+          "conversion_percent": {
+            "mae": 20.78878244274809,
+            "rmse": 21.002253051165507,
+            "r2": -19.837176535497193,
+            "score": 79.21121755725191
+          }
+        }
+      },
+      "source_result": "results/biodegradation/v0.1.0/models/biodegradation_baseline_polymer_only.json"
+    }
+  ],
+  "project_version": "v0.0.1"
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "run_id": "legacy-temperature-v1.0.1-enzyme_only_mlp",
+  "task": "temperature",
+  "model": "enzyme_only_mlp",
+  "submission_name": "EnzymeOnly-MLP",
+  "status": "completed",
+  "legacy": true,
+  "created_utc": "2026-12-04T00:11:18Z",
+  "finished_utc": "2026-12-04T00:11:18Z",
+  "timestamp_source": "evaluation.evaluated_utc",
+  "source_result": "results/v1.0.1/models/enzyme_only_mlp.json",
+  "results_version": "v1.0.1",
+  "dataset_version": "v1.0.1",
+  "protocol_version": "v1.0",
+  "metrics": {
+    "micro_top1": 0.425618,
+    "micro_top1_sd": 0.010402,
+    "macro_top1": 0.342129,
+    "macro_top1_sd": 0.016993,
+    "micro_top2": 0.650055,
+    "micro_top2_sd": 0.004521,
+    "macro_top2": 0.561198,
+    "macro_top2_sd": 0.009951,
+    "micro_top3": 0.805094,
+    "micro_top3_sd": 0.008287,
+    "macro_top3": 0.706171,
+    "macro_top3_sd": 0.024041,
+    "top1_mae": 9.350472,
+    "top1_mae_sd": 0.125733,
+    "top1_rmse": 12.670249,
+    "top1_rmse_sd": 0.232309,
+    "macro_top1_mae": 11.645996,
+    "macro_top1_mae_sd": 0.341287,
+    "top2_min_mae": 6.012178,
+    "top2_min_mae_sd": 0.100881,
+    "top3_min_mae": 3.647608,
+    "top3_min_mae_sd": 0.141611,
+    "acc_within_10c_top1": 0.746032,
+    "acc_within_10c_top1_sd": 0.008205,
+    "acc_within_10c_top3": 0.936139,
+    "acc_within_10c_top3_sd": 0.006787,
+    "openplastic_score": 54.112,
+    "n_samples_per_repeat": 903,
+    "train_seconds": 1.253,
+    "predict_seconds": 0.059,
+    "peak_memory_mb": 341.9
+  },
+  "metrics_summary": {
+    "openplastic_score": 54.112
+  },
+  "evaluation": {
+    "split": "cross_paper",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "evaluations_run": 15,
+    "evaluated_utc": "2026-12-04T00:11:18Z",
+    "dataset_sha256": "a706315e7c981a57550d0d52bc89537b2d2eda72198ffc87b2d855a82d78f3c6",
+    "evaluator_commit": "3075e8fffb62b81dd18d0d8c25d8efdb3ced4774"
+  },
+  "config": {
+    "available": false,
+    "reason": "Historical evaluation predates unified run configuration storage."
+  },
+  "predictions": {
+    "available": true,
+    "storage": "embedded_in_source_result",
+    "path": "results/v1.0.1/models/enzyme_only_mlp.json"
+  },
+  "model_artifact": {
+    "available": false,
+    "reason": "Historical submissions contain model code, not a serialized trained artifact.",
+    "source_code": "src/models/enzyme_only_mlp"
+  },
+  "source_result_sha256": "86bfa1abdfdcbb3eb3dccb1accaf381d7c5dd28738c75601eada1e859db7a6f8",
+  "source_result_bytes": 705859,
+  "note": "Imported from published results; not a v0.0.1 tracked run."
+}

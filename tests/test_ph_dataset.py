@@ -15,8 +15,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-PH_DIR = ROOT / "dataset" / "ph" / "v0.1.0"
-SPLIT = ROOT / "splits" / "ph" / "v0.1.0" / "cross_paper.json"
+PH_DIR = ROOT / "data" / "dataset" / "ph" / "v0.1.0"
+SPLIT = ROOT / "data" / "splits" / "ph" / "v0.1.0" / "cross_paper.json"
 
 requires_ph = pytest.mark.skipif(not PH_DIR.exists(), reason="pH dataset not built")
 

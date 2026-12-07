@@ -6,7 +6,7 @@ import numpy as np
 from benchmark.metrics import compute_all
 from benchmark.scoring import load_config, openplastic_score
 
-spec = importlib.util.spec_from_file_location('coverage_model', Path(__file__).resolve().parents[1] / 'submissions/openplastic_coverage_ensemble/model.py')
+spec = importlib.util.spec_from_file_location('coverage_model', Path(__file__).resolve().parents[1] / 'src/models/openplastic_coverage_ensemble/model.py')
 model = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(model)
 

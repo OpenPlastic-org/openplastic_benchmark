@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "run_id": "legacy-ph-v0.4.0-ph_reg_kernel",
+  "task": "ph",
+  "model": "ph_reg_kernel",
+  "submission_name": "pH-RegKernel",
+  "status": "completed",
+  "legacy": true,
+  "created_utc": "2026-12-03T16:20:07Z",
+  "finished_utc": "2026-12-03T16:20:07Z",
+  "timestamp_source": "evaluation.evaluated_utc",
+  "source_result": "results/ph/v0.4.0/models/ph_reg_kernel.json",
+  "results_version": "v0.4.0",
+  "dataset_version": "v0.2.0",
+  "protocol_version": "ph_v0.5",
+  "metrics": {
+    "mae": 0.865061,
+    "mae_sd": 0.010043,
+    "rmse": 1.096075,
+    "rmse_sd": 0.01124,
+    "r2": 0.007528,
+    "r2_sd": 0.020425,
+    "pearson": 0.256443,
+    "pearson_sd": 0.010036,
+    "spearman": 0.262413,
+    "spearman_sd": 0.012784,
+    "balanced_mae": 2.21781,
+    "balanced_mae_sd": 0.039622,
+    "n_scored": 1514.0,
+    "n_scored_sd": 0.0,
+    "n_unscored": 469.0,
+    "n_unscored_sd": 0.0,
+    "n_curves_unusable": 0.0,
+    "n_curves_unusable_sd": 0.0,
+    "micro_retention": 0.698358,
+    "micro_retention_sd": 0.010575,
+    "macro_retention": 0.741594,
+    "macro_retention_sd": 0.014438,
+    "macro_retention_sd_papers": 0.251384,
+    "macro_retention_sd_papers_sd": 0.004712,
+    "openplastic_score": 74.1594,
+    "openplastic_score_sd": 1.44377,
+    "n_samples_per_repeat": 1983,
+    "train_seconds": 2.582,
+    "predict_seconds": 1.166,
+    "peak_memory_mb": 342.8
+  },
+  "metrics_summary": {
+    "openplastic_score": 74.1594
+  },
+  "evaluation": {
+    "split": "cross_paper",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "evaluations_run": 15,
+    "evaluated_utc": "2026-12-03T16:20:07Z",
+    "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+    "evaluator_commit": "ab6681e5895faa505a0e6bf9c2783ca21cc88bac"
+  },
+  "config": {
+    "available": false,
+    "reason": "Historical evaluation predates unified run configuration storage."
+  },
+  "predictions": {
+    "available": true,
+    "storage": "embedded_in_source_result",
+    "path": "results/ph/v0.4.0/models/ph_reg_kernel.json"
+  },
+  "model_artifact": {
+    "available": false,
+    "reason": "Historical submissions contain model code, not a serialized trained artifact.",
+    "source_code": "src/models/ph_reg_kernel"
+  },
+  "source_result_sha256": "5afde0d0e833c11d69cd01c17019350eefacc937998ef8b71ab1bc3fa419f13b",
+  "source_result_bytes": 1628765,
+  "note": "Imported from published results; not a v0.0.1 tracked run."
+}

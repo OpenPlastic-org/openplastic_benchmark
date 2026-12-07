@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "run_id": "legacy-temperature-v1.0.1-prepazy-baseline_plastic_only",
+  "task": "temperature",
+  "model": "baseline_plastic_only",
+  "submission_name": "Baseline-PlasticOnly",
+  "status": "completed",
+  "legacy": true,
+  "created_utc": "2026-11-30T15:16:35Z",
+  "finished_utc": "2026-11-30T15:16:35Z",
+  "timestamp_source": "evaluation.evaluated_utc",
+  "source_result": "results/v1.0.1-prepazy/models/baseline_plastic_only.json",
+  "results_version": "v1.0.1-prepazy",
+  "dataset_version": "v1.0.1",
+  "protocol_version": "v1.0",
+  "metrics": {
+    "micro_top1": 0.305525,
+    "micro_top1_sd": 0.012196,
+    "macro_top1": 0.235255,
+    "macro_top1_sd": 0.01763,
+    "micro_top2": 0.507601,
+    "micro_top2_sd": 0.005164,
+    "macro_top2": 0.39553,
+    "macro_top2_sd": 0.020767,
+    "micro_top3": 0.717464,
+    "micro_top3_sd": 0.013744,
+    "macro_top3": 0.541308,
+    "macro_top3_sd": 0.026679,
+    "top1_mae": 13.652722,
+    "top1_mae_sd": 0.123561,
+    "top1_rmse": 17.88268,
+    "top1_rmse_sd": 0.172455,
+    "macro_top1_mae": 16.942685,
+    "macro_top1_mae_sd": 0.33102,
+    "top2_min_mae": 7.199922,
+    "top2_min_mae_sd": 0.175718,
+    "top3_min_mae": 4.572343,
+    "top3_min_mae_sd": 0.139928,
+    "acc_within_10c_top1": 0.567668,
+    "acc_within_10c_top1_sd": 0.007563,
+    "acc_within_10c_top3": 0.893956,
+    "acc_within_10c_top3_sd": 0.003438,
+    "openplastic_score": 41.6152,
+    "n_samples_per_repeat": 899,
+    "train_seconds": 0.009,
+    "predict_seconds": 0.001,
+    "peak_memory_mb": 142.6
+  },
+  "metrics_summary": {
+    "openplastic_score": 41.6152
+  },
+  "evaluation": {
+    "split": "cross_paper",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "evaluations_run": 15,
+    "evaluated_utc": "2026-11-30T15:16:35Z",
+    "dataset_sha256": "f3528375d2235d5d4981a315f3e24b2094eca7129e74ad943f10968eb83c920e",
+    "evaluator_commit": "6d07ac1e178385e0800585060f3f0f738de72489"
+  },
+  "config": {
+    "available": false,
+    "reason": "Historical evaluation predates unified run configuration storage."
+  },
+  "predictions": {
+    "available": true,
+    "storage": "embedded_in_source_result",
+    "path": "results/v1.0.1-prepazy/models/baseline_plastic_only.json"
+  },
+  "model_artifact": {
+    "available": false,
+    "reason": "Historical submissions contain model code, not a serialized trained artifact.",
+    "source_code": "src/models/baseline_plastic_only"
+  },
+  "source_result_sha256": "1111b667344670a65d6eca6dc90199692afc056860a0891f395b6b032108b47e",
+  "source_result_bytes": 702228,
+  "note": "Imported from published results; not a v0.0.1 tracked run."
+}

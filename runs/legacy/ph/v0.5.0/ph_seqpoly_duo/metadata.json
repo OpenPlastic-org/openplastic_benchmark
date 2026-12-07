@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "run_id": "legacy-ph-v0.5.0-ph_seqpoly_duo",
+  "task": "ph",
+  "model": "ph_seqpoly_duo",
+  "submission_name": "pH-SeqPoly-Duo",
+  "status": "completed",
+  "legacy": true,
+  "created_utc": "2026-12-04T15:13:25Z",
+  "finished_utc": "2026-12-04T15:13:25Z",
+  "timestamp_source": "evaluation.evaluated_utc",
+  "source_result": "results/ph/v0.5.0/models/ph_seqpoly_duo.json",
+  "results_version": "v0.5.0",
+  "dataset_version": "v0.2.0",
+  "protocol_version": "ph_v0.5",
+  "metrics": {
+    "mae": 0.899222,
+    "mae_sd": 0.023983,
+    "rmse": 1.145941,
+    "rmse_sd": 0.027033,
+    "r2": -0.085321,
+    "r2_sd": 0.051602,
+    "pearson": 0.162269,
+    "pearson_sd": 0.093483,
+    "spearman": 0.130229,
+    "spearman_sd": 0.080916,
+    "balanced_mae": 2.23697,
+    "balanced_mae_sd": 0.03573,
+    "n_scored": 1514.0,
+    "n_scored_sd": 0.0,
+    "n_unscored": 469.0,
+    "n_unscored_sd": 0.0,
+    "n_curves_unusable": 0.0,
+    "n_curves_unusable_sd": 0.0,
+    "micro_retention": 0.723051,
+    "micro_retention_sd": 0.002214,
+    "macro_retention": 0.745566,
+    "macro_retention_sd": 0.006805,
+    "macro_retention_sd_papers": 0.254302,
+    "macro_retention_sd_papers_sd": 0.005486,
+    "openplastic_score": 74.5566,
+    "openplastic_score_sd": 0.680431,
+    "n_samples_per_repeat": 1983,
+    "train_seconds": 70.625,
+    "predict_seconds": 4.399,
+    "peak_memory_mb": 493.3
+  },
+  "metrics_summary": {
+    "openplastic_score": 74.5566
+  },
+  "evaluation": {
+    "split": "cross_paper",
+    "n_repeats": 3,
+    "n_folds": 5,
+    "evaluations_run": 15,
+    "evaluated_utc": "2026-12-04T15:13:25Z",
+    "dataset_sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+    "evaluator_commit": "7f519a58ac4b73f18466ab99e632c5b82e9ef0ca"
+  },
+  "config": {
+    "available": false,
+    "reason": "Historical evaluation predates unified run configuration storage."
+  },
+  "predictions": {
+    "available": true,
+    "storage": "embedded_in_source_result",
+    "path": "results/ph/v0.5.0/models/ph_seqpoly_duo.json"
+  },
+  "model_artifact": {
+    "available": false,
+    "reason": "Historical submissions contain model code, not a serialized trained artifact.",
+    "source_code": "src/models/ph_seqpoly_duo"
+  },
+  "source_result_sha256": "aa06130f9b55de898b1980b2767df7330514f5a8d7cdc032b6dba111fc88fffd",
+  "source_result_bytes": 1629354,
+  "note": "Imported from published results; not a v0.0.1 tracked run."
+}
