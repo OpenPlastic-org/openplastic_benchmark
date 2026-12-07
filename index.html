@@ -92,9 +92,9 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
     <a href="?task=temperature" class="tasklink" data-task="temperature">Temperature</a>
     <a href="?task=ph" class="tasklink" data-task="ph">Optimal pH</a>
     <a href="biodegradation.html">Biodegradation</a>
-    <a href="#leaderboard">Leaderboard</a>
+    <a href="#leaderboard">Latest model</a>
+    <a href="#unified">Run history</a>
     <a href="#data">Data</a>
-    <a href="#unified">Runs</a>
     <a href="#method">Method</a>
     <a href="CONTRIBUTING.md">Submit a model</a>
     <a href="https://github.com/OpenPlastic-org/openplastic_benchmark">GitHub ↗</a>
@@ -116,33 +116,39 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
   </div>
 
   <section class="wrap" id="leaderboard">
-    <h2>Leaderboard</h2>
-    <p class="sub" id="lb-sub">Loading…</p>
-    <div class="controls" id="lb-controls" hidden>
-      <label for="metric">Rank by</label>
-      <select id="metric"></select>
-      <span id="lb-count" style="color:var(--muted)"></span>
-    </div>
-    <div id="lb-body"></div>
+    <h2>Latest successful model</h2>
+    <p class="sub" id="latest-sub">Loading…</p>
+    <div id="latest-model"></div>
   </section>
 
   <section class="wrap" id="data">
     <h2>The data</h2>
-    <p class="sub" id="dataset-links"><a href="?dataset=v0.0.1">v0.0.1 (trial)</a> · <a href="?dataset=v1.0">v1.0 archive</a></p>
+    <p class="sub" id="dataset-links"></p>
     <p class="sub" id="data-downloads"></p>
-    <p class="sub" id="data-sub">Real published experiments from PlasticDB. Nothing synthetic.</p>
+    <p class="sub" id="data-sub">One shared master dataset: temperature, pH and degradation labels come from the same papers and share one paper-level split.</p>
     <div class="cards" id="stats"></div>
     <div id="groups" style="margin-top:22px"></div>
   </section>
 
   <section class="wrap" id="unified">
-    <h2>Unified dataset &amp; tracked runs</h2>
+    <h2>Runs</h2>
     <p class="sub" id="unified-sub">Loading…</p>
-    <div class="cards" id="unified-stats"></div>
     <div id="unified-latest" style="margin-top:22px"></div>
     <details style="margin-top:18px">
       <summary class="sub" style="cursor:pointer">All tracked and historical runs</summary>
       <div id="unified-history" style="margin-top:12px"></div>
+      <details style="margin-top:14px" id="historical-leaderboard">
+        <summary class="sub" style="cursor:pointer">Historical leaderboard (published results)</summary>
+        <div style="margin-top:12px">
+          <p class="sub" id="lb-sub">Loading…</p>
+          <div class="controls" id="lb-controls" hidden>
+            <label for="metric">Rank by</label>
+            <select id="metric"></select>
+            <span id="lb-count" style="color:var(--muted)"></span>
+          </div>
+          <div id="lb-body"></div>
+        </div>
+      </details>
     </details>
   </section>
 
@@ -471,92 +477,128 @@ function renderEmpty() {
   </div>`;
 }
 
-function renderStats(st) {
-  if (!st) return;
-  const c = st.counts;
-  const supplement = st.supplementary_evidence || {};
-  if (TASK === 'ph') {
-    document.getElementById('data-sub').textContent = COPY.dataSub +
-      (supplement.pazy_assays ? ` ${supplement.pazy_assays.toLocaleString()} PAZY assays ship as provenance (the temperature benchmark's archived overlap pool is re-included and flagged per row).` : '');
-    document.getElementById('data-downloads').innerHTML =
-      `<a href="dataset/ph/${encodeURIComponent(DATA_VERSION)}/dataset_card.md">Dataset card</a> · ` +
-      `<a href="dataset/ph/${encodeURIComponent(DATA_VERSION)}/optimal_ph.jsonl">Optimal-pH labels</a> · ` +
-      `<a href="dataset/ph/${encodeURIComponent(DATA_VERSION)}/ph_pairs.jsonl">pH comparisons</a> · ` +
-      `<a href="dataset/ph/${encodeURIComponent(DATA_VERSION)}/ph_assays.jsonl">PAZY assays (provenance)</a> · ` +
-      `<a href="${DATASET === 'v0.5.0' ? 'benchmark/ph_feature_schema.json' : `dataset/ph/${encodeURIComponent(DATA_VERSION)}/feature_schema.json`}">Feature schema</a>`;
-    const cards = [
-      [c.optimal_ph_records.toLocaleString(), 'optimal-pH records'],
-      [c.pairwise_comparison_records.toLocaleString(), 'pH comparisons'],
-      [c.unique_papers_total, 'papers'],
-      [c.records_with_sequence.toLocaleString(), 'records with a sequence'],
-      [c.polymer_types, 'polymers'],
-      [c.papers_in_both_datasets, 'papers in both datasets'],
-    ];
-    if (supplement.pazy_assays) cards.push(
-      [supplement.pazy_assays.toLocaleString(), 'PAZY assays · provenance'],
-      [supplement.in_temperature_overlap != null ? supplement.in_temperature_overlap.toLocaleString() : '—',
-       'from the archived overlap pool · flagged']);
-    document.getElementById('stats').innerHTML = cards
-      .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+const ENDPOINT_LABELS = {
+  mass_loss_percent: 'mass loss',
+  depolymerization_percent: 'depolymerization',
+  conversion_percent: 'conversion',
+};
+const endpointLabel = name => ENDPOINT_LABELS[name] || String(name).replace(/_percent$/, '');
 
-    const g = st.macro_groups || {};
-    const total = c.optimal_ph_records;
-    if (c.papers_in_both_datasets != null && c.unique_papers_total != null) {
-      document.getElementById('split-note').textContent =
-        `${c.papers_in_both_datasets} of the ${c.unique_papers_total} pH papers appear in ` +
-        `both files, so splitting them independently would put a paper's pairwise ` +
-        `comparisons in training while the optimum those comparisons produced sat in ` +
-        `the test fold. The evaluator asserts this on every fold rather than assuming it.`;
-    }
-    document.getElementById('groups').innerHTML = `
-      <h4 style="font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 9px">
-        ${esc(COPY.groupsHeading)}</h4>
-      <div class="bars" style="max-width:620px">${Object.entries(g).map(([name, v]) =>
-        `<div class="bar" style="grid-template-columns:118px 1fr 128px">
-          <span>${esc(name)}</span>
-          <i><b style="width:${(v.n_records / total * 100).toFixed(1)}%"></b></i>
-          <em>${v.n_records} rec · ${v.n_papers} papers</em></div>`).join('')}</div>
-      <p class="sub" style="margin-top:12px">${esc(st.note_on_counts || '')}</p>`;
-    return;
-  }
-  document.getElementById('data-sub').textContent = supplement.pazy_assays
-    ? `Scored benchmark: PlasticDB labels. Plus ${supplement.pazy_assays.toLocaleString()} PAZY assays as supplementary evidence, excluded from scoring. Shared paper/polymer PAZY overlaps were archived.`
-    : COPY.dataSub;
-  document.getElementById('data-downloads').innerHTML =
-    `<a href="dataset/${encodeURIComponent(DATASET)}/README.md">Dataset documentation</a> · ` +
-    `<a href="dataset/${encodeURIComponent(DATASET)}/optimal_temperature.jsonl">Optimum labels</a> · ` +
-    `<a href="dataset/${encodeURIComponent(DATASET)}/temperature_pairs.jsonl">Temperature comparisons</a>` +
-    (supplement.pazy_assays ? ` · <a href="dataset/${encodeURIComponent(DATASET)}/pazy_assays.jsonl">PAZY assays</a> · <a href="dataset/${encodeURIComponent(DATASET)}/combined.jsonl">Combined evidence</a> · <a href="dataset/pazy_openplastic_candidate/README.md">Overlap audit</a>` : '');
+function renderMasterStats(meta) {
+  const c = meta.counts;
+  const lc = c.label_counts || {};
+  const records = k => (lc[k] && lc[k].records) || 0;
   const cards = [
-    [c.optimal_temperature_records.toLocaleString(), 'optimal-temperature records'],
-    [c.pairwise_comparison_records.toLocaleString(), 'pairwise comparisons'],
-    [c.unique_papers_total, 'papers'],
-    [c.unique_enzymes.toLocaleString(), 'enzymes'],
-    [c.polymer_types, 'polymers'],
-    [c.papers_in_both_datasets, 'papers in both datasets'],
+    [c.papers.toLocaleString(), 'papers'],
+    [c.benchmark_papers.toLocaleString(), 'papers with benchmark labels'],
+    [c.experiments.toLocaleString(), 'labelled experiments'],
+    [c.label_records.toLocaleString(), 'label records'],
+    [c.evidence_records.toLocaleString(), 'evidence records'],
+    [`${c.shared_split_repeats} × ${c.shared_split_folds}`, 'repeats × folds, shared'],
+    [c.shared_split_papers.toLocaleString(), 'papers in the shared split'],
   ];
-  if (supplement.pazy_assays) cards.push([supplement.pazy_assays.toLocaleString(), 'PAZY assays · supplementary'], [supplement.combined_records != null ? supplement.combined_records.toLocaleString() : '—', 'combined evidence records']);
   document.getElementById('stats').innerHTML = cards
-    .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+    .map(([value, label]) =>
+      `<div class="stat"><b>${value}</b><span>${label}</span></div>`).join('');
 
-  const g = st.macro_groups || {};
-  const total = c.optimal_temperature_records;
-  if (c.papers_in_both_datasets != null && c.unique_papers_total != null) {
-    document.getElementById('split-note').textContent =
-      `${c.papers_in_both_datasets} of the ${c.unique_papers_total} papers appear in ` +
-      `both files, so splitting them independently would put a paper's pairwise ` +
-      `comparisons in training while the optimum those comparisons produced sat in the ` +
-      `test fold. The evaluator asserts this on every fold rather than assuming it.`;
-  }
+  document.getElementById('data-sub').textContent =
+    `Master dataset ${meta.dataset_version}: temperature ${records('temperature').toLocaleString()}, ` +
+    `pH ${records('ph').toLocaleString()} and degradation ${records('degradation').toLocaleString()} ` +
+    `label records share one paper-level split, so no paper is in training for one task and ` +
+    `in test for another.`;
+
+  document.getElementById('data-downloads').innerHTML = TASK === 'ph'
+    ? `<a href="data/master/v0.0.1/views/ph/dataset_card.md">Dataset card</a> ·
+       <a href="data/master/v0.0.1/views/ph/optimal_ph.jsonl">Optimal-pH labels</a> ·
+       <a href="data/master/v0.0.1/views/ph/ph_pairs.jsonl">pH comparisons</a> ·
+       <a href="data/master/v0.0.1/views/ph/model_feature_schema.json">Model input schema</a>`
+    : `<a href="data/master/v0.0.1/views/temperature/optimal_temperature.jsonl">Optimum labels</a> ·
+       <a href="data/master/v0.0.1/views/temperature/temperature_pairs.jsonl">Temperature comparisons</a> ·
+       <a href="data/master/v0.0.1/views/temperature/feature_schema.json">Feature schema</a>`;
+
+  document.getElementById('dataset-links').innerHTML =
+    `<a href="data/master/v0.0.1/README.md">Master dataset ${esc(meta.dataset_version)}</a> ·
+     <a href="data/master/v0.0.1/splits/cross_paper.json">Shared cross-paper split</a> · ` +
+    (TASK === 'ph'
+      ? `<a href="?dataset=v0.5.0#historical-leaderboard">Published pH leaderboards</a> ·
+         <a href="?task=temperature">← temperature task</a>`
+      : `<a href="?dataset=v1.0.1#historical-leaderboard">Published temperature leaderboards</a> ·
+         <a href="?task=ph">optimal-pH task →</a>`);
+
+  const view = TASK === 'ph' ? 'ph' : 'temperature';
+  const taskCounts = (lc[view] && lc[view].record_types) || {};
+  const total = Object.values(taskCounts).reduce((a, b) => a + b, 0) || 1;
   document.getElementById('groups').innerHTML = `
     <h4 style="font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 9px">
-      ${esc(COPY.groupsHeading)}</h4>
-    <div class="bars" style="max-width:620px">${Object.entries(g).map(([name, v]) =>
-      `<div class="bar" style="grid-template-columns:92px 1fr 128px">
-        <span>${esc(name)}</span>
-        <i><b style="width:${(v.n_records / total * 100).toFixed(1)}%"></b></i>
-        <em>${v.n_records} rec · ${v.n_papers} papers</em></div>`).join('')}</div>
-    <p class="sub" style="margin-top:12px">${esc(st.note_on_counts || '')}</p>`;
+      ${esc(TASK === 'ph' ? 'pH label records in the shared dataset' : 'Temperature label records in the shared dataset')}</h4>
+    <div class="bars" style="max-width:620px">${Object.entries(taskCounts).map(([name, n]) =>
+      `<div class="bar" style="grid-template-columns:132px 1fr 112px">
+        <span>${esc(name.replace(/_/g, ' '))}</span>
+        <i><b style="width:${(n / total * 100).toFixed(1)}%"></b></i>
+        <em>${n.toLocaleString()} records</em></div>`).join('')}</div>
+    <p class="sub" style="margin-top:12px">The shared split holds out whole papers; every
+      task view is evaluated on the papers that carry its labels.</p>`;
+}
+
+function latestCards(task, m) {
+  if (task === 'temperature') {
+    return [
+      [fmt('openplastic_score', m.openplastic_score), 'OpenPlastic score'],
+      [pct(m.micro_top1), 'micro top-1'],
+      [pct(m.micro_top3), 'micro top-3'],
+      [pct(m.macro_top1), 'macro top-1'],
+      [pct(m.macro_top3), 'macro top-3'],
+      [deg(m.top1_mae), 'top-1 MAE (°C)'],
+    ];
+  }
+  return [
+    [fmt('openplastic_score', m.openplastic_score), 'OpenPlastic score'],
+    [deg(m.mae), 'MAE (pH)'],
+    [deg(m.rmse), 'RMSE (pH)'],
+    [m.r2 == null ? '—' : Number(m.r2).toFixed(3), 'R²'],
+    [pct(m.activity && m.activity.macro_retention), 'macro retention'],
+    [pct(m.activity && m.activity.micro_retention), 'micro retention'],
+  ];
+}
+
+async function renderLatestModel(latest, task) {
+  const sub = document.getElementById('latest-sub');
+  const entry = (latest.latest || {})[task];
+  if (!entry) {
+    sub.textContent = 'No successful, validated run has been recorded for this task yet.';
+    document.getElementById('latest-model').innerHTML = '';
+    return;
+  }
+  let metrics = entry.metrics || {};
+  try {
+    metrics = await (await fetch(`${entry.path}/metrics.json`, {cache: 'no-cache'})).json();
+  } catch { /* fall back to the summary stored in runs/latest.json */ }
+  const when = String(entry.finished_utc || entry.created_utc || '')
+    .replace('T', ' ').replace('Z', '');
+  const n = metrics.n_samples_per_repeat;
+  sub.innerHTML = `Latest completed and validated run for this task, read from <code>runs/latest.json</code>.`;
+  document.getElementById('latest-model').innerHTML =
+    `<div class="cards">${latestCards(task, metrics).map(([value, label]) =>
+      `<div class="stat"><b>${esc(value)}</b><span>${esc(label)}</span></div>`).join('')}</div>
+     <div class="detail" style="margin-top:18px">
+       <div><h4>Run</h4><dl>
+         <dt>Model</dt><dd>${esc(entry.model)}</dd>
+         <dt>Run ID</dt><dd>${esc(entry.run_id)}</dd>
+         <dt>Finished</dt><dd>${esc(when)} UTC</dd>
+       </dl></div>
+       <div><h4>Evaluation</h4><dl>
+         <dt>Dataset</dt><dd>${esc(entry.dataset_version)}</dd>
+         <dt>Protocol</dt><dd>${esc(entry.protocol_version)}</dd>
+         <dt>Records / repeat</dt><dd>${n == null ? '—' : Number(n).toLocaleString()}</dd>
+       </dl></div>
+       <div><h4>Artifacts</h4><dl>
+         <dt>Run</dt><dd><a href="${esc(entry.path)}/metadata.json">metadata.json</a></dd>
+         <dt>Metrics</dt><dd><a href="${esc(entry.path)}/metrics.json">metrics.json</a></dd>
+         <dt>Model</dt><dd><a href="${esc(entry.path)}/model/final_model.json.gz">final_model.json.gz</a></dd>
+       </dl></div>
+     </div>
+     <p class="sub" style="margin-top:14px">The published historical leaderboard is kept under
+       <a href="#unified">run history</a>, alongside the preserved legacy runs.</p>`;
 }
 
 // ------------------------------------------------- unified dataset + tracked runs
@@ -566,9 +608,10 @@ function runScoreCell(e) {
   const m = e.metrics || {};
   if (typeof m.openplastic_score === 'number') return m.openplastic_score.toFixed(2);
   if (m.endpoints) {
-    const scores = Object.values(m.endpoints)
-      .map(v => v && v.score).filter(v => typeof v === 'number');
-    if (scores.length) return (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2);
+    const parts = Object.entries(m.endpoints)
+      .filter(([, v]) => v && typeof v.score === 'number')
+      .map(([name, v]) => `${esc(endpointLabel(name))} <strong>${v.score.toFixed(2)}</strong>`);
+    return parts.length ? parts.join('<br>') : '—';
   }
   return '—';
 }
@@ -577,7 +620,7 @@ function runDetailCell(e) {
   const m = e.metrics || {};
   if (!m.endpoints) return '';
   return Object.entries(m.endpoints).map(([name, v]) =>
-    `${name.replace('_percent', '')} MAE ${Number(v.mae).toFixed(1)}`).join(' · ');
+    `${endpointLabel(name)} MAE ${Number(v.mae).toFixed(1)}`).join(' · ');
 }
 
 function runTable(entries) {
@@ -610,24 +653,10 @@ async function renderUnified() {
       fetch('runs/latest.json', {cache: 'no-cache'}).then(r => r.json()),
       fetch('runs/registry.json', {cache: 'no-cache'}).then(r => r.json()),
     ]);
-    const c = meta.counts, lc = c.label_counts;
-    const labels = lc.temperature.records + lc.ph.records + lc.degradation.records;
-    const cards = [
-      [c.papers.toLocaleString(), 'papers'],
-      [c.benchmark_papers.toLocaleString(), 'papers with benchmark labels'],
-      [c.experiments.toLocaleString(), 'labelled experiments'],
-      [labels.toLocaleString(), 'label records'],
-      [c.evidence_records.toLocaleString(), 'evidence records'],
-      [`${c.shared_split_repeats} × ${c.shared_split_folds}`, 'repeats × folds, shared'],
-      [c.shared_split_papers.toLocaleString(), 'papers in the shared split'],
-    ];
-    document.getElementById('unified-stats').innerHTML = cards
-      .map(([value, label]) =>
-        `<div class="stat"><b>${value}</b><span>${label}</span></div>`).join('');
-    sub.textContent = `Master dataset ${meta.dataset_version}: temperature ` +
-      `${lc.temperature.records.toLocaleString()}, pH ${lc.ph.records.toLocaleString()} and ` +
-      `degradation ${lc.degradation.records.toLocaleString()} label records share one ` +
-      `paper-level split, so no paper is in training for one task and in test for another.`;
+    renderMasterStats(meta);
+    await renderLatestModel(latest, TASK);
+    sub.textContent = `Latest successful run per task from runs/latest.json, plus every ` +
+      `tracked and preserved historical run.`;
 
     const latestEntries = Object.values(latest.latest || {})
       .sort((a, b) => String(a.task).localeCompare(String(b.task)));
@@ -637,9 +666,9 @@ async function renderUnified() {
       `(validated before it enters the registry)</h4>` +
       runTable(latestEntries) +
       `<p class="sub" style="margin-top:9px">Temperature and pH scores are the frozen ` +
-      `OpenPlastic scores. Degradation keeps three separate endpoint models; its column ` +
-      `is the mean of the three endpoint scores (100 − MAE), and the detail lists each ` +
-      `endpoint's MAE. A dash means the run recorded no comparable score.</p>`;
+      `OpenPlastic scores. Degradation keeps three separate endpoint models; every ` +
+      `endpoint score is listed on its own line and is never averaged. A dash means the ` +
+      `run recorded no comparable score.</p>`;
 
     const entries = (registry.runs || []).slice().sort((a, b) =>
       String(b.finished_utc || b.created_utc || '').localeCompare(
@@ -647,7 +676,8 @@ async function renderUnified() {
     const legacy = entries.filter(e => e.legacy).length;
     document.getElementById('unified-history').innerHTML =
       `<p class="sub">${entries.length} runs: ${entries.length - legacy} tracked locally, ` +
-      `${legacy} imported historical runs preserved read-only.</p>` + runTable(entries);
+      `${legacy} imported historical runs preserved read-only. The published historical ` +
+      `leaderboard is available in <a href="#historical-leaderboard">run history</a> below.</p>` + runTable(entries);
   } catch (err) {
     sub.innerHTML = `<span class="err">Could not load the unified dataset or run ` +
       `registry: ${esc(err.message)}. Serve the repository over HTTP.</span>`;
@@ -743,9 +773,6 @@ async function main() {
       renderTable(lb, 'openplastic_score');
     }
 
-    try {
-      renderStats(await (await fetch(`${RESULTS_BASE}/${DATASET}/statistics.json`, {cache: 'no-cache'})).json());
-    } catch { /* statistics are optional */ }
   } catch (err) {
     document.getElementById('lb-sub').textContent = '';
     document.getElementById('lb-body').innerHTML =
@@ -756,6 +783,17 @@ async function main() {
   }
 }
 main();
+
+// Existing archive links (?dataset=...) open the historical leaderboard directly.
+if (PARAMS.has('dataset') || PARAMS.has('leaderboard')) {
+  let node = document.getElementById('historical-leaderboard');
+  while (node && node.tagName === 'DETAILS') {
+    node.open = true;
+    node = node.parentElement ? node.parentElement.closest('details') : null;
+  }
+  const hist = document.getElementById('historical-leaderboard');
+  if (hist) hist.scrollIntoView();
+}
 </script>
 </body>
 </html>

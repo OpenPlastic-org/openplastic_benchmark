@@ -4,37 +4,163 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenPlastic · Biodegradation percentage</title>
 <style>
-:root{font-family:Inter,system-ui,sans-serif;color:#152e32;background:#f3f7f5}body{margin:0}main{max-width:1120px;margin:auto;padding:48px 24px}a{color:#086654}nav{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;margin-bottom:48px}h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.045em;max-width:850px;margin:12px 0 18px}p{line-height:1.65;max-width:850px}.eyebrow{color:#08745e;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700}.lede{font-size:19px;color:#496364}.panel{background:white;padding:26px;border:1px solid #dbe7e0;border-radius:14px;margin:28px 0}.controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap}select{padding:11px;border:1px solid #a4beb3;border-radius:6px;background:white;font:inherit}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:16px 12px;border-bottom:1px solid #e4ede8;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:#58726b}td.score{color:#08745e;font-weight:750}.table-wrap{overflow:auto}.note{font-size:14px;color:#536d65}.warning{background:#fff2d9;border-left:4px solid #c48416;padding:16px;line-height:1.6}.details{display:grid;grid-template-columns:1fr 1fr;gap:30px}.details p{font-size:14px}footer{border-top:1px solid #cbdcd3;margin-top:36px;padding-top:24px;font-size:13px;color:#58726b}@media(max-width:650px){main{padding:28px 16px}.panel{padding:18px}.details{grid-template-columns:1fr}th,td{padding:14px 10px}}
+:root{font-family:Inter,system-ui,sans-serif;color:#152e32;background:#f3f7f5}body{margin:0}main{max-width:1120px;margin:auto;padding:48px 24px}a{color:#086654}nav{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;margin-bottom:48px}h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.045em;max-width:850px;margin:12px 0 18px}h2{letter-spacing:-.025em;margin:6px 0 12px}p{line-height:1.65;max-width:850px}.eyebrow{color:#08745e;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700}.lede{font-size:19px;color:#496364}.panel{background:white;padding:26px;border:1px solid #dbe7e0;border-radius:14px;margin:28px 0}.controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap}select{padding:11px;border:1px solid #a4beb3;border-radius:6px;background:white;font:inherit}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:16px 12px;border-bottom:1px solid #e4ede8;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:#58726b}td.score{color:#08745e;font-weight:750}.table-wrap{overflow:auto}.note{font-size:14px;color:#536d65}.warning{background:#fff2d9;border-left:4px solid #c48416;padding:16px;line-height:1.6}.details{display:grid;grid-template-columns:1fr 1fr;gap:30px}.details p{font-size:14px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}.stats div{background:#f7faf8;border:1px solid #e4ede8;border-radius:10px;padding:14px}.stats b{display:block;font-size:24px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.stats span{font-size:12px;color:#58726b}footer{border-top:1px solid #cbdcd3;margin-top:36px;padding-top:24px;font-size:13px;color:#58726b}@media(max-width:650px){main{padding:28px 16px}.panel{padding:18px}.details{grid-template-columns:1fr}th,td{padding:14px 10px}}
 </style>
 </head>
 <body><main>
-<nav><a href="index.html?task=temperature">Temperature benchmark</a><a href="index.html?task=ph">pH benchmark</a><strong>Biodegradation percentage</strong></nav>
+<nav><a href="index.html?task=temperature">Temperature benchmark</a><a href="index.html?task=ph">pH benchmark</a><strong>Biodegradation percentage</strong><a href="index.html#unified">Run history</a></nav>
 <div class="eyebrow">OpenPlastic · independent trial task</div>
 <h1>How much polymer degradation is reported?</h1>
 <p class="lede">Sequence and polymer inputs only. Quantitative percentage labels from PlasticDB and PAzY, evaluated on held-out papers.</p>
-<p>Mass loss, depolymerization and conversion have separate models and rankings. Their scores are never combined. Temperature, pH, buffer, reaction time, enzyme concentration and all other assay conditions are excluded from predictor inputs.</p>
-<section class="panel">
-<div class="controls"><label for="endpoint">Measurement endpoint</label><select id="endpoint"><option value="mass_loss_percent">Mass loss (%)</option><option value="depolymerization_percent">Depolymerization (%)</option><option value="conversion_percent">Conversion (%) · exploratory</option></select></div>
-<p id="coverage" class="note">Loading verified results…</p>
+<p>Mass loss, depolymerization and conversion have separate models and separate scores. Their scores are never combined or averaged. Temperature, pH, buffer, reaction time, enzyme concentration and all other assay conditions are excluded from predictor inputs.</p>
+
+<section class="panel" id="latest">
+<div class="eyebrow">Latest successful model</div>
+<h2 id="latest-model">Loading…</h2>
+<p id="latest-meta" class="note">Loading <code>runs/latest.json</code>…</p>
+<div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Model</th><th>Score ↑</th><th>MAE ↓</th><th>RMSE ↓</th><th>R² ↑</th><th>Records</th></tr></thead><tbody id="latest-endpoints"></tbody></table></div>
+<p class="note">Each endpoint is a separate regression model. Score = 100 − MAE, in percentage points; endpoint scores are listed separately and are never averaged.</p>
+</section>
+
+<section class="panel" id="master-data">
+<div class="eyebrow">Shared master dataset</div>
+<p id="master-sub" class="note">Loading <code>data/master/v0.0.1/metadata.json</code>…</p>
+<div class="stats" id="master-stats"></div>
+<p id="master-degradation" class="note"></p>
+</section>
+
+<details class="panel" id="historical">
+<summary style="cursor:pointer;font-weight:700">Historical leaderboard · published v0.1.0 results</summary>
+<div class="controls" style="margin-top:18px"><label for="endpoint">Measurement endpoint</label><select id="endpoint"><option value="mass_loss_percent">Mass loss (%)</option><option value="depolymerization_percent">Depolymerization (%)</option><option value="conversion_percent">Conversion (%) · exploratory</option></select></div>
+<p id="coverage" class="note">Loading published results…</p>
 <p id="warning" class="warning" hidden></p>
 <div class="table-wrap"><table><thead><tr><th>Model</th><th>Score ↑</th><th>MAE ↓</th><th>RMSE ↓</th><th>R² ↑</th><th>Paper-macro MAE ↓</th></tr></thead><tbody id="models"></tbody></table></div>
-<p class="note">Score = 100 − MAE. Errors are in percentage points. Metrics pool out-of-fold predictions within each repeat and average three repeats; every endpoint completes 3 × 5 paper-held-out folds.</p>
-</section>
-<section class="details"><div><h2>What the model sees</h2><p>Amino-acid composition, sequence length, dipeptide features, existing sequence-derived ESM-2 components, polymer identity and polymer class. Preprocessing and hyperparameter selection are fitted within training papers. An inner three-fold paper split selects regressors and blend weights.</p></div><div><h2>What the score means</h2><p>The target is a reported outcome across varying experimental conditions. Because duration and assay conditions are omitted, this is neither an intrinsic enzyme efficiency estimate nor a prediction for a specified reaction time. Paper-level splits can still share identical or homologous sequences.</p></div></section>
+<p class="note">Published historical rankings are kept separately from the latest tracked run. Metrics pool out-of-fold predictions within each repeat and average three repeats; every endpoint completes 3 × 5 paper-held-out folds.</p>
+</details>
+
+<section class="details"><div><h2>What the latest model sees</h2><p>Enzyme identity (or the SHA-256 of a confirmed sequence) and polymer identity only. Records without a sequence stay eligible through their identity; no sequence is invented. The published historical leaderboard used the richer sequence/polymer feature set described in its dataset card.</p></div><div><h2>What the score means</h2><p>The target is a reported outcome across varying experimental conditions. Because duration and assay conditions are omitted, this is neither an intrinsic enzyme efficiency estimate nor a prediction for a specified reaction time. Paper-level splits can still share identical or homologous sequences.</p></div></section>
 <p class="note">Only explicit numeric percentages in [0,100] are retained. Relative activity, concentrations, rates, molecular-weight changes, censored values, controls and ambiguous labels are excluded. PAzY sequence links require a unique exact protein-name match within the same DOI. Conservative shared-paper/polymer exclusions avoid counting overlapping database extractions twice.</p>
-<footer><a href="results/biodegradation/v0.1.0/leaderboard.json">Leaderboard JSON</a> · <a href="results/biodegradation/v0.1.0/leaderboard.csv">CSV</a> · <a href="dataset/biodegradation/v0.1.0/dataset_card.md">Dataset card</a> · <a href="dataset/biodegradation/v0.1.0/feature_schema.json">Input schema</a> · <a href="dataset/biodegradation/v0.1.0/metadata.json">Extraction audit</a><p>Code MIT · PlasticDB-derived data CC BY 4.0 · supplied PAzY export has no stated licence.</p></footer>
+<footer><a href="results/biodegradation/v0.1.0/leaderboard.json">Historical leaderboard JSON</a> · <a href="results/biodegradation/v0.1.0/leaderboard.csv">CSV</a> · <a href="data/master/v0.0.1/views/degradation/dataset_card.md">Dataset card</a> · <a href="data/master/v0.0.1/views/degradation/feature_schema.json">Input schema</a> · <a href="data/master/v0.0.1/views/degradation/measurements.jsonl">Measurements</a><p>Code MIT · PlasticDB-derived data CC BY 4.0 · supplied PAzY export has no stated licence.</p></footer>
 </main><script>
-let board;
-const fmt=v=>v==null?'—':Number(v).toFixed(2);
-function render(){
- const rows=board.endpoints[document.getElementById('endpoint').value]||[];
- const first=rows[0];
- document.getElementById('coverage').textContent=first?`${first.n_records.toLocaleString()} labels · ${first.n_papers} papers · ${first.evaluations_run} complete evaluations per model`:'No verified result yet.';
- const warning=document.getElementById('warning');warning.hidden=!first?.exploratory;
- if(first?.exploratory)warning.textContent=`Exploratory: only ${first.n_papers} papers; the largest paper supplies ${(first.largest_paper_fraction*100).toFixed(1)}% of records. The micro-averaged score is dominated by that paper. Inspect paper-macro MAE as well.`;
- const body=document.getElementById('models');body.replaceChildren();
- for(const row of rows){const tr=document.createElement('tr');for(const key of ['name','score','mae','rmse','r2','paper_macro_mae']){const td=document.createElement('td');td.textContent=key==='name'?row[key]:fmt(row[key]);if(key==='score')td.className='score';tr.append(td);}body.append(tr);}
+const ENDPOINT_LABELS = {
+  mass_loss_percent: 'Mass loss (%)',
+  depolymerization_percent: 'Depolymerization (%)',
+  conversion_percent: 'Conversion (%) · exploratory',
+};
+const fmt = v => v == null || Number.isNaN(Number(v)) ? '—' : Number(v).toFixed(2);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => (
+  {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function loadLatest() {
+  const model = document.getElementById('latest-model');
+  const meta = document.getElementById('latest-meta');
+  const body = document.getElementById('latest-endpoints');
+  try {
+    const latest = await (await fetch('runs/latest.json', {cache: 'no-cache'})).json();
+    const entry = (latest.latest || {}).degradation;
+    if (!entry) {
+      model.textContent = 'No successful, validated run yet';
+      meta.textContent = 'No degradation run is recorded in runs/latest.json.';
+      return;
+    }
+    let metrics = entry.metrics || {};
+    try {
+      metrics = await (await fetch(`${entry.path}/metrics.json`, {cache: 'no-cache'})).json();
+    } catch { /* fall back to the summary stored in runs/latest.json */ }
+    const when = String(entry.finished_utc || entry.created_utc || '')
+      .replace('T', ' ').replace('Z', '');
+    model.textContent = entry.model;
+    meta.innerHTML = `Run <code>${esc(entry.run_id)}</code> · dataset ${esc(entry.dataset_version)} · ` +
+      `protocol ${esc(entry.protocol_version)} · finished ${esc(when)} UTC · ` +
+      `<a href="${esc(entry.path)}/metadata.json">metadata.json</a> · ` +
+      `<a href="${esc(entry.path)}/metrics.json">metrics.json</a> · ` +
+      `<a href="${esc(entry.path)}/model/final_model.json.gz">final_model.json.gz</a>`;
+    body.replaceChildren();
+    for (const [name, v] of Object.entries(metrics.endpoints || {})) {
+      const tr = document.createElement('tr');
+      const cells = [ENDPOINT_LABELS[name] || name, entry.model, fmt(v.score), fmt(v.mae),
+                     fmt(v.rmse), v.r2 == null ? '—' : Number(v.r2).toFixed(3),
+                     v.n_records_per_repeat == null ? '—' : Number(v.n_records_per_repeat).toLocaleString()];
+      cells.forEach((value, i) => {
+        const td = document.createElement('td');
+        td.textContent = value;
+        if (i === 2) td.className = 'score';
+        tr.append(td);
+      });
+      body.append(tr);
+    }
+  } catch (err) {
+    model.textContent = 'Latest run could not be loaded';
+    meta.textContent = `${err.message}. Serve this repository over HTTP.`;
+  }
 }
-document.getElementById('endpoint').addEventListener('change',()=>{if(board)render()});
-fetch('results/biodegradation/v0.1.0/leaderboard.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{board=data;render()}).catch(()=>{document.getElementById('coverage').textContent='Results could not be loaded. Serve this repository over HTTP to view the leaderboard.'});
+
+async function loadMaster() {
+  const sub = document.getElementById('master-sub');
+  const cards = document.getElementById('master-stats');
+  try {
+    const meta = await (await fetch('data/master/v0.0.1/metadata.json', {cache: 'no-cache'})).json();
+    const c = meta.counts;
+    const deg = (c.label_counts && c.label_counts.degradation) || {};
+    sub.textContent = `Master dataset ${meta.dataset_version}: temperature, pH and degradation ` +
+      `labels come from the same papers and share one paper-level split.`;
+    const items = [
+      [c.papers.toLocaleString(), 'papers'],
+      [c.benchmark_papers.toLocaleString(), 'papers with benchmark labels'],
+      [c.experiments.toLocaleString(), 'labelled experiments'],
+      [c.label_records.toLocaleString(), 'label records'],
+      [c.evidence_records.toLocaleString(), 'evidence records'],
+      [`${c.shared_split_repeats} × ${c.shared_split_folds}`, 'repeats × folds, shared'],
+      [c.shared_split_papers.toLocaleString(), 'papers in the shared split'],
+    ];
+    cards.innerHTML = items.map(([value, label]) =>
+      `<div><b>${value}</b><span>${label}</span></div>`).join('');
+    const endpoints = Object.entries(deg.endpoints || {})
+      .map(([name, n]) => `${esc((ENDPOINT_LABELS[name] || name).replace(' · exploratory', ''))} ${Number(n).toLocaleString()}`)
+      .join(' · ');
+    document.getElementById('master-degradation').textContent =
+      `This view contributes ${(deg.records || 0).toLocaleString()} degradation label records` +
+      (endpoints ? ` (${endpoints})` : '') + '.';
+  } catch (err) {
+    sub.textContent = `Shared master statistics could not be loaded: ${err.message}.`;
+  }
+}
+
+async function loadHistorical() {
+  let board;
+  const render = () => {
+    const rows = board.endpoints[document.getElementById('endpoint').value] || [];
+    const first = rows[0];
+    document.getElementById('coverage').textContent = first
+      ? `${first.n_records.toLocaleString()} labels · ${first.n_papers} papers · ${first.evaluations_run} complete evaluations per model`
+      : 'No verified result yet.';
+    const warning = document.getElementById('warning');
+    warning.hidden = !first?.exploratory;
+    if (first?.exploratory) warning.textContent = `Exploratory: only ${first.n_papers} papers; the largest paper supplies ${(first.largest_paper_fraction * 100).toFixed(1)}% of records. The micro-averaged score is dominated by that paper. Inspect paper-macro MAE as well.`;
+    const body = document.getElementById('models');
+    body.replaceChildren();
+    for (const row of rows) {
+      const tr = document.createElement('tr');
+      for (const key of ['name', 'score', 'mae', 'rmse', 'r2', 'paper_macro_mae']) {
+        const td = document.createElement('td');
+        td.textContent = key === 'name' ? row[key] : fmt(row[key]);
+        if (key === 'score') td.className = 'score';
+        tr.append(td);
+      }
+      body.append(tr);
+    }
+  };
+  document.getElementById('endpoint').addEventListener('change', () => { if (board) render(); });
+  try {
+    board = await (await fetch('results/biodegradation/v0.1.0/leaderboard.json', {cache: 'no-cache'})).json();
+    render();
+  } catch {
+    document.getElementById('coverage').textContent =
+      'Historical results could not be loaded. Serve this repository over HTTP to view the leaderboard.';
+  }
+}
+
+loadLatest();
+loadMaster();
+loadHistorical();
 </script></body></html>
