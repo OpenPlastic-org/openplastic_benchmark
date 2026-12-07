@@ -1,0 +1,21 @@
+{
+  "input_fields": {
+    "enzyme_sequence": "Canonical amino-acid sequence; required.",
+    "sequence_embedding": "16 existing ESM-2 sequence PCs joined by exact sequence; null where unavailable/ambiguous.",
+    "polymer": "Canonical polymer identity, including copolymers and blends.",
+    "polymer_class": "Polymer chemistry class; null where missing."
+  },
+  "excluded_inputs": [
+    "temperature",
+    "pH",
+    "buffer",
+    "reaction time",
+    "enzyme concentration",
+    "provenance",
+    "paper/source identifiers",
+    "measurement endpoint",
+    "all other assay conditions"
+  ],
+  "target": "degradation_percent, finite 0..100; one separately fitted model per endpoint",
+  "validation_only": "paper_id is retained solely for training-only paper-grouped validation"
+}

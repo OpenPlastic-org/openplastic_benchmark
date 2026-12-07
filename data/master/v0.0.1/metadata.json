@@ -1,0 +1,241 @@
+{
+  "dataset_version": "v0.0.1",
+  "namespace": "master",
+  "created_utc": "2026-12-07T16:27:52Z",
+  "builder": "scripts/build_data.py",
+  "description": "Unified OpenPlastic master dataset assembled from the validated PlasticDB+PAzY releases. The temperature, pH and degradation views are projections of the same paper/experiment/label database and share one paper-level split. Historical dataset releases, results and runs are read-only inputs.",
+  "source_versions": {
+    "temperature": "v0.0.1",
+    "ph": "v0.2.0",
+    "degradation": "v0.1.0"
+  },
+  "source_files": {
+    "data/dataset/v0.0.1/optimal_temperature.jsonl": {
+      "sha256": "832b8fff1a06db86474e5d0be1a3d12d057234eae6658ba7e35008f81bdf5d63",
+      "bytes": 1479878
+    },
+    "data/dataset/v0.0.1/temperature_pairs.jsonl": {
+      "sha256": "3fbb9601bacae7bc6b7e8d288ac52239309f65d03e154d4db10e6801f8763b07",
+      "bytes": 20263487
+    },
+    "data/dataset/ph/v0.2.0/optimal_ph.jsonl": {
+      "sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+      "bytes": 3817032
+    },
+    "data/dataset/ph/v0.2.0/ph_pairs.jsonl": {
+      "sha256": "770c617df71c5f13d392b41a92eecac5e8ff62755cd72db7417b84c797ecc7ea",
+      "bytes": 42386022
+    },
+    "data/dataset/biodegradation/v0.1.0/measurements.jsonl": {
+      "sha256": "35d49e6a42dec6c20e11aa609885a43db904fb43c610a0ea7829d02e41854606",
+      "bytes": 5969256
+    }
+  },
+  "source_manifests_verified": {
+    "temperature": true,
+    "ph": true,
+    "degradation": true
+  },
+  "counts": {
+    "papers": 1148,
+    "benchmark_papers": 554,
+    "evidence_only_papers": 594,
+    "experiments": 5766,
+    "label_experiments": 5766,
+    "experiments_with_evidence": 438,
+    "experiments_by_label_status": {
+      "temperature": {
+        "missing": 3846,
+        "present": 1920
+      },
+      "ph": {
+        "missing": 4055,
+        "present": 1711
+      },
+      "degradation": {
+        "missing": 2605,
+        "present": 3161
+      }
+    },
+    "evidence_experiment_uids": 47663,
+    "evidence_experiment_uids_matched": 438,
+    "label_records": 42397,
+    "evidence_records": 64224,
+    "label_counts": {
+      "temperature": {
+        "records": 13728,
+        "record_types": {
+          "temperature_optimum": 925,
+          "temperature_pair": 12803
+        },
+        "label_sources": {
+          "A_reported": 494,
+          "B_sweep": 405,
+          "C_pazy_series": 26
+        },
+        "with_features": 13317,
+        "with_sequence": 12899,
+        "with_provenance": 13728
+      },
+      "ph": {
+        "records": 23426,
+        "record_types": {
+          "ph_optimum": 1983,
+          "ph_pair": 21443
+        },
+        "label_sources": {
+          "A_reported": 469,
+          "B_plasticdb_series": 18171,
+          "C_pazy_series": 4786
+        },
+        "with_features": 23426,
+        "with_sequence": 20138,
+        "with_provenance": 23426
+      },
+      "degradation": {
+        "records": 5243,
+        "record_types": {
+          "degradation_measurement": 5243
+        },
+        "label_sources": {
+          "PAzY": 1316,
+          "PlasticDB": 3927
+        },
+        "with_features": 0,
+        "with_sequence": 5243,
+        "with_provenance": 5243,
+        "endpoints": {
+          "conversion_percent": 1310,
+          "depolymerization_percent": 1782,
+          "mass_loss_percent": 2151
+        },
+        "sources": {
+          "PAzY": 1316,
+          "PlasticDB": 3927
+        },
+        "value_min": 0.0,
+        "value_max": 100.0
+      }
+    },
+    "evidence_counts": {
+      "records": 64224,
+      "record_types": {
+        "degradation_exclusion": 7016,
+        "pazy_ph_assay": 7740,
+        "pazy_temperature_assay": 1489,
+        "ph_activity": 47979
+      },
+      "papers": 1030,
+      "experiments": 47663,
+      "with_provenance_in_source": 16557
+    },
+    "view_records": {
+      "views/temperature/optimal_temperature.jsonl": 925,
+      "views/temperature/temperature_pairs.jsonl": 12803,
+      "views/ph/optimal_ph.jsonl": 1983,
+      "views/ph/ph_pairs.jsonl": 21443,
+      "views/degradation/measurements.jsonl": 5243,
+      "views/degradation/exclusions.jsonl": 7016
+    },
+    "view_papers": {
+      "temperature": 394,
+      "ph": 301,
+      "degradation": 241
+    },
+    "shared_split_papers": 554,
+    "shared_split_repeats": 3,
+    "shared_split_folds": 5,
+    "legacy_runs": {
+      "count": 51,
+      "verified": true,
+      "tasks": {
+        "degradation": 2,
+        "ph": 28,
+        "temperature": 21
+      }
+    }
+  },
+  "paper_identity": {
+    "key": "DOI",
+    "canonical_id": "paper_NNNN / paper_pazy_NNN already used by the temperature and pH releases; degradation-only DOIs keep doi:<normalized-doi>. Original ids are retained in source_paper_id when they differ."
+  },
+  "missing_labels": "Experiments without a task label carry null (temperature_optima_c, ph_optima) or null endpoint lists; records are never zero-filled. Evidence-only records are kept in database/evidence.jsonl with has_label=false.",
+  "files": {
+    "README.md": {
+      "sha256": "7aaa217100c7cee9fdeacbf66931d7309a3d3e0cb7ac0c805e9611ce90af4d96",
+      "bytes": 3058
+    },
+    "database/evidence.jsonl": {
+      "sha256": "1b24643f326d1d5c884b91302c574cf017661611114c7eefe547b9fbaf175e2e",
+      "bytes": 43819807
+    },
+    "database/experiments.jsonl": {
+      "sha256": "af11384bf393198d82b86ba718d361b91d58403e09131ac19982588109ed6d87",
+      "bytes": 5281413
+    },
+    "database/labels.jsonl": {
+      "sha256": "1898bc607049a6901d33f501e35bf107731a23035f70b362469f90cc4bd7a00e",
+      "bytes": 42243888
+    },
+    "database/papers.jsonl": {
+      "sha256": "21aae971e5245055ff6e421df76ae879f5d6ce8806238360370eb6e678946c33",
+      "bytes": 577579
+    },
+    "database/sources.jsonl": {
+      "sha256": "5e4e7d792c9f6161079ea27a349e196ca47d3342d9fb4963dcd8053d3788a43d",
+      "bytes": 3767
+    },
+    "splits/cross_paper.json": {
+      "sha256": "d96e0d5ded4ed2867c025e96a1af56dd2873e1fbe6f14726ded9d415ff9d1155",
+      "bytes": 51991
+    },
+    "views/degradation/dataset_card.md": {
+      "sha256": "53a8e57e9dc912084e571b480f75c8c6033960b3be5c9c5ecbe707cceecc1017",
+      "bytes": 4945
+    },
+    "views/degradation/exclusions.jsonl": {
+      "sha256": "464ce066c3c0f5fb6ce75a4d6491aa2ec0471848dd3f7399b6f9db11b8ba63bc",
+      "bytes": 684257
+    },
+    "views/degradation/feature_schema.json": {
+      "sha256": "c5d6c157ae4ea5dd08ee53612b5b4706a4ac62ad62ece35d04b157d29440eb6f",
+      "bytes": 780
+    },
+    "views/degradation/measurements.jsonl": {
+      "sha256": "9a43220b2a6c5513f09729ad7e0a2956b069db8f2fcaf8f7d29de479904b042e",
+      "bytes": 6103488
+    },
+    "views/ph/dataset_card.md": {
+      "sha256": "48adaadcb1ec6d5415492f10cf48d8789cc8a78ba6c76d4bb79641354024deff",
+      "bytes": 8350
+    },
+    "views/ph/feature_schema.json": {
+      "sha256": "eb506ed31a3b3f5e77df7384d9e46dff98c685ac7a05d15e191e318c071d0242",
+      "bytes": 23294
+    },
+    "views/ph/model_feature_schema.json": {
+      "sha256": "824780e3978b213045a067579a3d8e606ab137e3d0a66dd8bfca7102926a7bd3",
+      "bytes": 20373
+    },
+    "views/ph/optimal_ph.jsonl": {
+      "sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+      "bytes": 3817032
+    },
+    "views/ph/ph_pairs.jsonl": {
+      "sha256": "770c617df71c5f13d392b41a92eecac5e8ff62755cd72db7417b84c797ecc7ea",
+      "bytes": 42386022
+    },
+    "views/temperature/feature_schema.json": {
+      "sha256": "673b550bdbfd763578bf0737cd3ebb4152213335948a077e13d9260c7e5e6529",
+      "bytes": 22962
+    },
+    "views/temperature/optimal_temperature.jsonl": {
+      "sha256": "832b8fff1a06db86474e5d0be1a3d12d057234eae6658ba7e35008f81bdf5d63",
+      "bytes": 1479878
+    },
+    "views/temperature/temperature_pairs.jsonl": {
+      "sha256": "3fbb9601bacae7bc6b7e8d288ac52239309f65d03e154d4db10e6801f8763b07",
+      "bytes": 20263487
+    }
+  }
+}
