@@ -1,0 +1,36 @@
+model: identity_polymer_baseline
+task: degradation
+dataset:
+  namespace: master
+  version: v0.0.1
+  path: data/master/v0.0.1
+  views:
+  - views/degradation/measurements.jsonl
+split:
+  name: cross_paper
+  path: data/master/v0.0.1/splits/cross_paper.json
+  group_by: paper_id
+  n_repeats: 3
+  n_folds: 5
+  base_seed: 0
+protocol_version: biodegradation_v0.1
+results_version: v0.0.1
+parameters:
+  tier_order:
+  - enzyme_polymer
+  - enzyme
+  - polymer
+  - global
+  selection: most_specific
+  inputs:
+  - enzyme_id
+  - enzyme_sequence
+  - polymer
+  - polymer_class
+  temperature_grid: null
+  temperature_tolerance: null
+  ph_prediction: null
+  degradation_endpoints:
+  - mass_loss_percent
+  - depolymerization_percent
+  - conversion_percent

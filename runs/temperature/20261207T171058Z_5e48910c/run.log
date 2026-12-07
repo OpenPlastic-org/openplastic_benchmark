@@ -1,0 +1,17 @@
+[2026-12-07T17:10:58Z] task=temperature dataset=v0.0.1 split=cross_paper 3x5 rows=925
+[2026-12-07T17:10:58Z] repeat 0 fold 0: 741 train / 184 test optimal records
+[2026-12-07T17:10:58Z] repeat 0 fold 1: 749 train / 176 test optimal records
+[2026-12-07T17:10:58Z] repeat 0 fold 2: 767 train / 158 test optimal records
+[2026-12-07T17:10:58Z] repeat 0 fold 3: 686 train / 239 test optimal records
+[2026-12-07T17:10:58Z] repeat 0 fold 4: 757 train / 168 test optimal records
+[2026-12-07T17:10:58Z] repeat 1 fold 0: 762 train / 163 test optimal records
+[2026-12-07T17:10:58Z] repeat 1 fold 1: 673 train / 252 test optimal records
+[2026-12-07T17:10:58Z] repeat 1 fold 2: 775 train / 150 test optimal records
+[2026-12-07T17:10:58Z] repeat 1 fold 3: 744 train / 181 test optimal records
+[2026-12-07T17:10:58Z] repeat 1 fold 4: 746 train / 179 test optimal records
+[2026-12-07T17:10:58Z] repeat 2 fold 0: 676 train / 249 test optimal records
+[2026-12-07T17:10:58Z] repeat 2 fold 1: 790 train / 135 test optimal records
+[2026-12-07T17:10:58Z] repeat 2 fold 2: 726 train / 199 test optimal records
+[2026-12-07T17:10:58Z] repeat 2 fold 3: 794 train / 131 test optimal records
+[2026-12-07T17:10:58Z] repeat 2 fold 4: 714 train / 211 test optimal records
+[2026-12-07T17:10:58Z] metrics: openplastic_score=48.2612 endpoints=[]

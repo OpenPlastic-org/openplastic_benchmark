@@ -94,6 +94,7 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
     <a href="biodegradation.html">Biodegradation</a>
     <a href="#leaderboard">Leaderboard</a>
     <a href="#data">Data</a>
+    <a href="#unified">Runs</a>
     <a href="#method">Method</a>
     <a href="CONTRIBUTING.md">Submit a model</a>
     <a href="https://github.com/OpenPlastic-org/openplastic_benchmark">GitHub ↗</a>
@@ -132,6 +133,17 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
     <p class="sub" id="data-sub">Real published experiments from PlasticDB. Nothing synthetic.</p>
     <div class="cards" id="stats"></div>
     <div id="groups" style="margin-top:22px"></div>
+  </section>
+
+  <section class="wrap" id="unified">
+    <h2>Unified dataset &amp; tracked runs</h2>
+    <p class="sub" id="unified-sub">Loading…</p>
+    <div class="cards" id="unified-stats"></div>
+    <div id="unified-latest" style="margin-top:22px"></div>
+    <details style="margin-top:18px">
+      <summary class="sub" style="cursor:pointer">All tracked and historical runs</summary>
+      <div id="unified-history" style="margin-top:12px"></div>
+    </details>
   </section>
 
   <section class="wrap" id="method">
@@ -546,6 +558,102 @@ function renderStats(st) {
         <em>${v.n_records} rec · ${v.n_papers} papers</em></div>`).join('')}</div>
     <p class="sub" style="margin-top:12px">${esc(st.note_on_counts || '')}</p>`;
 }
+
+// ------------------------------------------------- unified dataset + tracked runs
+const TASK_NAMES = {temperature: 'Temperature', ph: 'Optimal pH', degradation: 'Degradation'};
+
+function runScoreCell(e) {
+  const m = e.metrics || {};
+  if (typeof m.openplastic_score === 'number') return m.openplastic_score.toFixed(2);
+  if (m.endpoints) {
+    const scores = Object.values(m.endpoints)
+      .map(v => v && v.score).filter(v => typeof v === 'number');
+    if (scores.length) return (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2);
+  }
+  return '—';
+}
+
+function runDetailCell(e) {
+  const m = e.metrics || {};
+  if (!m.endpoints) return '';
+  return Object.entries(m.endpoints).map(([name, v]) =>
+    `${name.replace('_percent', '')} MAE ${Number(v.mae).toFixed(1)}`).join(' · ');
+}
+
+function runTable(entries) {
+  const rows = entries.map(e => {
+    const when = String(e.finished_utc || e.created_utc || '')
+      .replace('T', ' ').replace('Z', '');
+    const legacy = e.legacy ? ' <span class="chip">legacy</span>' : '';
+    const status = e.status && e.status !== 'completed'
+      ? ` <span class="chip">${esc(e.status)}</span>` : '';
+    return `<tr>
+      <td class="l">${esc(TASK_NAMES[e.task] || e.task)}</td>
+      <td class="l"><a href="${esc(e.path)}/metadata.json">${esc(e.model)}</a>${legacy}${status}</td>
+      <td class="num">${runScoreCell(e)}</td>
+      <td class="l" style="white-space:normal;color:var(--muted)">${esc(runDetailCell(e))}</td>
+      <td>${esc(e.dataset_version || '—')}</td>
+      <td class="l">${esc(when)}</td>
+    </tr>`;
+  }).join('');
+  return `<div class="table-scroll"><table>
+    <thead><tr><th class="l">Task</th><th class="l">Model</th><th>Score</th>
+      <th class="l">Detail</th><th>Dataset</th><th class="l">Finished (UTC)</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+async function renderUnified() {
+  const sub = document.getElementById('unified-sub');
+  try {
+    const [meta, latest, registry] = await Promise.all([
+      fetch('data/master/v0.0.1/metadata.json', {cache: 'no-cache'}).then(r => r.json()),
+      fetch('runs/latest.json', {cache: 'no-cache'}).then(r => r.json()),
+      fetch('runs/registry.json', {cache: 'no-cache'}).then(r => r.json()),
+    ]);
+    const c = meta.counts, lc = c.label_counts;
+    const labels = lc.temperature.records + lc.ph.records + lc.degradation.records;
+    const cards = [
+      [c.papers.toLocaleString(), 'papers'],
+      [c.benchmark_papers.toLocaleString(), 'papers with benchmark labels'],
+      [c.experiments.toLocaleString(), 'labelled experiments'],
+      [labels.toLocaleString(), 'label records'],
+      [c.evidence_records.toLocaleString(), 'evidence records'],
+      [`${c.shared_split_repeats} × ${c.shared_split_folds}`, 'repeats × folds, shared'],
+      [c.shared_split_papers.toLocaleString(), 'papers in the shared split'],
+    ];
+    document.getElementById('unified-stats').innerHTML = cards
+      .map(([value, label]) =>
+        `<div class="stat"><b>${value}</b><span>${label}</span></div>`).join('');
+    sub.textContent = `Master dataset ${meta.dataset_version}: temperature ` +
+      `${lc.temperature.records.toLocaleString()}, pH ${lc.ph.records.toLocaleString()} and ` +
+      `degradation ${lc.degradation.records.toLocaleString()} label records share one ` +
+      `paper-level split, so no paper is in training for one task and in test for another.`;
+
+    const latestEntries = Object.values(latest.latest || {})
+      .sort((a, b) => String(a.task).localeCompare(String(b.task)));
+    document.getElementById('unified-latest').innerHTML =
+      `<h4 style="font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;` +
+      `color:var(--muted);margin:0 0 9px">Latest successful run per task ` +
+      `(validated before it enters the registry)</h4>` +
+      runTable(latestEntries) +
+      `<p class="sub" style="margin-top:9px">Temperature and pH scores are the frozen ` +
+      `OpenPlastic scores. Degradation keeps three separate endpoint models; its column ` +
+      `is the mean of the three endpoint scores (100 − MAE), and the detail lists each ` +
+      `endpoint's MAE. A dash means the run recorded no comparable score.</p>`;
+
+    const entries = (registry.runs || []).slice().sort((a, b) =>
+      String(b.finished_utc || b.created_utc || '').localeCompare(
+        String(a.finished_utc || a.created_utc || '')));
+    const legacy = entries.filter(e => e.legacy).length;
+    document.getElementById('unified-history').innerHTML =
+      `<p class="sub">${entries.length} runs: ${entries.length - legacy} tracked locally, ` +
+      `${legacy} imported historical runs preserved read-only.</p>` + runTable(entries);
+  } catch (err) {
+    sub.innerHTML = `<span class="err">Could not load the unified dataset or run ` +
+      `registry: ${esc(err.message)}. Serve the repository over HTTP.</span>`;
+  }
+}
+renderUnified();
 
 async function main() {
   try {

@@ -1,0 +1,64 @@
+{
+  "mae": 0.90765,
+  "mae_sd": 0.051776,
+  "rmse": 1.190047,
+  "rmse_sd": 0.03136,
+  "r2": -0.170635,
+  "r2_sd": 0.061101,
+  "pearson": 0.06559,
+  "pearson_sd": 0.040905,
+  "spearman": -0.038574,
+  "spearman_sd": 0.034243,
+  "balanced_mae": 2.288779,
+  "balanced_mae_sd": 0.016488,
+  "n_samples_per_repeat": 1983,
+  "openplastic_score": 70.3103,
+  "regression": {
+    "mae": 0.90765,
+    "mae_sd": 0.051776,
+    "rmse": 1.190047,
+    "rmse_sd": 0.03136,
+    "r2": -0.170635,
+    "r2_sd": 0.061101,
+    "pearson": 0.06559,
+    "pearson_sd": 0.040905,
+    "spearman": -0.038574,
+    "spearman_sd": 0.034243,
+    "balanced_mae": 2.288779,
+    "balanced_mae_sd": 0.016488,
+    "n_samples_per_repeat": 1983
+  },
+  "activity": {
+    "n_scored": 1514.0,
+    "n_scored_sd": 0.0,
+    "n_unscored": 469.0,
+    "n_unscored_sd": 0.0,
+    "n_curves_unusable": 0.0,
+    "n_curves_unusable_sd": 0.0,
+    "micro_retention": 0.718549,
+    "micro_retention_sd": 0.001979,
+    "macro_retention": 0.703103,
+    "macro_retention_sd": 0.012392,
+    "macro_retention_sd_papers": 0.277812,
+    "macro_retention_sd_papers_sd": 0.010588
+  },
+  "train_seconds": 0.003,
+  "predict_seconds": 0.001,
+  "peak_memory_mb": 113.2,
+  "model": {
+    "tiers": [
+      "enzyme_polymer",
+      "enzyme",
+      "polymer",
+      "global"
+    ],
+    "selection": "most_specific",
+    "inputs": [
+      "enzyme_id",
+      "enzyme_sequence",
+      "polymer",
+      "polymer_class"
+    ],
+    "prediction": "continuous pH in [0, 14]"
+  }
+}

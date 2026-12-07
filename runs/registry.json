@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-07T15:42:39Z",
+  "updated_utc": "2026-12-07T17:11:11Z",
   "runs": [
     {
       "run_id": "legacy-temperature-v1.0-baseline_plastic_only",
@@ -906,6 +906,73 @@
         }
       },
       "source_result": "results/biodegradation/v0.1.0/models/biodegradation_baseline_polymer_only.json"
+    },
+    {
+      "run_id": "20261207T171058Z_3b4be237",
+      "task": "ph",
+      "model": "identity_polymer_baseline",
+      "status": "completed",
+      "legacy": false,
+      "path": "runs/ph/20261207T171058Z_3b4be237",
+      "created_utc": "2026-12-07T17:10:58Z",
+      "finished_utc": "2026-12-07T17:10:59Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "ph_v0.5",
+      "results_version": "v0.0.1",
+      "metrics": {
+        "openplastic_score": 70.3103
+      }
+    },
+    {
+      "run_id": "20261207T171058Z_5e48910c",
+      "task": "temperature",
+      "model": "identity_polymer_baseline",
+      "status": "completed",
+      "legacy": false,
+      "path": "runs/temperature/20261207T171058Z_5e48910c",
+      "created_utc": "2026-12-07T17:10:58Z",
+      "finished_utc": "2026-12-07T17:10:58Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v0.0.1",
+      "metrics": {
+        "openplastic_score": 48.2612
+      }
+    },
+    {
+      "run_id": "20261207T171059Z_7dc0370a",
+      "task": "degradation",
+      "model": "identity_polymer_baseline",
+      "status": "completed",
+      "legacy": false,
+      "path": "runs/degradation/20261207T171059Z_7dc0370a",
+      "created_utc": "2026-12-07T17:10:59Z",
+      "finished_utc": "2026-12-07T17:11:00Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "biodegradation_v0.1",
+      "results_version": "v0.0.1",
+      "metrics": {
+        "endpoints": {
+          "mass_loss_percent": {
+            "mae": 28.186081,
+            "rmse": 33.918733,
+            "r2": -0.09358,
+            "score": 71.8139
+          },
+          "depolymerization_percent": {
+            "mae": 28.935235,
+            "rmse": 34.692081,
+            "r2": -0.096422,
+            "score": 71.0648
+          },
+          "conversion_percent": {
+            "mae": 15.918863,
+            "rmse": 17.01198,
+            "r2": -30.548437,
+            "score": 84.0811
+          }
+        }
+      }
     }
   ],
   "project_version": "v0.0.1"

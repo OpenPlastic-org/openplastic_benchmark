@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "run_id": "20261207T171059Z_7dc0370a",
+  "task": "degradation",
+  "model": "identity_polymer_baseline",
+  "model_source": null,
+  "project_version": "v0.0.1",
+  "status": "completed",
+  "legacy": false,
+  "created_utc": "2026-12-07T17:10:59Z",
+  "started_utc": "2026-12-07T17:10:59Z",
+  "finished_utc": "2026-12-07T17:11:00Z",
+  "command": "/Users/cola/GitHub/openplastic_benchmark/.venv/bin/python /Users/cola/GitHub/openplastic_benchmark/scripts/run.py --task degradation",
+  "artifacts": {
+    "config": "config.yaml",
+    "metrics": "metrics.json",
+    "predictions": "predictions.parquet",
+    "fold_metrics": "fold_metrics.csv",
+    "log": "run.log",
+    "model": "model",
+    "model_manifest": null
+  },
+  "dataset_version": "v0.0.1",
+  "protocol_version": "biodegradation_v0.1",
+  "results_version": "v0.0.1",
+  "metrics": {
+    "endpoints": {
+      "mass_loss_percent": {
+        "mae": 28.186081,
+        "rmse": 33.918733,
+        "r2": -0.09358,
+        "score": 71.8139
+      },
+      "depolymerization_percent": {
+        "mae": 28.935235,
+        "rmse": 34.692081,
+        "r2": -0.096422,
+        "score": 71.0648
+      },
+      "conversion_percent": {
+        "mae": 15.918863,
+        "rmse": 17.01198,
+        "r2": -30.548437,
+        "score": 84.0811
+      }
+    }
+  },
+  "summary": {
+    "name": "identity_polymer_baseline",
+    "task": "degradation",
+    "description": "identity/sequence + polymer tiers"
+  }
+}

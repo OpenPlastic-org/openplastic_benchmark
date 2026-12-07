@@ -1,0 +1,84 @@
+{
+  "endpoints": {
+    "mass_loss_percent": {
+      "mae": 28.186081,
+      "mae_sd": 0.353001,
+      "rmse": 33.918733,
+      "rmse_sd": 0.447518,
+      "r2": -0.09358,
+      "r2_sd": 0.028787,
+      "score": 71.8139,
+      "score_sd": 0.353001,
+      "paper_macro_mae": 27.955874,
+      "paper_macro_mae_sd": 0.194749,
+      "n_records": 2151.0,
+      "n_records_sd": 0.0,
+      "n_papers": 138.0,
+      "n_papers_sd": 0.0,
+      "n_records_per_repeat": 2151,
+      "n_papers_per_repeat": 138
+    },
+    "depolymerization_percent": {
+      "mae": 28.935235,
+      "mae_sd": 0.134396,
+      "rmse": 34.692081,
+      "rmse_sd": 0.259946,
+      "r2": -0.096422,
+      "r2_sd": 0.016434,
+      "score": 71.0648,
+      "score_sd": 0.134396,
+      "paper_macro_mae": 29.780179,
+      "paper_macro_mae_sd": 0.567792,
+      "n_records": 1782.0,
+      "n_records_sd": 0.0,
+      "n_papers": 118.0,
+      "n_papers_sd": 0.0,
+      "n_records_per_repeat": 1782,
+      "n_papers_per_repeat": 118
+    },
+    "conversion_percent": {
+      "mae": 15.918863,
+      "mae_sd": 20.181074,
+      "rmse": 17.01198,
+      "rmse_sd": 19.453277,
+      "r2": -30.548437,
+      "r2_sd": 43.904495,
+      "score": 84.0811,
+      "score_sd": 20.181074,
+      "paper_macro_mae": 21.114284,
+      "paper_macro_mae_sd": 9.57726,
+      "n_records": 1310.0,
+      "n_records_sd": 0.0,
+      "n_papers": 6.0,
+      "n_papers_sd": 0.0,
+      "n_records_per_repeat": 1310,
+      "n_papers_per_repeat": 6
+    }
+  },
+  "mean_endpoint_score": 75.6533,
+  "n_samples_per_repeat": 5243,
+  "train_seconds": 0.012,
+  "predict_seconds": 0.003,
+  "peak_memory_mb": 61.2,
+  "model": {
+    "tiers": [
+      "enzyme_polymer",
+      "enzyme",
+      "polymer",
+      "global"
+    ],
+    "selection": "most_specific",
+    "inputs": [
+      "enzyme_id",
+      "enzyme_sequence",
+      "polymer",
+      "polymer_class"
+    ],
+    "endpoints": [
+      "mass_loss_percent",
+      "depolymerization_percent",
+      "conversion_percent"
+    ],
+    "separate_endpoint_models": true
+  }
+}

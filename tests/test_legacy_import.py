@@ -18,8 +18,10 @@ def test_registry_and_latest_exist_and_are_consistent():
     assert all(r["status"] in {"completed", "failed", "running"} for r in runs)
     assert latest["counts"]["legacy_completed"] == sum(1 for r in runs if r.get("legacy"))
     assert set(latest["latest"]) == {"temperature", "ph", "degradation"}
-    assert all(e["legacy"] for e in latest["latest"].values())
+    completed_ids = {r["run_id"] for r in runs if r["status"] == "completed"}
+    assert all(e["run_id"] in completed_ids for e in latest["latest"].values())
     assert set(latest["legacy_latest"]) == {"temperature", "ph", "degradation"}
+    assert all(e["legacy"] for e in latest["legacy_latest"].values())
 
 
 def test_every_legacy_entry_preserves_its_source_result():

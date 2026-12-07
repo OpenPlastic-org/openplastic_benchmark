@@ -1,0 +1,22 @@
+{
+  "kind": "trained_model_artifacts",
+  "source": "scripts/baseline_models.py",
+  "files": {
+    "README.md": {
+      "sha256": "79ae8849c1ca851ccb5ac334a84e0d2debef5c0835d05d3878cb9d3b4077ead1",
+      "bytes": 474
+    },
+    "baseline_models.py": {
+      "sha256": "478fe7c870ef7ba699d1ae05eaf03a8da77192156974458092b38de77f4ed3f8",
+      "bytes": 10638
+    },
+    "final_model.json.gz": {
+      "sha256": "7d6880b88eb5decce4d1a7ac931835ff3f2f87418956fcc0f93f80602c46bd0e",
+      "bytes": 10322
+    },
+    "fold_models.json.gz": {
+      "sha256": "a9ef92af7c35757fadf400d805e4e263dc309acdfb0d7b7d6ef9555ef6dfc293",
+      "bytes": 113352
+    }
+  }
+}

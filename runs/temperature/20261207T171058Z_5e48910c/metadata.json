@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "20261207T171058Z_5e48910c",
+  "task": "temperature",
+  "model": "identity_polymer_baseline",
+  "model_source": null,
+  "project_version": "v0.0.1",
+  "status": "completed",
+  "legacy": false,
+  "created_utc": "2026-12-07T17:10:58Z",
+  "started_utc": "2026-12-07T17:10:58Z",
+  "finished_utc": "2026-12-07T17:10:58Z",
+  "command": "/Users/cola/GitHub/openplastic_benchmark/.venv/bin/python /Users/cola/GitHub/openplastic_benchmark/scripts/run.py --task temperature",
+  "artifacts": {
+    "config": "config.yaml",
+    "metrics": "metrics.json",
+    "predictions": "predictions.parquet",
+    "fold_metrics": "fold_metrics.csv",
+    "log": "run.log",
+    "model": "model",
+    "model_manifest": null
+  },
+  "dataset_version": "v0.0.1",
+  "protocol_version": "v1.0",
+  "results_version": "v0.0.1",
+  "metrics": {
+    "openplastic_score": 48.2612
+  },
+  "summary": {
+    "name": "identity_polymer_baseline",
+    "task": "temperature",
+    "description": "identity/sequence + polymer tiers"
+  }
+}

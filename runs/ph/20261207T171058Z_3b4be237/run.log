@@ -1,0 +1,17 @@
+[2026-12-07T17:10:58Z] task=ph dataset=v0.0.1 split=cross_paper 3x5 rows=1983
+[2026-12-07T17:10:58Z] repeat 0 fold 0: 1813 train / 170 test pH records
+[2026-12-07T17:10:58Z] repeat 0 fold 1: 1852 train / 131 test pH records
+[2026-12-07T17:10:58Z] repeat 0 fold 2: 870 train / 1113 test pH records
+[2026-12-07T17:10:58Z] repeat 0 fold 3: 1539 train / 444 test pH records
+[2026-12-07T17:10:59Z] repeat 0 fold 4: 1858 train / 125 test pH records
+[2026-12-07T17:10:59Z] repeat 1 fold 0: 1870 train / 113 test pH records
+[2026-12-07T17:10:59Z] repeat 1 fold 1: 1540 train / 443 test pH records
+[2026-12-07T17:10:59Z] repeat 1 fold 2: 1559 train / 424 test pH records
+[2026-12-07T17:10:59Z] repeat 1 fold 3: 1886 train / 97 test pH records
+[2026-12-07T17:10:59Z] repeat 1 fold 4: 1077 train / 906 test pH records
+[2026-12-07T17:10:59Z] repeat 2 fold 0: 1535 train / 448 test pH records
+[2026-12-07T17:10:59Z] repeat 2 fold 1: 1890 train / 93 test pH records
+[2026-12-07T17:10:59Z] repeat 2 fold 2: 1776 train / 207 test pH records
+[2026-12-07T17:10:59Z] repeat 2 fold 3: 871 train / 1112 test pH records
+[2026-12-07T17:10:59Z] repeat 2 fold 4: 1860 train / 123 test pH records
+[2026-12-07T17:10:59Z] metrics: openplastic_score=70.3103 endpoints=[]

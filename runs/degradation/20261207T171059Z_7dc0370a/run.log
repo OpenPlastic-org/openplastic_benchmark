@@ -1,0 +1,17 @@
+[2026-12-07T17:10:59Z] task=degradation dataset=v0.0.1 split=cross_paper 3x5 rows=5243
+[2026-12-07T17:10:59Z] repeat 0 fold 0: 4708 train / 535 test measurements
+[2026-12-07T17:10:59Z] repeat 0 fold 1: 4771 train / 472 test measurements
+[2026-12-07T17:10:59Z] repeat 0 fold 2: 3256 train / 1987 test measurements
+[2026-12-07T17:10:59Z] repeat 0 fold 3: 4440 train / 803 test measurements
+[2026-12-07T17:10:59Z] repeat 0 fold 4: 3797 train / 1446 test measurements
+[2026-12-07T17:10:59Z] repeat 1 fold 0: 4452 train / 791 test measurements
+[2026-12-07T17:10:59Z] repeat 1 fold 1: 4192 train / 1051 test measurements
+[2026-12-07T17:10:59Z] repeat 1 fold 2: 3196 train / 2047 test measurements
+[2026-12-07T17:10:59Z] repeat 1 fold 3: 4745 train / 498 test measurements
+[2026-12-07T17:10:59Z] repeat 1 fold 4: 4387 train / 856 test measurements
+[2026-12-07T17:10:59Z] repeat 2 fold 0: 4630 train / 613 test measurements
+[2026-12-07T17:10:59Z] repeat 2 fold 1: 4374 train / 869 test measurements
+[2026-12-07T17:10:59Z] repeat 2 fold 2: 4240 train / 1003 test measurements
+[2026-12-07T17:10:59Z] repeat 2 fold 3: 3226 train / 2017 test measurements
+[2026-12-07T17:10:59Z] repeat 2 fold 4: 4502 train / 741 test measurements
+[2026-12-07T17:11:00Z] metrics: openplastic_score=None endpoints=['mass_loss_percent', 'depolymerization_percent', 'conversion_percent']
