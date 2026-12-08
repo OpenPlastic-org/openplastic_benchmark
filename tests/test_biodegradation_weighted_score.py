@@ -93,3 +93,78 @@ def test_historical_degradation_board_keeps_endpoint_only_schema():
         (ROOT / "results/biodegradation/v0.1.0/leaderboard.json").read_text())
     assert "weighted_score" not in archived
     assert build_weighted_score({}, "v0.1.0") is None
+
+
+INDEX = ROOT / "results/biodegradation/v0.2.0"
+INDEX_WEIGHTS = {
+    "mass_loss_percent": 0.45,
+    "depolymerization_percent": 0.45,
+    "conversion_percent": 0.10,
+}
+
+
+def test_current_board_ranks_one_degradation_index_per_model():
+    board = json.loads((INDEX / "leaderboard.json").read_text())
+    assert board["protocol_version"] == "biodegradation_v0.2"
+    assert board["score"]["name"] == "Degradation Index"
+    assert board["score"]["weights"] == INDEX_WEIGHTS
+    rows = board["models"]
+    assert len(rows) == 5
+    assert [row["rank"] for row in rows] == [1, 2, 3, 4, 5]
+    assert [row["degradation_index"] for row in rows] == sorted(
+        [row["degradation_index"] for row in rows], reverse=True)
+    for row in rows:
+        assert set(row["endpoints"]) == set(ENDPOINTS)
+        expected = sum(INDEX_WEIGHTS[endpoint]
+                       * row["endpoints"][endpoint]["score"]
+                       for endpoint in ENDPOINTS)
+        assert math.isclose(row["degradation_index"], expected,
+                            rel_tol=0, abs_tol=1e-6)
+        assert math.isclose(row["score"], row["degradation_index"],
+                            rel_tol=0, abs_tol=1e-12)
+        assert math.isclose(row["weighted_mae"], 100 - expected,
+                            rel_tol=0, abs_tol=1e-6)
+        for endpoint in ENDPOINTS:
+            detail = row["endpoints"][endpoint]
+            assert detail["weight"] == INDEX_WEIGHTS[endpoint]
+            assert math.isclose(detail["score"], 100 - detail["mae"],
+                                rel_tol=0, abs_tol=1e-9)
+
+
+def test_current_board_retains_endpoint_metrics_and_coverage():
+    board = json.loads((INDEX / "leaderboard.json").read_text())
+    assert set(board["endpoints"]) == set(ENDPOINTS)
+    for endpoint in ENDPOINTS:
+        rows = board["endpoints"][endpoint]
+        assert len(rows) == 5
+        assert {row["submission_id"] for row in rows} == {
+            row["submission_id"] for row in board["models"]}
+        for row in rows:
+            assert {"weight", "score", "mae", "rmse", "r2", "paper_macro_mae",
+                    "n_records", "n_papers", "evaluations_run",
+                    "expected_evaluations", "empty_folds"} <= set(row)
+    conversion = board["endpoints"]["conversion_percent"][0]
+    assert conversion["n_papers"] == 6
+    assert conversion["exploratory"] is True
+    assert conversion["empty_folds"] == 4
+
+
+def test_current_board_csv_lists_the_same_index_and_endpoint_columns():
+    with (INDEX / "leaderboard.csv").open(newline="") as handle:
+        reader = csv.DictReader(handle)
+        rows = list(reader)
+    assert len(rows) == 5
+    assert [int(row["rank"]) for row in rows] == [1, 2, 3, 4, 5]
+    for endpoint in ENDPOINTS:
+        assert f"{endpoint}_weight" in reader.fieldnames
+        assert f"{endpoint}_score" in reader.fieldnames
+        assert f"{endpoint}_mae" in reader.fieldnames
+    for row in rows:
+        expected = sum(INDEX_WEIGHTS[endpoint] * float(row[f"{endpoint}_score"])
+                       for endpoint in ENDPOINTS)
+        assert math.isclose(float(row["degradation_index"]), expected,
+                            rel_tol=0, abs_tol=1e-6)
+
+
+def test_weighted_summary_helper_is_not_used_for_the_index_protocol():
+    assert build_weighted_score({}, "v0.2.0") is None

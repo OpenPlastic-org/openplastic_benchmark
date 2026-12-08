@@ -23,10 +23,12 @@ value in the physical pH scale [0, 14] — no grid, no rounding).
 `submissions/biodegradation_baseline_polymer_only`, set
 `"task": "biodegradation_percentage"` in `metadata.json`, and validate/evaluate with
 `scripts/validate_biodegradation_submission.py` and
-`scripts/evaluate_unified_degradation.py` (below). `predict` returns one percentage in
-[0, 100]. The evaluator fits and scores mass loss, depolymerization and conversion
-separately. The Data 2.0 leaderboard also publishes a declared 45/45/10 weighted
-summary of the three endpoint scores; raw percentage labels are never pooled.
+`scripts/evaluate_unified_degradation.py` (below). `train(optimal_data, pairwise_data)`
+is called once per fold with all three endpoints; endpoint identity may be used for
+training and routing but is never a feature. `predict(model, sample, endpoint)` returns
+one percentage in [0, 100] for the requested endpoint. The board reports one Degradation
+Index: 45% mass-loss score + 45% depolymerization score + 10% conversion score, each
+endpoint score being `100 − MAE`. Raw percentage labels are never pooled.
 
 ## 2. Implement two functions
 

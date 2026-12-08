@@ -1,0 +1,24 @@
+{
+  "task": "biodegradation_percentage",
+  "name": "Degradation-RegKernel",
+  "version": "1.0.0",
+  "author": "OpenPlastic benchmark",
+  "affiliation": "OpenPlastic",
+  "description": "LightGBM L1 (conditional-median) counterpart of the temperature and pH RegKernel. One endpoint-aware model is trained per fold with a separate regressor for mass loss, depolymerization and conversion, and the leaderboard reports one 45/45/10 Degradation Index.",
+  "external_data": [],
+  "pretrained_models": [
+    "ESM-2 (facebook/esm2_t12_35M_UR50D) — used upstream to compute the 16 sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."
+  ],
+  "github_url": null,
+  "publication_url": null,
+  "license": "MIT",
+  "display_name": "LightGBM–Residual Kernel (degradation)",
+  "canonical_id": "biodegradation_reg_kernel",
+  "architecture": "Endpoint-aware LightGBM L1 point regressors over sequence composition, shipped ESM-2 components, polymer and polymer class",
+  "inputs": "Amino-acid and dipeptide composition, the 16 shipped ESM-2 sequence components, polymer identity and polymer class",
+  "prediction": "One percentage per requested endpoint; the three endpoint estimates produce one weighted Degradation Index. Endpoint identity is used for routing, never as a feature.",
+  "limitations": "Returns a conditional median and cannot express uncertainty. Sequence and polymer inputs cannot recover omitted assay conditions, so cross-paper generalization is weak. Conversion is exploratory: six papers, dominated by one.",
+  "aliases": [
+    "Degradation-RegKernel"
+  ]
+}

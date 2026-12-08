@@ -1,4 +1,11 @@
-"""Full repeated cross-paper evaluation, independently for each percentage endpoint."""
+"""Legacy per-endpoint evaluation on the frozen Data 1.6 corpus.
+
+Superseded by ``scripts/evaluate_unified_degradation.py`` (protocol
+``biodegradation_v0.2``), which fits one endpoint-aware model per fold on Data 2.0.
+This module is kept only to reproduce the archived ``biodegradation_v0.1`` boards; it
+refuses to run against a newer protocol so it can never write into a current results
+directory.
+"""
 from pathlib import Path
 import argparse
 from collections import Counter
@@ -40,8 +47,9 @@ def evaluate(model_dir):
                 elapsed=time.perf_counter()-t;times.append(elapsed)
                 if elapsed>c['limits']['train_seconds_per_fold']:raise ValueError('Training budget exceeded')
                 clean=[prediction_view(r) for r in test]
-                output=(module.predict_batch(model,clean) if hasattr(module,'predict_batch')
-                        else [module.predict(model,r) for r in clean])
+                output=(module.predict_batch(model,clean,endpoint)
+                        if hasattr(module,'predict_batch')
+                        else [module.predict(model,r,endpoint) for r in clean])
                 if len(output)!=len(test):raise ValueError('Wrong number of predictions')
                 for r,p in zip(test,output):
                     predictions.append({'id':r['id'],'paper_id':r['paper_id'],'source':r['source'],
@@ -87,6 +95,10 @@ def evaluate(model_dir):
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--model',required=True);ap.add_argument('--out')
     args=ap.parse_args();model_dir=Path(args.model).resolve();c=load_config()
+    if c['protocol_version']!='biodegradation_v0.1':
+        raise SystemExit('legacy evaluator: biodegradation_v0.1 only; use '
+                         'scripts/evaluate_unified_degradation.py for '
+                         + c['protocol_version'])
     out=Path(args.out) if args.out else ROOT/'results/biodegradation'/c['results_version']/'models'/(model_dir.name+'.json')
     result=evaluate(model_dir);out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')

@@ -215,6 +215,12 @@ let DATA_VERSION = 'v0.0.1'; // dataset version declared by the selected release
 function releaseTask(r, task = TASK_KEY) {
   return (r && r.tasks && r.tasks[task]) || null;
 }
+// releases.json marks the newest release overall as current. A task can still be
+// current on an earlier release (temperature and pH stay on v0.0.11 while a
+// degradation-only release is published), so the UI asks per task instead.
+function releaseIsCurrent(r = RELEASE) {
+  return !!r && !!RELEASES && (RELEASES.latest || {})[TASK_KEY] === r.release;
+}
 function resultsDirName(task) {
   return String((task && task.results_dir) || '').split('/').pop();
 }
@@ -333,7 +339,7 @@ async function hydrateActiveResults(lb) {
   // Only the current release may add rows from standalone result files. Archived
   // boards are shown exactly as published — probing them for models that were never
   // evaluated there produced spurious 404s and "pending" rows.
-  if (TASK === 'ph' || (RELEASE && RELEASE.status !== 'current')) return lb;
+  if (TASK === 'ph' || !releaseIsCurrent(RELEASE)) return lb;
   const version = lb.results_version || lb.dataset_version || DATASET;
   const taskCatalog = (CATALOG && CATALOG.tasks && CATALOG.tasks[TASK_KEY]) || {};
   const active = (taskCatalog.versions && taskCatalog.versions[version]) || [];
@@ -465,7 +471,7 @@ function renderReleaseNote() {
   if (!task) { el.textContent = ''; return; }
   const card = task.dataset_card
     ? ` · <a href="${esc(task.dataset_card)}">dataset card</a>` : '';
-  const status = RELEASE.status === 'current' ? 'current' : 'archived';
+  const status = releaseIsCurrent() ? 'current' : 'archived';
   el.innerHTML =
     `<strong>Release ${esc(RELEASE.release)}</strong> (${esc(status)}) · ` +
     `${esc(task.dataset_name || 'Dataset')} · dataset <code>${esc(task.dataset_version || '—')}</code> · ` +
@@ -764,6 +770,13 @@ function latestCards(task, m) {
       [deg(m.top1_mae), 'top-1 MAE (°C)'],
     ];
   }
+  if (task === 'degradation') {
+    return [
+      [fmt('degradation_index', m.degradation_index), 'Degradation Index'],
+      ...Object.entries(m.endpoints || {}).map(([name, v]) =>
+        [fmt('score', v.score), `${endpointLabel(name)} score`]),
+    ];
+  }
   return [
     [fmt('openplastic_score', m.openplastic_score), 'OpenPlastic score'],
     [deg(m.mae), 'MAE (pH)'],
@@ -822,6 +835,7 @@ const TASK_NAMES = {temperature: 'Temperature', ph: 'Optimal pH', degradation: '
 
 function runScoreCell(e) {
   const m = e.metrics || {};
+  if (typeof m.degradation_index === 'number') return m.degradation_index.toFixed(2);
   if (typeof m.openplastic_score === 'number') return m.openplastic_score.toFixed(2);
   if (m.endpoints) {
     const parts = Object.entries(m.endpoints)
@@ -883,9 +897,8 @@ async function renderUnified() {
       `(validated before it enters the registry)</h4>` +
       runTable(latestEntries) +
       `<p class="sub" style="margin-top:9px">Temperature and pH scores are the frozen ` +
-      `OpenPlastic scores. Degradation keeps three separate endpoint models; every ` +
-      `endpoint score is listed on its own line. The degradation leaderboard also ` +
-      `publishes a declared 45/45/10 weighted summary of those endpoint scores. A dash ` +
+      `OpenPlastic scores. Degradation fits one endpoint-aware model per fold and ` +
+      `publishes one weighted Degradation Index; endpoint scores stay in the details. A dash ` +
       `means the run recorded no comparable score.</p>`;
 
     const entries = (registry.runs || []).slice().sort((a, b) =>
@@ -912,7 +925,7 @@ async function main() {
     DATA_VERSION = releaseInfo.dataset_version || DATASET;
     renderReleaseLinks();
     renderReleaseNote();
-    const status = RELEASE && RELEASE.status === 'current' ? 'Current' : 'Archived';
+    const status = releaseIsCurrent() ? 'Current' : 'Archived';
     document.getElementById('leaderboard-title').textContent =
       `${status} leaderboard${RELEASE ? ' · ' + RELEASE.release : ''}`;
     document.getElementById('leaderboard-caption').innerHTML =

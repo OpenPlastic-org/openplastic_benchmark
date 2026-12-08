@@ -1,23 +1,34 @@
-"""Evaluate canonical biodegradation models on the unified Data 2.0 benchmark.
+"""Evaluate canonical endpoint-aware degradation models on unified Data 2.0.
 
 The unified master dataset carries every degradation label and the shared paper-level
-split that temperature and pH also use. This runner applies the frozen
-``biodegradation_v0.1`` protocol independently to mass loss, depolymerization and
-conversion: one model per endpoint and one score per endpoint. The leaderboard builder
-may add a declared 45/45/10 summary; this runner never averages endpoints itself.
+split that temperature and pH also use. This runner applies the
+``biodegradation_v0.2`` protocol:
+
+  * one model is trained per fold with all endpoints; endpoint identity is preserved in
+    the training records but is never a prediction-time feature;
+  * the held-out record's endpoint is passed separately to ``predict()`` as the task
+    selector (the same routing the old separate per-endpoint fit performed);
+  * the model receives ONE headline score, the Degradation Index:
+    45% mass-loss score + 45% depolymerization score + 10% conversion score, where each
+    endpoint score is ``100 - MAE``. Raw percentage labels are never pooled.
+
+Endpoint metrics, predictions and fold audits stay in the result file for model details.
+The older ``biodegradation_v0.1`` result files in ``v0.1.0`` and ``v0.0.11`` remain
+valid and are verified against their own declared protocol.
 
 Examples
 --------
     .venv/bin/python scripts/evaluate_unified_degradation.py \
         --model biodegradation_baseline_polymer_only
     .venv/bin/python scripts/evaluate_unified_degradation.py --model active
-    .venv/bin/python scripts/evaluate_unified_degradation.py --model biodegradation_seqpoly \
-        --limit-folds 1 --out runs/_smoke/biodegradation_seqpoly.json
+    .venv/bin/python scripts/evaluate_unified_degradation.py \
+        --model biodegradation_reg_kernel --limit-folds 1 \
+        --no-track --out runs/_smoke/biodegradation_reg_kernel.json
 
-A full run writes ``results/biodegradation/v0.0.11/models/<canonical_id>.json`` (the
+A full run writes ``results/biodegradation/v0.2.0/models/<canonical_id>.json`` (the
 input used by ``scripts/make_biodegradation_leaderboard.py``) and, unless
 ``--no-track`` is given, a tracked run under ``runs/degradation/``. A ``--limit-folds``
-run is marked partial and writes under ``results/biodegradation/v0.0.11/smoke/`` so it
+run is marked partial and writes under ``results/biodegradation/v0.2.0/smoke/`` so it
 can never enter a published leaderboard. Existing result files are never overwritten
 without an explicit ``--overwrite``.
 """
@@ -39,10 +50,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from benchmark.biodegradation import (  # noqa: E402
+    endpoint_weights,
     metrics as degradation_metrics,
     prediction_view,
     training_view,
     validate_prediction,
+    weighted_index,
 )
 from benchmark.evaluate import git_commit  # noqa: E402
 from benchmark.validation import (  # noqa: E402
@@ -68,12 +81,15 @@ from scripts.run import (  # noqa: E402
 from src import tracking  # noqa: E402
 
 TASK = "degradation"
-RESULTS_VERSION = "v0.0.11"
+RESULTS_VERSION = "v0.2.0"
 DATASET_VERSION = MASTER_VERSION
 SPLIT_NAME = "cross_paper"
 VIEW_PATH = MASTER / "views/degradation/measurements.jsonl"
 SCHEMA_PATH = MASTER / "views/degradation/feature_schema.json"
-PROTOCOL_VERSION = load_config(TASK)["protocol_version"]
+CONFIG = load_config(TASK)
+PROTOCOL_VERSION = CONFIG["protocol_version"]
+WEIGHTS = endpoint_weights(CONFIG)
+FORMULA = CONFIG["score"]["formula"]
 
 OUTCOME_FIELDS = frozenset({"degradation_percent", "endpoint"})
 
@@ -112,6 +128,8 @@ def fold_signature(rows: list[dict[str, Any]], splits: dict[str, Any]) -> str:
 def coverage_audit(rows: list[dict[str, Any]], schema: dict[str, Any]) -> dict[str, Any]:
     """Report endpoint coverage and prove the endpoint never reaches model inputs."""
     allowed = set(schema["input_fields"])
+    sample = prediction_view(rows[0])
+    train_row = training_view([rows[0]])[0]
     forbidden = sorted({
         key for row in rows for key in prediction_view(row) if key in OUTCOME_FIELDS
     })
@@ -128,7 +146,8 @@ def coverage_audit(rows: list[dict[str, Any]], schema: dict[str, Any]) -> dict[s
         },
         "input_fields": sorted(allowed),
         "excluded_inputs": list(schema.get("excluded_inputs") or []),
-        "endpoint_absent_from_inputs": not forbidden,
+        "endpoint_absent_from_inputs": not forbidden and "endpoint" not in sample,
+        "endpoint_preserved_for_training": "endpoint" in train_row,
         "outcome_fields": sorted(OUTCOME_FIELDS),
     }
 
@@ -157,13 +176,50 @@ def _summary(per_repeat: list[dict[str, Any]]) -> dict[str, Any]:
     return summary
 
 
+def _endpoint_selection(raw: Any, endpoint: str,
+                        endpoints: list[str]) -> dict[str, Any]:
+    """Normalise a flat or endpoint-keyed selection report for one endpoint."""
+    if not isinstance(raw, dict):
+        return {}
+    if endpoint in raw and isinstance(raw[endpoint], dict):
+        return raw[endpoint]
+    if set(raw) & set(endpoints):
+        return {}
+    return raw
+
+
+def _endpoint_selected(raw: Any, endpoint: str,
+                       endpoints: list[str]) -> Any:
+    if isinstance(raw, dict) and endpoint in raw:
+        return raw[endpoint]
+    if isinstance(raw, dict) and set(raw) & set(endpoints):
+        return None
+    return raw
+
+
+def _repeat_index(per_repeat: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Weighted Degradation Index for each repeat, from endpoint scores only."""
+    by_repeat: dict[int, dict[str, float]] = {}
+    for metric in per_repeat:
+        by_repeat.setdefault(int(metric["repeat"]), {})[
+            metric["endpoint"]] = float(metric["score"])
+    rows = []
+    for repeat in sorted(by_repeat):
+        scores = by_repeat[repeat]
+        if set(scores) != set(WEIGHTS):
+            continue
+        rows.append({"repeat": repeat, "endpoints": scores,
+                     "degradation_index": round(weighted_index(scores, WEIGHTS), 6)})
+    return rows
+
+
 def evaluate_degradation_model(model_dir: Path, limit_folds: int | None = None,
                                verbose: bool = True) -> dict[str, Any]:
     validate_structure(model_dir)
     meta = validate_metadata(model_dir)
     module = load_model_module(model_dir)
 
-    config = load_config(TASK)
+    config = CONFIG
     task_cfg, ev = config["task"], config["evaluation"]
     endpoints = list(task_cfg["endpoints"])
     prediction_min = float(task_cfg["prediction_min"])
@@ -175,18 +231,14 @@ def evaluate_degradation_model(model_dir: Path, limit_folds: int | None = None,
     audit = coverage_audit(rows, schema)
     if not audit["endpoint_absent_from_inputs"]:
         raise ValidationError("degradation model inputs carry the endpoint or target")
+    if not audit["endpoint_preserved_for_training"]:
+        raise ValidationError("training records lost the endpoint identity")
 
     missing = [endpoint for endpoint in endpoints
                if not any(row["endpoint"] == endpoint for row in rows)]
     if missing:
         raise ValidationError(f"missing degradation endpoints: {missing}")
 
-    endpoint_results: dict[str, Any] = {}
-    all_predictions: list[dict[str, Any]] = []
-    all_fold_metrics: list[dict[str, Any]] = []
-    all_train_times: list[float] = []
-    all_predict_times: list[float] = []
-    n_done = 0
     endpoint_expected: dict[str, int] = {}
     empty_folds: dict[str, list[dict[str, int]]] = {}
     for endpoint in endpoints:
@@ -199,44 +251,73 @@ def evaluate_degradation_model(model_dir: Path, limit_folds: int | None = None,
             for repeat, fold, test_papers in iter_folds(splits)
             if not any(row["paper_id"] in test_papers for row in records)
         ]
-    expected = sum(endpoint_expected.values())
+    expected_folds = sum(
+        1 for _, _, test_papers in iter_folds(splits)
+        if any(row["paper_id"] in test_papers for row in rows))
 
-    for endpoint in endpoints:
-        records = [row for row in rows if row["endpoint"] == endpoint]
-        per_repeat: dict[int, list[dict[str, Any]]] = {}
-        predictions: list[dict[str, Any]] = []
-        fold_selection: list[dict[str, Any]] = []
-        train_times: list[float] = []
-        predict_times: list[float] = []
-        n_done_endpoint = 0
+    per_repeat_endpoint: dict[str, dict[int, list[dict[str, Any]]]] = {
+        endpoint: {} for endpoint in endpoints}
+    predictions_by_endpoint: dict[str, list[dict[str, Any]]] = {
+        endpoint: [] for endpoint in endpoints}
+    fold_metrics: list[dict[str, Any]] = []
+    fold_selection: dict[str, list[dict[str, Any]]] = {
+        endpoint: [] for endpoint in endpoints}
+    train_times: dict[str, list[float]] = {endpoint: [] for endpoint in endpoints}
+    predict_times: dict[str, list[float]] = {endpoint: [] for endpoint in endpoints}
+    all_train_times: list[float] = []
+    folds_done = 0
 
-        for repeat, fold, test_papers in iter_folds(splits):
-            train, test = partition(records, test_papers)
-            if not test:
-                # The shared split can leave an endpoint absent from a fold (four
-                # conversion folds in v0.0.1). There is nothing to fit or score there.
+    for repeat, fold, test_papers in iter_folds(splits):
+        train, test = partition(rows, test_papers)
+        if not test:
+            continue
+        if limit_folds is not None and folds_done >= limit_folds:
+            break
+        if {row["paper_id"] for row in train} & test_papers:
+            raise ValidationError("leakage: a test paper also appears in training")
+        folds_done += 1
+
+        started = time.perf_counter()
+        model = module.train(training_view(train), [])
+        elapsed = time.perf_counter() - started
+        all_train_times.append(elapsed)
+        if elapsed > float(config["limits"]["train_seconds_per_fold"]):
+            raise ValidationError(
+                f"training budget exceeded for repeat {repeat} fold {fold}: "
+                f"{elapsed:.1f}s")
+
+        raw_selection = model.get("selection", {}) if isinstance(model, dict) else {}
+        raw_selected = model.get("selected") if isinstance(model, dict) else None
+        outer_train = {row["paper_id"] for row in train}
+        selections = {
+            endpoint: _endpoint_selection(raw_selection, endpoint, endpoints)
+            for endpoint in endpoints
+        }
+        selected = {
+            endpoint: _endpoint_selected(raw_selected, endpoint, endpoints)
+            for endpoint in endpoints
+        }
+        for endpoint, selection in selections.items():
+            for inner in selection.get("inner_folds", []):
+                fit_papers = set(inner["training_papers"])
+                val_papers = set(inner["validation_papers"])
+                if (fit_papers & val_papers
+                        or not (fit_papers | val_papers) <= outer_train
+                        or (fit_papers | val_papers) & test_papers):
+                    raise ValidationError(
+                        f"inner validation for {endpoint} repeat {repeat} fold "
+                        f"{fold} crosses the outer split")
+
+        for endpoint in endpoints:
+            endpoint_rows = [row for row in test if row["endpoint"] == endpoint]
+            if not endpoint_rows:
                 continue
-            if limit_folds is not None and n_done_endpoint >= limit_folds:
-                break
-            if {row["paper_id"] for row in train} & test_papers:
-                raise ValidationError("leakage: a test paper also appears in training")
-            n_done += 1
-            n_done_endpoint += 1
-
-            started = time.perf_counter()
-            model = module.train(training_view(train), [])
-            elapsed = time.perf_counter() - started
-            train_times.append(elapsed)
-            if elapsed > float(config["limits"]["train_seconds_per_fold"]):
-                raise ValidationError(
-                    f"training budget exceeded for {endpoint} repeat {repeat} "
-                    f"fold {fold}: {elapsed:.1f}s")
-
+            train_times[endpoint].append(elapsed)
             started = time.perf_counter()
             fold_rows: list[dict[str, Any]] = []
-            for row in test:
+            for row in endpoint_rows:
                 sample = prediction_view(row)
-                raw = module.predict(model, sample)
+                raw = module.predict(model, sample, endpoint)
                 pred = validate_prediction(raw)
                 if not prediction_min <= pred <= prediction_max:
                     raise ValidationError(
@@ -249,96 +330,101 @@ def evaluate_degradation_model(model_dir: Path, limit_folds: int | None = None,
                     "y_true": float(row["degradation_percent"]), "pred": pred,
                 }
                 fold_rows.append(item)
-                predictions.append(item)
-            predict_times.append(time.perf_counter() - started)
-            per_repeat.setdefault(repeat, []).extend(fold_rows)
-
-            raw_selection = (model.get("selection", {})
-                             if isinstance(model, dict) else {})
-            selection = raw_selection if isinstance(raw_selection, dict) else {}
-            outer_train = {row["paper_id"] for row in train}
-            for inner in selection.get("inner_folds", []):
-                fit_papers = set(inner["training_papers"])
-                val_papers = set(inner["validation_papers"])
-                if (fit_papers & val_papers
-                        or not (fit_papers | val_papers) <= outer_train
-                        or (fit_papers | val_papers) & test_papers):
-                    raise ValidationError(
-                        f"inner validation for {endpoint} repeat {repeat} fold "
-                        f"{fold} crosses the outer split")
-            fold_selection.append({
-                "repeat": repeat, "fold": fold,
-                "train_seconds": round(elapsed, 4),
-                "selected": model.get("selected") if isinstance(model, dict) else None,
-                "selection": selection,
-            })
+                predictions_by_endpoint[endpoint].append(item)
+            predict_times[endpoint].append(time.perf_counter() - started)
+            per_repeat_endpoint[endpoint].setdefault(repeat, []).extend(fold_rows)
 
             fold_y = np.array([r["y_true"] for r in fold_rows], dtype=float)
             fold_p = np.array([r["pred"] for r in fold_rows], dtype=float)
             m = degradation_metrics(
                 fold_y, fold_p, [r["paper_id"] for r in fold_rows])
-            all_fold_metrics.append({
+            fold_metrics.append({
                 "endpoint": endpoint, "repeat": repeat, "fold": fold,
-                "n_train": len(train), "n_test": len(test),
+                "n_train": len(train), "n_test": len(endpoint_rows),
                 "train_seconds": round(elapsed, 4),
-                "predict_seconds": round(predict_times[-1], 4),
+                "predict_seconds": round(predict_times[endpoint][-1], 4),
                 "mae": round(m["mae"], 6), "rmse": round(m["rmse"], 6),
                 "score": round(m["score"], 6),
             })
+            fold_selection[endpoint].append({
+                "repeat": repeat, "fold": fold,
+                "train_seconds": round(elapsed, 4),
+                "selected": selected[endpoint],
+                "selection": selections[endpoint],
+            })
             if verbose:
                 print(f"  {endpoint} repeat {repeat} fold {fold}: "
-                      f"{len(train):>4} train / {len(test):>3} test, "
-                      f"selected {fold_selection[-1]['selected']}", flush=True)
+                      f"{len(train):>4} train / {len(endpoint_rows):>3} test, "
+                      f"selected {selected[endpoint]}", flush=True)
 
-        if not per_repeat:
+    if folds_done == 0:
+        raise ValidationError("no predictions were produced")
+
+    endpoint_results: dict[str, Any] = {}
+    endpoint_scores: dict[str, float] = {}
+    for endpoint in endpoints:
+        records = [row for row in rows if row["endpoint"] == endpoint]
+        if not per_repeat_endpoint[endpoint]:
             raise ValidationError(f"no predictions produced for {endpoint}")
-
         per_repeat_metrics: list[dict[str, Any]] = []
-        for repeat in sorted(per_repeat):
-            out = per_repeat[repeat]
+        for repeat in sorted(per_repeat_endpoint[endpoint]):
+            out = per_repeat_endpoint[endpoint][repeat]
             m = degradation_metrics(
                 [r["y_true"] for r in out], [r["pred"] for r in out],
                 [r["paper_id"] for r in out])
             m["repeat"] = repeat
+            m["endpoint"] = endpoint
             per_repeat_metrics.append(m)
 
         counts = {paper: sum(row["paper_id"] == paper for row in records)
                   for paper in {row["paper_id"] for row in records}}
+        summary = _summary(per_repeat_metrics)
+        endpoint_scores[endpoint] = float(summary["score"])
         endpoint_results[endpoint] = {
-            "metrics": _summary(per_repeat_metrics),
+            "metrics": summary,
             "n_records": len(records),
             "n_papers": len(counts),
             "largest_paper_fraction": max(counts.values()) / len(records),
             "exploratory": len(counts) < 20,
-            "evaluations_run": len(fold_selection),
+            "evaluations_run": len(fold_selection[endpoint]),
             "expected_evaluations": endpoint_expected[endpoint],
             "empty_folds": empty_folds[endpoint],
-            "train_seconds_mean": round(float(np.mean(train_times)), 4),
-            "predict_seconds_mean": round(float(np.mean(predict_times)), 4),
+            "train_seconds_mean": round(float(np.mean(train_times[endpoint])), 4),
+            "predict_seconds_mean": round(float(np.mean(predict_times[endpoint])), 4),
             "per_repeat": per_repeat_metrics,
-            "predictions": predictions,
-            "fold_selection": fold_selection,
+            "predictions": predictions_by_endpoint[endpoint],
+            "fold_selection": fold_selection[endpoint],
         }
-        all_predictions.extend(predictions)
-        all_train_times.extend(train_times)
-        all_predict_times.extend(predict_times)
 
-    if not all_predictions:
-        raise ValidationError("no predictions were produced")
-
+    index = weighted_index(endpoint_scores, WEIGHTS)
+    per_repeat_index = _repeat_index(
+        [m for item in endpoint_results.values() for m in item["per_repeat"]])
+    index_sd = (round(float(np.std([r["degradation_index"]
+                                    for r in per_repeat_index], ddof=1)), 6)
+                if len(per_repeat_index) > 1 else None)
     canonical = CATALOG.resolve(model_dir.name)
     catalog_entry = CATALOG.entry(canonical, task=TASK) or {}
-    status = "completed" if n_done >= expected else "partial"
+    status = "completed" if folds_done >= expected_folds else "partial"
     metrics = {
+        "degradation_index": round(index, 6),
+        "degradation_index_sd": index_sd,
+        "overall_score": round(index, 6),
+        "score": round(index, 6),
+        "weights": dict(WEIGHTS),
+        "formula": FORMULA,
+        "endpoint_scores": {name: round(value, 6)
+                            for name, value in endpoint_scores.items()},
         "endpoints": {name: item["metrics"]
                       for name, item in endpoint_results.items()},
+        "per_repeat": per_repeat_index,
         "n_samples_per_repeat": int(sum(
             item["per_repeat"][0]["n_records"]
             for item in endpoint_results.values())),
         "train_seconds": round(float(np.mean(all_train_times)), 3),
-        "predict_seconds": round(float(np.mean(all_predict_times)), 3),
+        "predict_seconds": round(float(np.mean(
+            [value for values in predict_times.values() for value in values])), 3),
         "peak_memory_mb": peak_memory_mb(),
-        "combined_endpoint_scores": False,
+        "combined_endpoint_scores": True,
     }
 
     result = {
@@ -376,18 +462,27 @@ def evaluate_degradation_model(model_dir: Path, limit_folds: int | None = None,
             "splits_path": SPLIT_FILE.relative_to(ROOT).as_posix(),
             "n_repeats": splits["n_repeats"],
             "n_folds": splits["n_folds"],
-            "evaluations_run": n_done,
-            "expected_evaluations": expected,
+            "evaluations_run": folds_done,
+            "expected_evaluations": expected_folds,
             "fold_coverage": {
                 "expected_per_endpoint": endpoint_expected,
                 "empty_folds": empty_folds,
-                "note": ("Folds with no labels for an endpoint are not fitted; every "
-                         "endpoint still covers all of its papers in every repeat."),
+                "note": ("One endpoint-aware model is fitted per fold. Folds with no "
+                         "labels for an endpoint are still fitted (other endpoints) and "
+                         "are reported as empty for that endpoint."),
             },
             "prediction": {"min": prediction_min, "max": prediction_max,
-                           "unit": "percentage_points"},
-            "score": {"formula": "100 - MAE", "unit": "percentage_points",
-                      "combine_endpoints": False},
+                           "unit": "percentage_points",
+                           "endpoint_as_feature": False},
+            "score": {
+                "name": "Degradation Index",
+                "formula": FORMULA,
+                "weights": dict(WEIGHTS),
+                "unit": "percent",
+                "combine_endpoints": True,
+                "definition": ("Weighted mean of the endpoint scores (100 - MAE); raw "
+                               "percentage labels are never pooled across endpoints."),
+            },
             "evaluated_utc": datetime.now(timezone.utc).strftime(
                 "%Y-%m-%dT%H:%M:%SZ"),
             "evaluator_commit": git_commit(ROOT),
@@ -405,12 +500,21 @@ def evaluate_degradation_model(model_dir: Path, limit_folds: int | None = None,
                 "paper_disjoint": True,
                 "outcome_fields_stripped": True,
                 "endpoint_absent_from_inputs": True,
+                "endpoint_preserved_for_training": True,
                 "inner_validation_inside_training_papers": True,
             },
         },
+        "score": {
+            "name": "Degradation Index",
+            "value": round(index, 6),
+            "unit": "percent",
+            "scale": 100,
+            "formula": FORMULA,
+            "weights": dict(WEIGHTS),
+        },
         "metrics": json_safe(metrics),
         "endpoints": json_safe(endpoint_results),
-        "fold_metrics": json_safe(all_fold_metrics),
+        "fold_metrics": json_safe(fold_metrics),
     }
     return result
 
@@ -439,7 +543,9 @@ def _run_config(model_id: str, model_dir: Path, splits: dict[str, Any],
         "model_source": model_dir.relative_to(ROOT).as_posix(),
         "parameters": {
             "endpoints": config["task"]["endpoints"],
-            "separate_endpoint_models": True,
+            "endpoint_aware_training": True,
+            "separate_endpoint_models": False,
+            "score": config["score"],
             "prediction": {"min": config["task"]["prediction_min"],
                            "max": config["task"]["prediction_max"]},
             "inputs": list(json.loads(SCHEMA_PATH.read_text())["input_fields"]),
@@ -485,10 +591,11 @@ def run_one(spec: str, limit_folds: int | None, out: Path | None,
         log(run_path, f"task={TASK} dataset={DATASET_VERSION} "
                       f"split={splits['split_name']} "
                       f"{splits['n_repeats']}x{splits['n_folds']} "
-                      f"model={model_id}")
-        log(run_path, "endpoint scores: " + ", ".join(
-            f"{name}={item['metrics']['score']:.3f}"
-            for name, item in result["endpoints"].items()))
+                      f"model={model_id} protocol={PROTOCOL_VERSION}")
+        log(run_path, f"degradation_index={result['score']['value']:.3f}; "
+                      "endpoint scores: " + ", ".join(
+                          f"{name}={item['metrics']['score']:.3f}"
+                          for name, item in result["endpoints"].items()))
         entry = tracking.finalize_run(
             run_path,
             result=result,
@@ -504,7 +611,9 @@ def run_one(spec: str, limit_folds: int | None, out: Path | None,
 
     print(f"\n{result['submission']['name']}  ({DATASET_VERSION}, {SPLIT_NAME}, "
           f"{result['evaluation']['evaluations_run']}/"
-          f"{result['evaluation']['expected_evaluations']} evaluations)")
+          f"{result['evaluation']['expected_evaluations']} fold evaluations)")
+    print(f"  Degradation Index   {result['score']['value']:.3f}  "
+          f"(45/45/10)")
     for name, item in result["endpoints"].items():
         m = item["metrics"]
         r2 = "n/a" if m["r2"] is None else f"{m['r2']:.3f}"
@@ -526,10 +635,10 @@ def main() -> int:
     ap.add_argument("--model", required=True,
                     help="canonical id, alias, model directory, or 'active'")
     ap.add_argument("--limit-folds", type=int, default=None,
-                    help="run only the first N evaluations (smoke test; never published)")
+                    help="run only the first N fold evaluations (smoke test; never published)")
     ap.add_argument("--out", type=Path, default=None,
                     help="result JSON path "
-                         "(default: results/biodegradation/v0.0.11/models/<id>.json)")
+                         "(default: results/biodegradation/v0.2.0/models/<id>.json)")
     ap.add_argument("--no-track", action="store_true",
                     help="write the result JSON but do not create a tracked run")
     ap.add_argument("--overwrite", action="store_true",
@@ -537,7 +646,7 @@ def main() -> int:
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
 
-    specs = (CATALOG.active_ids(TASK, DATASET_VERSION)
+    specs = (CATALOG.active_ids(TASK, RESULTS_VERSION)
              if args.model == "active" else [args.model])
     if len(specs) > 1 and args.out is not None:
         ap.error("--out names one result file; use --model for a single model")

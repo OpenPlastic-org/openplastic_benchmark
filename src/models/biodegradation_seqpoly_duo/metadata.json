@@ -1,0 +1,24 @@
+{
+  "task": "biodegradation_percentage",
+  "name": "Degradation-SeqPoly-Duo",
+  "version": "1.0.0",
+  "author": "OpenPlastic benchmark",
+  "affiliation": "OpenPlastic",
+  "description": "LightGBM sequence-polymer ensemble for degradation. It fuses raw-sequence composition, shipped ESM-2 components, polymer identity/class and a smoothed per-polymer target encoding, selects its LightGBM shape inside each training fold, and reports one 45/45/10 Degradation Index.",
+  "external_data": [],
+  "pretrained_models": [
+    "ESM-2 (facebook/esm2_t12_35M_UR50D) — used upstream to compute the 16 sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."
+  ],
+  "github_url": null,
+  "publication_url": null,
+  "license": "MIT",
+  "display_name": "LightGBM–Sequence–Polymer Ensemble (degradation)",
+  "canonical_id": "biodegradation_seqpoly_duo",
+  "architecture": "Per-endpoint seed-bagged LightGBM L1 ensemble with composition, ESM-2, polymer one-hot and leave-one-out polymer target encoding; training-only paper holdout selection",
+  "inputs": "Amino-acid and dipeptide composition, the 16 shipped ESM-2 sequence components, polymer identity and polymer class",
+  "prediction": "One percentage per requested endpoint; the three endpoint estimates produce one weighted Degradation Index. Endpoint identity is used for routing, never as a feature.",
+  "limitations": "The strongest LightGBM degradation model but still limited by omitted assay conditions; cross-paper R2 remains weak. Configuration selection uses a training-only MAE proxy. Conversion is exploratory: six papers, dominated by one.",
+  "aliases": [
+    "Degradation-SeqPoly-Duo"
+  ]
+}

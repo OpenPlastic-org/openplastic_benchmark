@@ -4,39 +4,38 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenPlastic · Biodegradation percentage</title>
 <style>
-:root{font-family:Inter,system-ui,sans-serif;color:#152e32;background:#f3f7f5}body{margin:0}main{max-width:1120px;margin:auto;padding:48px 24px}a{color:#086654}nav{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;margin-bottom:48px}h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.045em;max-width:850px;margin:12px 0 18px}h2{letter-spacing:-.025em;margin:6px 0 12px}p{line-height:1.65;max-width:850px}.eyebrow{color:#08745e;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700}.lede{font-size:19px;color:#496364}.panel{background:white;padding:26px;border:1px solid #dbe7e0;border-radius:14px;margin:28px 0}.controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap}select{padding:11px;border:1px solid #a4beb3;border-radius:6px;background:white;font:inherit}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:16px 12px;border-bottom:1px solid #e4ede8;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:#58726b}td.score{color:#08745e;font-weight:750}.table-wrap{overflow:auto}.note{font-size:14px;color:#536d65}.warning{background:#fff2d9;border-left:4px solid #c48416;padding:16px;line-height:1.6}.details{display:grid;grid-template-columns:1fr 1fr;gap:30px}.details p{font-size:14px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}.stats div{background:#f7faf8;border:1px solid #e4ede8;border-radius:10px;padding:14px}.stats b{display:block;font-size:24px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.stats span{font-size:12px;color:#58726b}.mname button{all:unset;cursor:pointer;font-weight:600;border-bottom:1px dotted #58726b}.about{background:#f7faf8;border:1px solid #e4ede8;border-radius:10px;padding:16px;white-space:normal;text-align:left}tr.det td{white-space:normal;background:#fbfdfc}tr.det dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}tr.det dt{color:#58726b}tr.det dd{margin:0;text-align:left}tr.det .alias{color:#58726b;font-size:13px}footer{border-top:1px solid #cbdcd3;margin-top:36px;padding-top:24px;font-size:13px;color:#58726b}@media(max-width:650px){main{padding:28px 16px}.panel{padding:18px}.details{grid-template-columns:1fr}th,td{padding:14px 10px}}
+:root{font-family:Inter,system-ui,sans-serif;color:#152e32;background:#f3f7f5}body{margin:0}main{max-width:1120px;margin:auto;padding:48px 24px}a{color:#086654}nav{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;margin-bottom:48px}h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.045em;max-width:850px;margin:12px 0 18px}h2{letter-spacing:-.025em;margin:6px 0 12px}h3{letter-spacing:-.02em;margin:22px 0 8px;font-size:19px}p{line-height:1.65;max-width:850px}.eyebrow{color:#08745e;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700}.lede{font-size:19px;color:#496364}.panel{background:white;padding:26px;border:1px solid #dbe7e0;border-radius:14px;margin:28px 0}.controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap}select{padding:11px;border:1px solid #a4beb3;border-radius:6px;background:white;font:inherit}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:16px 12px;border-bottom:1px solid #e4ede8;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:#58726b}td.score{color:#08745e;font-weight:750}.table-wrap{overflow:auto}.note{font-size:14px;color:#536d65}.warning{background:#fff2d9;border-left:4px solid #c48416;padding:16px;line-height:1.6}.details{display:grid;grid-template-columns:1fr 1fr;gap:30px}.details p{font-size:14px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:18px 0}.stats div{background:#f7faf8;border:1px solid #e4ede8;border-radius:10px;padding:14px}.stats b{display:block;font-size:24px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.stats span{font-size:12px;color:#58726b}.mname button{all:unset;cursor:pointer;font-weight:600;border-bottom:1px dotted #58726b}.about{background:#f7faf8;border:1px solid #e4ede8;border-radius:10px;padding:16px;white-space:normal;text-align:left}tr.det td{white-space:normal;background:#fbfdfc}tr.det dl{margin:0 0 10px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}tr.det dt{color:#58726b}tr.det dd{margin:0;text-align:left}tr.det .alias{color:#58726b;font-size:13px}table.mini{font-size:13px;margin-top:10px}table.mini th,table.mini td{padding:8px 10px;border-bottom:1px solid #e4ede8}table.mini th:first-child,table.mini td:first-child{text-align:left}footer{border-top:1px solid #cbdcd3;margin-top:36px;padding-top:24px;font-size:13px;color:#58726b}@media(max-width:650px){main{padding:28px 16px}.panel{padding:18px}.details{grid-template-columns:1fr}th,td{padding:14px 10px}}
 </style>
 </head>
 <body><main>
 <nav><a href="index.html?task=temperature">Temperature benchmark</a><a href="index.html?task=ph">pH benchmark</a><strong>Biodegradation percentage</strong><a href="index.html#unified">Run history</a></nav>
 <div class="eyebrow">OpenPlastic · independent trial task</div>
 <h1>How much polymer degradation is reported?</h1>
-<p class="lede">Sequence and polymer inputs only. Quantitative percentage labels from PlasticDB and PAzY, evaluated on held-out papers.</p>
-<p>Mass loss, depolymerization and conversion have separate models and separate scores. The Data 2.0 board also reports a declared weighted summary: <strong>45% mass loss + 45% depolymerization + 10% conversion</strong>. Raw percentage labels are never pooled across endpoints, and the individual endpoint boards remain authoritative. Temperature, pH, buffer, reaction time, enzyme concentration and all other assay conditions are excluded from predictor inputs.</p>
-
-<section class="panel" id="latest">
-<div class="eyebrow">Latest successful model</div>
-<h2 id="latest-model">Loading…</h2>
-<p id="latest-meta" class="note">Loading <code>runs/latest.json</code>…</p>
-<div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Model</th><th>Score ↑</th><th>MAE ↓</th><th>RMSE ↓</th><th>R² ↑</th><th>Records</th></tr></thead><tbody id="latest-endpoints"></tbody></table></div>
-<p class="note">Each endpoint is a separate regression model. Score = 100 − MAE, in percentage points. Endpoint scores are reported separately; the current board also shows a 45/45/10 weighted summary.</p>
-</section>
+<p class="lede">Sequence and polymer inputs only. One endpoint-aware model per fold, one weighted Degradation Index, evaluated on held-out papers.</p>
+<p>Mass loss, depolymerization and conversion keep their own labels, their own training signal and their own published metrics. The headline score combines the three endpoint scores with fixed weights: <strong>45% mass loss + 45% depolymerization + 10% conversion</strong>. Raw percentage labels are never pooled across endpoints, and endpoint identity is never a prediction-time input. Temperature, pH, buffer, reaction time, enzyme concentration and all other assay conditions are excluded from predictor inputs.</p>
 
 <section class="panel" id="current">
-<div class="eyebrow">Release v0.0.11 · Data 2.0 · current leaderboard</div>
-<p id="current-sub" class="note">Loading <code>results/biodegradation/v0.0.11/leaderboard.json</code>…</p>
-<div id="weighted-current" hidden>
-<h3 style="margin:6px 0 8px;font-size:19px">Weighted degradation score</h3>
-<p id="weighted-formula" class="note"></p>
-<div class="table-wrap"><table><thead><tr><th>#</th><th>Model</th><th>Weighted score ↑</th><th>Mass loss score</th><th>Depolymerization score</th><th>Conversion score</th></tr></thead><tbody id="models-weighted"></tbody></table></div>
-<p id="weighted-caveat" class="note"></p>
-</div>
-<h3 style="margin:22px 0 8px;font-size:19px">Per-endpoint leaderboards</h3>
-<div class="controls"><label for="endpoint-current">Measurement endpoint</label><select id="endpoint-current"><option value="mass_loss_percent">Mass loss (%)</option><option value="depolymerization_percent">Depolymerization (%)</option><option value="conversion_percent">Conversion (%) · exploratory</option></select></div>
+<div class="eyebrow">Release v0.0.12 · protocol biodegradation_v0.2 · Data 2.0</div>
+<p id="current-sub" class="note">Loading <code>results/biodegradation/v0.2.0/leaderboard.json</code>…</p>
+<div class="stats" id="board-stats"></div>
+<h2>Degradation Index</h2>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Model</th><th>Degradation Index ↑</th><th>Mass-loss score</th><th>Depolymerization score</th><th>Conversion score</th></tr></thead><tbody id="models-current"></tbody></table></div>
 <p id="coverage-current" class="note">Loading published results…</p>
 <p id="warning-current" class="warning" hidden></p>
-<div class="table-wrap"><table><thead><tr><th>Model</th><th>Score ↑</th><th>MAE ↓</th><th>RMSE ↓</th><th>R² ↑</th><th>Paper-macro MAE ↓</th></tr></thead><tbody id="models-current"></tbody></table></div>
-<p class="note">Three representative models, each endpoint fitted and scored independently on the shared paper-level 3 × 5 split. Score = 100 − MAE in percentage points. Click a model name for its architecture, inputs and limitations.</p>
+<p class="note">Click a model name for its architecture, inputs, limitations and the complete endpoint metrics. Endpoint scores are <code>100 − MAE</code> in percentage points; the Degradation Index is their declared weighted mean.</p>
+</section>
+
+<section class="panel" id="score">
+<div class="eyebrow">How the single score is built</div>
+<h2>One index, three separate endpoint scores</h2>
+<p>Each fold fits one model with all endpoints together. The model may use the endpoint identifier to route or separate its internal fits, but the evaluator passes the held-out record's endpoint to <code>predict</code> separately; it is not a feature. Endpoint scores are computed from out-of-fold predictions, then combined once:</p>
+<div class="stats">
+  <div><b>0.45</b><span>mass-loss weight</span></div>
+  <div><b>0.45</b><span>depolymerization weight</span></div>
+  <div><b>0.10</b><span>conversion weight</span></div>
+  <div><b>100 − MAE</b><span>each endpoint score</span></div>
+</div>
+<p class="note">Conversion is exploratory: six papers label it, one supplies most records, and four shared folds carry no conversion labels. It keeps a declared 10% weight so the headline number is stable and comparable, while every model detail exposes the endpoint metrics on their own.</p>
 </section>
 
 <section class="panel" id="master-data">
@@ -47,24 +46,34 @@
 </section>
 
 <details class="panel" id="historical">
-<summary style="cursor:pointer;font-weight:700">Release v0.0.10 · Data 1.6 · archived leaderboard · published v0.1.0 results</summary>
-<div class="controls" style="margin-top:18px"><label for="endpoint">Measurement endpoint</label><select id="endpoint"><option value="mass_loss_percent">Mass loss (%)</option><option value="depolymerization_percent">Depolymerization (%)</option><option value="conversion_percent">Conversion (%) · exploratory</option></select></div>
-<p id="coverage" class="note">Loading published results…</p>
-<p id="warning" class="warning" hidden></p>
-<div class="table-wrap"><table><thead><tr><th>Model</th><th>Score ↑</th><th>MAE ↓</th><th>RMSE ↓</th><th>R² ↑</th><th>Paper-macro MAE ↓</th></tr></thead><tbody id="models"></tbody></table></div>
-<p class="note">Published historical rankings are kept separately from the current Data 2.0 board. Metrics pool out-of-fold predictions within each repeat and average three repeats; every endpoint completes its paper-held-out folds.</p>
+<summary style="cursor:pointer;font-weight:700">Archived releases and historical degradation boards</summary>
+<p class="note" style="margin-top:16px">Earlier result directories are immutable. Their schemas and names stay as published.</p>
+<h3>Release v0.0.11 · Data 2.0 · endpoint-only board with a declared weighted summary</h3>
+<p id="archive-sub" class="note">Loading archived results…</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Model</th><th>Weighted score ↑</th><th>Mass-loss score</th><th>Depolymerization score</th><th>Conversion score</th></tr></thead><tbody id="models-archive"></tbody></table></div>
+<h3>Release v0.0.10 · Data 1.6 · endpoint-only board</h3>
+<p class="note">The original per-endpoint degradation board remains at
+<a href="results/biodegradation/v0.1.0/leaderboard.json">results/biodegradation/v0.1.0/leaderboard.json</a>
+under protocol <code>biodegradation_v0.1</code>. It is not mixed with the Data 2.0 ranking.</p>
 </details>
 
-<section class="details"><div><h2>What the models see</h2><p>Enzyme identity (or the SHA-256 of a confirmed sequence), sequence composition and polymer identity, depending on the model. No endpoint, temperature, pH, buffer, time, enzyme concentration or provenance field enters the inputs; the evaluator filters each endpoint separately. Click a model name for its exact architecture and inputs.</p></div><div><h2>What the score means</h2><p>The target is a reported outcome across varying experimental conditions. Because duration and assay conditions are omitted, this is neither an intrinsic enzyme efficiency estimate nor a prediction for a specified reaction time. Paper-level splits can still share identical or homologous sequences. The weighted summary is a declared aggregation of endpoint scores (45/45/10), not a claim that raw percentages are interchangeable.</p></div></section>
+<section class="details"><div><h2>What the models see</h2><p>Enzyme sequence composition, the 16 supplied ESM-2 sequence components, polymer identity and polymer class, depending on the model. No endpoint, temperature, pH, buffer, time, enzyme concentration, target or provenance field enters the inputs; the evaluator routes each endpoint separately. Click a model name for its exact architecture and inputs.</p></div><div><h2>What the score means</h2><p>The target is a reported outcome across varying experimental conditions. Because duration and assay conditions are omitted, this is neither an intrinsic enzyme efficiency estimate nor a prediction for a specified reaction time. Paper-level splits can still share identical or homologous sequences. The Degradation Index is a declared aggregation of endpoint scores, not a claim that raw percentages are interchangeable.</p></div></section>
 <p class="note">Only explicit numeric percentages in [0,100] are retained. Relative activity, concentrations, rates, molecular-weight changes, censored values, controls and ambiguous labels are excluded. PAzY sequence links require a unique exact protein-name match within the same DOI. Conservative shared-paper/polymer exclusions avoid counting overlapping database extractions twice.</p>
-<footer><a href="results/biodegradation/v0.0.11/leaderboard.json">Current leaderboard JSON</a> · <a href="results/biodegradation/v0.0.11/weighted_leaderboard.csv">Weighted CSV</a> · <a href="results/biodegradation/v0.0.11/leaderboard.csv">Endpoint CSV</a> · <a href="results/biodegradation/v0.1.0/leaderboard.json">Data 1.6 archive</a> · <a href="data/master/v0.0.1/views/degradation/dataset_card.md">Dataset card</a> · <a href="data/master/v0.0.1/views/degradation/feature_schema.json">Input schema</a> · <a href="data/master/v0.0.1/views/degradation/measurements.jsonl">Measurements</a><p>Code MIT · PlasticDB-derived data CC BY 4.0 · supplied PAzY export has no stated licence.</p></footer>
+<footer><a href="results/biodegradation/v0.2.0/leaderboard.json">Current leaderboard JSON</a> · <a href="results/biodegradation/v0.2.0/leaderboard.csv">Current CSV</a> · <a href="results/biodegradation/v0.0.11/leaderboard.json">Data 2.0 endpoint archive</a> · <a href="results/biodegradation/v0.1.0/leaderboard.json">Data 1.6 archive</a> · <a href="data/master/v0.0.1/views/degradation/dataset_card.md">Dataset card</a> · <a href="data/master/v0.0.1/views/degradation/feature_schema.json">Input schema</a> · <a href="data/master/v0.0.1/views/degradation/measurements.jsonl">Measurements</a><p>Code MIT · PlasticDB-derived data CC BY 4.0 · supplied PAzY export has no stated licence.</p></footer>
 </main><script>
+const ENDPOINTS = ['mass_loss_percent', 'depolymerization_percent', 'conversion_percent'];
 const ENDPOINT_LABELS = {
   mass_loss_percent: 'Mass loss (%)',
   depolymerization_percent: 'Depolymerization (%)',
   conversion_percent: 'Conversion (%) · exploratory',
 };
+const ENDPOINT_SHORT = {
+  mass_loss_percent: 'Mass loss',
+  depolymerization_percent: 'Depolymerization',
+  conversion_percent: 'Conversion',
+};
 const fmt = v => v == null || Number.isNaN(Number(v)) ? '—' : Number(v).toFixed(2);
+const r2 = v => v == null || Number.isNaN(Number(v)) ? '—' : Number(v).toFixed(3);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => (
   {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -104,9 +113,29 @@ function modelDescription(row) {
   const aliases = (entry.aliases || []).filter(a => a !== entry.display_name);
   return `<dl><dt>Architecture</dt><dd>${esc(entry.architecture)}</dd>
     <dt>Inputs</dt><dd>${esc(entry.inputs)}</dd>
-    <dt>Prediction</dt><dd>${esc(entry.prediction)}</dd></dl>
+    <dt>Prediction</dt><dd>${esc(entry.prediction)}</dd>
+    <dt>Limitations</dt><dd>${esc(entry.limitations)}</dd></dl>
     <p>${esc(entry.description)}</p>
-    ${aliases.length ? `<p class="alias">Historical name${aliases.length > 1 ? 's' : ''}: ${aliases.map(esc).join(' · ')}</p>` : ''}`;
+    ${aliases.length ? `<p class="alias">Also known as: ${aliases.map(esc).join(' · ')}</p>` : ''}`;
+}
+function endpointTable(row) {
+  const header = ['Endpoint', 'Weight', 'Score', 'MAE', 'RMSE', 'R²',
+                  'Paper-macro MAE', 'Records', 'Papers', 'Folds'];
+  const lines = ENDPOINTS.map(endpoint => {
+    const d = row.endpoints?.[endpoint];
+    if (!d) return '';
+    const folds = d.expected_evaluations == null
+      ? '—' : `${d.evaluations_run ?? '—'} / ${d.expected_evaluations}`;
+    return `<tr><td>${esc(ENDPOINT_SHORT[endpoint])}</td>
+      <td>${fmt(d.weight)}</td><td class="score">${fmt(d.score)}</td>
+      <td>${fmt(d.mae)}</td><td>${fmt(d.rmse)}</td><td>${r2(d.r2)}</td>
+      <td>${fmt(d.paper_macro_mae)}</td>
+      <td>${d.n_records == null ? '—' : Number(d.n_records).toLocaleString()}</td>
+      <td>${d.n_papers ?? '—'}</td><td>${folds}</td></tr>`;
+  }).join('');
+  return `<table class="mini"><thead><tr>${header.map(h => `<th>${h}</th>`).join('')}</tr></thead>` +
+    `<tbody>${lines}</tbody></table>
+    <p class="alias">Folds shows completed / expected endpoint evaluations; conversion has four shared folds without labels.</p>`;
 }
 function bindModelDetails(rows, body) {
   body.querySelectorAll('.mname button').forEach(btn => {
@@ -119,56 +148,116 @@ function bindModelDetails(rows, body) {
       const row = rows.find(x => (x.submission_id || x.name) === btn.dataset.id);
       const description = modelDescription(row || {});
       if (!description) return;
+      const timing = [];
+      if (row?.train_seconds != null) timing.push(`train ${Number(row.train_seconds).toFixed(1)} s`);
+      if (row?.predict_seconds != null) timing.push(`predict ${Number(row.predict_seconds).toFixed(1)} s`);
+      if (row?.n_samples_per_repeat != null) timing.push(`${Number(row.n_samples_per_repeat).toLocaleString()} labels per repeat`);
       tr.insertAdjacentHTML('afterend',
-        `<tr class="det"><td colspan="6"><div class="about">${description}</div></td></tr>`);
+        `<tr class="det"><td colspan="6"><div class="about">${description}
+          ${endpointTable(row)}
+          ${timing.length ? `<p class="alias">${timing.join(' · ')}</p>` : ''}
+        </div></td></tr>`);
     });
   });
 }
 
-async function loadLatest() {
-  const model = document.getElementById('latest-model');
-  const meta = document.getElementById('latest-meta');
-  const body = document.getElementById('latest-endpoints');
+async function loadIndexBoard() {
+  const sub = document.getElementById('current-sub');
+  const body = document.getElementById('models-current');
   try {
-    const latest = await (await fetch('runs/latest.json', {cache: 'no-cache'})).json();
-    const entry = (latest.latest || {}).degradation;
-    if (!entry) {
-      model.textContent = 'No successful, validated run yet';
-      meta.textContent = 'No degradation run is recorded in runs/latest.json.';
-      return;
-    }
-    let metrics = entry.metrics || {};
-    try {
-      metrics = await (await fetch(`${entry.path}/metrics.json`, {cache: 'no-cache'})).json();
-    } catch { /* fall back to the summary stored in runs/latest.json */ }
-    const when = String(entry.finished_utc || entry.created_utc || '')
-      .replace('T', ' ').replace('Z', '');
+    const board = await (await fetch('results/biodegradation/v0.2.0/leaderboard.json',
+                                     {cache: 'no-cache'})).json();
     await CATALOG_READY;
-    const catalogEntry = modelEntry(entry.model);
-    model.textContent = modelDisplayName(entry.model, entry.model);
-    meta.innerHTML = `Run <code>${esc(entry.run_id)}</code> · dataset ${esc(entry.dataset_version)} · ` +
-      `protocol ${esc(entry.protocol_version)} · finished ${esc(when)} UTC · ` +
-      `<a href="${esc(entry.path)}/metadata.json">metadata.json</a> · ` +
-      `<a href="${esc(entry.path)}/metrics.json">metrics.json</a> · ` +
-      `<a href="${esc(entry.path)}/model/model.py">model.py</a>` +
-      (catalogEntry ? `<br><span class="note">${esc(catalogEntry.description)}</span>` : '');
+    const rows = board.models || [];
+    sub.textContent = `${board.dataset_version} · results ${board.results_version} · ` +
+      `protocol ${board.protocol_version} · one endpoint-aware model per fold · ` +
+      `endpoint metrics stay in each model detail`;
+    const mass = board.endpoints?.mass_loss_percent?.[0] || {};
+    const conversion = board.endpoints?.conversion_percent?.[0] || {};
+    const stats = [
+      [rows.length || '—', 'competing models'],
+      [mass.n_records == null ? '—' : Number(mass.n_records + (board.endpoints?.depolymerization_percent?.[0]?.n_records || 0) + (conversion.n_records || 0)).toLocaleString(), 'degradation labels'],
+      [mass.n_papers ?? '—', 'mass-loss papers'],
+      ['3 × 5', 'repeats × shared folds'],
+      ['45 / 45 / 10', 'endpoint weights'],
+    ];
+    document.getElementById('board-stats').innerHTML = stats.map(([value, label]) =>
+      `<div><b>${value}</b><span>${label}</span></div>`).join('');
+    const coverage = document.getElementById('coverage-current');
+    const runs = mass.evaluations_run == null ? '—' : `${mass.evaluations_run} fold evaluations per endpoint`;
+    coverage.textContent = `${mass.n_records == null ? '—' : Number(mass.n_records).toLocaleString()} mass-loss labels · ` +
+      `${mass.n_papers ?? '—'} papers · ${runs}. Conversion: ${conversion.n_papers ?? '—'} papers, ` +
+      `${conversion.empty_folds || 0} shared folds without labels.`;
+    const warning = document.getElementById('warning-current');
+    warning.hidden = !conversion.exploratory;
+    if (conversion.exploratory) {
+      warning.textContent = `Conversion is exploratory: only ${conversion.n_papers} papers label it and the largest paper supplies ` +
+        `${((conversion.largest_paper_fraction || 0) * 100).toFixed(1)}% of its records. It carries a declared 10% weight; ` +
+        `inspect the per-endpoint metrics before interpreting it.`;
+    }
     body.replaceChildren();
-    for (const [name, v] of Object.entries(metrics.endpoints || {})) {
+    for (const row of rows) {
       const tr = document.createElement('tr');
-      const cells = [ENDPOINT_LABELS[name] || name, entry.model, fmt(v.score), fmt(v.mae),
-                     fmt(v.rmse), v.r2 == null ? '—' : Number(v.r2).toFixed(3),
-                     v.n_records_per_repeat == null ? '—' : Number(v.n_records_per_repeat).toLocaleString()];
-      cells.forEach((value, i) => {
+      const rank = document.createElement('td');
+      rank.textContent = row.rank;
+      tr.append(rank);
+      const nameCell = document.createElement('td');
+      nameCell.className = 'mname';
+      const btn = document.createElement('button');
+      btn.dataset.id = row.submission_id || row.name;
+      btn.textContent = modelDisplayName(row.submission_id || row.name, row.name,
+                                         board.results_version);
+      nameCell.append(btn);
+      tr.append(nameCell);
+      for (const [value, className] of [
+        [row.degradation_index ?? row.score, 'score'],
+        ...ENDPOINTS.map(endpoint => [row.endpoints?.[endpoint]?.score, '']),
+      ]) {
         const td = document.createElement('td');
-        td.textContent = value;
-        if (i === 2) td.className = 'score';
+        td.textContent = fmt(value);
+        if (className) td.className = className;
         tr.append(td);
-      });
+      }
+      body.append(tr);
+    }
+    bindModelDetails(rows, body);
+  } catch (err) {
+    sub.textContent = `Current results could not be loaded: ${err.message}. Serve this repository over HTTP.`;
+    document.getElementById('coverage-current').textContent = '';
+  }
+}
+
+async function loadArchive() {
+  const sub = document.getElementById('archive-sub');
+  const body = document.getElementById('models-archive');
+  try {
+    const board = await (await fetch('results/biodegradation/v0.0.11/leaderboard.json',
+                                     {cache: 'no-cache'})).json();
+    await CATALOG_READY;
+    const weighted = board.weighted_score;
+    const rows = (weighted && weighted.models) || [];
+    sub.textContent = `${board.dataset_version} · results ${board.results_version} · ` +
+      `protocol ${board.protocol_version} · endpoint-only models with a declared weighted summary`;
+    body.replaceChildren();
+    for (const row of rows) {
+      const tr = document.createElement('tr');
+      const rank = document.createElement('td');
+      rank.textContent = row.rank;
+      tr.append(rank);
+      const name = document.createElement('td');
+      name.textContent = modelDisplayName(row.submission_id || row.name, row.name,
+                                          board.results_version);
+      tr.append(name);
+      for (const value of [row.score, ...ENDPOINTS.map(endpoint => row.endpoints?.[endpoint]?.score)]) {
+        const td = document.createElement('td');
+        td.textContent = fmt(value);
+        if (value === row.score) td.className = 'score';
+        tr.append(td);
+      }
       body.append(tr);
     }
   } catch (err) {
-    model.textContent = 'Latest run could not be loaded';
-    meta.textContent = `${err.message}. Serve this repository over HTTP.`;
+    sub.textContent = `Archived results could not be loaded: ${err.message}.`;
   }
 }
 
@@ -203,127 +292,7 @@ async function loadMaster() {
   }
 }
 
-async function loadBoard(url, ids, options = {}) {
-  let board;
-  const renderWeighted = () => {
-    if (!ids.weighted) return;
-    const box = document.getElementById(ids.weighted);
-    const weighted = board.weighted_score;
-    const rows = weighted && weighted.models ? weighted.models : [];
-    if (!rows.length) { box.hidden = true; return; }
-    box.hidden = false;
-    document.getElementById(ids.weightedFormula).textContent =
-      `${weighted.formula}. ${weighted.score_definition}`;
-    const coverage = weighted.conversion_coverage || {};
-    const notes = [];
-    if (coverage.n_papers != null) notes.push(`only ${coverage.n_papers} papers`);
-    if (coverage.largest_paper_fraction != null) {
-      notes.push(`the largest supplies ${(coverage.largest_paper_fraction * 100).toFixed(1)}% of records`);
-    }
-    if (coverage.empty_folds != null) {
-      notes.push(`${coverage.empty_folds} shared folds carry no conversion labels`);
-    }
-    document.getElementById(ids.weightedCaveat).textContent =
-      `Conversion carries 10% of the weighted score but ` +
-      (notes.length ? notes.join('; ') : 'has limited coverage') +
-      '. It is exploratory; the per-endpoint boards below remain the detailed record.';
-    const body = document.getElementById(ids.modelsWeighted);
-    body.replaceChildren();
-    for (const row of rows) {
-      const tr = document.createElement('tr');
-      const rank = document.createElement('td');
-      rank.textContent = row.rank;
-      tr.append(rank);
-      const nameCell = document.createElement('td');
-      nameCell.className = 'mname';
-      const btn = document.createElement('button');
-      btn.dataset.id = row.submission_id || row.name;
-      btn.textContent = modelDisplayName(row.submission_id || row.name, row.name,
-                                         options.version);
-      nameCell.append(btn);
-      tr.append(nameCell);
-      const weightedScore = document.createElement('td');
-      weightedScore.className = 'score';
-      weightedScore.textContent = fmt(row.score);
-      tr.append(weightedScore);
-      for (const endpoint of ['mass_loss_percent', 'depolymerization_percent',
-                              'conversion_percent']) {
-        const td = document.createElement('td');
-        td.textContent = fmt(row.endpoints?.[endpoint]?.score);
-        tr.append(td);
-      }
-      body.append(tr);
-    }
-    bindModelDetails(rows, body);
-  };
-  const render = () => {
-    const rows = board.endpoints[document.getElementById(ids.endpoint).value] || [];
-    const first = rows[0];
-    const coverage = document.getElementById(ids.coverage);
-    if (first) {
-      const empty = first.empty_folds || 0;
-      const runs = empty
-        ? `${first.evaluations_run} endpoint folds (${empty} shared folds carry no labels for this endpoint)`
-        : `${first.evaluations_run} complete evaluations per model`;
-      coverage.textContent = `${first.n_records.toLocaleString()} labels · ${first.n_papers} papers · ${runs}`;
-    } else {
-      coverage.textContent = 'No verified result yet.';
-    }
-    const warning = document.getElementById(ids.warning);
-    warning.hidden = !first?.exploratory;
-    if (first?.exploratory) warning.textContent = `Exploratory: only ${first.n_papers} papers; the largest paper supplies ${(first.largest_paper_fraction * 100).toFixed(1)}% of records. The micro-averaged score is dominated by that paper. Inspect paper-macro MAE as well.`;
-    const body = document.getElementById(ids.models);
-    body.replaceChildren();
-    for (const row of rows) {
-      const tr = document.createElement('tr');
-      for (const key of ['name', 'score', 'mae', 'rmse', 'r2', 'paper_macro_mae']) {
-        const td = document.createElement('td');
-        if (key === 'name') {
-          td.className = 'mname';
-          const btn = document.createElement('button');
-          btn.dataset.id = row.submission_id || row.name;
-          btn.textContent = modelDisplayName(row.submission_id || row.name, row.name,
-                                             options.version);
-          td.append(btn);
-        } else {
-          td.textContent = fmt(row[key]);
-        }
-        if (key === 'score') td.className = 'score';
-        tr.append(td);
-      }
-      body.append(tr);
-    }
-    bindModelDetails(rows, body);
-  };
-  document.getElementById(ids.endpoint).addEventListener('change', () => { if (board) render(); });
-  try {
-    board = await (await fetch(url, {cache: 'no-cache'})).json();
-    await CATALOG_READY;
-    if (ids.sub) {
-      document.getElementById(ids.sub).textContent =
-        `${options.label || 'Data'} · dataset ${board.dataset_version} · results ${board.results_version} · ` +
-        `protocol ${board.protocol_version} · endpoint scores are separate` +
-        (board.weighted_score ? '; the weighted summary uses 45% mass loss, 45% depolymerization and 10% conversion.' : '.');
-    }
-    renderWeighted();
-    render();
-  } catch {
-    document.getElementById(ids.coverage).textContent =
-      `${options.errorPrefix || 'Results'} could not be loaded. Serve this repository over HTTP to view the leaderboard.`;
-  }
-}
-
-loadLatest();
+loadIndexBoard();
+loadArchive();
 loadMaster();
-loadBoard('results/biodegradation/v0.0.11/leaderboard.json', {
-  endpoint: 'endpoint-current', coverage: 'coverage-current',
-  warning: 'warning-current', models: 'models-current', sub: 'current-sub',
-  weighted: 'weighted-current', weightedFormula: 'weighted-formula',
-  weightedCaveat: 'weighted-caveat', modelsWeighted: 'models-weighted',
-}, {label: 'Data 2.0 (master)', errorPrefix: 'Current Data 2.0 results'});
-loadBoard('results/biodegradation/v0.1.0/leaderboard.json', {
-  endpoint: 'endpoint', coverage: 'coverage',
-  warning: 'warning', models: 'models',
-}, {label: 'Data 1.6 (archived)', errorPrefix: 'Archived Data 1.6 results',
-    version: 'v0.1.0'});
 </script></body></html>

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-08T00:00:00Z",
+  "updated_utc": "2026-12-08T23:00:00Z",
   "description": "Chronological benchmark releases and the datasets they evaluated. Benchmark releases have stable labels (v0.0.1, v0.0.2, ...); datasets are named chronologically (Data 1.0, Data 1.1, ...) with the unified master as Data 2.0. Every original version name, path and file SHA is preserved. Result directories are never renamed: historical releases keep their published paths.",
   "dataset_naming": {
     "scheme": "Data <major>.<minor>",
@@ -11,7 +11,7 @@
   "latest": {
     "temperature": "v0.0.11",
     "optimal_ph": "v0.0.11",
-    "degradation": "v0.0.11"
+    "degradation": "v0.0.12"
   },
   "datasets": [
     {
@@ -671,7 +671,7 @@
     {
       "release": "v0.0.11",
       "released_utc": "2026-12-08T14:41:24Z",
-      "status": "current",
+      "status": "archived",
       "aliases": [
         "unified/master-v0.0.1",
         "temperature/master-v0.0.1",
@@ -730,6 +730,39 @@
           "dataset_path": "data/master/v0.0.1",
           "protocol_version": "biodegradation_v0.1",
           "major_changes": "First unified biodegradation release on data/master/v0.0.1: mass loss, depolymerization and conversion are fitted and scored separately on the shared paper-level 3x5 cross-paper split, with a three-model representative roster. The leaderboard also reports a declared weighted summary (45% mass loss, 45% depolymerization, 10% conversion) of the endpoint scores, which remain published separately.",
+          "dataset_card": "data/master/v0.0.1/README.md",
+          "original_dataset_name": "Unified OpenPlastic master dataset v0.0.1",
+          "data_label": "Data 2.0",
+          "dataset_aliases": [
+            "dataset/master/v0.0.1",
+            "temperature/master-v0.0.1",
+            "ph/master-v0.0.1",
+            "degradation/master-v0.0.1",
+            "unified/master-v0.0.1",
+            "master/v0.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "release": "v0.0.12",
+      "released_utc": "2026-12-08T23:00:00Z",
+      "status": "current",
+      "aliases": [
+        "degradation/v0.2.0",
+        "biodegradation/v0.2.0"
+      ],
+      "version_aliases": [
+        "v0.2.0"
+      ],
+      "tasks": {
+        "degradation": {
+          "results_dir": "results/biodegradation/v0.2.0",
+          "dataset_name": "Data 2.0 - Unified OpenPlastic master dataset",
+          "dataset_version": "v0.0.1",
+          "dataset_path": "data/master/v0.0.1",
+          "protocol_version": "biodegradation_v0.2",
+          "major_changes": "Endpoint-aware degradation protocol: one model is fitted per fold with mass loss, depolymerization and conversion kept distinct inside it, and every model receives one weighted Degradation Index (45% mass loss + 45% depolymerization + 10% conversion, each endpoint score being 100 - MAE). Endpoint metrics stay in each model detail. Raw labels are never pooled. Temperature and pH keep their v0.0.11 boards.",
           "dataset_card": "data/master/v0.0.1/README.md",
           "original_dataset_name": "Unified OpenPlastic master dataset v0.0.1",
           "data_label": "Data 2.0",

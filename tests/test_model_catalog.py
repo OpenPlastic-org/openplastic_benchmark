@@ -154,19 +154,26 @@ def test_ph_and_degradation_models_use_the_same_description_mechanism():
 
 DEGRADATION = [
     "biodegradation_baseline_polymer_only",
-    "biodegradation_seqpoly",
     "identity_polymer_baseline",
+    "biodegradation_seqpoly",
+    "biodegradation_reg_kernel",
+    "biodegradation_seqpoly_duo",
 ]
 DEGRADATION_NAMES = [
     "Polymer Median Prior (degradation)",
-    "Ridge–Forest–Boosting Ensemble (degradation)",
     "Enzyme–Polymer Lookup",
+    "Ridge–Forest–Boosting Ensemble (degradation)",
+    "LightGBM–Residual Kernel (degradation)",
+    "LightGBM–Sequence–Polymer Ensemble (degradation)",
 ]
 
 
-def test_degradation_roster_is_representative_and_versioned():
+def test_degradation_roster_is_endpoint_aware_and_versioned():
     assert C.active_ids("degradation") == DEGRADATION
-    assert C.active_ids("degradation", "v0.0.11") == DEGRADATION
+    assert C.active_ids("degradation", "v0.2.0") == DEGRADATION
+    assert C.active_ids("degradation", "v0.0.11") == [
+        "biodegradation_baseline_polymer_only", "biodegradation_seqpoly",
+        "identity_polymer_baseline"]
     assert C.active_ids("degradation", "v0.1.0") == [
         "biodegradation_baseline_polymer_only", "biodegradation_seqpoly"]
     assert [C.display_name(model_id, task="degradation")
@@ -178,6 +185,8 @@ def test_degradation_roster_is_representative_and_versioned():
         "Baseline-PolymerOnly"
     assert C.version_display_name("biodegradation_seqpoly", "degradation",
                                   "v0.0.11") is None
+    assert C.version_display_name("biodegradation_reg_kernel", "degradation",
+                                  "v0.2.0") is None
 
 
 def test_each_canonical_degradation_model_has_display_metadata():

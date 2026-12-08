@@ -82,3 +82,17 @@ def test_historical_archives_are_not_filtered():
     for task, version in [("temperature", "v9.9.9"),
                           ("optimal_ph", "v9.9.9")]:
         assert select_entries(original, task, version) is original
+
+
+def test_degradation_index_board_uses_the_five_endpoint_aware_models():
+    keep = ["biodegradation_baseline_polymer_only", "identity_polymer_baseline",
+            "biodegradation_seqpoly", "biodegradation_reg_kernel",
+            "biodegradation_seqpoly_duo"]
+    selected = select_entries(rows(keep + ["biodegradation_old_variant"]),
+                              "degradation", "v0.2.0")
+    assert [r["submission_id"] for r in selected] == keep
+    assert [r["submission_name"] for r in selected] == [
+        "Polymer Median Prior (degradation)", "Enzyme–Polymer Lookup",
+        "Ridge–Forest–Boosting Ensemble (degradation)",
+        "LightGBM–Residual Kernel (degradation)",
+        "LightGBM–Sequence–Polymer Ensemble (degradation)"]

@@ -57,7 +57,7 @@ def test_only_sequence_and_polymer_reach_model():
                     features={'buffer':'secret'},provenance={'target':100})
     assert prediction_view(row)==prediction_view(modified)
     assert set(prediction_view(row))=={'enzyme_sequence','sequence_embedding','polymer','polymer_class'}
-    assert set(training_view([row])[0])==set(prediction_view(row))|{'paper_id','degradation_percent'}
+    assert set(training_view([row])[0])==set(prediction_view(row))|{'paper_id','degradation_percent','endpoint'}
 
 
 def test_baseline_reads_only_polymer_and_falls_back_to_global_median():
@@ -65,18 +65,24 @@ def test_baseline_reads_only_polymer_and_falls_back_to_global_median():
     spec=importlib.util.spec_from_file_location('bio_baseline_test',path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
     rows=[{'enzyme_sequence':'ACDEFGHIKLMNPQRSTVWY','sequence_embedding':[None]*16,
            'polymer':'PET' if i%2==0 else 'PCL','polymer_class':'polyester',
-           'paper_id':'p'+str(i%6),'degradation_percent':float((i*11)%101)} for i in range(24)]
+           'paper_id':'p'+str(i%6),'endpoint':'mass_loss_percent',
+           'degradation_percent':float((i*11)%101)} for i in range(24)]
     model=m.train(rows,[])
-    assert model['medians']=={'PET':42.0,'PCL':46.5}
+    table=model['tables']['mass_loss_percent']
+    assert table['medians']=={'PET':42.0,'PCL':46.5}
     pet=rows[0];pcl=rows[1]
-    assert m.predict(model,pet)==42.0 and m.predict(model,pcl)==46.5
+    assert m.predict(model,pet,'mass_loss_percent')==42.0
+    assert m.predict(model,pcl,'mass_loss_percent')==46.5
     unseen=dict(pet,polymer='UNSEEN')
-    assert m.predict(model,unseen)==43.0 and m.predict(model,{'polymer':None})==43.0
+    assert m.predict(model,unseen,'mass_loss_percent')==43.0
+    assert m.predict(model,{'polymer':None},'mass_loss_percent')==43.0
     modified=dict(pet,temperature=999,pH=0,buffer='Tris',duration=999,
-                  enzyme_concentration=999,endpoint='conversion_percent',paper_id='other')
-    assert m.predict(model,modified)==m.predict(model,pet)
+                  enzyme_concentration=999,paper_id='other')
+    assert m.predict(model,modified,'mass_loss_percent')==m.predict(
+        model,pet,'mass_loss_percent')
     rare=[dict(r,polymer='PLA') for r in rows[:3]]
-    assert m.predict(m.train(rare,[]),rare[0])==float(np.median([r['degradation_percent'] for r in rare]))
+    assert m.predict(m.train(rare,[]),rare[0],'mass_loss_percent')==float(
+        np.median([r['degradation_percent'] for r in rare]))
 
 
 def test_selection_uses_disjoint_training_papers_and_ignores_excluded_fields():
@@ -85,15 +91,18 @@ def test_selection_uses_disjoint_training_papers_and_ignores_excluded_fields():
     spec=importlib.util.spec_from_file_location('ratio_model_test',path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
     rows=[{'enzyme_sequence':'ACDEFGHIKLMNPQRSTVWY'*(i%4+2),'sequence_embedding':[None]*16,
            'polymer':'PET' if i%2 else 'PCL','polymer_class':'polyester','paper_id':'p'+str(i%6),
-           'degradation_percent':float((i*7)%101)} for i in range(24)]
+           'endpoint':'mass_loss_percent','degradation_percent':float((i*7)%101)}
+          for i in range(24)]
     model=m.train(rows,[])
-    assert len(model['selection']['inner_folds'])==3
-    for fold in model['selection']['inner_folds']:
+    selection=model['selection']['mass_loss_percent']
+    assert len(selection['inner_folds'])==3
+    for fold in selection['inner_folds']:
         assert not set(fold['training_papers'])&set(fold['validation_papers'])
         assert set(fold['training_papers'])|set(fold['validation_papers'])=={r['paper_id'] for r in rows}
     original=rows[0];modified=dict(original,temperature=999,pH=0,buffer='secret',duration=999,
                                   enzyme_concentration=999,provenance={'answer':100})
-    assert m.predict(model,original)==m.predict(model,modified)
+    assert m.predict(model,original,'mass_loss_percent')==m.predict(
+        model,modified,'mass_loss_percent')
     unseen=dict(original,polymer='UNSEEN',sequence_embedding=[1.]*16)
-    assert 0<=m.predict(model,unseen)<=100
-    assert 'UNSEEN' not in model['encoder']['polymer'].categories_[0]
+    assert 0<=m.predict(model,unseen,'mass_loss_percent')<=100
+    assert 'UNSEEN' not in model['models']['mass_loss_percent']['encoder']['polymer'].categories_[0]

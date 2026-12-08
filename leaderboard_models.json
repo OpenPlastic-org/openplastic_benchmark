@@ -85,6 +85,13 @@
       "biodegradation_baseline_polymer_only",
       "biodegradation_seqpoly",
       "identity_polymer_baseline"
+    ],
+    "v0.2.0": [
+      "biodegradation_baseline_polymer_only",
+      "identity_polymer_baseline",
+      "biodegradation_seqpoly",
+      "biodegradation_reg_kernel",
+      "biodegradation_seqpoly_duo"
     ]
   }
 }

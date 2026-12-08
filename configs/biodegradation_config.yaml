@@ -1,6 +1,27 @@
+# OpenPlastic biodegradation benchmark configuration (independent task).
+#
+# Same frozen-once-published semantics as benchmark/config.yaml: changing the model
+# contract, a metric definition or a scoring weight means publishing a new
+# protocol_version, so historical leaderboard entries stay comparable.
+#
+# biodegradation_v0.2 turns the task into ONE endpoint-aware model and ONE headline
+# score per fold/model:
+#   - train() receives every endpoint together and receives the endpoint as a training
+#     identifier, but the endpoint is never a prediction-time feature;
+#   - predict() is asked for the endpoint of the held-out record (the same routing the
+#     old separate per-endpoint models performed implicitly);
+#   - the model's Degradation Index is 45% mass-loss score + 45% depolymerization
+#     score + 10% conversion score, where each endpoint score is 100 - MAE;
+#   - raw percentage labels are never pooled across endpoints.
+# The archived Data 1.6 board (results/biodegradation/v0.1.0/) and the first unified
+# Data 2.0 board (results/biodegradation/v0.0.11/) keep protocol biodegradation_v0.1.
+
+# dataset_version keeps identifying the frozen Data 1.6 corpus for legacy readers;
+# the v0.2 evaluator reads the Data 2.0 master degradation view and records
+# dataset_version v0.0.1 in every result file.
 dataset_version: v0.1.0
-results_version: v0.1.0
-protocol_version: biodegradation_v0.1
+results_version: v0.2.0
+protocol_version: biodegradation_v0.2
 task:
   name: biodegradation_percentage
   prediction_min: 0.0
@@ -14,11 +35,20 @@ evaluation:
   seeds: [2026, 2027, 2028]
   aggregation: pool_within_repeat_then_average
   metric_weighting: record_micro_with_paper_macro_diagnostics
-  separate_endpoint_models: true
+  # One endpoint-aware model is fitted per fold; endpoint identity is preserved
+  # inside that model and in the endpoint metrics, but is not an input feature.
+  endpoint_aware_training: true
+  separate_endpoint_models: false
 score:
-  formula: 100 - MAE
-  unit: percentage_points
-  combine_endpoints: false
+  name: Degradation Index
+  scale: 100
+  unit: percent
+  formula: 0.45 * mass_loss_score + 0.45 * depolymerization_score + 0.10 * conversion_score
+  weights:
+    mass_loss_percent: 0.45
+    depolymerization_percent: 0.45
+    conversion_percent: 0.10
+  combine_endpoints: true
 limits:
   train_seconds_per_fold: 1800
   max_memory_mb: 8192

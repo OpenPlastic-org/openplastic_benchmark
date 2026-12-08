@@ -185,10 +185,12 @@
     "degradation": {
       "active": [
         "biodegradation_baseline_polymer_only",
+        "identity_polymer_baseline",
         "biodegradation_seqpoly",
-        "identity_polymer_baseline"
+        "biodegradation_reg_kernel",
+        "biodegradation_seqpoly_duo"
       ],
-      "note": "Three representative models: a polymer median prior, a transparent enzyme\u2013polymer lookup and a sequence\u2013polymer ensemble. No redundant degradation configurations exist in the repository; EnzymeOnly and coverage-ensemble ablations belong to the temperature task. Each endpoint has its own model and score; the Data 2.0 leaderboard also reports a declared 45/45/10 weighted summary of those endpoint scores.",
+      "note": "Five representative endpoint-aware models. One model is fitted per fold with endpoint identity preserved for training/routing, and the board ranks one weighted Degradation Index (45% mass loss, 45% depolymerization, 10% conversion). Endpoint metrics stay in each model detail. Archived v0.0.11 and v0.1.0 boards keep their original schema.",
       "versions": {
         "v0.1.0": [
           "biodegradation_baseline_polymer_only",
@@ -198,6 +200,13 @@
           "biodegradation_baseline_polymer_only",
           "biodegradation_seqpoly",
           "identity_polymer_baseline"
+        ],
+        "v0.2.0": [
+          "biodegradation_baseline_polymer_only",
+          "identity_polymer_baseline",
+          "biodegradation_seqpoly",
+          "biodegradation_reg_kernel",
+          "biodegradation_seqpoly_duo"
         ]
       },
       "version_names": {
@@ -227,7 +236,7 @@
     },
     "identity_polymer_baseline": {
       "canonical_id": "identity_polymer_baseline",
-      "display_name": "Enzyme\u2013Polymer Lookup",
+      "display_name": "Enzyme–Polymer Lookup",
       "task": [
         "temperature",
         "optimal_ph",
@@ -240,26 +249,26 @@
       "implementation": "src/models/identity_polymer_baseline/model.py",
       "aliases": [
         "Enzyme-Polymer Lookup",
-        "Enzyme\u2013Polymer Lookup",
+        "Enzyme–Polymer Lookup",
         "identity_polymer_lookup"
       ],
       "status": "active",
       "task_overrides": {
         "optimal_ph": {
-          "prediction": "Mean of the most specific available training group (enzyme\u2013polymer, then enzyme, then polymer, then global), returned as one continuous pH.",
+          "prediction": "Mean of the most specific available training group (enzyme–polymer, then enzyme, then polymer, then global), returned as one continuous pH.",
           "description": "The optimal-pH instance of the shared lookup baseline. It reuses the closest enzyme/polymer group seen in training and falls back through enzyme, polymer, then global; no embeddings or fitted weights.",
-          "limitations": "Falls back to broader enzyme or polymer groups when an exact enzyme\u2013polymer pair is unseen, so rare combinations inherit the polymer average. It uses no sequence embeddings or assay features."
+          "limitations": "Falls back to broader enzyme or polymer groups when an exact enzyme–polymer pair is unseen, so rare combinations inherit the polymer average. It uses no sequence embeddings or assay features."
         },
         "degradation": {
-          "prediction": "Tier-weighted mean per endpoint. Mass loss, depolymerization and conversion are fitted and reported separately.",
-          "description": "The degradation instance of the shared lookup baseline. It fits one lookup table per endpoint, so mass loss, depolymerization and conversion never share a model or a score.",
+          "prediction": "Tier-weighted mean for the requested endpoint. One lookup table per endpoint is preserved during training, and the three endpoint scores form one weighted Degradation Index.",
+          "description": "The degradation instance of the shared lookup baseline. It fits one lookup table per endpoint inside a single endpoint-aware model, so mass loss, depolymerization and conversion never share labels or a table.",
           "limitations": "Falls back to broader enzyme or polymer groups when an exact pair is unseen, so rare combinations inherit the polymer average. It uses no sequence embeddings or assay features, and conversion remains exploratory because only six papers label it."
         }
       }
     },
     "openplastic_reg_kernel": {
       "canonical_id": "openplastic_reg_kernel",
-      "display_name": "LightGBM\u2013Residual Kernel",
+      "display_name": "LightGBM–Residual Kernel",
       "task": "temperature",
       "architecture": "LightGBM L1 point regressor with an empirical residual kernel",
       "inputs": "Pre-experiment temperature schema features (42, including shipped ESM-2 principal components), plus polymer, organism and enzyme identity",
@@ -273,7 +282,7 @@
     },
     "seqpoly_duo": {
       "canonical_id": "seqpoly_duo",
-      "display_name": "LightGBM\u2013Pairwise Ensemble",
+      "display_name": "LightGBM–Pairwise Ensemble",
       "task": "temperature",
       "architecture": "Bagged LightGBM L1 regressor + residual spread + per-polymer kernel prior + pair-trained preference model",
       "inputs": "42 schema features including ESM-2 principal components, raw amino-acid composition, polymer identity, and within-setting temperature comparisons",
@@ -287,7 +296,7 @@
     },
     "openplastic_coverage_ensemble": {
       "canonical_id": "openplastic_coverage_ensemble",
-      "display_name": "LightGBM\u2013Multi-Strategy Ensemble",
+      "display_name": "LightGBM–Multi-Strategy Ensemble",
       "task": "temperature",
       "architecture": "Multi-strategy outcome ensemble: LightGBM classifiers, regressors and ordinal models, plus ExtraTrees and RandomForest alternatives, followed by a greedy coverage decoder",
       "inputs": "Schema features plus polymer, organism and enzyme identity, amino-acid composition, and optional pairwise comparisons",
@@ -299,7 +308,7 @@
         "OpenPlastic-CoverageEnsemble-v1.0.0"
       ],
       "status": "active",
-      "notes": "The requested shorthand 'LightGBM\u2013Multi-Strategy Ensemble' is retained. The implementation is LightGBM-first but not LightGBM-only; the ExtraTrees and RandomForest members are documented in the architecture field."
+      "notes": "The requested shorthand 'LightGBM–Multi-Strategy Ensemble' is retained. The implementation is LightGBM-first but not LightGBM-only; the ExtraTrees and RandomForest members are documented in the architecture field."
     },
     "enzyme_only": {
       "canonical_id": "enzyme_only",
@@ -431,7 +440,7 @@
     },
     "ph_reg_kernel": {
       "canonical_id": "ph_reg_kernel",
-      "display_name": "LightGBM\u2013Residual Kernel (pH)",
+      "display_name": "LightGBM–Residual Kernel (pH)",
       "task": "optimal_ph",
       "architecture": "LightGBM L1 (conditional-median) point regressor returning a continuous pH",
       "inputs": "The 42 buffer-free pH schema features (categorical assay/context fields, Tm, length and 21 shipped ESM-2 embedding components: 16 sequence PCs, 4 variant-shift PCs and a shift norm); polymer identity is one of those features.",
@@ -446,7 +455,7 @@
     },
     "ph_pairs_ensemble": {
       "canonical_id": "ph_pairs_ensemble",
-      "display_name": "LightGBM\u2013Pairwise Ensemble (pH)",
+      "display_name": "LightGBM–Pairwise Ensemble (pH)",
       "task": "optimal_ph",
       "architecture": "Blend of a kernel-smoothed per-polymer prior, a LightGBM residual-density regressor and a LightGBM pair-trained utility",
       "inputs": "The 42 pH schema features, polymer identity, and the benchmark's within-setting pH comparisons (both orderings, comparison_weight as sample weight).",
@@ -461,7 +470,7 @@
     },
     "ph_rlat": {
       "canonical_id": "ph_rlat",
-      "display_name": "LightAttention\u2013Residual Network",
+      "display_name": "LightAttention–Residual Network",
       "task": "optimal_ph",
       "architecture": "Residual LightAttention network over frozen ESM-2 35M per-residue embeddings with a learned polymer embedding",
       "inputs": "Raw enzyme sequence, the shipped frozen ESM-2 35M per-residue embedding cache, polymer identity, and optional within-setting pH comparisons.",
@@ -477,7 +486,7 @@
     },
     "ph_seqpoly_duo": {
       "canonical_id": "ph_seqpoly_duo",
-      "display_name": "LightGBM\u2013Sequence\u2013Polymer Ensemble (pH)",
+      "display_name": "LightGBM–Sequence–Polymer Ensemble (pH)",
       "task": "optimal_ph",
       "architecture": "Bagged LightGBM L1 regressor + residual-density spread + per-polymer kernel prior + pair-trained utility, with raw-sequence composition and per-polymer ESM/target encodings",
       "inputs": "The 42 pH schema features including ESM-2 principal components, raw amino-acid composition and length, polymer identity, and the 21,443 within-setting pH comparisons.",
@@ -554,10 +563,10 @@
       "canonical_id": "biodegradation_baseline_polymer_only",
       "display_name": "Polymer Median Prior (degradation)",
       "task": "degradation",
-      "architecture": "Per-polymer median per endpoint with a global fallback",
+      "architecture": "Endpoint-aware per-polymer median prior with a global fallback",
       "inputs": "Polymer identity only",
-      "prediction": "Separate mass-loss, depolymerization and conversion percentages; each endpoint has its own model.",
-      "description": "The degradation reference baseline. It predicts the median reported percentage for the polymer in the training fold and never mixes endpoints.",
+      "prediction": "One percentage for the requested endpoint; the three endpoint estimates form one weighted Degradation Index. Endpoint identity is preserved during training but is never a feature.",
+      "description": "The degradation reference baseline. One endpoint-aware model is trained per fold with a separate polymer-median table for mass loss, depolymerization and conversion, and the leaderboard reports one 45/45/10 Degradation Index.",
       "implementation": "src/models/biodegradation_baseline_polymer_only/model.py",
       "status": "active",
       "aliases": [
@@ -567,18 +576,48 @@
     },
     "biodegradation_seqpoly": {
       "canonical_id": "biodegradation_seqpoly",
-      "display_name": "Ridge\u2013Forest\u2013Boosting Ensemble (degradation)",
+      "display_name": "Ridge–Forest–Boosting Ensemble (degradation)",
       "task": "degradation",
-      "architecture": "Per-endpoint nested selection among Ridge, ExtraTrees, HistGradientBoosting and a median fallback",
+      "architecture": "Endpoint-aware nested selection among Ridge, ExtraTrees, HistGradientBoosting and a median fallback, with one ensemble per endpoint",
       "inputs": "Amino-acid and dipeptide composition, shipped ESM-2 principal components, polymer and polymer class",
-      "prediction": "Separate mass-loss, depolymerization and conversion percentages; endpoint scores are never averaged.",
-      "description": "A sequence-plus-polymer degradation model. Each endpoint is fitted and selected independently with paper-grouped nested validation.",
+      "prediction": "One percentage for the requested endpoint; the three endpoint estimates form one weighted Degradation Index. Endpoint identity is preserved during training but is never a feature.",
+      "description": "A sequence-plus-polymer degradation model. One endpoint-aware model is trained per fold; each endpoint keeps its own nested paper-grouped selection and the leaderboard reports one 45/45/10 Degradation Index.",
       "implementation": "src/models/biodegradation_seqpoly/model.py",
       "status": "active",
       "aliases": [
         "Biodegradation-SeqPoly"
       ],
       "limitations": "Sequence and polymer inputs cannot recover omitted assay conditions, so cross-paper generalization is weak (R2 is negative on every endpoint). Conversion is exploratory: six papers, dominated by one. Paper splits do not exclude homologous sequences."
+    },
+    "biodegradation_reg_kernel": {
+      "canonical_id": "biodegradation_reg_kernel",
+      "display_name": "LightGBM–Residual Kernel (degradation)",
+      "task": "degradation",
+      "architecture": "Endpoint-aware LightGBM L1 point regressors over sequence composition, shipped ESM-2 components, polymer and polymer class",
+      "inputs": "Amino-acid and dipeptide composition, the 16 shipped ESM-2 sequence components, polymer identity and polymer class",
+      "prediction": "One percentage per requested endpoint; the three endpoint estimates produce one weighted Degradation Index. Endpoint identity is used for routing, never as a feature.",
+      "description": "The degradation counterpart of the temperature/pH RegKernel. One endpoint-aware model is trained per fold with a separate LightGBM L1 regressor for each endpoint, then scored by one 45/45/10 Degradation Index.",
+      "implementation": "src/models/biodegradation_reg_kernel/model.py",
+      "aliases": [
+        "Degradation-RegKernel"
+      ],
+      "status": "active",
+      "limitations": "Returns a conditional median and cannot express uncertainty. Sequence and polymer inputs cannot recover omitted assay conditions, so cross-paper generalization is weak. Conversion is exploratory: six papers, dominated by one."
+    },
+    "biodegradation_seqpoly_duo": {
+      "canonical_id": "biodegradation_seqpoly_duo",
+      "display_name": "LightGBM–Sequence–Polymer Ensemble (degradation)",
+      "task": "degradation",
+      "architecture": "Per-endpoint seed-bagged LightGBM L1 ensemble with composition, ESM-2, polymer one-hot and leave-one-out polymer target encoding; training-only paper holdout selection",
+      "inputs": "Amino-acid and dipeptide composition, the 16 shipped ESM-2 sequence components, polymer identity and polymer class",
+      "prediction": "One percentage per requested endpoint; the three endpoint estimates produce one weighted Degradation Index. Endpoint identity is used for routing, never as a feature.",
+      "description": "The degradation instance of the LightGBM sequence-polymer family. One endpoint-aware model is trained per fold; it fuses composition, shipped ESM-2 components and a smoothed per-polymer target encoding, selects its shape on held-back training papers, and is scored by one 45/45/10 Degradation Index.",
+      "implementation": "src/models/biodegradation_seqpoly_duo/model.py",
+      "aliases": [
+        "Degradation-SeqPoly-Duo"
+      ],
+      "status": "active",
+      "limitations": "Still limited by omitted assay conditions; cross-paper R2 remains weak. Configuration selection uses a training-only MAE proxy. Conversion is exploratory: six papers, dominated by one."
     }
   }
 }

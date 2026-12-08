@@ -14,24 +14,29 @@ Everything is public: the data, the splits, the evaluator, the submitted models 
 results. No server, no database, no paid infrastructure — GitHub repositories, Actions
 and Pages only.
 
-## Current release (v0.0.11)
+## Current release (v0.0.12)
 
-The current release evaluates **Data 2.0**, the unified master dataset (`v0.0.1`), on
-its shared paper-level split, for temperature, optimal pH and biodegradation. It is the
-latest entry in the chronological [release history](#releases); every earlier release
-and dataset is preserved under its original immutable path.
+The current release changes only **biodegradation**. It applies the endpoint-aware
+`biodegradation_v0.2` protocol to **Data 2.0**, the unified master dataset (`v0.0.1`),
+on its shared paper-level split: one model is fitted per fold with mass loss,
+depolymerization and conversion kept distinct inside it, and every model receives one
+**Degradation Index** (`45% mass loss + 45% depolymerization + 10% conversion`, each
+endpoint score being `100 − MAE`). Temperature and optimal pH keep their `v0.0.11`
+boards unchanged. Every earlier release, dataset and result directory is preserved
+under its original immutable path.
 
-Machine-readable: [`results/v0.0.11/leaderboard.json`](results/v0.0.11/leaderboard.json),
-[`leaderboard.csv`](results/v0.0.11/leaderboard.csv), the pH board at
-[`results/ph/v0.0.11/leaderboard.json`](results/ph/v0.0.11/leaderboard.json), and the
-separate mass-loss, depolymerization and conversion boards at
+Machine-readable: the degradation board at
+[`results/biodegradation/v0.2.0/leaderboard.json`](results/biodegradation/v0.2.0/leaderboard.json)
+and [`leaderboard.csv`](results/biodegradation/v0.2.0/leaderboard.csv); temperature at
+[`results/v0.0.11/leaderboard.json`](results/v0.0.11/leaderboard.json) and
+[`leaderboard.csv`](results/v0.0.11/leaderboard.csv); pH at
+[`results/ph/v0.0.11/leaderboard.json`](results/ph/v0.0.11/leaderboard.json). The
+previous endpoint-only Data 2.0 degradation board remains archived at
 [`results/biodegradation/v0.0.11/leaderboard.json`](results/biodegradation/v0.0.11/leaderboard.json),
-which also carries the declared 45/45/10 weighted summary
-([`weighted_leaderboard.csv`](results/biodegradation/v0.0.11/weighted_leaderboard.csv)).
-The earlier `v1.0.1` temperature board remains archived at
-[`results/v1.0.1/leaderboard.json`](results/v1.0.1/leaderboard.json), and the Data 1.6
-degradation board at
-[`results/biodegradation/v0.1.0/leaderboard.json`](results/biodegradation/v0.1.0/leaderboard.json).
+the Data 1.6 degradation board at
+[`results/biodegradation/v0.1.0/leaderboard.json`](results/biodegradation/v0.1.0/leaderboard.json),
+and the earlier `v1.0.1` temperature board at
+[`results/v1.0.1/leaderboard.json`](results/v1.0.1/leaderboard.json).
 
 Read it with the baseline in mind. `Polymer Prior` (formerly `Baseline-PlasticOnly`) uses
 nothing but the polymer and still reaches about 71% at three trials, because the labels
@@ -59,11 +64,14 @@ catalog is [`releases.json`](releases.json); the table below is generated from i
 | `v0.0.9` | 2026-12-04 | optimal pH | `results/ph/v0.5.0` | Data 1.5 | `ph_v0.5` | `v0.5.0` |
 | `v0.0.10` | 2026-12-04 | degradation | `results/biodegradation/v0.1.0` | Data 1.6 | `biodegradation_v0.1` | `v0.1.0` |
 | `v0.0.11` | 2026-12-08 | temperature + optimal pH + degradation | `results/v0.0.11`, `results/ph/v0.0.11`, `results/biodegradation/v0.0.11` | Data 2.0 | `v1.0`, `ph_v0.5`, `biodegradation_v0.1` | `v0.0.1` (master) |
+| `v0.0.12` | 2026-12-08 | degradation | `results/biodegradation/v0.2.0` | Data 2.0 | `biodegradation_v0.2` | `v0.0.1` (master) |
 
 Each release records its dataset name, dataset version, evaluation protocol and major
 changes in [`releases.json`](releases.json). A release that changes labels, splits,
 scores or model inputs gets a new dataset version; a release that only re-evaluates or
 reorganises gets a new release label. Published result directories are frozen in place.
+`latest` in the catalog points every task at the most recent release that evaluated it,
+so a single-task release does not relabel another task's unchanged board.
 
 One historical path is deliberately confusing: `results/ph/v0.2.0` was evaluated on
 **Data 1.4** (dataset `v0.1.0`), and its result files record that dataset SHA. **Data 1.5**
@@ -458,55 +466,66 @@ PAZY export has no licence declaration; no combined licence is asserted —
 
 The independent [biodegradation leaderboard](biodegradation.html) asks a third
 question: **how much of a plastic degrades**, measured as mass loss, depolymerization
-or conversion percentage. Each endpoint is fitted and scored separately. The Data 2.0
-board also reports a declared weighted summary: **45% mass-loss score + 45%
-depolymerization score + 10% conversion score**, where each component is that
-endpoint's `100 − MAE` score. Raw percentage labels are never pooled across endpoints,
-and the individual endpoint boards remain authoritative. Inputs are enzyme sequence and
-polymer information only; temperature, pH, buffer, reaction time and enzyme
-concentration are excluded. Each endpoint runs three repeats of five paper-held-out
-folds, with model selection inside the training papers only. MAE and RMSE are in
-percentage points, R² is reported, and Score = 100 − MAE. Conversion receives only 10%
-of the weighted summary because just six papers label it and it is exploratory.
+or conversion percentage. Under `biodegradation_v0.2`, one endpoint-aware model is
+fitted per fold and every model receives one **Degradation Index**: 45% mass-loss score
++ 45% depolymerization score + 10% conversion score, where each endpoint score is
+`100 − MAE`. Endpoint identity is preserved inside the model and in the published
+endpoint metrics, but it is never a prediction-time feature and raw percentage labels
+are never pooled across endpoints. Inputs are enzyme sequence and polymer information
+only; temperature, pH, buffer, reaction time and enzyme concentration are excluded. A
+full run fits one model on each of three repeats of five paper-held-out folds, with any
+model selection inside the training papers only. MAE and RMSE are in percentage points,
+R² is reported, and Score = 100 − MAE. Conversion receives only 10% of the index
+because just six papers label it and it is exploratory; four shared folds carry no
+conversion labels.
 
-The current board is `results/biodegradation/v0.0.11/`, evaluated on the Data 2.0
+The current board is `results/biodegradation/v0.2.0/`, evaluated on the Data 2.0
 master degradation view (`data/master/v0.0.1/views/degradation/`) with the same shared
 paper-level split as temperature and pH (5,243 labels over 241 papers; 2,151 mass loss,
-1,782 depolymerization and 1,310 conversion). The weighted summary and its component
-scores are in `results/biodegradation/v0.0.11/weighted_leaderboard.csv`; the
-per-endpoint metrics stay in `leaderboard.json` and `leaderboard.csv`. The archived
-Data 1.6 board remains at `results/biodegradation/v0.1.0/` under its original protocol
-and names, without the weighted summary.
+1,782 depolymerization and 1,310 conversion). `leaderboard.json` and `leaderboard.csv`
+rank the Degradation Index and retain each endpoint's MAE, RMSE, R², paper-macro MAE
+and coverage; the model page expands those endpoint details. The archived Data 2.0
+endpoint-only board remains at `results/biodegradation/v0.0.11/` with its declared
+45/45/10 weighted summary, and the Data 1.6 board at
+`results/biodegradation/v0.1.0/` under its original protocol and names.
 
 | Canonical ID | Display name |
 | --- | --- |
 | `biodegradation_baseline_polymer_only` | Polymer Median Prior (degradation) |
 | `identity_polymer_baseline` | Enzyme–Polymer Lookup |
 | `biodegradation_seqpoly` | Ridge–Forest–Boosting Ensemble (degradation) |
+| `biodegradation_reg_kernel` | LightGBM–Residual Kernel (degradation) |
+| `biodegradation_seqpoly_duo` | LightGBM–Sequence–Polymer Ensemble (degradation) |
 
-`scripts/evaluate_unified_degradation.py` applies the frozen `biodegradation_v0.1`
-protocol to the shared split, fits one model per endpoint, verifies that no outcome
-field reaches the inputs, and writes the `results/biodegradation/v0.0.11/models/<id>.json`
-inputs for `scripts/make_biodegradation_leaderboard.py`:
+`train(optimal_data, pairwise_data)` is called once per fold with every endpoint;
+`predict(model, sample, endpoint)` is asked for the held-out record's endpoint and
+returns one percentage. The endpoint routes the prediction exactly as the old
+separate per-endpoint models did, but it is not in `sample`.
+`scripts/evaluate_unified_degradation.py` applies the frozen `biodegradation_v0.2`
+protocol to the shared split, verifies that no outcome field reaches the inputs, and
+writes the `results/biodegradation/v0.2.0/models/<id>.json` inputs for
+`scripts/make_biodegradation_leaderboard.py`:
 
 ```bash
 .venv/bin/python scripts/evaluate_unified_degradation.py --model active
 .venv/bin/python scripts/evaluate_unified_degradation.py --model biodegradation_seqpoly \
     --limit-folds 1 --no-track --out /tmp/seqpoly_smoke.json
-.venv/bin/python scripts/verify_biodegradation_results.py --version v0.0.11
-.venv/bin/python scripts/make_biodegradation_leaderboard.py --version v0.0.11
+.venv/bin/python scripts/verify_biodegradation_results.py --version v0.2.0
+.venv/bin/python scripts/make_biodegradation_leaderboard.py --version v0.2.0
 ```
 
 A `--limit-folds` run is partial, is written under
-`results/biodegradation/v0.0.11/smoke/` by default, and is never publishable. The shared
-split leaves four conversion folds without labels (six conversion papers); those folds
-are reported as empty rather than silently fitted, and every endpoint still covers all
-of its papers in every repeat. Existing result files are never overwritten without an
+`results/biodegradation/v0.2.0/smoke/` by default, and is never publishable. A model is
+still fitted on folds where one endpoint has no labels; that endpoint is reported as
+empty for the fold rather than silently fitted, and every endpoint still covers all of
+its papers in every repeat. Existing result files are never overwritten without an
 explicit `--overwrite`.
 
 See the [Data 2.0 degradation dataset card](data/master/v0.0.1/views/degradation/dataset_card.md),
 [input schema](data/master/v0.0.1/views/degradation/feature_schema.json), the
-[sequence-and-polymer model](submissions/biodegradation_seqpoly/README.md), and the
+[LightGBM sequence–polymer ensemble](submissions/biodegradation_seqpoly_duo/README.md),
+the [LightGBM residual kernel](submissions/biodegradation_reg_kernel/README.md), the
+[ridge–forest–boosting model](submissions/biodegradation_seqpoly/README.md), and the
 [polymer-only baseline](submissions/biodegradation_baseline_polymer_only/README.md).
 The baseline predicts each polymer's training median and is the bar a model has to
 clear.

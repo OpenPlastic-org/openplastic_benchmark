@@ -1,4 +1,12 @@
-"""Independent biodegradation task: strict inputs and endpoint-specific metrics."""
+"""Independent biodegradation task: strict inputs and endpoint-aware scoring.
+
+One model is trained per fold with every endpoint identity preserved in the training
+records. The endpoint is a task selector, not a prediction-time feature: ``predict`` is
+asked for the endpoint of the held-out record separately, exactly as the earlier
+separate per-endpoint models were selected by the evaluator. Raw percentage labels are
+never pooled across endpoints; the headline Degradation Index is a weighted mean of the
+three endpoint scores (100 - MAE).
+"""
 from pathlib import Path
 import hashlib
 import json
@@ -8,6 +16,11 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 INPUT_FIELDS = ('enzyme_sequence', 'polymer', 'polymer_class', 'sequence_embedding')
+DEFAULT_WEIGHTS = {
+    'mass_loss_percent': 0.45,
+    'depolymerization_percent': 0.45,
+    'conversion_percent': 0.10,
+}
 
 
 def load_config():
@@ -19,14 +32,35 @@ def load_records():
     return [json.loads(line) for line in path.open()]
 
 
+def endpoint_weights(config=None):
+    config = config or load_config()
+    weights = dict((config.get('score') or {}).get('weights') or DEFAULT_WEIGHTS)
+    endpoints = list(config['task']['endpoints'])
+    if set(weights) != set(endpoints):
+        raise ValueError(f'endpoint weights {sorted(weights)} do not match {endpoints}')
+    if not math.isclose(sum(weights.values()), 1.0, abs_tol=1e-12):
+        raise ValueError('endpoint weights must sum to 1')
+    return weights
+
+
+def weighted_index(endpoint_scores, weights=None):
+    weights = dict(weights or endpoint_weights())
+    missing = sorted(set(weights) - set(endpoint_scores))
+    if missing:
+        raise ValueError(f'missing endpoint scores for the Degradation Index: {missing}')
+    return float(sum(float(weights[endpoint]) * float(endpoint_scores[endpoint])
+                     for endpoint in weights))
+
+
 def prediction_view(row):
     # No arbitrary features dict, provenance, source, paper, endpoint, or conditions.
     return {k: row[k] for k in INPUT_FIELDS}
 
 
 def training_view(rows):
+    # Endpoint identity is preserved for training-time routing / multi-task fitting.
     return [dict(prediction_view(r), degradation_percent=r['degradation_percent'],
-                 paper_id=r['paper_id']) for r in rows]
+                 endpoint=r['endpoint'], paper_id=r['paper_id']) for r in rows]
 
 
 def metrics(y, prediction, papers):

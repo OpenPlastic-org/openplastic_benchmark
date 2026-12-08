@@ -7,6 +7,10 @@ model, ``best_ph`` selects the optimal-pH model and ``degradation_percent`` sele
 degradation model. Selecting on the available label is unambiguous — every benchmark
 task supplies exactly one target family — and keeps one canonical directory for all
 three tasks, as declared in ``model_catalog.json``.
+
+The degradation evaluator calls ``train`` once per fold with all three endpoints. The
+lookup keeps one table per endpoint, so endpoint identity is preserved; ``predict`` is
+routed by the endpoint the evaluator asks for.
 """
 from __future__ import annotations
 
@@ -30,19 +34,20 @@ def train(optimal_data: list[dict[str, Any]],
     if any(row.get("best_ph") is not None for row in rows):
         return B.fit_ph(rows)
     if any(row.get("degradation_percent") is not None for row in rows):
-        # The degradation evaluator supplies one endpoint per call, so this fit is
-        # already endpoint-specific even though the endpoint is never an input field.
-        return B.fit_degradation_endpoint(rows)
+        # Endpoint identity is preserved inside fit_degradation: one table per
+        # endpoint, never a pooled percentage table.
+        return B.fit_degradation(rows)
     raise ValueError(
         "identity_polymer_baseline found no best_temperature, best_ph or "
         "degradation_percent labels in the training records")
 
 
-def predict(model: dict[str, Any], sample: dict[str, Any]) -> list[float] | float:
-    """Return three grid temperatures, one continuous pH or one percentage."""
+def predict(model: dict[str, Any], sample: dict[str, Any],
+            endpoint: str | None = None) -> list[float] | float | dict[str, float]:
+    """Return three grid temperatures, one continuous pH or one endpoint percentage."""
     view = B.sample_view(sample)
     if model.get("task") == "ph":
         return B.predict_ph(model, view)
     if model.get("task") == "degradation":
-        return B.predict_degradation_endpoint(model, view)
+        return B.predict_degradation(model, view, endpoint)
     return B.predict_temperature(model, view)

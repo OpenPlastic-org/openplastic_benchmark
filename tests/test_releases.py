@@ -59,13 +59,18 @@ def test_result_directories_are_unique_per_task_and_never_renamed():
             assert (ROOT / results_dir).is_dir(), results_dir
 
 
-def test_latest_points_at_the_current_release_for_each_task():
+def test_latest_points_at_the_most_recent_release_for_each_task():
     by_label = {r["release"]: r for r in _release_entries()}
+    order = [r["release"] for r in _release_entries()]
     current = [r["release"] for r in _release_entries() if r["status"] == "current"]
     assert len(current) == 1
+    assert current[0] == order[-1]
     for task, label in RELEASES["latest"].items():
         assert task in by_label[label]["tasks"]
-        assert label == current[0] and by_label[label]["status"] == "current"
+        # A single-task release must not relabel another task's unchanged board.
+        newest = max(index for index, release in enumerate(order)
+                     if task in by_label[release]["tasks"])
+        assert label == order[newest], (task, label, order[newest])
 
 
 def test_every_published_results_board_is_catalogued():

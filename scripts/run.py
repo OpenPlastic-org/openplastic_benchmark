@@ -50,11 +50,15 @@ MODEL_NAME = "identity_polymer_baseline"
 MASTER_VERSION = "v0.0.1"
 MASTER = ROOT / "data" / "master" / MASTER_VERSION
 DATASET_VERSION = MASTER_VERSION
-RESULTS_VERSION = "v0.0.11"
+RESULTS_VERSIONS = {
+    "temperature": "v0.0.11",
+    "ph": "v0.0.11",
+    "degradation": "v0.2.0",
+}
 PROTOCOLS = {
     "temperature": "v1.0",
     "ph": "ph_v0.5",
-    "degradation": "biodegradation_v0.1",
+    "degradation": "biodegradation_v0.2",
 }
 VIEW_FILES = {
     "temperature": ("views/temperature/optimal_temperature.jsonl",),
@@ -388,7 +392,6 @@ def evaluate_degradation(rows: list[dict[str, Any]], splits: dict[str, Any],
                       f"{len(test)} test measurements")
 
     endpoint_metrics: dict[str, Any] = {}
-    all_scores: list[float] = []
     for endpoint in endpoints:
         per_ep: list[dict[str, Any]] = []
         for repeat in sorted(per_repeat):
@@ -405,11 +408,18 @@ def evaluate_degradation(rows: list[dict[str, Any]], splits: dict[str, Any],
         summary["n_records_per_repeat"] = int(per_ep[0]["n_records"])
         summary["n_papers_per_repeat"] = int(per_ep[0]["n_papers"])
         endpoint_metrics[endpoint] = summary
-        all_scores.append(summary["score"])
 
+    weights = dict(config["score"]["weights"])
+    degradation_index = float(sum(weights[endpoint] *
+                                  endpoint_metrics[endpoint]["score"]
+                                  for endpoint in endpoints))
     metrics = {
+        "degradation_index": round(degradation_index, 4),
+        "overall_score": round(degradation_index, 4),
+        "score": round(degradation_index, 4),
+        "weights": weights,
+        "formula": config["score"]["formula"],
         "endpoints": endpoint_metrics,
-        "mean_endpoint_score": round(float(np.mean(all_scores)), 4),
         "n_samples_per_repeat": int(sum(
             m["n_records_per_repeat"] for m in endpoint_metrics.values())),
         "train_seconds": round(float(np.mean(train_times)), 3),
@@ -418,7 +428,8 @@ def evaluate_degradation(rows: list[dict[str, Any]], splits: dict[str, Any],
         "model": {
             "tiers": list(B.TIERS), "selection": "most_specific",
             "inputs": list(B.SAMPLE_FIELDS),
-            "endpoints": endpoints, "separate_endpoint_models": True,
+            "endpoints": endpoints, "endpoint_aware_training": True,
+            "separate_endpoint_models": False,
         },
     }
     final_model = B.fit_degradation(rows)
@@ -479,7 +490,7 @@ def run_task(task: str) -> dict[str, Any]:
             "base_seed": splits["base_seed"],
         },
         "protocol_version": PROTOCOLS[task],
-        "results_version": RESULTS_VERSION,
+        "results_version": RESULTS_VERSIONS[task],
         "parameters": {
             "tier_order": list(B.TIERS),
             "selection": "most_specific",
@@ -520,7 +531,7 @@ def run_task(task: str) -> dict[str, Any]:
             fold_metrics=fold_metrics,
             dataset_version=DATASET_VERSION,
             protocol_version=PROTOCOLS[task],
-            results_version=RESULTS_VERSION,
+            results_version=RESULTS_VERSIONS[task],
         )
     except Exception as exc:
         tracking.fail_run(run_path, f"{type(exc).__name__}: {exc}")

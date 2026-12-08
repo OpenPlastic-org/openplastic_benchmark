@@ -7,7 +7,7 @@
   "affiliation": "OpenPlastic",
   "architecture": "Four-tier hierarchical lookup: enzyme x polymer -> enzyme -> polymer -> global",
   "inputs": "Enzyme identity (enzyme_id, or the SHA-256 of a confirmed sequence) and polymer identity",
-  "prediction": "The mean of the most specific available training group, returned as three temperatures, one optimal pH or one degradation percentage depending on the task; each degradation endpoint is fitted separately.",
+  "prediction": "The mean of the most specific available training group, returned as three temperatures, one optimal pH or one degradation percentage for the requested endpoint. Degradation keeps one lookup table per endpoint and reports one weighted Degradation Index.",
   "aliases": [
     "Enzyme-Polymer Lookup",
     "Enzyme–Polymer Lookup",
