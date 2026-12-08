@@ -97,7 +97,7 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
     <a href="?task=temperature" class="tasklink" data-task="temperature">Temperature</a>
     <a href="?task=ph" class="tasklink" data-task="ph">Optimal pH</a>
     <a href="biodegradation.html">Biodegradation</a>
-    <a href="#leaderboard">Latest model</a>
+    <a href="#leaderboard">Leaderboard</a>
     <a href="#unified">Run history</a>
     <a href="#data">Data</a>
     <a href="#method">Method</a>
@@ -121,7 +121,19 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
   </div>
 
   <section class="wrap" id="leaderboard">
-    <h2>Latest successful model</h2>
+    <h2 id="leaderboard-title">Current leaderboard</h2>
+    <p class="sub" id="leaderboard-caption">Loading release…</p>
+    <p class="sub" id="lb-sub">Loading…</p>
+    <div class="controls" id="lb-controls" hidden>
+      <label for="metric">Rank by</label>
+      <select id="metric"></select>
+      <span id="lb-count" style="color:var(--muted)"></span>
+    </div>
+    <div id="lb-body"></div>
+  </section>
+
+  <section class="wrap" id="latest">
+    <h2>Latest successful run</h2>
     <p class="sub" id="latest-sub">Loading…</p>
     <div id="latest-model"></div>
   </section>
@@ -143,18 +155,6 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
     <details style="margin-top:18px">
       <summary class="sub" style="cursor:pointer">All tracked and historical runs</summary>
       <div id="unified-history" style="margin-top:12px"></div>
-      <details style="margin-top:14px" id="historical-leaderboard">
-        <summary class="sub" style="cursor:pointer">Historical leaderboard (published results)</summary>
-        <div style="margin-top:12px">
-          <p class="sub" id="lb-sub">Loading…</p>
-          <div class="controls" id="lb-controls" hidden>
-            <label for="metric">Rank by</label>
-            <select id="metric"></select>
-            <span id="lb-count" style="color:var(--muted)"></span>
-          </div>
-          <div id="lb-body"></div>
-        </div>
-      </details>
     </details>
   </section>
 
@@ -893,8 +893,8 @@ async function renderUnified() {
     const legacy = entries.filter(e => e.legacy).length;
     document.getElementById('unified-history').innerHTML =
       `<p class="sub">${entries.length} runs: ${entries.length - legacy} tracked locally, ` +
-      `${legacy} imported historical runs preserved read-only. The published historical ` +
-      `leaderboard is available in <a href="#historical-leaderboard">run history</a> below.</p>` + runTable(entries);
+      `${legacy} imported historical runs preserved read-only. Published results for the ` +
+      `selected release are shown in the leaderboard above.</p>` + runTable(entries);
   } catch (err) {
     sub.innerHTML = `<span class="err">Could not load the unified dataset or run ` +
       `registry: ${esc(err.message)}. Serve the repository over HTTP.</span>`;
@@ -911,6 +911,11 @@ async function main() {
     DATA_VERSION = releaseInfo.dataset_version || DATASET;
     renderReleaseLinks();
     renderReleaseNote();
+    const status = RELEASE && RELEASE.status === 'current' ? 'Current' : 'Archived';
+    document.getElementById('leaderboard-title').textContent =
+      `${status} leaderboard${RELEASE ? ' · ' + RELEASE.release : ''}`;
+    document.getElementById('leaderboard-caption').innerHTML =
+      document.getElementById('release-note').innerHTML;
     const lb = await fetch(`${RESULTS_BASE}/${DATASET}/leaderboard.json`,
                            {cache: 'no-cache'}).then(r => r.json());
     CATALOG = await CATALOG_READY;
@@ -1011,15 +1016,10 @@ async function main() {
 }
 main();
 
-// Existing archive links (?dataset=...) open the historical leaderboard directly.
+// Existing archive links (?dataset=...) scroll to the selected release's board.
 if (PARAMS.has('dataset') || PARAMS.has('leaderboard')) {
-  let node = document.getElementById('historical-leaderboard');
-  while (node && node.tagName === 'DETAILS') {
-    node.open = true;
-    node = node.parentElement ? node.parentElement.closest('details') : null;
-  }
-  const hist = document.getElementById('historical-leaderboard');
-  if (hist) hist.scrollIntoView();
+  const board = document.getElementById('leaderboard');
+  if (board) board.scrollIntoView();
 }
 </script>
 </body>
