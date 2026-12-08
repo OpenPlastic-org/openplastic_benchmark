@@ -1,9 +1,15 @@
-"""Separate endpoint boards; incompatible percentages are never averaged together.
+"""Per-endpoint boards plus the declared weighted summary.
 
 Reads every ``results/biodegradation/<version>/models/*.json`` and writes
 ``leaderboard.json`` and ``leaderboard.csv`` in the same directory. Pure aggregation:
 it never runs a model. Archived Data 1.6 results and unified Data 2.0 results use the
 same builder because the verifier reads each result file's own dataset declaration.
+
+The Data 2.0 board also publishes a weighted summary: 45% mass loss, 45%
+depolymerization and 10% conversion. Each component is still the endpoint's own
+``100 - MAE`` score; raw percentage labels are never pooled across endpoints. This is
+a leaderboard aggregate, not a replacement for the individual endpoint boards. The
+archived Data 1.6 board keeps its original endpoint-only schema.
 
     python scripts/make_biodegradation_leaderboard.py --version v0.0.11
 """
@@ -21,6 +27,76 @@ sys.path.insert(0, str(ROOT))
 from benchmark.biodegradation import load_config  # noqa: E402
 from scripts.leaderboard_selection import select_entries  # noqa: E402
 from scripts.verify_biodegradation_results import verify  # noqa: E402
+
+# The weighted summary is published for the unified Data 2.0 release. The archived
+# Data 1.6 board remains exactly as published under its original endpoint-only schema.
+WEIGHTED_SCORE_VERSIONS = {"v0.0.11"}
+WEIGHTED_SCORE_WEIGHTS = {
+    "mass_loss_percent": 0.45,
+    "depolymerization_percent": 0.45,
+    "conversion_percent": 0.10,
+}
+
+
+def build_weighted_score(boards: dict[str, list[dict]], version: str):
+    """Combine existing endpoint scores; never recompute or retrain a model."""
+    if version not in WEIGHTED_SCORE_VERSIONS:
+        return None
+    models: dict[str, dict] = {}
+    for endpoint, weight in WEIGHTED_SCORE_WEIGHTS.items():
+        for row in boards.get(endpoint, []):
+            entry = models.setdefault(row["submission_id"], {
+                "submission_id": row["submission_id"],
+                "submission_name": row["submission_name"],
+                "name": row["name"],
+                "endpoints": {},
+            })
+            entry["endpoints"][endpoint] = {
+                "weight": weight,
+                "score": row["score"],
+                "mae": row["mae"],
+                "rmse": row["rmse"],
+                "r2": row["r2"],
+                "paper_macro_mae": row["paper_macro_mae"],
+                "n_records": row["n_records"],
+                "n_papers": row["n_papers"],
+                "exploratory": row["exploratory"],
+            }
+    rows = []
+    for entry in models.values():
+        if set(entry["endpoints"]) != set(WEIGHTED_SCORE_WEIGHTS):
+            continue
+        entry["score"] = sum(
+            weight * entry["endpoints"][endpoint]["score"]
+            for endpoint, weight in WEIGHTED_SCORE_WEIGHTS.items())
+        rows.append(entry)
+    rows.sort(key=lambda row: (
+        -row["score"],
+        -row["endpoints"]["mass_loss_percent"]["score"],
+        -row["endpoints"]["depolymerization_percent"]["score"],
+        row["submission_id"],
+    ))
+    for rank, row in enumerate(rows, 1):
+        row["rank"] = rank
+    conversion = (boards.get("conversion_percent") or [{}])[0]
+    return {
+        "formula": ("0.45 * mass_loss_score + 0.45 * depolymerization_score "
+                    "+ 0.10 * conversion_score"),
+        "weights": dict(WEIGHTED_SCORE_WEIGHTS),
+        "score_definition": ("Each component is the endpoint score (100 - MAE in "
+                             "percentage points); the weighted score is on the same "
+                             "0-100 scale."),
+        "ranking": ("Weighted score descending; ties broken by mass-loss score, then "
+                    "depolymerization score, then submission id."),
+        "conversion_coverage": {
+            "n_records": conversion.get("n_records"),
+            "n_papers": conversion.get("n_papers"),
+            "largest_paper_fraction": conversion.get("largest_paper_fraction"),
+            "exploratory": conversion.get("exploratory"),
+            "empty_folds": conversion.get("empty_folds"),
+        },
+        "models": rows,
+    }
 
 
 def main() -> int:
@@ -88,6 +164,12 @@ def main() -> int:
     dataset_path = next(iter(declared_paths),
                         "data/dataset/biodegradation/" + config["dataset_version"])
     conversion_papers = (boards.get("conversion_percent") or [{}])[0].get("n_papers")
+    weighted_board = build_weighted_score(boards, version)
+    combination = (
+        "Endpoint scores stay separate; the Data 2.0 board also reports a 45/45/10 "
+        "weighted summary. Raw labels are never pooled across endpoints."
+        if weighted_board is not None
+        else "Endpoint scores are separate and are never averaged.")
 
     result = {
         "task": "biodegradation_percentage",
@@ -96,7 +178,7 @@ def main() -> int:
         "dataset_path": dataset_path,
         "protocol_version": config["protocol_version"],
         "score_definition": "100 - MAE (percentage points)",
-        "combination": "Endpoint scores are separate and are never averaged.",
+        "combination": combination,
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "input_schema_sha256": (next(iter(schema_hashes))
                                 if len(schema_hashes) == 1 else None),
@@ -107,6 +189,8 @@ def main() -> int:
             "and is exploratory. Paper splits are not sequence-disjoint."
         ),
     }
+    if weighted_board is not None:
+        result["weighted_score"] = weighted_board
     (base / "leaderboard.json").write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n")
     flat = [dict(endpoint=k, **row) for k, rows in boards.items() for row in rows]
@@ -115,12 +199,42 @@ def main() -> int:
             writer = csv.DictWriter(handle, fieldnames=list(flat[0]))
             writer.writeheader()
             writer.writerows(flat)
+    if weighted_board:
+        weighted_rows = []
+        coverage = weighted_board["conversion_coverage"]
+        for row in weighted_board["models"]:
+            components = row["endpoints"]
+            weighted_rows.append({
+                "rank": row["rank"],
+                "submission_id": row["submission_id"],
+                "submission_name": row["submission_name"],
+                "weighted_score": round(row["score"], 6),
+                "formula": weighted_board["formula"],
+                **{f"{endpoint}_weight": weight
+                   for endpoint, weight in WEIGHTED_SCORE_WEIGHTS.items()},
+                **{f"{endpoint}_score": components[endpoint]["score"]
+                   for endpoint in WEIGHTED_SCORE_WEIGHTS},
+                **{f"{endpoint}_mae": components[endpoint]["mae"]
+                   for endpoint in WEIGHTED_SCORE_WEIGHTS},
+                "conversion_n_records": coverage["n_records"],
+                "conversion_n_papers": coverage["n_papers"],
+                "conversion_largest_paper_fraction": coverage["largest_paper_fraction"],
+                "conversion_empty_folds": coverage["empty_folds"],
+                "conversion_exploratory": coverage["exploratory"],
+            })
+        with (base / "weighted_leaderboard.csv").open("w", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(weighted_rows[0]))
+            writer.writeheader()
+            writer.writerows(weighted_rows)
     for endpoint, rows in boards.items():
         for row in rows:
             print(endpoint, row["submission_name"], "MAE", round(row["mae"], 3),
                   "RMSE", round(row["rmse"], 3), "R2",
                   None if row["r2"] is None else round(row["r2"], 3),
                   "Score", round(row["score"], 3))
+    if weighted_board:
+        for row in weighted_board["models"]:
+            print("weighted", row["submission_name"], "Score", round(row["score"], 3))
     return 0
 
 

@@ -52,6 +52,6 @@ through the `?dataset=` alias.
 - Added immutable, timestamped run tracking with `runs/registry.json` and `runs/latest.json`.
 - Imported published temperature, pH and biodegradation results as read-only legacy metadata under `runs/legacy/`.
 - Added the unified `data/master/v0.0.1` dataset with temperature, pH and degradation views, a shared paper-level split, and preserved missing labels/provenance.
-- Added unified biodegradation evaluation under `results/biodegradation/v0.0.11/`: mass loss, depolymerization and conversion are fitted and scored separately, and endpoint scores are never averaged.
+- Added unified biodegradation evaluation under `results/biodegradation/v0.0.11/`: mass loss, depolymerization and conversion are fitted and scored separately. The Data 2.0 leaderboard also reports a declared weighted summary — 45% mass loss + 45% depolymerization + 10% conversion, each component being the endpoint's `100 − MAE` score — while retaining every endpoint metric. Raw labels are never pooled, and the archived Data 1.6 board keeps its endpoint-only schema.
 - The website now shows the selected release's leaderboard directly, including all five temperature models, all five optimal-pH models and the three degradation models, each with a clickable inline description; archived releases remain available through the release selector.
 - Historical datasets, results, protocols and website URLs are unchanged.

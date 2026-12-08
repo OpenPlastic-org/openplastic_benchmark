@@ -884,8 +884,9 @@ async function renderUnified() {
       runTable(latestEntries) +
       `<p class="sub" style="margin-top:9px">Temperature and pH scores are the frozen ` +
       `OpenPlastic scores. Degradation keeps three separate endpoint models; every ` +
-      `endpoint score is listed on its own line and is never averaged. A dash means the ` +
-      `run recorded no comparable score.</p>`;
+      `endpoint score is listed on its own line. The degradation leaderboard also ` +
+      `publishes a declared 45/45/10 weighted summary of those endpoint scores. A dash ` +
+      `means the run recorded no comparable score.</p>`;
 
     const entries = (registry.runs || []).slice().sort((a, b) =>
       String(b.finished_utc || b.created_utc || '').localeCompare(

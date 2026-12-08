@@ -84,8 +84,10 @@ weights, splits, or past results to move a number.
   `results/biodegradation/v0.1.0/` is the frozen Data 1.6 archive. Evaluate with
   `scripts/evaluate_unified_degradation.py`, and pass `--version` explicitly to the
   degradation verifier and leaderboard builder. Mass loss, depolymerization and
-  conversion are fitted and scored separately and must never be averaged; conversion
-  has six papers, so four shared folds carry no labels for that endpoint.
+  conversion are fitted and scored separately; the current board also reports a
+  declared weighted summary (45% mass loss, 45% depolymerization, 10% conversion)
+  without pooling raw percentage labels. Conversion has six papers, so four shared
+  folds carry no labels for that endpoint.
 - Missing values are `null`, never zero-filled. PAZY assays in `combined.jsonl` are
   excluded from training and scoring. Pairwise comparisons are not optima (12,418 pairs
   from 1,588 experiments). Field semantics, including which features are known before an

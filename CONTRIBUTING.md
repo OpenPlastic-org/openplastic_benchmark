@@ -25,7 +25,8 @@ value in the physical pH scale [0, 14] — no grid, no rounding).
 `scripts/validate_biodegradation_submission.py` and
 `scripts/evaluate_unified_degradation.py` (below). `predict` returns one percentage in
 [0, 100]. The evaluator fits and scores mass loss, depolymerization and conversion
-separately; never average the three endpoint scores.
+separately. The Data 2.0 leaderboard also publishes a declared 45/45/10 weighted
+summary of the three endpoint scores; raw percentage labels are never pooled.
 
 ## 2. Implement two functions
 

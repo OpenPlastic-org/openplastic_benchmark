@@ -3,8 +3,8 @@
 The unified master dataset carries every degradation label and the shared paper-level
 split that temperature and pH also use. This runner applies the frozen
 ``biodegradation_v0.1`` protocol independently to mass loss, depolymerization and
-conversion: one model per endpoint, one score per endpoint, and no averaging across
-endpoints.
+conversion: one model per endpoint and one score per endpoint. The leaderboard builder
+may add a declared 45/45/10 summary; this runner never averages endpoints itself.
 
 Examples
 --------

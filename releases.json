@@ -729,7 +729,7 @@
           "dataset_version": "v0.0.1",
           "dataset_path": "data/master/v0.0.1",
           "protocol_version": "biodegradation_v0.1",
-          "major_changes": "First unified biodegradation release on data/master/v0.0.1: mass loss, depolymerization and conversion are fitted and scored separately on the shared paper-level 3x5 cross-paper split, with a three-model representative roster. Endpoint scores are never averaged.",
+          "major_changes": "First unified biodegradation release on data/master/v0.0.1: mass loss, depolymerization and conversion are fitted and scored separately on the shared paper-level 3x5 cross-paper split, with a three-model representative roster. The leaderboard also reports a declared weighted summary (45% mass loss, 45% depolymerization, 10% conversion) of the endpoint scores, which remain published separately.",
           "dataset_card": "data/master/v0.0.1/README.md",
           "original_dataset_name": "Unified OpenPlastic master dataset v0.0.1",
           "data_label": "Data 2.0",

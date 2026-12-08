@@ -188,7 +188,7 @@
         "biodegradation_seqpoly",
         "identity_polymer_baseline"
       ],
-      "note": "Three representative models: a polymer median prior, a transparent enzyme\u2013polymer lookup and a sequence\u2013polymer ensemble. No redundant degradation configurations exist in the repository; EnzymeOnly and coverage-ensemble ablations belong to the temperature task. Each endpoint has its own model and score, and endpoint scores are never averaged.",
+      "note": "Three representative models: a polymer median prior, a transparent enzyme\u2013polymer lookup and a sequence\u2013polymer ensemble. No redundant degradation configurations exist in the repository; EnzymeOnly and coverage-ensemble ablations belong to the temperature task. Each endpoint has its own model and score; the Data 2.0 leaderboard also reports a declared 45/45/10 weighted summary of those endpoint scores.",
       "versions": {
         "v0.1.0": [
           "biodegradation_baseline_polymer_only",

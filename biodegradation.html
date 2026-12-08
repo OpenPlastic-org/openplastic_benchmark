@@ -12,24 +12,31 @@
 <div class="eyebrow">OpenPlastic · independent trial task</div>
 <h1>How much polymer degradation is reported?</h1>
 <p class="lede">Sequence and polymer inputs only. Quantitative percentage labels from PlasticDB and PAzY, evaluated on held-out papers.</p>
-<p>Mass loss, depolymerization and conversion have separate models and separate scores. Their scores are never combined or averaged. Temperature, pH, buffer, reaction time, enzyme concentration and all other assay conditions are excluded from predictor inputs.</p>
+<p>Mass loss, depolymerization and conversion have separate models and separate scores. The Data 2.0 board also reports a declared weighted summary: <strong>45% mass loss + 45% depolymerization + 10% conversion</strong>. Raw percentage labels are never pooled across endpoints, and the individual endpoint boards remain authoritative. Temperature, pH, buffer, reaction time, enzyme concentration and all other assay conditions are excluded from predictor inputs.</p>
 
 <section class="panel" id="latest">
 <div class="eyebrow">Latest successful model</div>
 <h2 id="latest-model">Loading…</h2>
 <p id="latest-meta" class="note">Loading <code>runs/latest.json</code>…</p>
 <div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Model</th><th>Score ↑</th><th>MAE ↓</th><th>RMSE ↓</th><th>R² ↑</th><th>Records</th></tr></thead><tbody id="latest-endpoints"></tbody></table></div>
-<p class="note">Each endpoint is a separate regression model. Score = 100 − MAE, in percentage points; endpoint scores are listed separately and are never averaged.</p>
+<p class="note">Each endpoint is a separate regression model. Score = 100 − MAE, in percentage points. Endpoint scores are reported separately; the current board also shows a 45/45/10 weighted summary.</p>
 </section>
 
 <section class="panel" id="current">
 <div class="eyebrow">Release v0.0.11 · Data 2.0 · current leaderboard</div>
 <p id="current-sub" class="note">Loading <code>results/biodegradation/v0.0.11/leaderboard.json</code>…</p>
+<div id="weighted-current" hidden>
+<h3 style="margin:6px 0 8px;font-size:19px">Weighted degradation score</h3>
+<p id="weighted-formula" class="note"></p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Model</th><th>Weighted score ↑</th><th>Mass loss score</th><th>Depolymerization score</th><th>Conversion score</th></tr></thead><tbody id="models-weighted"></tbody></table></div>
+<p id="weighted-caveat" class="note"></p>
+</div>
+<h3 style="margin:22px 0 8px;font-size:19px">Per-endpoint leaderboards</h3>
 <div class="controls"><label for="endpoint-current">Measurement endpoint</label><select id="endpoint-current"><option value="mass_loss_percent">Mass loss (%)</option><option value="depolymerization_percent">Depolymerization (%)</option><option value="conversion_percent">Conversion (%) · exploratory</option></select></div>
 <p id="coverage-current" class="note">Loading published results…</p>
 <p id="warning-current" class="warning" hidden></p>
 <div class="table-wrap"><table><thead><tr><th>Model</th><th>Score ↑</th><th>MAE ↓</th><th>RMSE ↓</th><th>R² ↑</th><th>Paper-macro MAE ↓</th></tr></thead><tbody id="models-current"></tbody></table></div>
-<p class="note">Three representative models, each endpoint fitted and scored independently on the shared paper-level 3 × 5 split. Score = 100 − MAE in percentage points; endpoint scores are never averaged. Click a model name for its architecture, inputs and limitations.</p>
+<p class="note">Three representative models, each endpoint fitted and scored independently on the shared paper-level 3 × 5 split. Score = 100 − MAE in percentage points. Click a model name for its architecture, inputs and limitations.</p>
 </section>
 
 <section class="panel" id="master-data">
@@ -48,9 +55,9 @@
 <p class="note">Published historical rankings are kept separately from the current Data 2.0 board. Metrics pool out-of-fold predictions within each repeat and average three repeats; every endpoint completes its paper-held-out folds.</p>
 </details>
 
-<section class="details"><div><h2>What the models see</h2><p>Enzyme identity (or the SHA-256 of a confirmed sequence), sequence composition and polymer identity, depending on the model. No endpoint, temperature, pH, buffer, time, enzyme concentration or provenance field enters the inputs; the evaluator filters each endpoint separately. Click a model name for its exact architecture and inputs.</p></div><div><h2>What the score means</h2><p>The target is a reported outcome across varying experimental conditions. Because duration and assay conditions are omitted, this is neither an intrinsic enzyme efficiency estimate nor a prediction for a specified reaction time. Paper-level splits can still share identical or homologous sequences.</p></div></section>
+<section class="details"><div><h2>What the models see</h2><p>Enzyme identity (or the SHA-256 of a confirmed sequence), sequence composition and polymer identity, depending on the model. No endpoint, temperature, pH, buffer, time, enzyme concentration or provenance field enters the inputs; the evaluator filters each endpoint separately. Click a model name for its exact architecture and inputs.</p></div><div><h2>What the score means</h2><p>The target is a reported outcome across varying experimental conditions. Because duration and assay conditions are omitted, this is neither an intrinsic enzyme efficiency estimate nor a prediction for a specified reaction time. Paper-level splits can still share identical or homologous sequences. The weighted summary is a declared aggregation of endpoint scores (45/45/10), not a claim that raw percentages are interchangeable.</p></div></section>
 <p class="note">Only explicit numeric percentages in [0,100] are retained. Relative activity, concentrations, rates, molecular-weight changes, censored values, controls and ambiguous labels are excluded. PAzY sequence links require a unique exact protein-name match within the same DOI. Conservative shared-paper/polymer exclusions avoid counting overlapping database extractions twice.</p>
-<footer><a href="results/biodegradation/v0.0.11/leaderboard.json">Current leaderboard JSON</a> · <a href="results/biodegradation/v0.0.11/leaderboard.csv">CSV</a> · <a href="results/biodegradation/v0.1.0/leaderboard.json">Data 1.6 archive</a> · <a href="data/master/v0.0.1/views/degradation/dataset_card.md">Dataset card</a> · <a href="data/master/v0.0.1/views/degradation/feature_schema.json">Input schema</a> · <a href="data/master/v0.0.1/views/degradation/measurements.jsonl">Measurements</a><p>Code MIT · PlasticDB-derived data CC BY 4.0 · supplied PAzY export has no stated licence.</p></footer>
+<footer><a href="results/biodegradation/v0.0.11/leaderboard.json">Current leaderboard JSON</a> · <a href="results/biodegradation/v0.0.11/weighted_leaderboard.csv">Weighted CSV</a> · <a href="results/biodegradation/v0.0.11/leaderboard.csv">Endpoint CSV</a> · <a href="results/biodegradation/v0.1.0/leaderboard.json">Data 1.6 archive</a> · <a href="data/master/v0.0.1/views/degradation/dataset_card.md">Dataset card</a> · <a href="data/master/v0.0.1/views/degradation/feature_schema.json">Input schema</a> · <a href="data/master/v0.0.1/views/degradation/measurements.jsonl">Measurements</a><p>Code MIT · PlasticDB-derived data CC BY 4.0 · supplied PAzY export has no stated licence.</p></footer>
 </main><script>
 const ENDPOINT_LABELS = {
   mass_loss_percent: 'Mass loss (%)',
@@ -198,6 +205,57 @@ async function loadMaster() {
 
 async function loadBoard(url, ids, options = {}) {
   let board;
+  const renderWeighted = () => {
+    if (!ids.weighted) return;
+    const box = document.getElementById(ids.weighted);
+    const weighted = board.weighted_score;
+    const rows = weighted && weighted.models ? weighted.models : [];
+    if (!rows.length) { box.hidden = true; return; }
+    box.hidden = false;
+    document.getElementById(ids.weightedFormula).textContent =
+      `${weighted.formula}. ${weighted.score_definition}`;
+    const coverage = weighted.conversion_coverage || {};
+    const notes = [];
+    if (coverage.n_papers != null) notes.push(`only ${coverage.n_papers} papers`);
+    if (coverage.largest_paper_fraction != null) {
+      notes.push(`the largest supplies ${(coverage.largest_paper_fraction * 100).toFixed(1)}% of records`);
+    }
+    if (coverage.empty_folds != null) {
+      notes.push(`${coverage.empty_folds} shared folds carry no conversion labels`);
+    }
+    document.getElementById(ids.weightedCaveat).textContent =
+      `Conversion carries 10% of the weighted score but ` +
+      (notes.length ? notes.join('; ') : 'has limited coverage') +
+      '. It is exploratory; the per-endpoint boards below remain the detailed record.';
+    const body = document.getElementById(ids.modelsWeighted);
+    body.replaceChildren();
+    for (const row of rows) {
+      const tr = document.createElement('tr');
+      const rank = document.createElement('td');
+      rank.textContent = row.rank;
+      tr.append(rank);
+      const nameCell = document.createElement('td');
+      nameCell.className = 'mname';
+      const btn = document.createElement('button');
+      btn.dataset.id = row.submission_id || row.name;
+      btn.textContent = modelDisplayName(row.submission_id || row.name, row.name,
+                                         options.version);
+      nameCell.append(btn);
+      tr.append(nameCell);
+      const weightedScore = document.createElement('td');
+      weightedScore.className = 'score';
+      weightedScore.textContent = fmt(row.score);
+      tr.append(weightedScore);
+      for (const endpoint of ['mass_loss_percent', 'depolymerization_percent',
+                              'conversion_percent']) {
+        const td = document.createElement('td');
+        td.textContent = fmt(row.endpoints?.[endpoint]?.score);
+        tr.append(td);
+      }
+      body.append(tr);
+    }
+    bindModelDetails(rows, body);
+  };
   const render = () => {
     const rows = board.endpoints[document.getElementById(ids.endpoint).value] || [];
     const first = rows[0];
@@ -244,8 +302,10 @@ async function loadBoard(url, ids, options = {}) {
     if (ids.sub) {
       document.getElementById(ids.sub).textContent =
         `${options.label || 'Data'} · dataset ${board.dataset_version} · results ${board.results_version} · ` +
-        `protocol ${board.protocol_version} · endpoint scores are separate and never averaged.`;
+        `protocol ${board.protocol_version} · endpoint scores are separate` +
+        (board.weighted_score ? '; the weighted summary uses 45% mass loss, 45% depolymerization and 10% conversion.' : '.');
     }
+    renderWeighted();
     render();
   } catch {
     document.getElementById(ids.coverage).textContent =
@@ -258,6 +318,8 @@ loadMaster();
 loadBoard('results/biodegradation/v0.0.11/leaderboard.json', {
   endpoint: 'endpoint-current', coverage: 'coverage-current',
   warning: 'warning-current', models: 'models-current', sub: 'current-sub',
+  weighted: 'weighted-current', weightedFormula: 'weighted-formula',
+  weightedCaveat: 'weighted-caveat', modelsWeighted: 'models-weighted',
 }, {label: 'Data 2.0 (master)', errorPrefix: 'Current Data 2.0 results'});
 loadBoard('results/biodegradation/v0.1.0/leaderboard.json', {
   endpoint: 'endpoint', coverage: 'coverage',

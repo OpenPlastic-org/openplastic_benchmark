@@ -25,7 +25,9 @@ Machine-readable: [`results/v0.0.11/leaderboard.json`](results/v0.0.11/leaderboa
 [`leaderboard.csv`](results/v0.0.11/leaderboard.csv), the pH board at
 [`results/ph/v0.0.11/leaderboard.json`](results/ph/v0.0.11/leaderboard.json), and the
 separate mass-loss, depolymerization and conversion boards at
-[`results/biodegradation/v0.0.11/leaderboard.json`](results/biodegradation/v0.0.11/leaderboard.json).
+[`results/biodegradation/v0.0.11/leaderboard.json`](results/biodegradation/v0.0.11/leaderboard.json),
+which also carries the declared 45/45/10 weighted summary
+([`weighted_leaderboard.csv`](results/biodegradation/v0.0.11/weighted_leaderboard.csv)).
 The earlier `v1.0.1` temperature board remains archived at
 [`results/v1.0.1/leaderboard.json`](results/v1.0.1/leaderboard.json), and the Data 1.6
 degradation board at
@@ -456,19 +458,25 @@ PAZY export has no licence declaration; no combined licence is asserted —
 
 The independent [biodegradation leaderboard](biodegradation.html) asks a third
 question: **how much of a plastic degrades**, measured as mass loss, depolymerization
-or conversion percentage. Each endpoint is fitted and scored separately — model scores
-are never averaged across incompatible measurements. Inputs are enzyme sequence and
+or conversion percentage. Each endpoint is fitted and scored separately. The Data 2.0
+board also reports a declared weighted summary: **45% mass-loss score + 45%
+depolymerization score + 10% conversion score**, where each component is that
+endpoint's `100 − MAE` score. Raw percentage labels are never pooled across endpoints,
+and the individual endpoint boards remain authoritative. Inputs are enzyme sequence and
 polymer information only; temperature, pH, buffer, reaction time and enzyme
 concentration are excluded. Each endpoint runs three repeats of five paper-held-out
 folds, with model selection inside the training papers only. MAE and RMSE are in
-percentage points, R² is reported, and Score = 100 − MAE. Conversion is exploratory
-because only six papers label it.
+percentage points, R² is reported, and Score = 100 − MAE. Conversion receives only 10%
+of the weighted summary because just six papers label it and it is exploratory.
 
 The current board is `results/biodegradation/v0.0.11/`, evaluated on the Data 2.0
 master degradation view (`data/master/v0.0.1/views/degradation/`) with the same shared
 paper-level split as temperature and pH (5,243 labels over 241 papers; 2,151 mass loss,
-1,782 depolymerization and 1,310 conversion). The archived Data 1.6 board remains at
-`results/biodegradation/v0.1.0/` under its original protocol and names.
+1,782 depolymerization and 1,310 conversion). The weighted summary and its component
+scores are in `results/biodegradation/v0.0.11/weighted_leaderboard.csv`; the
+per-endpoint metrics stay in `leaderboard.json` and `leaderboard.csv`. The archived
+Data 1.6 board remains at `results/biodegradation/v0.1.0/` under its original protocol
+and names, without the weighted summary.
 
 | Canonical ID | Display name |
 | --- | --- |
