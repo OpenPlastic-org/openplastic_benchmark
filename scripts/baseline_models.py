@@ -241,6 +241,31 @@ def predict_ph(model: dict[str, Any], sample: dict[str, Any]) -> float:
     return float(value)
 
 
+def fit_degradation_endpoint(rows: Iterable[dict[str, Any]]) -> dict[str, Any]:
+    """Fit one endpoint's lookup when the evaluator routes endpoints separately.
+
+    The official task evaluator calls ``train`` once per endpoint and never exposes the
+    endpoint as a feature. This keeps a single regression table per fit (and therefore
+    per endpoint) without mixing mass loss, depolymerization or conversion labels.
+    """
+    rows = list(rows)
+    return {
+        "task": "degradation",
+        "endpoints": ["endpoint"],
+        "selection": "most_specific",
+        "tables": {"endpoint": _fit_regression(rows, "degradation_percent")},
+        "n_train_records": sum(
+            1 for r in rows if r.get("degradation_percent") is not None),
+        "n_train_papers": len({r.get("paper_id") for r in rows}),
+    }
+
+
+def predict_degradation_endpoint(model: dict[str, Any],
+                                 sample: dict[str, Any]) -> float:
+    value = _predict_value(model["tables"]["endpoint"], sample, 0.0, 100.0)
+    return 0.0 if value is None else float(value)
+
+
 def predict_degradation(model: dict[str, Any], sample: dict[str, Any],
                         endpoint: str | None = None) -> float | dict[str, float]:
     endpoints = [endpoint] if endpoint else list(model["endpoints"])

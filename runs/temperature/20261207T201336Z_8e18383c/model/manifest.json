@@ -1,0 +1,22 @@
+{
+  "source": "/Users/cola/GitHub/openplastic_benchmark/src/models/baseline_plastic_only",
+  "kind": "source_snapshot",
+  "files": {
+    "README.md": {
+      "sha256": "b6ccc7e249715c05825062465c323d69ddb53c1cd45f6dc65184e8c4ccb4ec66",
+      "bytes": 1839
+    },
+    "metadata.json": {
+      "sha256": "9e47a918608498eccb5402524bc593e9a2252caeac7664f3eb81c88def5cbd33",
+      "bytes": 907
+    },
+    "model.py": {
+      "sha256": "6f4ad62234997c2bbd3ec16c92277dbb62d0af306301ae04b4638783fbc4b3bf",
+      "bytes": 5114
+    },
+    "requirements.txt": {
+      "sha256": "f7c7dbf4ef41bc7b7949967b58680bb3aa414a59e68a777244e9c18e1cf2193b",
+      "bytes": 54
+    }
+  }
+}

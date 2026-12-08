@@ -1,0 +1,2 @@
+[2026-12-08T14:41:24Z] task=degradation dataset=v0.0.1 split=cross_paper 3x5 model=biodegradation_seqpoly
+[2026-12-08T14:41:24Z] endpoint scores: mass_loss_percent=72.051, depolymerization_percent=71.074, conversion_percent=66.247

@@ -1,0 +1,2 @@
+[2026-12-07T20:13:36Z] task=temperature dataset=v0.0.1 split=cross_paper 3x5 model=baseline_plastic_only
+[2026-12-07T20:13:36Z] metrics: openplastic_score=41.1804

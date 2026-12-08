@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "run_id": "20261207T203750Z_4756b9d0",
+  "task": "temperature",
+  "model": "openplastic_coverage_ensemble",
+  "model_source": "/Users/cola/GitHub/openplastic_benchmark/src/models/openplastic_coverage_ensemble",
+  "project_version": "v0.0.1",
+  "status": "completed",
+  "legacy": false,
+  "created_utc": "2026-12-07T20:37:50Z",
+  "started_utc": "2026-12-07T20:37:50Z",
+  "finished_utc": "2026-12-07T20:37:50Z",
+  "command": "/Users/cola/GitHub/openplastic_benchmark/.venv/bin/python scripts/evaluate_unified.py --model active",
+  "artifacts": {
+    "config": "config.yaml",
+    "metrics": "metrics.json",
+    "predictions": "predictions.parquet",
+    "fold_metrics": "fold_metrics.csv",
+    "log": "run.log",
+    "model": "model",
+    "model_manifest": "model/manifest.json"
+  },
+  "dataset_version": "v0.0.1",
+  "protocol_version": "v1.0",
+  "results_version": "v0.0.11",
+  "metrics": {
+    "openplastic_score": 58.8123
+  },
+  "summary": {
+    "directory": "openplastic_coverage_ensemble",
+    "name": "LightGBM\u2013Multi-Strategy Ensemble",
+    "version": "1.0.0",
+    "author": "OpenPlastic",
+    "affiliation": "OpenPlastic",
+    "description": "Paper-validated ensemble of outcome-distribution trees, regression densities and weak ordinal pairwise supervision; recommends three temperatures by marginal coverage under the benchmark tolerance.",
+    "architecture": "Multi-strategy outcome ensemble: LightGBM classifiers, regressors and ordinal models, plus ExtraTrees and RandomForest alternatives, followed by a greedy coverage decoder",
+    "inputs": "Schema features plus polymer, organism and enzyme identity, amino-acid composition, and optional pairwise comparisons",
+    "prediction": "Paper-disjoint inner folds select a forward mixture of outcome distributions; greedy marginal coverage then returns three temperatures.",
+    "github_url": "https://github.com/OpenPlastic-org/openplastic_benchmark",
+    "publication_url": null,
+    "license": "MIT",
+    "external_data": [],
+    "pretrained_models": [
+      "ESM-2 (facebook/esm2_t12_35M_UR50D), upstream feature components supplied by the benchmark; no additional weights loaded."
+    ],
+    "implements_score_temperature": false
+  }
+}

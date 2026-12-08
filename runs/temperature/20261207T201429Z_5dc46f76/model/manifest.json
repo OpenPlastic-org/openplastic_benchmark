@@ -1,0 +1,22 @@
+{
+  "source": "/Users/cola/GitHub/openplastic_benchmark/src/models/openplastic_reg_kernel",
+  "kind": "source_snapshot",
+  "files": {
+    "README.md": {
+      "sha256": "08281a705ac227d7df0e62fa5c41a79d6476fe2e76bb078672ecae7e4c944969",
+      "bytes": 1214
+    },
+    "metadata.json": {
+      "sha256": "879ce74b2364d8bd6357662b77090a63ce37c2ae6e3b6ec92f02817608bdad7a",
+      "bytes": 1284
+    },
+    "model.py": {
+      "sha256": "f83a6cb054f19e120eefd9ff692166c1afb21691fd6613438a6d3b0836868c17",
+      "bytes": 5928
+    },
+    "requirements.txt": {
+      "sha256": "3efe51a33a92648bc071b636cb8af66c0647c5e7f530308082a9a39800ae3a90",
+      "bytes": 44
+    }
+  }
+}

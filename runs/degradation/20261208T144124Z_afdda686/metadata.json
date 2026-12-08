@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "run_id": "20261208T144124Z_afdda686",
+  "task": "degradation",
+  "model": "biodegradation_seqpoly",
+  "model_source": "/Users/cola/GitHub/openplastic_benchmark/src/models/biodegradation_seqpoly",
+  "project_version": "v0.0.1",
+  "status": "completed",
+  "legacy": false,
+  "created_utc": "2026-12-08T14:41:24Z",
+  "started_utc": "2026-12-08T14:41:24Z",
+  "finished_utc": "2026-12-08T14:41:24Z",
+  "command": "/Users/cola/GitHub/openplastic_benchmark/.venv/bin/python scripts/evaluate_unified_degradation.py --model biodegradation_seqpoly --quiet",
+  "artifacts": {
+    "config": "config.yaml",
+    "metrics": "metrics.json",
+    "predictions": "predictions.parquet",
+    "fold_metrics": "fold_metrics.csv",
+    "log": "run.log",
+    "model": "model",
+    "model_manifest": "model/manifest.json"
+  },
+  "dataset_version": "v0.0.1",
+  "protocol_version": "biodegradation_v0.1",
+  "results_version": "v0.0.11",
+  "metrics": {
+    "endpoints": {
+      "mass_loss_percent": {
+        "mae": 27.948971,
+        "rmse": 33.66192,
+        "r2": -0.077421,
+        "score": 72.051029
+      },
+      "depolymerization_percent": {
+        "mae": 28.926416,
+        "rmse": 34.21071,
+        "r2": -0.066205,
+        "score": 71.073584
+      },
+      "conversion_percent": {
+        "mae": 33.75345,
+        "rmse": 34.032806,
+        "r2": -55.400111,
+        "score": 66.24655
+      }
+    }
+  },
+  "summary": {
+    "directory": "biodegradation_seqpoly",
+    "name": "Ridge\u2013Forest\u2013Boosting Ensemble (degradation)",
+    "version": "1.0.0",
+    "author": "OpenPlastic",
+    "affiliation": null,
+    "description": "A sequence-plus-polymer degradation model. Each endpoint is fitted and selected independently with paper-grouped nested validation.",
+    "architecture": "Per-endpoint nested selection among Ridge, ExtraTrees, HistGradientBoosting and a median fallback",
+    "inputs": "Amino-acid and dipeptide composition, shipped ESM-2 principal components, polymer and polymer class",
+    "prediction": "Separate mass-loss, depolymerization and conversion percentages; endpoint scores are never averaged.",
+    "limitations": "Sequence and polymer inputs cannot recover omitted assay conditions, so cross-paper generalization is weak (R2 is negative on every endpoint). Conversion is exploratory: six papers, dominated by one. Paper splits do not exclude homologous sequences.",
+    "github_url": null,
+    "publication_url": null,
+    "license": "MIT",
+    "external_data": [],
+    "pretrained_models": [
+      "Existing ESM-2 35M sequence components shipped by the benchmark; no new model weights downloaded."
+    ]
+  }
+}

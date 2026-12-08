@@ -69,7 +69,11 @@ def flatten(result: dict[str, Any]) -> dict[str, Any]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--version", default=None)
+    ap.add_argument("--version", default=None,
+                    help="results version (results/<version>/models)")
+    ap.add_argument("--dataset-version", default=None,
+                    help="dataset version stamped into the leaderboard "
+                         "(default: the version declared by the result files)")
     args = ap.parse_args()
 
     config = load_config()
@@ -93,6 +97,17 @@ def main() -> int:
 
     entries = select_entries(entries, 'temperature', version)
 
+    # A results directory can outlive its dataset version (the unified release
+    # re-uses the master dataset v0.0.1). Trust the version declared by the result
+    # files unless the caller pins it explicitly.
+    dataset_version = args.dataset_version or version
+    declared = {e["dataset_version"] for e in entries if e.get("dataset_version")}
+    if args.dataset_version is None and declared:
+        if len(declared) > 1:
+            raise SystemExit(
+                f"result files declare conflicting dataset versions: {sorted(declared)}")
+        dataset_version = declared.pop()
+
     boards: dict[str, Any] = {m: [
         {"rank": e["rank"], "submission_id": e["submission_id"],
          "submission_name": e["submission_name"], "value": e.get(m)}
@@ -102,7 +117,8 @@ def main() -> int:
     overall = rank_entries(entries, "openplastic_score", config)
     out = {
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "dataset_version": version,
+        "results_version": version,
+        "dataset_version": dataset_version,
         "protocol_version": config["protocol_version"],
         "score_definition": {
             "name": config["score"]["name"],
@@ -163,7 +179,7 @@ def main() -> int:
             print(f"  skipped {n}: {why}")
         return 0
 
-    print(f"{len(entries)} model(s), dataset {version}\n")
+    print(f"{len(entries)} model(s), dataset {dataset_version} (results {version})\n")
     print(f"{'rank':>4}  {'model':<28} {'score':>6}  {'mi1':>5} {'mi3':>5}  "
           f"{'ma1':>5} {'ma3':>5}  {'MAE':>5}")
     for e in overall:

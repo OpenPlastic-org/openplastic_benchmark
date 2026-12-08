@@ -1,0 +1,21 @@
+{
+  "task": "biodegradation_percentage",
+  "name": "Biodegradation-SeqPoly",
+  "version": "1.0.0",
+  "author": "OpenPlastic",
+  "description": "Sequence and polymer-only regression with nested paper-grouped selection of Ridge, Extra Trees, gradient boosting and a training-median fallback; separate endpoint fits.",
+  "external_data": [],
+  "pretrained_models": [
+    "Existing ESM-2 35M sequence components shipped by the benchmark; no new model weights downloaded."
+  ],
+  "license": "MIT",
+  "display_name": "Ridge\u2013Forest\u2013Boosting Ensemble (degradation)",
+  "canonical_id": "biodegradation_seqpoly",
+  "architecture": "Per-endpoint nested selection among Ridge, ExtraTrees, HistGradientBoosting and a median fallback",
+  "inputs": "Amino-acid and dipeptide composition, shipped ESM-2 principal components, polymer and polymer class",
+  "prediction": "Separate mass-loss, depolymerization and conversion percentages; endpoint scores are never averaged.",
+  "limitations": "Sequence and polymer inputs cannot recover omitted assay conditions, so cross-paper generalization is weak (R2 is negative on every endpoint). Conversion is exploratory: six papers, dominated by one. Paper splits do not exclude homologous sequences.",
+  "aliases": [
+    "Biodegradation-SeqPoly"
+  ]
+}

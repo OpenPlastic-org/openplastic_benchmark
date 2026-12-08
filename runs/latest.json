@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-07T17:11:11Z",
+  "generated_utc": "2026-12-08T14:41:24Z",
   "project_version": "v0.0.1",
   "latest": {
     "temperature": {
-      "run_id": "20261207T171058Z_5e48910c",
+      "run_id": "20261207T203750Z_4756b9d0",
       "task": "temperature",
-      "model": "identity_polymer_baseline",
+      "model": "openplastic_coverage_ensemble",
       "status": "completed",
       "legacy": false,
-      "path": "runs/temperature/20261207T171058Z_5e48910c",
-      "created_utc": "2026-12-07T17:10:58Z",
-      "finished_utc": "2026-12-07T17:10:58Z",
+      "path": "runs/temperature/20261207T203750Z_4756b9d0",
+      "created_utc": "2026-12-07T20:37:50Z",
+      "finished_utc": "2026-12-07T20:37:50Z",
       "dataset_version": "v0.0.1",
       "protocol_version": "v1.0",
-      "results_version": "v0.0.1",
+      "results_version": "v0.0.11",
       "metrics": {
-        "openplastic_score": 48.2612
+        "openplastic_score": 58.8123
       }
     },
     "ph": {
@@ -30,42 +30,42 @@
       "finished_utc": "2026-12-07T17:10:59Z",
       "dataset_version": "v0.0.1",
       "protocol_version": "ph_v0.5",
-      "results_version": "v0.0.1",
+      "results_version": "v0.0.11",
       "metrics": {
         "openplastic_score": 70.3103
       }
     },
     "degradation": {
-      "run_id": "20261207T171059Z_7dc0370a",
+      "run_id": "20261208T144124Z_afdda686",
       "task": "degradation",
-      "model": "identity_polymer_baseline",
+      "model": "biodegradation_seqpoly",
       "status": "completed",
       "legacy": false,
-      "path": "runs/degradation/20261207T171059Z_7dc0370a",
-      "created_utc": "2026-12-07T17:10:59Z",
-      "finished_utc": "2026-12-07T17:11:00Z",
+      "path": "runs/degradation/20261208T144124Z_afdda686",
+      "created_utc": "2026-12-08T14:41:24Z",
+      "finished_utc": "2026-12-08T14:41:24Z",
       "dataset_version": "v0.0.1",
       "protocol_version": "biodegradation_v0.1",
-      "results_version": "v0.0.1",
+      "results_version": "v0.0.11",
       "metrics": {
         "endpoints": {
           "mass_loss_percent": {
-            "mae": 28.186081,
-            "rmse": 33.918733,
-            "r2": -0.09358,
-            "score": 71.8139
+            "mae": 27.948971,
+            "rmse": 33.66192,
+            "r2": -0.077421,
+            "score": 72.051029
           },
           "depolymerization_percent": {
-            "mae": 28.935235,
-            "rmse": 34.692081,
-            "r2": -0.096422,
-            "score": 71.0648
+            "mae": 28.926416,
+            "rmse": 34.21071,
+            "r2": -0.066205,
+            "score": 71.073584
           },
           "conversion_percent": {
-            "mae": 15.918863,
-            "rmse": 17.01198,
-            "r2": -30.548437,
-            "score": 84.0811
+            "mae": 33.75345,
+            "rmse": 34.032806,
+            "r2": -55.400111,
+            "score": 66.24655
           }
         }
       }
@@ -202,7 +202,7 @@
       "finished_utc": "2026-12-07T17:10:59Z",
       "dataset_version": "v0.0.1",
       "protocol_version": "ph_v0.5",
-      "results_version": "v0.0.1",
+      "results_version": "v0.0.11",
       "metrics": {
         "openplastic_score": 70.3103
       }
@@ -281,7 +281,7 @@
     }
   },
   "counts": {
-    "tracked_completed": 3,
+    "tracked_completed": 11,
     "legacy_completed": 51,
     "failed": 0
   }

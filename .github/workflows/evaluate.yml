@@ -123,9 +123,9 @@ jobs:
           for d in ${{ steps.pick.outputs.dirs }}; do
             task=$(python -c "import json;print(json.load(open('$d/metadata.json')).get('task','temperature'))" 2>/dev/null || echo temperature)
             if [ "$task" = "optimal_ph" ]; then
-              python tools/validate_ph_submission.py --model "$d"
+              python scripts/validate_ph_submission.py --model "$d"
             else
-              python tools/validate_submission.py --model "$d"
+              python scripts/validate_submission.py --model "$d"
             fi
           done
 
@@ -216,23 +216,23 @@ jobs:
         run: |
           if [ "${{ needs.evaluate.outputs.evaluated_temperature }}" != "" ] || \
              ls results/$DATASET_VERSION/models/*.json >/dev/null 2>&1; then
-            python tools/verify_results.py --version "$DATASET_VERSION"
+            python scripts/verify_results.py --version "$DATASET_VERSION"
           fi
           if [ "${{ needs.evaluate.outputs.evaluated_ph }}" != "" ]; then
-            python tools/verify_ph_results.py \
+            python scripts/verify_ph_results.py \
               --version "${{ needs.evaluate.outputs.ph_results_version }}"
           fi
 
       - name: Rebuild statistics and leaderboard
         run: |
           if [ "${{ needs.evaluate.outputs.evaluated_temperature }}" != "" ]; then
-            python tools/make_statistics.py --version "$DATASET_VERSION"
-            python tools/make_leaderboard.py --version "$DATASET_VERSION"
+            python scripts/make_statistics.py --version "$DATASET_VERSION"
+            python scripts/make_leaderboard.py --version "$DATASET_VERSION"
           fi
           if [ "${{ needs.evaluate.outputs.evaluated_ph }}" != "" ]; then
-            python tools/make_ph_statistics.py \
+            python scripts/make_ph_statistics.py \
               --results-version "${{ needs.evaluate.outputs.ph_results_version }}"
-            python tools/make_ph_leaderboard.py \
+            python scripts/make_ph_leaderboard.py \
               --version "${{ needs.evaluate.outputs.ph_results_version }}"
           fi
 

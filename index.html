@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#163f32">
-<meta name="description" content="OpenPlastic Benchmark — an open leaderboard for recommending enzymatic plastic-degradation conditions: optimal temperatures and optimal pH.">
+<meta name="description" content="OpenPlastic Benchmark — open leaderboards for enzymatic plastic degradation: optimal temperatures, optimal pH and biodegradation percentages.">
 <title>OpenPlastic Benchmark</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><path d='M18 3 31 10.5v15L18 33 5 25.5v-15Z M5 10.5 18 18l13-7.5M18 18v15' fill='none' stroke='%23183e32' stroke-width='2'/></svg>">
 <style>
@@ -70,6 +70,11 @@ td.num{font-variant-numeric:tabular-nums}
 .detail dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px}
 .detail dt{color:var(--muted)}
 .detail dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.detail .about{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:13px 15px}
+.detail .about p{margin:8px 0 0;max-width:86ch}
+.detail .about .alias{color:var(--muted);font-size:12px;margin-top:7px}
+tbody tr.pending td{color:var(--muted);background:var(--paper)}
+tbody tr.pending .mname button{border-bottom-style:dashed}
 .bars{display:flex;flex-direction:column;gap:5px}
 .bar{display:grid;grid-template-columns:76px 1fr 44px;align-items:center;gap:8px}
 .bar i{display:block;height:7px;border-radius:4px;background:var(--line);overflow:hidden}
@@ -124,8 +129,9 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
   <section class="wrap" id="data">
     <h2>The data</h2>
     <p class="sub" id="dataset-links"></p>
+    <p class="sub" id="release-note"></p>
     <p class="sub" id="data-downloads"></p>
-    <p class="sub" id="data-sub">One shared master dataset: temperature, pH and degradation labels come from the same papers and share one paper-level split.</p>
+    <p class="sub" id="data-sub">Data 2.0, the shared master dataset: temperature, pH and degradation labels come from the same papers and share one paper-level split.</p>
     <div class="cards" id="stats"></div>
     <div id="groups" style="margin-top:22px"></div>
   </section>
@@ -190,22 +196,165 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
 <script>
 const PARAMS = new URLSearchParams(location.search);
 const TASK = PARAMS.get('task') === 'ph' ? 'ph' : 'temperature';
-// pH dataset param selects the RESULTS version: v0.5.0 excludes buffer inputs
-// with unchanged ph_v0.5 scoring; v0.4.0 is archived; v0.3.0 is the frozen ph_v0.4
-// archive; v0.2.0 is the frozen ph_v0.3 archive; v0.1.0 is the frozen ph_v0.2 archive.
-const DATASET = PARAMS.get('dataset') || (TASK === 'ph' ? 'v0.5.0' : 'v1.0.1');
-// For pH, DATASET selects a RESULTS version (results/ph/<v>/); the dataset files the
-// page links to live under dataset/ph/<dataset_version>, which the leaderboard JSON
-// declares. Updated once the leaderboard loads.
-let DATA_VERSION = TASK === 'ph' ? 'v0.2.0' : DATASET;
+const TASK_KEY = TASK === 'ph' ? 'optimal_ph' : 'temperature';
+const TASK_ALIAS = TASK === 'ph' ? 'ph' : 'temperature';
 const RESULTS_BASE = TASK === 'ph' ? 'results/ph' : 'results';
 const UNIT = TASK === 'ph' ? 'pH' : '°C';
 const GROUP_KEY = TASK === 'ph' ? 'by_ph_group' : 'by_temperature_group';
+
+// releases.json is the single source of truth for the chronological release labels
+// (v0.0.1 ... v0.0.11). Each release maps to an immutable results directory and keeps
+// the original version names as aliases, so old ?dataset= links still resolve.
+let RELEASES = null;
+const RELEASES_READY = fetch('releases.json', {cache: 'no-cache'})
+  .then(r => r.json()).then(d => { RELEASES = d; return d; }).catch(() => null);
+let RELEASE = null;          // selected release entry
+let DATASET = null;          // results directory basename, results/<...>/<DATASET>
+let DATA_VERSION = 'v0.0.1'; // dataset version declared by the selected release
+
+function releaseTask(r, task = TASK_KEY) {
+  return (r && r.tasks && r.tasks[task]) || null;
+}
+function resultsDirName(task) {
+  return String((task && task.results_dir) || '').split('/').pop();
+}
+function resolveRelease() {
+  if (!RELEASES) return null;
+  const releases = RELEASES.releases || [];
+  const requested = PARAMS.get('release');
+  if (requested) {
+    const match = releases.find(r => r.release === requested && releaseTask(r));
+    if (match) return match;
+  }
+  const dataset = PARAMS.get('dataset');
+  if (dataset) {
+    // Match the immutable results directory first, then an original version alias.
+    for (const r of releases) {
+      const task = releaseTask(r);
+      if (!task) continue;
+      if (resultsDirName(task) === dataset) return r;
+      if ((r.aliases || []).includes(`${TASK_ALIAS}/${dataset}`)) return r;
+    }
+  }
+  const latest = (RELEASES.latest || {})[TASK_KEY];
+  return releases.find(r => r.release === latest && releaseTask(r)) || null;
+}
+function releaseCaption(r) {
+  const task = releaseTask(r);
+  if (!task) return r.release;
+  const dir = resultsDirName(task);
+  const prefix = TASK === 'ph' ? 'ph ' : 'temp ';
+  const data = task.data_label ? ` · ${task.data_label}` : '';
+  return dir && dir !== r.release
+    ? `${r.release} (${prefix}${dir})${data}` : `${r.release}${data}`;
+}
 
 const pct = v => (v == null || Number.isNaN(v)) ? '—' : (v * 100).toFixed(1) + '%';
 const deg = v => (v == null || Number.isNaN(v)) ? '—' : v.toFixed(2);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => (
   {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// The catalog is the single source of truth for display names and descriptions.
+// Canonical IDs are stable keys; aliases keep historical result rows resolving.
+let CATALOG = null;
+const CATALOG_READY = fetch('model_catalog.json', {cache: 'no-cache'})
+  .then(r => r.json()).then(c => { CATALOG = c; return c; }).catch(() => null);
+function catalogModels() { return (CATALOG && CATALOG.models) || {}; }
+function modelEntry(id) {
+  const models = catalogModels();
+  let base = models[id] || null;
+  if (!base) {
+    const key = String(id ?? '').toLowerCase();
+    for (const entry of Object.values(models)) {
+      const names = [entry.canonical_id, entry.display_name, ...(entry.aliases || [])];
+      if (names.some(v => String(v ?? '').toLowerCase() === key)) { base = entry; break; }
+    }
+  }
+  if (!base) return null;
+  const override = (base.task_overrides || {})[TASK_KEY];
+  return override ? {...base, ...override} : base;
+}
+function modelDisplayName(id, fallback) {
+  const entry = modelEntry(id);
+  return (entry && entry.display_name) || fallback || id;
+}
+function modelAbout(e, note) {
+  const entry = modelEntry(e.submission_id) || modelEntry(e.model);
+  if (!entry) return '';
+  const aliases = (entry.aliases || []).filter(a => a !== entry.display_name);
+  const status = entry.status && entry.status !== 'active'
+    ? `<span class="chip">${esc(entry.status)}</span>` : '';
+  return `<div class="about"><h4>About this model ${status}</h4>
+    <dl>
+      <dt>Display name</dt><dd>${esc(entry.display_name)}</dd>
+      <dt>Architecture</dt><dd style="text-align:left">${esc(entry.architecture)}</dd>
+      <dt>Inputs</dt><dd style="text-align:left">${esc(entry.inputs)}</dd>
+      <dt>Prediction</dt><dd style="text-align:left">${esc(entry.prediction)}</dd>
+      ${entry.limitations ? `<dt>Limitations</dt><dd style="text-align:left">${esc(entry.limitations)}</dd>` : ''}
+    </dl>
+    <p>${esc(entry.description)}</p>
+    ${aliases.length ? `<p class="alias">Historical name${aliases.length > 1 ? 's' : ''}: ${aliases.map(esc).join(' · ')}</p>` : ''}
+    ${note ? `<p class="alias">${esc(note)}</p>` : ''}
+  </div>`;
+}
+
+// A model may have a complete per-model result file that predates the current
+// leaderboard JSON (for example after an active-roster change). Load it directly so an
+// existing evaluation is shown as evaluated rather than pending. The result file is the
+// same one scripts/make_leaderboard.py reads; nothing is recomputed or invented.
+function rowFromResult(result, id) {
+  const sub = result.submission || {}, ev = result.evaluation || {};
+  const m = result.metrics || {}, repeat = (result.per_repeat || [])[0] || {};
+  const breakdown = result.breakdown || {};
+  const entry = modelEntry(id) || {};
+  return {
+    ...m,
+    submission_id: id,
+    submission_name: entry.display_name || sub.name || id,
+    model_version: sub.version, author: sub.author, affiliation: sub.affiliation,
+    description: sub.description, github_url: sub.github_url,
+    publication_url: sub.publication_url, license: sub.license,
+    external_data: sub.external_data || [],
+    pretrained_models: sub.pretrained_models || [],
+    implements_score_temperature: sub.implements_score_temperature || false,
+    dataset_version: ev.dataset_version, protocol_version: ev.protocol_version,
+    split: ev.split, evaluations_run: ev.evaluations_run,
+    evaluated_utc: ev.evaluated_utc, evaluator_commit: ev.evaluator_commit,
+    dataset_sha256: ev.dataset_sha256, status: ev.status,
+    n_samples_per_repeat: m.n_samples_per_repeat,
+    macro_top1_per_group: repeat.macro_top1_per_group || {},
+    by_polymer: breakdown.by_polymer || {},
+    by_temperature_group: breakdown.by_temperature_group || {},
+    lift_over_prior: null, skill_vs_prior: null,
+  };
+}
+
+async function hydrateActiveResults(lb) {
+  // Only the current release may add rows from standalone result files. Archived
+  // boards are shown exactly as published — probing them for models that were never
+  // evaluated there produced spurious 404s and "pending" rows.
+  if (TASK === 'ph' || (RELEASE && RELEASE.status !== 'current')) return lb;
+  const version = lb.results_version || lb.dataset_version || DATASET;
+  const taskCatalog = (CATALOG && CATALOG.tasks && CATALOG.tasks[TASK_KEY]) || {};
+  const active = (taskCatalog.versions && taskCatalog.versions[version]) || [];
+  const present = new Set(lb.overall.map(e => {
+    const entry = modelEntry(e.submission_id);
+    return (entry && entry.canonical_id) || e.submission_id;
+  }));
+  for (const id of active) {
+    if (present.has(id)) continue;
+    try {
+      const response = await fetch(
+        `${RESULTS_BASE}/${version}/models/${id}.json`, {cache: 'no-cache'});
+      if (!response.ok) continue;
+      const result = await response.json();
+      if (result.evaluation?.status !== 'completed') continue;
+      lb.overall.push(rowFromResult(result, id));
+      present.add(id);
+    } catch { /* leave the row pending */ }
+  }
+  return lb;
+}
 
 // Task-specific copy. The temperature strings are exactly the previous static text, so
 // the default page renders identically; the pH strings describe the optimal-pH task.
@@ -234,7 +383,7 @@ const COPY = {
     groupBarsTitle: 'Top-3 by temperature group',
     dataSub: 'Real published experiments from PlasticDB. Nothing synthetic.',
     emptyCmds: `<code>python -m benchmark.evaluate --model submissions/baseline_plastic_only</code><br>
-      <code>python tools/make_leaderboard.py</code>`,
+      <code>python scripts/make_leaderboard.py</code>`,
   },
   ph: {
     heroTitle: 'Which pH values<br>should I <em>try?</em>',
@@ -267,8 +416,8 @@ const COPY = {
     groupsHeading: 'pH groups (error diagnostics)',
     groupBarsTitle: 'MAE by pH group',
     dataSub: 'PlasticDB reported optima + condition-matched pH series, plus PAZY activity-vs-pH sweeps (labelled per row).',
-    emptyCmds: `<code>python -m benchmark.ph_evaluate --model submissions/ph_baseline_prior</code><br>
-      <code>python tools/make_ph_leaderboard.py</code>`,
+    emptyCmds: `<code>.venv/bin/python scripts/evaluate_unified_ph.py --model ph_baseline_prior</code><br>
+      <code>.venv/bin/python scripts/make_ph_leaderboard.py --version v0.0.11</code>`,
   },
 }[TASK];
 
@@ -279,15 +428,51 @@ document.getElementById('scoring-intro').innerHTML = COPY.scoringIntro;
 document.getElementById('bullet-micro').innerHTML = COPY.microBullet;
 document.getElementById('bullet-macro').innerHTML = COPY.macroBullet;
 document.getElementById('bullet-excluded').innerHTML = COPY.excludedBullet;
-document.getElementById('dataset-links').innerHTML = TASK === 'ph'
-  ? `<a href="?task=ph&amp;dataset=v0.5.0">pH results v0.5.0 (buffer-free inputs)</a> ·
-     <a href="?task=ph&amp;dataset=v0.4.0">v0.4.0 archive</a> ·
-     <a href="?task=ph&amp;dataset=v0.3.0">ph_v0.4 archive</a> ·
-     <a href="?task=ph&amp;dataset=v0.2.0">ph_v0.3 archive</a> ·
-     <a href="?task=ph&amp;dataset=v0.1.0">ph_v0.2 archive</a> ·
-     <a href="?task=temperature">← temperature task</a>`
-  : `<a href="?dataset=v1.0.1">v1.0.1 (current)</a> · <a href="?dataset=v0.0.1">v0.0.1 archive</a> · <a href="?dataset=v1.0">v1.0 archive</a> ·
-     <a href="?task=ph">optimal-pH task →</a>`;
+document.getElementById('dataset-links').innerHTML = 'Loading releases…';
+document.getElementById('release-note').textContent = '';
+
+function renderReleaseLinks() {
+  if (!RELEASES || !RELEASE) {
+    document.getElementById('dataset-links').innerHTML = (TASK === 'ph'
+      ? `<a href="?task=ph&amp;dataset=v0.5.0">v0.5.0 published (buffer-free)</a> ·
+         <a href="?task=temperature">← temperature task</a>`
+      : `<a href="?dataset=v1.0.1">v1.0.1 (current)</a> ·
+         <a href="?dataset=v0.0.1">v0.0.1 archive</a> ·
+         <a href="?dataset=v1.0">v1.0 archive</a> ·
+         <a href="?task=ph">optimal-pH task →</a>`);
+    return;
+  }
+  const available = (RELEASES.releases || []).filter(r => releaseTask(r));
+  const links = available.slice().reverse().map(r => {
+    const task = releaseTask(r);
+    const current = r.release === RELEASE.release;
+    const title = `${task.dataset_name || task.dataset_version || ''} · ${task.protocol_version || ''}`;
+    const label = `${esc(releaseCaption(r))}${current ? ' · current' : ''}`;
+    const cls = current ? ' class="active"' : '';
+    return `<a${cls} href="?task=${TASK === 'ph' ? 'ph' : 'temperature'}&amp;release=${encodeURIComponent(r.release)}" title="${esc(title)}">${label}</a>`;
+  });
+  const other = TASK === 'ph'
+    ? `<a href="?task=temperature">← temperature task</a>`
+    : `<a href="?task=ph">optimal-pH task →</a>`;
+  document.getElementById('dataset-links').innerHTML =
+    `<strong>Releases:</strong> ${links.join(' · ')} · ${other}`;
+}
+
+function renderReleaseNote() {
+  const el = document.getElementById('release-note');
+  if (!RELEASE) { el.textContent = ''; return; }
+  const task = releaseTask(RELEASE);
+  if (!task) { el.textContent = ''; return; }
+  const card = task.dataset_card
+    ? ` · <a href="${esc(task.dataset_card)}">dataset card</a>` : '';
+  const status = RELEASE.status === 'current' ? 'current' : 'archived';
+  el.innerHTML =
+    `<strong>Release ${esc(RELEASE.release)}</strong> (${esc(status)}) · ` +
+    `${esc(task.dataset_name || 'Dataset')} · dataset <code>${esc(task.dataset_version || '—')}</code> · ` +
+    `protocol <code>${esc(task.protocol_version || '—')}</code>${card}` +
+    (task.major_changes ? `<br><span style="color:var(--muted)">${esc(task.major_changes)}</span>` : '');
+}
+
 document.querySelectorAll('.tasklink').forEach(a =>
   a.classList.toggle('active', a.dataset.task === TASK));
 document.getElementById('ref-bullet').hidden = TASK !== 'ph';
@@ -413,6 +598,9 @@ function detailRow(e, lb) {
         <dd>${e.pairwise_accuracy != null ? pct(e.pairwise_accuracy) : 'not implemented'}</dd>
       <dt>Train / predict</dt><dd>${deg(e.train_seconds)} s / ${deg(e.predict_seconds)} s</dd>`;
   return `<tr class="det"><td colspan="${COLUMNS.length + 2}"><div class="detail">
+    ${modelAbout(e, e.pending
+      ? `Not yet evaluated on ${lb.dataset_version}. Run the prepared unified evaluator to fill this row.`
+      : '')}
     <div><h4>${esc(COPY.groupBarsTitle)}</h4><div class="bars">${bars(byGroup)}</div></div>
     <div><h4>${TASK === 'ph' ? 'MAE by polymer' : 'Top-3 by polymer'}</h4><div class="bars">${bars(byPoly)}</div></div>
     <div><h4>Other metrics</h4><dl>
@@ -434,25 +622,55 @@ function detailRow(e, lb) {
 
 function renderTable(lb, metric) {
   const dir = (lb.metric_direction || {})[metric] || 'desc';
-  const rows = sortRows(lb.overall, metric, dir);
+  const version = lb.results_version || lb.dataset_version || DATASET;
+  const taskCatalog = (CATALOG && CATALOG.tasks && CATALOG.tasks[TASK_KEY]) || {};
+  const active = (taskCatalog.versions && taskCatalog.versions[version]) || [];
+  const activeSet = new Set(active.map(id => modelEntry(id)?.canonical_id || id));
+  // Archived boards keep the names they were published under; the catalog's per-version
+  // map is authoritative, with the current display name as the fallback.
+  const versionNames = (taskCatalog.version_names && taskCatalog.version_names[version]) || {};
+  const canonicalRow = e => {
+    const entry = modelEntry(e.submission_id);
+    if (!entry) return e;
+    const canonical = entry.canonical_id || e.submission_id;
+    if (!activeSet.has(canonical)) return e;
+    return {...e, submission_id: canonical,
+            submission_name: versionNames[canonical] || entry.display_name || e.submission_name};
+  };
+  // Canonicalize historical IDs, then keep only the active roster when one is
+  // configured. This hides archived variants even before the JSON is rebuilt.
+  const evaluated = lb.overall.map(canonicalRow)
+    .filter(e => !activeSet.size || activeSet.has(e.submission_id));
+  const present = new Set(evaluated.map(e => e.submission_id));
+  const pending = active.filter(id => !present.has(id)).map(id => {
+    const entry = modelEntry(id);
+    return {submission_id: id, submission_name: (entry && entry.display_name) || id,
+            pending: true, author: '', affiliation: ''};
+  });
+  const rows = sortRows([...evaluated, ...pending], metric, dir);
   const labels = lb.metric_labels || {};
   const head = COLUMNS.map(c =>
     `<th class="${c === metric ? 'sorted' : ''}">${esc(labels[c] || c)}</th>`).join('');
   const refId = lb.reference_model?.submission_id;
   const body = rows.map((e, i) => {
     const isRef = e.submission_id === refId;
+    const top = i === 0 && !e.pending;
+    const pendingChip = e.pending ? '<span class="chip">pending</span>' : '';
     return `
-    <tr class="${i === 0 ? 'top1' : ''}${isRef ? ' refrow' : ''}">
-      <td class="rank ${i === 0 ? 'gold' : ''}">${i + 1}</td>
-      <td class="l mname"><button data-id="${esc(e.submission_id)}">${esc(e.submission_name)}</button>${isRef ? '<span class="chip">reference</span>' : ''}
+    <tr class="${e.pending ? 'pending ' : ''}${top ? 'top1' : ''}${isRef ? ' refrow' : ''}">
+      <td class="rank ${top ? 'gold' : ''}">${e.pending ? '—' : i + 1}</td>
+      <td class="l mname"><button data-id="${esc(e.submission_id)}">${esc(e.submission_name)}</button>${isRef ? '<span class="chip">reference</span>' : ''}${pendingChip}
         <span class="mmeta">${esc(e.author || '')}${e.affiliation ? ' · ' + esc(e.affiliation) : ''}</span></td>
       ${COLUMNS.map(c => `<td class="num ${c === metric ? 'sorted' : ''} ${c === 'openplastic_score' ? 'score' : ''} ${c === 'lift_over_prior' ? (e[c] > 0 ? 'pos' : e[c] < 0 ? 'neg' : '') : ''}">${fmt(c, e[c])}</td>`).join('')}
     </tr>`;}).join('');
+  const rosterNote = active.length
+    ? ` Active roster: ${active.length} canonical models. Archived variants remain in the run history below.`
+    : '';
   document.getElementById('lb-body').innerHTML =
     `<div class="table-scroll"><table><thead><tr><th class="rank">#</th>
       <th class="l">Model</th>${head}</tr></thead><tbody>${body}</tbody></table></div>
-     <p class="sub" style="margin-top:12px">Click a model name for per-group and
-      per-polymer detail, declared external data and provenance.</p>`;
+     <p class="sub" style="margin-top:12px">Click a model name for its description,
+      per-group and per-polymer detail, declared external data and provenance.${rosterNote}</p>`;
 
   document.querySelectorAll('.mname button').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -461,7 +679,7 @@ function renderTable(lb, metric) {
         tr.nextElementSibling.remove();
         return;
       }
-      const e = lb.overall.find(x => x.submission_id === btn.dataset.id);
+      const e = rows.find(x => x.submission_id === btn.dataset.id);
       tr.insertAdjacentHTML('afterend', detailRow(e, lb));
     });
   });
@@ -502,28 +720,23 @@ function renderMasterStats(meta) {
       `<div class="stat"><b>${value}</b><span>${label}</span></div>`).join('');
 
   document.getElementById('data-sub').textContent =
-    `Master dataset ${meta.dataset_version}: temperature ${records('temperature').toLocaleString()}, ` +
+    `Data 2.0 (master ${meta.dataset_version}): temperature ${records('temperature').toLocaleString()}, ` +
     `pH ${records('ph').toLocaleString()} and degradation ${records('degradation').toLocaleString()} ` +
     `label records share one paper-level split, so no paper is in training for one task and ` +
     `in test for another.`;
 
   document.getElementById('data-downloads').innerHTML = TASK === 'ph'
-    ? `<a href="data/master/v0.0.1/views/ph/dataset_card.md">Dataset card</a> ·
+    ? `<a href="data/master/v0.0.1/README.md">Data 2.0 master dataset</a> ·
+       <a href="data/master/v0.0.1/splits/cross_paper.json">Shared cross-paper split</a> ·
+       <a href="data/master/v0.0.1/views/ph/dataset_card.md">Dataset card</a> ·
        <a href="data/master/v0.0.1/views/ph/optimal_ph.jsonl">Optimal-pH labels</a> ·
        <a href="data/master/v0.0.1/views/ph/ph_pairs.jsonl">pH comparisons</a> ·
        <a href="data/master/v0.0.1/views/ph/model_feature_schema.json">Model input schema</a>`
-    : `<a href="data/master/v0.0.1/views/temperature/optimal_temperature.jsonl">Optimum labels</a> ·
+    : `<a href="data/master/v0.0.1/README.md">Data 2.0 master dataset</a> ·
+       <a href="data/master/v0.0.1/splits/cross_paper.json">Shared cross-paper split</a> ·
+       <a href="data/master/v0.0.1/views/temperature/optimal_temperature.jsonl">Optimum labels</a> ·
        <a href="data/master/v0.0.1/views/temperature/temperature_pairs.jsonl">Temperature comparisons</a> ·
        <a href="data/master/v0.0.1/views/temperature/feature_schema.json">Feature schema</a>`;
-
-  document.getElementById('dataset-links').innerHTML =
-    `<a href="data/master/v0.0.1/README.md">Master dataset ${esc(meta.dataset_version)}</a> ·
-     <a href="data/master/v0.0.1/splits/cross_paper.json">Shared cross-paper split</a> · ` +
-    (TASK === 'ph'
-      ? `<a href="?dataset=v0.5.0#historical-leaderboard">Published pH leaderboards</a> ·
-         <a href="?task=temperature">← temperature task</a>`
-      : `<a href="?dataset=v1.0.1#historical-leaderboard">Published temperature leaderboards</a> ·
-         <a href="?task=ph">optimal-pH task →</a>`);
 
   const view = TASK === 'ph' ? 'ph' : 'temperature';
   const taskCounts = (lc[view] && lc[view].record_types) || {};
@@ -576,13 +789,15 @@ async function renderLatestModel(latest, task) {
   const when = String(entry.finished_utc || entry.created_utc || '')
     .replace('T', ' ').replace('Z', '');
   const n = metrics.n_samples_per_repeat;
+  const about = modelEntry(entry.model);
+  const display = modelDisplayName(entry.model, entry.model);
   sub.innerHTML = `Latest completed and validated run for this task, read from <code>runs/latest.json</code>.`;
   document.getElementById('latest-model').innerHTML =
     `<div class="cards">${latestCards(task, metrics).map(([value, label]) =>
       `<div class="stat"><b>${esc(value)}</b><span>${esc(label)}</span></div>`).join('')}</div>
      <div class="detail" style="margin-top:18px">
        <div><h4>Run</h4><dl>
-         <dt>Model</dt><dd>${esc(entry.model)}</dd>
+         <dt>Model</dt><dd>${esc(display)} <span class="mmeta">${esc(entry.model)}</span></dd>
          <dt>Run ID</dt><dd>${esc(entry.run_id)}</dd>
          <dt>Finished</dt><dd>${esc(when)} UTC</dd>
        </dl></div>
@@ -594,9 +809,10 @@ async function renderLatestModel(latest, task) {
        <div><h4>Artifacts</h4><dl>
          <dt>Run</dt><dd><a href="${esc(entry.path)}/metadata.json">metadata.json</a></dd>
          <dt>Metrics</dt><dd><a href="${esc(entry.path)}/metrics.json">metrics.json</a></dd>
-         <dt>Model</dt><dd><a href="${esc(entry.path)}/model/final_model.json.gz">final_model.json.gz</a></dd>
+         <dt>Model</dt><dd><a href="${esc(entry.path)}/model/model.py">model.py</a></dd>
        </dl></div>
      </div>
+     ${about ? `<p class="sub" style="margin-top:14px"><strong>${esc(about.display_name)}</strong> — ${esc(about.description)}</p>` : ''}
      <p class="sub" style="margin-top:14px">The published historical leaderboard is kept under
        <a href="#unified">run history</a>, alongside the preserved legacy runs.</p>`;
 }
@@ -648,6 +864,7 @@ function runTable(entries) {
 async function renderUnified() {
   const sub = document.getElementById('unified-sub');
   try {
+    await CATALOG_READY;
     const [meta, latest, registry] = await Promise.all([
       fetch('data/master/v0.0.1/metadata.json', {cache: 'no-cache'}).then(r => r.json()),
       fetch('runs/latest.json', {cache: 'no-cache'}).then(r => r.json()),
@@ -687,9 +904,19 @@ renderUnified();
 
 async function main() {
   try {
-    const lb = await (await fetch(`${RESULTS_BASE}/${DATASET}/leaderboard.json`, {cache: 'no-cache'})).json();
+    await RELEASES_READY;
+    RELEASE = resolveRelease();
+    const releaseInfo = releaseTask(RELEASE) || {};
+    DATASET = resultsDirName(releaseInfo) || PARAMS.get('dataset') || 'v0.0.11';
+    DATA_VERSION = releaseInfo.dataset_version || DATASET;
+    renderReleaseLinks();
+    renderReleaseNote();
+    const lb = await fetch(`${RESULTS_BASE}/${DATASET}/leaderboard.json`,
+                           {cache: 'no-cache'}).then(r => r.json());
+    CATALOG = await CATALOG_READY;
+    await hydrateActiveResults(lb);
     document.getElementById('eyebrow').textContent =
-      `OPEN BENCHMARK · ${TASK === 'ph' ? 'OPTIMAL-PH TASK' : 'TEMPERATURE TASK'} · DATASET ${lb.dataset_version.toUpperCase()} · PROTOCOL ${lb.protocol_version.toUpperCase()}`;
+      `OPEN BENCHMARK · ${TASK === 'ph' ? 'OPTIMAL-PH TASK' : 'TEMPERATURE TASK'} · RELEASE ${(RELEASE ? RELEASE.release : DATASET).toUpperCase()} · DATASET ${lb.dataset_version.toUpperCase()} · PROTOCOL ${lb.protocol_version.toUpperCase()}`;
     DATA_VERSION = lb.dataset_version;
     if (TASK === 'ph' && lb.score_definition.kind === 'activity_retention_macro') {
       COLUMNS = ACTIVITY_COLUMNS;

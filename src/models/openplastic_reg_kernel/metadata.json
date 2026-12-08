@@ -1,5 +1,13 @@
 {
   "name": "OpenPlastic-RegKernel",
+  "display_name": "LightGBM–Residual Kernel",
+  "canonical_id": "openplastic_reg_kernel",
+  "architecture": "LightGBM L1 point regressor with an empirical residual kernel",
+  "inputs": "Pre-experiment temperature schema features (42, including shipped ESM-2 principal components), plus polymer, organism and enzyme identity",
+  "prediction": "The regressor predicts one temperature; residuals measured on held-back training papers spread that point over the 20-90 C grid, and the three highest-probability candidates are returned.",
+  "aliases": [
+    "OpenPlastic-RegKernel"
+  ],
   "version": "1.0.0",
   "author": "OpenPlastic",
   "affiliation": "OpenPlastic",

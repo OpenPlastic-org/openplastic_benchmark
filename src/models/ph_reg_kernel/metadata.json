@@ -7,9 +7,18 @@
   "description": "Optimal-pH port of the temperature RegKernel: a LightGBM L1 (conditional-median) regressor on the pH task's features whose point prediction is returned directly as one continuous unrounded value under the ph_v0.5 continuous contract. Retrained from scratch on pH labels; no temperature weights are transferred.",
   "external_data": [],
   "pretrained_models": [
-    "ESM-2 (facebook/esm2_t12_35M_UR50D) \u2014 used upstream to compute the sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."
+    "ESM-2 (facebook/esm2_t12_35M_UR50D) — used upstream to compute the sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."
   ],
   "github_url": null,
   "publication_url": null,
-  "license": "MIT"
+  "license": "MIT",
+  "display_name": "LightGBM–Residual Kernel (pH)",
+  "canonical_id": "ph_reg_kernel",
+  "architecture": "LightGBM L1 (conditional-median) point regressor returning a continuous pH",
+  "inputs": "The 42 buffer-free pH schema features (categorical assay/context fields, Tm, length and 21 shipped ESM-2 embedding components: 16 sequence PCs, 4 variant-shift PCs and a shift norm); polymer identity is one of those features.",
+  "prediction": "The regressor's point estimate is returned directly as one continuous, unrounded optimal pH.",
+  "limitations": "Ignores the within-setting pH comparisons and returns a single conditional median, so it cannot express uncertainty or multi-modality. It uses every schema feature, including assay-choice fields flagged as not available before the experiment, which limits purely prospective use.",
+  "aliases": [
+    "pH-RegKernel"
+  ]
 }

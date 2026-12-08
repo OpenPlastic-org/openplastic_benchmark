@@ -1,0 +1,22 @@
+{
+  "name": "Enzyme-Polymer Lookup",
+  "display_name": "Enzyme–Polymer Lookup",
+  "canonical_id": "identity_polymer_baseline",
+  "version": "1.0.0",
+  "author": "OpenPlastic benchmark",
+  "affiliation": "OpenPlastic",
+  "architecture": "Four-tier hierarchical lookup: enzyme x polymer -> enzyme -> polymer -> global",
+  "inputs": "Enzyme identity (enzyme_id, or the SHA-256 of a confirmed sequence) and polymer identity",
+  "prediction": "Most specific non-empty training tier; temperature is a weighted greedy coverage of that tier's labels, pH and degradation are tier-weighted means.",
+  "aliases": [
+    "Enzyme-Polymer Lookup",
+    "Enzyme–Polymer Lookup",
+    "identity_polymer_lookup"
+  ],
+  "description": "Reuses evidence from the closest enzyme/polymer group seen in the training fold and falls back through enzyme, polymer, then global. No embeddings, no fitted weights, no imputation.",
+  "external_data": [],
+  "pretrained_models": [],
+  "github_url": null,
+  "publication_url": null,
+  "license": "MIT"
+}

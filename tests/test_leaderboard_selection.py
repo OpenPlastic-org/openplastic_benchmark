@@ -1,4 +1,4 @@
-"""Current boards keep the previous lineup plus three requested regressors."""
+"""The active temperature board is the five canonical models; archives are untouched."""
 from scripts.leaderboard_selection import select_entries
 
 
@@ -7,31 +7,78 @@ def rows(ids):
             for name in ids]
 
 
-def test_temperature_lineup_and_previous_display_name():
-    keep = ["openplastic_coverage_ensemble_v1_0_1", "openplastic_reg_kernel",
-            "baseline_plastic_only", "enzyme_only_ridge",
-            "enzyme_only_gradient_boosting", "enzyme_only_mlp"]
-    extras = ["enzyme_only", "openplastic_coverage_ensemble_inner4",
-              "openplastic_coverage_ensemble_pazy_inner4", "openplastic_coverage_ensemble",
-              "openplastic_coverage_ensemble_pazy", "openplastic_coverage_ensemble_v2"]
+def test_temperature_roster_is_exactly_the_five_canonical_models():
+    keep = ["baseline_plastic_only", "identity_polymer_baseline",
+            "openplastic_reg_kernel", "seqpoly_duo",
+            "openplastic_coverage_ensemble"]
+    extras = ["enzyme_only", "enzyme_only_ridge",
+              "enzyme_only_gradient_boosting", "enzyme_only_mlp",
+              "openplastic_coverage_ensemble_v1_0_1",
+              "openplastic_coverage_ensemble_inner4",
+              "openplastic_coverage_ensemble_pazy_inner4",
+              "openplastic_coverage_ensemble_pazy",
+              "openplastic_coverage_ensemble_v2"]
     original = rows(keep + extras)
-    selected = select_entries(original, "temperature", "v1.0.1")
+    selected = select_entries(original, "temperature", "v0.0.11")
     assert [r["submission_id"] for r in selected] == keep
-    assert selected[0]["submission_name"] == "OpenPlastic-CoverageEnsemble"
-    assert original[0]["submission_name"] == keep[0]  # no result mutation
+    assert [r["submission_name"] for r in selected] == [
+        "Polymer Prior", "Enzyme–Polymer Lookup", "LightGBM–Residual Kernel",
+        "LightGBM–Pairwise Ensemble", "LightGBM–Multi-Strategy Ensemble"]
+    assert original[0]["submission_name"] == "baseline_plastic_only"  # no mutation
     assert all(r["openplastic_score"] == 42.0 for r in selected)
 
 
-def test_ph_keeps_original_four_plus_requested_three():
-    keep = ["ph_pairs_ensemble", "ph_reg_kernel", "ph_rlat", "ph_baseline_prior",
-            "ph_enzyme_only_ridge", "ph_enzyme_only_gradient_boosting", "ph_enzyme_only_mlp"]
-    selected = select_entries(rows(keep + ["ph_enzyme_only"]), "optimal_ph", "v0.4.0")
+def test_temperature_unified_board_uses_the_same_roster():
+    keep = ["baseline_plastic_only", "identity_polymer_baseline",
+            "openplastic_reg_kernel", "seqpoly_duo",
+            "openplastic_coverage_ensemble"]
+    selected = select_entries(rows(keep + ["enzyme_only"]), "temperature", "v0.0.11")
     assert [r["submission_id"] for r in selected] == keep
 
 
-def test_archives_are_not_filtered():
+def test_ph_keeps_its_published_lineup():
+    keep = ["ph_pairs_ensemble", "ph_reg_kernel", "ph_rlat", "ph_baseline_prior",
+            "ph_enzyme_only_ridge", "ph_enzyme_only_gradient_boosting",
+            "ph_enzyme_only_mlp"]
+    selected = select_entries(rows(keep + ["ph_enzyme_only"]), "optimal_ph", "v0.4.0")
+    assert [r["submission_id"] for r in selected] == keep
+    # Archived boards keep their published display names.
+    names = {r["submission_id"]: r["submission_name"] for r in selected}
+    assert names["ph_pairs_ensemble"] == "pH-PairsEnsemble"
+    assert names["ph_reg_kernel"] == "pH-RegKernel"
+    assert names["ph_rlat"] == "OpenPlastic-RLAT"
+    assert names["ph_baseline_prior"] == "pH-Baseline-Prior"
+
+
+def test_ph_unified_board_is_the_five_canonical_models():
+    keep = ["ph_baseline_prior", "identity_polymer_baseline", "ph_reg_kernel",
+            "ph_seqpoly_duo", "ph_rlat"]
+    extras = ["ph_pairs_ensemble", "ph_enzyme_only", "ph_enzyme_only_ridge",
+              "ph_enzyme_only_gradient_boosting", "ph_enzyme_only_mlp"]
+    selected = select_entries(rows(keep + extras), "optimal_ph", "v0.0.11")
+    assert [r["submission_id"] for r in selected] == keep
+    assert [r["submission_name"] for r in selected] == [
+        "Polymer Median Prior", "Enzyme–Polymer Lookup",
+        "LightGBM–Residual Kernel (pH)",
+        "LightGBM–Sequence–Polymer Ensemble (pH)",
+        "LightAttention–Residual Network"]
+
+
+def test_ph_archived_boards_keep_original_names_after_the_rename():
+    keep = ["ph_seqpoly_duo", "ph_reg_kernel", "ph_rlat", "ph_baseline_prior",
+            "ph_pairs_ensemble"]
+    selected = select_entries(rows(keep), "optimal_ph", "v0.5.0")
+    names = {r["submission_id"]: r["submission_name"] for r in selected}
+    assert names["ph_seqpoly_duo"] == "pH-SeqPoly-Duo"
+    assert names["ph_reg_kernel"] == "pH-RegKernel"
+    assert names["ph_rlat"] == "OpenPlastic-RLAT"
+    assert names["ph_baseline_prior"] == "pH-Baseline-Prior"
+
+
+def test_historical_archives_are_not_filtered():
     original = rows(["historical_model"])
-    for task,version in [("temperature", "v0.0.1"), ("temperature", "v1.0"),
-                         ("optimal_ph", "v0.1.0"), ("optimal_ph", "v0.2.0"),
-                         ("optimal_ph", "v0.3.0")]:
+    # Only explicitly curated boards are filtered; an unknown/uncurated version keeps
+    # every row it was published with.
+    for task, version in [("temperature", "v9.9.9"),
+                          ("optimal_ph", "v9.9.9")]:
         assert select_entries(original, task, version) is original

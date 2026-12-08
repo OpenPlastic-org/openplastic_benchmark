@@ -158,8 +158,13 @@ def test_committed_tracked_runs_validate_and_load(tmp_path):
     for entry in tracked:
         path = ROOT / entry["path"]
         tracking.validate_run_artifacts(path)
-        model = B.load_model(path / "model" / "final_model.json.gz")
-        assert model["task"] == entry["task"]
         manifest = json.loads((path / "model" / "manifest.json").read_text())
+        if manifest.get("kind") == "source_snapshot":
+            # Submission evaluations snapshot the model source; only the shared
+            # baseline lookup also stores fitted tables that B.load_model can read.
+            assert (path / "model" / "model.py").is_file()
+        else:
+            model = B.load_model(path / "model" / "final_model.json.gz")
+            assert model["task"] == entry["task"]
         for name, info in manifest["files"].items():
             assert B.file_sha256(path / "model" / name) == info["sha256"]

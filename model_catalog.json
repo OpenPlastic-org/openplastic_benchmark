@@ -1,0 +1,584 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-12-08T14:32:31Z",
+  "description": "Canonical model metadata and per-task rosters. Canonical IDs are the stable keys used by results, runs and model directories. Historical display names are kept as aliases. The website reads this file to expand model descriptions without a build step.",
+  "tasks": {
+    "temperature": {
+      "active": [
+        "baseline_plastic_only",
+        "identity_polymer_baseline",
+        "openplastic_reg_kernel",
+        "seqpoly_duo",
+        "openplastic_coverage_ensemble"
+      ],
+      "versions": {
+        "v0.0.1": [
+          "openplastic_coverage_ensemble_v1_0_1",
+          "openplastic_reg_kernel",
+          "baseline_plastic_only"
+        ],
+        "v1.0": [
+          "openplastic_reg_kernel",
+          "baseline_plastic_only"
+        ],
+        "v1.0.1-prepazy": [
+          "openplastic_coverage_ensemble_v1_0_1",
+          "openplastic_reg_kernel",
+          "baseline_plastic_only"
+        ],
+        "v1.0.1": [
+          "openplastic_coverage_ensemble_v1_0_1",
+          "openplastic_reg_kernel",
+          "seqpoly_duo",
+          "enzyme_only_mlp",
+          "enzyme_only_gradient_boosting",
+          "enzyme_only_ridge",
+          "baseline_plastic_only"
+        ],
+        "v0.0.11": [
+          "baseline_plastic_only",
+          "identity_polymer_baseline",
+          "openplastic_reg_kernel",
+          "seqpoly_duo",
+          "openplastic_coverage_ensemble"
+        ]
+      },
+      "excluded": [
+        "enzyme_only",
+        "enzyme_only_gradient_boosting",
+        "enzyme_only_mlp",
+        "enzyme_only_ridge",
+        "openplastic_coverage_ensemble_v1_0_1",
+        "openplastic_coverage_ensemble_inner4",
+        "openplastic_coverage_ensemble_pazy",
+        "openplastic_coverage_ensemble_pazy_inner4",
+        "openplastic_coverage_ensemble_v2",
+        "structure_aware_pazy_ensemble"
+      ],
+      "note": "Active roster is the five canonical temperature models. EnzymeOnly ablations and coverage-ensemble variants remain implemented and preserved in history, but are excluded from the active board.",
+      "version_names": {
+        "v1.0": {
+          "openplastic_reg_kernel": "OpenPlastic-RegKernel",
+          "baseline_plastic_only": "Baseline-PlasticOnly"
+        },
+        "v1.0.1-prepazy": {
+          "openplastic_coverage_ensemble_v1_0_1": "OpenPlastic-CoverageEnsemble-v1.0.1",
+          "openplastic_reg_kernel": "OpenPlastic-RegKernel",
+          "baseline_plastic_only": "Baseline-PlasticOnly"
+        },
+        "v1.0.1": {
+          "openplastic_coverage_ensemble_v1_0_1": "OpenPlastic-CoverageEnsemble",
+          "openplastic_reg_kernel": "OpenPlastic-RegKernel",
+          "seqpoly_duo": "SeqPoly-Duo",
+          "enzyme_only_mlp": "EnzymeOnly-MLP",
+          "enzyme_only_gradient_boosting": "EnzymeOnly-GradientBoosting",
+          "enzyme_only_ridge": "EnzymeOnly-Ridge",
+          "baseline_plastic_only": "Baseline-PlasticOnly"
+        },
+        "v0.0.1": {
+          "openplastic_coverage_ensemble_v1_0_1": "OpenPlastic-CoverageEnsemble",
+          "openplastic_reg_kernel": "OpenPlastic-RegKernel",
+          "baseline_plastic_only": "Baseline-PlasticOnly"
+        }
+      }
+    },
+    "optimal_ph": {
+      "active": [
+        "ph_baseline_prior",
+        "identity_polymer_baseline",
+        "ph_reg_kernel",
+        "ph_seqpoly_duo",
+        "ph_rlat"
+      ],
+      "versions": {
+        "v0.1.0": [
+          "ph_pairs_ensemble",
+          "ph_baseline_prior",
+          "ph_reg_kernel"
+        ],
+        "v0.2.0": [
+          "ph_baseline_prior",
+          "ph_pairs_ensemble",
+          "ph_reg_kernel"
+        ],
+        "v0.3.0": [
+          "ph_pairs_ensemble",
+          "ph_reg_kernel",
+          "ph_baseline_prior",
+          "ph_rlat"
+        ],
+        "v0.4.0": [
+          "ph_seqpoly_duo",
+          "ph_pairs_ensemble",
+          "ph_reg_kernel",
+          "ph_enzyme_only_gradient_boosting",
+          "ph_enzyme_only_mlp",
+          "ph_rlat",
+          "ph_enzyme_only_ridge",
+          "ph_baseline_prior"
+        ],
+        "v0.5.0": [
+          "ph_seqpoly_duo",
+          "ph_reg_kernel",
+          "ph_pairs_ensemble",
+          "ph_enzyme_only_gradient_boosting",
+          "ph_rlat",
+          "ph_enzyme_only_mlp",
+          "ph_enzyme_only_ridge",
+          "ph_baseline_prior"
+        ],
+        "v0.0.11": [
+          "ph_baseline_prior",
+          "identity_polymer_baseline",
+          "ph_reg_kernel",
+          "ph_seqpoly_duo",
+          "ph_rlat"
+        ]
+      },
+      "note": "The active optimal-pH roster is five canonical models mirroring the temperature roster: two statistical baselines (polymer-only and enzyme-polymer lookup) and three learned enzyme+polymer models spanning LightGBM regression, a LightGBM sequence-polymer ensemble and a LightAttention network. EnzymeOnly ablations and the weaker ph_pairs_ensemble (a redundant predecessor of ph_seqpoly_duo) remain implemented and preserved in history but are excluded from the active board. Archived v0.4.0/v0.5.0 boards keep their published lineups and original names.",
+      "excluded": [
+        "ph_enzyme_only",
+        "ph_enzyme_only_gradient_boosting",
+        "ph_enzyme_only_mlp",
+        "ph_enzyme_only_ridge",
+        "ph_pairs_ensemble"
+      ],
+      "version_names": {
+        "v0.1.0": {
+          "ph_pairs_ensemble": "pH-PairsEnsemble",
+          "ph_baseline_prior": "pH-Baseline-Prior",
+          "ph_reg_kernel": "pH-RegKernel"
+        },
+        "v0.2.0": {
+          "ph_baseline_prior": "pH-Baseline-Prior",
+          "ph_pairs_ensemble": "pH-PairsEnsemble",
+          "ph_reg_kernel": "pH-RegKernel"
+        },
+        "v0.3.0": {
+          "ph_pairs_ensemble": "pH-PairsEnsemble",
+          "ph_reg_kernel": "pH-RegKernel",
+          "ph_baseline_prior": "pH-Baseline-Prior",
+          "ph_rlat": "OpenPlastic-RLAT"
+        },
+        "v0.4.0": {
+          "ph_seqpoly_duo": "pH-SeqPoly-Duo",
+          "ph_pairs_ensemble": "pH-PairsEnsemble",
+          "ph_reg_kernel": "pH-RegKernel",
+          "ph_rlat": "OpenPlastic-RLAT",
+          "ph_baseline_prior": "pH-Baseline-Prior",
+          "ph_enzyme_only_ridge": "pH-EnzymeOnly-Ridge",
+          "ph_enzyme_only_gradient_boosting": "pH-EnzymeOnly-GradientBoosting",
+          "ph_enzyme_only_mlp": "pH-EnzymeOnly-MLP"
+        },
+        "v0.5.0": {
+          "ph_seqpoly_duo": "pH-SeqPoly-Duo",
+          "ph_pairs_ensemble": "pH-PairsEnsemble",
+          "ph_reg_kernel": "pH-RegKernel",
+          "ph_rlat": "OpenPlastic-RLAT",
+          "ph_baseline_prior": "pH-Baseline-Prior",
+          "ph_enzyme_only_ridge": "pH-EnzymeOnly-Ridge",
+          "ph_enzyme_only_gradient_boosting": "pH-EnzymeOnly-GradientBoosting",
+          "ph_enzyme_only_mlp": "pH-EnzymeOnly-MLP"
+        }
+      }
+    },
+    "degradation": {
+      "active": [
+        "biodegradation_baseline_polymer_only",
+        "biodegradation_seqpoly",
+        "identity_polymer_baseline"
+      ],
+      "note": "Three representative models: a polymer median prior, a transparent enzyme\u2013polymer lookup and a sequence\u2013polymer ensemble. No redundant degradation configurations exist in the repository; EnzymeOnly and coverage-ensemble ablations belong to the temperature task. Each endpoint has its own model and score, and endpoint scores are never averaged.",
+      "versions": {
+        "v0.1.0": [
+          "biodegradation_baseline_polymer_only",
+          "biodegradation_seqpoly"
+        ],
+        "v0.0.11": [
+          "biodegradation_baseline_polymer_only",
+          "biodegradation_seqpoly",
+          "identity_polymer_baseline"
+        ]
+      },
+      "version_names": {
+        "v0.1.0": {
+          "biodegradation_seqpoly": "Biodegradation-SeqPoly",
+          "biodegradation_baseline_polymer_only": "Baseline-PolymerOnly"
+        }
+      },
+      "excluded": []
+    }
+  },
+  "models": {
+    "baseline_plastic_only": {
+      "canonical_id": "baseline_plastic_only",
+      "display_name": "Polymer Prior",
+      "task": "temperature",
+      "architecture": "Per-polymer greedy label-coverage prior with a global fallback",
+      "inputs": "Polymer identity only",
+      "prediction": "Three distinct temperatures from the 20-90 C grid, best first, chosen to cover that polymer's training labels within 5 C; the global coverage order is used when a polymer has fewer than eight labels.",
+      "description": "A transparent reference model: it learns which temperatures were reported for each polymer in the training fold and returns three spread-out grid points that cover the most labels. It never uses the enzyme or assay features.",
+      "implementation": "src/models/baseline_plastic_only/model.py",
+      "aliases": [
+        "Baseline-PlasticOnly",
+        "polymer_prior"
+      ],
+      "status": "active"
+    },
+    "identity_polymer_baseline": {
+      "canonical_id": "identity_polymer_baseline",
+      "display_name": "Enzyme\u2013Polymer Lookup",
+      "task": [
+        "temperature",
+        "optimal_ph",
+        "degradation"
+      ],
+      "architecture": "Four-tier hierarchical lookup: enzyme x polymer -> enzyme -> polymer -> global",
+      "inputs": "Enzyme identity (enzyme_id, or the SHA-256 of a confirmed sequence) and polymer identity",
+      "prediction": "Most specific non-empty training tier; temperature is a weighted greedy coverage of that tier's labels, pH and degradation are tier-weighted means.",
+      "description": "Reuses evidence from the closest enzyme/polymer group seen in training. It is deliberately simple and fully transparent: no embeddings, no fitted weights, and an explicit fallback chain when a specific group is unseen.",
+      "implementation": "src/models/identity_polymer_baseline/model.py",
+      "aliases": [
+        "Enzyme-Polymer Lookup",
+        "Enzyme\u2013Polymer Lookup",
+        "identity_polymer_lookup"
+      ],
+      "status": "active",
+      "task_overrides": {
+        "optimal_ph": {
+          "prediction": "Mean of the most specific available training group (enzyme\u2013polymer, then enzyme, then polymer, then global), returned as one continuous pH.",
+          "description": "The optimal-pH instance of the shared lookup baseline. It reuses the closest enzyme/polymer group seen in training and falls back through enzyme, polymer, then global; no embeddings or fitted weights.",
+          "limitations": "Falls back to broader enzyme or polymer groups when an exact enzyme\u2013polymer pair is unseen, so rare combinations inherit the polymer average. It uses no sequence embeddings or assay features."
+        },
+        "degradation": {
+          "prediction": "Tier-weighted mean per endpoint. Mass loss, depolymerization and conversion are fitted and reported separately.",
+          "description": "The degradation instance of the shared lookup baseline. It fits one lookup table per endpoint, so mass loss, depolymerization and conversion never share a model or a score.",
+          "limitations": "Falls back to broader enzyme or polymer groups when an exact pair is unseen, so rare combinations inherit the polymer average. It uses no sequence embeddings or assay features, and conversion remains exploratory because only six papers label it."
+        }
+      }
+    },
+    "openplastic_reg_kernel": {
+      "canonical_id": "openplastic_reg_kernel",
+      "display_name": "LightGBM\u2013Residual Kernel",
+      "task": "temperature",
+      "architecture": "LightGBM L1 point regressor with an empirical residual kernel",
+      "inputs": "Pre-experiment temperature schema features (42, including shipped ESM-2 principal components), plus polymer, organism and enzyme identity",
+      "prediction": "The regressor predicts one temperature; residuals measured on held-back training papers spread that point over the 20-90 C grid, and the three highest-probability candidates are returned.",
+      "description": "A strong, compact gradient-boosted model. Instead of trusting a single point estimate, it calibrates its own paper-held-out error distribution and converts it into a ranked set of three experiments.",
+      "implementation": "src/models/openplastic_reg_kernel/model.py",
+      "aliases": [
+        "OpenPlastic-RegKernel"
+      ],
+      "status": "active"
+    },
+    "seqpoly_duo": {
+      "canonical_id": "seqpoly_duo",
+      "display_name": "LightGBM\u2013Pairwise Ensemble",
+      "task": "temperature",
+      "architecture": "Bagged LightGBM L1 regressor + residual spread + per-polymer kernel prior + pair-trained preference model",
+      "inputs": "42 schema features including ESM-2 principal components, raw amino-acid composition, polymer identity, and within-setting temperature comparisons",
+      "prediction": "Blends four grid distributions whose weights are selected on paper-disjoint inner folds; returns the top three temperatures.",
+      "description": "Fuses sequence, polymer and pairwise-comparison evidence. The blend and hyperparameters are chosen inside training on held-back papers, so the outer test fold never influences model selection.",
+      "implementation": "src/models/seqpoly_duo/model.py",
+      "aliases": [
+        "SeqPoly-Duo"
+      ],
+      "status": "active"
+    },
+    "openplastic_coverage_ensemble": {
+      "canonical_id": "openplastic_coverage_ensemble",
+      "display_name": "LightGBM\u2013Multi-Strategy Ensemble",
+      "task": "temperature",
+      "architecture": "Multi-strategy outcome ensemble: LightGBM classifiers, regressors and ordinal models, plus ExtraTrees and RandomForest alternatives, followed by a greedy coverage decoder",
+      "inputs": "Schema features plus polymer, organism and enzyme identity, amino-acid composition, and optional pairwise comparisons",
+      "prediction": "Paper-disjoint inner folds select a forward mixture of outcome distributions; greedy marginal coverage then returns three temperatures.",
+      "description": "Combines several ways of modelling the outcome distribution, selects a mixture on inner paper splits, and chooses the three temperatures that cover the most predicted mass. LightGBM is the primary learner; the candidate pool also contains ExtraTrees and RandomForest classifiers.",
+      "implementation": "src/models/openplastic_coverage_ensemble/model.py",
+      "aliases": [
+        "OpenPlastic-CoverageEnsemble",
+        "OpenPlastic-CoverageEnsemble-v1.0.0"
+      ],
+      "status": "active",
+      "notes": "The requested shorthand 'LightGBM\u2013Multi-Strategy Ensemble' is retained. The implementation is LightGBM-first but not LightGBM-only; the ExtraTrees and RandomForest members are documented in the architecture field."
+    },
+    "enzyme_only": {
+      "canonical_id": "enzyme_only",
+      "display_name": "EnzymeOnly (archived ablation)",
+      "task": "temperature",
+      "architecture": "ExtraTrees classifier over temperature labels with greedy coverage decoding",
+      "inputs": "Sequence amino-acid composition and length plus 21 shipped ESM-2 principal components; no polymer",
+      "prediction": "Top three temperatures from the predicted outcome distribution.",
+      "description": "An enzyme-only ablation. It is preserved for historical comparison but is not part of the active five-model temperature roster.",
+      "implementation": "src/models/enzyme_only/model.py",
+      "aliases": [
+        "EnzymeOnly"
+      ],
+      "status": "excluded"
+    },
+    "enzyme_only_gradient_boosting": {
+      "canonical_id": "enzyme_only_gradient_boosting",
+      "display_name": "EnzymeOnly-GradientBoosting (archived ablation)",
+      "task": "temperature",
+      "architecture": "GradientBoosting scalar regressor with nearest-grid decoding",
+      "inputs": "Sequence amino-acid composition and length plus 21 shipped ESM-2 principal components; no polymer",
+      "prediction": "Three nearest grid temperatures around the scalar prediction.",
+      "description": "An enzyme-only ablation. It is preserved for historical comparison but is not part of the active five-model temperature roster.",
+      "implementation": "src/models/enzyme_only_gradient_boosting/model.py",
+      "status": "excluded"
+    },
+    "enzyme_only_mlp": {
+      "canonical_id": "enzyme_only_mlp",
+      "display_name": "EnzymeOnly-MLP (archived ablation)",
+      "task": "temperature",
+      "architecture": "32 x 16 multilayer perceptron with nearest-grid decoding",
+      "inputs": "Sequence amino-acid composition and length plus 21 shipped ESM-2 principal components; no polymer",
+      "prediction": "Three nearest grid temperatures around the scalar prediction.",
+      "description": "An enzyme-only ablation. It is preserved for historical comparison but is not part of the active five-model temperature roster.",
+      "implementation": "src/models/enzyme_only_mlp/model.py",
+      "status": "excluded"
+    },
+    "enzyme_only_ridge": {
+      "canonical_id": "enzyme_only_ridge",
+      "display_name": "EnzymeOnly-Ridge (archived ablation)",
+      "task": "temperature",
+      "architecture": "Ridge regression with nearest-grid decoding",
+      "inputs": "Sequence amino-acid composition and length plus 21 shipped ESM-2 principal components; no polymer",
+      "prediction": "Three nearest grid temperatures around the scalar prediction.",
+      "description": "An enzyme-only ablation. It is preserved for historical comparison but is not part of the active five-model temperature roster.",
+      "implementation": "src/models/enzyme_only_ridge/model.py",
+      "status": "excluded"
+    },
+    "openplastic_coverage_ensemble_v1_0_1": {
+      "canonical_id": "openplastic_coverage_ensemble_v1_0_1",
+      "display_name": "Coverage Ensemble v1.0.1 (archived variant)",
+      "task": "temperature",
+      "architecture": "Coverage ensemble with tail-weighted knowledge-ordinal and quantile-regression kinds",
+      "inputs": "Schema features plus identity and amino-acid composition; optional pairwise rows",
+      "prediction": "Inner-CV mixture selection followed by greedy coverage.",
+      "description": "A later variant of the multi-strategy ensemble. It is preserved for history but excluded from the active roster because the canonical multi-strategy model is openplastic_coverage_ensemble.",
+      "implementation": "src/models/openplastic_coverage_ensemble_v1_0_1/model.py",
+      "status": "excluded"
+    },
+    "openplastic_coverage_ensemble_inner4": {
+      "canonical_id": "openplastic_coverage_ensemble_inner4",
+      "display_name": "Coverage Ensemble Inner4 (archived variant)",
+      "task": "temperature",
+      "architecture": "Coverage ensemble v1.0.1 with four inner GroupKFold splits instead of three",
+      "inputs": "Schema features plus identity and amino-acid composition; optional pairwise rows",
+      "prediction": "Inner-CV mixture selection followed by greedy coverage.",
+      "description": "A near-duplicate of the v1.0.1 coverage ensemble that differs only in the inner cross-validation split count. Preserved, not active.",
+      "implementation": "src/models/openplastic_coverage_ensemble_inner4/model.py",
+      "status": "excluded"
+    },
+    "openplastic_coverage_ensemble_pazy": {
+      "canonical_id": "openplastic_coverage_ensemble_pazy",
+      "display_name": "Coverage Ensemble PAZy (archived variant)",
+      "task": "temperature",
+      "architecture": "Coverage ensemble v1.0.1 plus PAZy series peaks and pairwise pseudo-optima",
+      "inputs": "Schema features, identity, amino-acid composition and the v1.0.1 PAZy assay file",
+      "prediction": "Inner-CV mixture selection followed by greedy coverage.",
+      "description": "A PAZy-augmented coverage variant. It is preserved for history but excluded from the active roster.",
+      "implementation": "src/models/openplastic_coverage_ensemble_pazy/model.py",
+      "status": "excluded"
+    },
+    "openplastic_coverage_ensemble_pazy_inner4": {
+      "canonical_id": "openplastic_coverage_ensemble_pazy_inner4",
+      "display_name": "Coverage Ensemble PAZy Inner4 (archived variant)",
+      "task": "temperature",
+      "architecture": "PAZy coverage variant with four inner GroupKFold splits",
+      "inputs": "Schema features, identity, amino-acid composition and the v1.0.1 PAZy assay file",
+      "prediction": "Inner-CV mixture selection followed by greedy coverage.",
+      "description": "A near-duplicate of the PAZy coverage variant that differs only in the inner split count. Preserved, not active.",
+      "implementation": "src/models/openplastic_coverage_ensemble_pazy_inner4/model.py",
+      "status": "excluded"
+    },
+    "openplastic_coverage_ensemble_v2": {
+      "canonical_id": "openplastic_coverage_ensemble_v2",
+      "display_name": "Coverage Ensemble v2 (archived variant)",
+      "task": "temperature",
+      "architecture": "Coverage ensemble with a shared dense design matrix, candidate-cover kinds and per-record feature cache",
+      "inputs": "Schema features plus identity and amino-acid composition; optional pairwise rows",
+      "prediction": "Inner-CV mixture selection followed by greedy coverage.",
+      "description": "A later experimental coverage architecture. It is preserved for history but excluded from the active five-model roster.",
+      "implementation": "src/models/openplastic_coverage_ensemble_v2/model.py",
+      "status": "excluded"
+    },
+    "structure_aware_pazy_ensemble": {
+      "canonical_id": "structure_aware_pazy_ensemble",
+      "display_name": "Structure-Aware PAZy Ensemble (placeholder)",
+      "task": "temperature",
+      "architecture": "No implementation",
+      "inputs": "None",
+      "prediction": "None",
+      "description": "An empty placeholder directory. It has no model.py, metadata or published result and is not part of any active roster.",
+      "implementation": "src/models/structure_aware_pazy_ensemble/",
+      "status": "placeholder"
+    },
+    "ph_baseline_prior": {
+      "canonical_id": "ph_baseline_prior",
+      "display_name": "Polymer Median Prior",
+      "task": "optimal_ph",
+      "architecture": "Per-polymer median of training best-pH labels with a global-median fallback",
+      "inputs": "Polymer identity only",
+      "prediction": "One continuous optimal pH: the median of the polymer's training labels, or the global median when the polymer has fewer than eight labels.",
+      "description": "The optimal-pH reference baseline. It uses only the polymer and answers 'what pH does this polymer usually prefer?' from the training fold. It is the bar every enzyme-aware model must clear.",
+      "implementation": "src/models/ph_baseline_prior/model.py",
+      "status": "active",
+      "limitations": "Cannot distinguish enzymes or assay conditions that share a polymer and ignores the 21,443 pairwise comparisons. The PET-heavy label distribution means many predictions reduce to the PET median.",
+      "aliases": [
+        "pH-Baseline-Prior"
+      ]
+    },
+    "ph_reg_kernel": {
+      "canonical_id": "ph_reg_kernel",
+      "display_name": "LightGBM\u2013Residual Kernel (pH)",
+      "task": "optimal_ph",
+      "architecture": "LightGBM L1 (conditional-median) point regressor returning a continuous pH",
+      "inputs": "The 42 buffer-free pH schema features (categorical assay/context fields, Tm, length and 21 shipped ESM-2 embedding components: 16 sequence PCs, 4 variant-shift PCs and a shift norm); polymer identity is one of those features.",
+      "prediction": "The regressor's point estimate is returned directly as one continuous, unrounded optimal pH.",
+      "description": "A compact gradient-boosted pH regressor. It learns from sequence embeddings, polymer identity and pre-experiment assay features, and returns the conditional-median pH directly under the continuous ph_v0.5 contract.",
+      "implementation": "src/models/ph_reg_kernel/model.py",
+      "status": "active",
+      "limitations": "Ignores the within-setting pH comparisons and returns a single conditional median, so it cannot express uncertainty or multi-modality. It uses every schema feature, including assay-choice fields flagged as not available before the experiment, which limits purely prospective use.",
+      "aliases": [
+        "pH-RegKernel"
+      ]
+    },
+    "ph_pairs_ensemble": {
+      "canonical_id": "ph_pairs_ensemble",
+      "display_name": "LightGBM\u2013Pairwise Ensemble (pH)",
+      "task": "optimal_ph",
+      "architecture": "Blend of a kernel-smoothed per-polymer prior, a LightGBM residual-density regressor and a LightGBM pair-trained utility",
+      "inputs": "The 42 pH schema features, polymer identity, and the benchmark's within-setting pH comparisons (both orderings, comparison_weight as sample weight).",
+      "prediction": "Expected value of the blended pH distribution, one continuous optimal pH; blend weights selected on held-back training papers.",
+      "description": "Blends three complementary pH views and selects the blend on paper-disjoint training folds. The pairwise comparisons supply ordering evidence without being treated as optima.",
+      "implementation": "src/models/ph_pairs_ensemble/model.py",
+      "status": "excluded",
+      "limitations": "Excluded from the active board as a redundant, weaker predecessor of ph_seqpoly_duo, which adds sequence composition and per-polymer encodings while keeping the same prior + pair-trained design. Its own blend is selected by top-3 coverage, an indirect proxy for the measured-activity score.",
+      "aliases": [
+        "pH-PairsEnsemble"
+      ]
+    },
+    "ph_rlat": {
+      "canonical_id": "ph_rlat",
+      "display_name": "LightAttention\u2013Residual Network",
+      "task": "optimal_ph",
+      "architecture": "Residual LightAttention network over frozen ESM-2 35M per-residue embeddings with a learned polymer embedding",
+      "inputs": "Raw enzyme sequence, the shipped frozen ESM-2 35M per-residue embedding cache, polymer identity, and optional within-setting pH comparisons.",
+      "prediction": "One continuous optimal pH from the attention-pooled sequence representation.",
+      "description": "An EpHod-inspired attention regressor trained from scratch on the benchmark's pH labels. Only the architecture is reused; no EpHod weights or data are loaded.",
+      "implementation": "src/models/ph_rlat/model.py",
+      "status": "active",
+      "limitations": "Neural model trained from scratch per fold (~12 min per fold on CPU/MPS). Sequences missing from the cache or absent from the record fall back to a zero embedding; PAZY rows without an enzyme_id rely on raw sequence only.",
+      "aliases": [
+        "OpenPlastic-RLAT",
+        "RLAT"
+      ]
+    },
+    "ph_seqpoly_duo": {
+      "canonical_id": "ph_seqpoly_duo",
+      "display_name": "LightGBM\u2013Sequence\u2013Polymer Ensemble (pH)",
+      "task": "optimal_ph",
+      "architecture": "Bagged LightGBM L1 regressor + residual-density spread + per-polymer kernel prior + pair-trained utility, with raw-sequence composition and per-polymer ESM/target encodings",
+      "inputs": "The 42 pH schema features including ESM-2 principal components, raw amino-acid composition and length, polymer identity, and the 21,443 within-setting pH comparisons.",
+      "prediction": "Expected value of the blended pH distribution, one continuous optimal pH; blend weights and regressor configuration selected on paper-disjoint inner folds.",
+      "description": "The strongest LightGBM pH model. It fuses sequence composition, shipped ESM-2 components, polymer identity and pairwise ordering evidence, and selects its configuration inside each training fold.",
+      "implementation": "src/models/ph_seqpoly_duo/model.py",
+      "status": "active",
+      "limitations": "The most expensive LightGBM model (~70 s per fold). Configuration and blend selection use an MAE proxy because the official measured-activity score depends on curves the model never sees; it still inherits the dataset's PET-heavy label distribution.",
+      "aliases": [
+        "pH-SeqPoly-Duo"
+      ]
+    },
+    "ph_enzyme_only": {
+      "canonical_id": "ph_enzyme_only",
+      "display_name": "pH-EnzymeOnly",
+      "task": "optimal_ph",
+      "architecture": "ExtraTrees regressor over sequence and ESM-2 features",
+      "inputs": "Sequence amino-acid composition and length plus shipped ESM-2 principal components; no polymer or assay context.",
+      "prediction": "One continuous optimal pH.",
+      "description": "An enzyme-only pH ablation. A complete result file exists, but the model is absent from the published pH leaderboard JSON; it is retained for history.",
+      "implementation": "src/models/ph_enzyme_only/model.py",
+      "status": "excluded",
+      "limitations": "Sequence-only ablation: it cannot distinguish polymers degraded by the same enzyme and ignores assay conditions. Excluded from the active roster.",
+      "aliases": [
+        "pH-EnzymeOnly"
+      ]
+    },
+    "ph_enzyme_only_gradient_boosting": {
+      "canonical_id": "ph_enzyme_only_gradient_boosting",
+      "display_name": "pH-EnzymeOnly-GradientBoosting",
+      "task": "optimal_ph",
+      "architecture": "GradientBoosting regressor over sequence and ESM-2 features",
+      "inputs": "Sequence amino-acid composition and length plus shipped ESM-2 principal components; no polymer or assay context.",
+      "prediction": "One continuous optimal pH.",
+      "description": "An enzyme-only pH ablation retained on the published board for historical continuity.",
+      "implementation": "src/models/ph_enzyme_only_gradient_boosting/model.py",
+      "status": "excluded",
+      "limitations": "Sequence-only ablation and a redundant configuration of the EnzymeOnly family. Excluded from the active roster.",
+      "aliases": [
+        "pH-EnzymeOnly-GradientBoosting"
+      ]
+    },
+    "ph_enzyme_only_mlp": {
+      "canonical_id": "ph_enzyme_only_mlp",
+      "display_name": "pH-EnzymeOnly-MLP",
+      "task": "optimal_ph",
+      "architecture": "32 x 16 multilayer perceptron over sequence and ESM-2 features",
+      "inputs": "Sequence amino-acid composition and length plus shipped ESM-2 principal components; no polymer or assay context.",
+      "prediction": "One continuous optimal pH.",
+      "description": "An enzyme-only pH ablation retained on the published board for historical continuity.",
+      "implementation": "src/models/ph_enzyme_only_mlp/model.py",
+      "status": "excluded",
+      "limitations": "Sequence-only ablation and a redundant configuration of the EnzymeOnly family. Excluded from the active roster.",
+      "aliases": [
+        "pH-EnzymeOnly-MLP"
+      ]
+    },
+    "ph_enzyme_only_ridge": {
+      "canonical_id": "ph_enzyme_only_ridge",
+      "display_name": "pH-EnzymeOnly-Ridge",
+      "task": "optimal_ph",
+      "architecture": "Ridge regression over sequence and ESM-2 features",
+      "inputs": "Sequence amino-acid composition and length plus shipped ESM-2 principal components; no polymer or assay context.",
+      "prediction": "One continuous optimal pH.",
+      "description": "An enzyme-only pH ablation retained on the published board for historical continuity.",
+      "implementation": "src/models/ph_enzyme_only_ridge/model.py",
+      "status": "excluded",
+      "limitations": "Sequence-only ablation and a redundant configuration of the EnzymeOnly family. Excluded from the active roster.",
+      "aliases": [
+        "pH-EnzymeOnly-Ridge"
+      ]
+    },
+    "biodegradation_baseline_polymer_only": {
+      "canonical_id": "biodegradation_baseline_polymer_only",
+      "display_name": "Polymer Median Prior (degradation)",
+      "task": "degradation",
+      "architecture": "Per-polymer median per endpoint with a global fallback",
+      "inputs": "Polymer identity only",
+      "prediction": "Separate mass-loss, depolymerization and conversion percentages; each endpoint has its own model.",
+      "description": "The degradation reference baseline. It predicts the median reported percentage for the polymer in the training fold and never mixes endpoints.",
+      "implementation": "src/models/biodegradation_baseline_polymer_only/model.py",
+      "status": "active",
+      "aliases": [
+        "Baseline-PolymerOnly"
+      ],
+      "limitations": "Gives every enzyme on a polymer the same answer and ignores sequence, polymer class and assay conditions. Conversion's six-paper label concentration makes that endpoint's score unstable."
+    },
+    "biodegradation_seqpoly": {
+      "canonical_id": "biodegradation_seqpoly",
+      "display_name": "Ridge\u2013Forest\u2013Boosting Ensemble (degradation)",
+      "task": "degradation",
+      "architecture": "Per-endpoint nested selection among Ridge, ExtraTrees, HistGradientBoosting and a median fallback",
+      "inputs": "Amino-acid and dipeptide composition, shipped ESM-2 principal components, polymer and polymer class",
+      "prediction": "Separate mass-loss, depolymerization and conversion percentages; endpoint scores are never averaged.",
+      "description": "A sequence-plus-polymer degradation model. Each endpoint is fitted and selected independently with paper-grouped nested validation.",
+      "implementation": "src/models/biodegradation_seqpoly/model.py",
+      "status": "active",
+      "aliases": [
+        "Biodegradation-SeqPoly"
+      ],
+      "limitations": "Sequence and polymer inputs cannot recover omitted assay conditions, so cross-paper generalization is weak (R2 is negative on every endpoint). Conversion is exploratory: six papers, dominated by one. Paper splits do not exclude homologous sequences."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+model: openplastic_coverage_ensemble
+task: temperature
+dataset:
+  namespace: master
+  version: v0.0.1
+  path: data/master/v0.0.1
+  views:
+  - views/temperature/optimal_temperature.jsonl
+  - views/temperature/temperature_pairs.jsonl
+split:
+  name: cross_paper
+  path: data/master/v0.0.1/splits/cross_paper.json
+  group_by: paper_id
+  n_repeats: 3
+  n_folds: 5
+  base_seed: 0
+protocol_version: v1.0
+results_version: v0.0.11
+model_source: src/models/openplastic_coverage_ensemble
+parameters:
+  temperature_grid:
+  - 20
+  - 30
+  - 40
+  - 50
+  - 60
+  - 70
+  - 80
+  - 90
+  temperature_tolerance: 5.0
+  n_recommendations: 3
+  inputs: pre-experiment schema features + polymer/enzyme identity

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "run_id": "20261207T201429Z_5dc46f76",
+  "task": "temperature",
+  "model": "openplastic_reg_kernel",
+  "model_source": "/Users/cola/GitHub/openplastic_benchmark/src/models/openplastic_reg_kernel",
+  "project_version": "v0.0.1",
+  "status": "completed",
+  "legacy": false,
+  "created_utc": "2026-12-07T20:14:29Z",
+  "started_utc": "2026-12-07T20:14:29Z",
+  "finished_utc": "2026-12-07T20:14:30Z",
+  "command": "/Users/cola/GitHub/openplastic_benchmark/.venv/bin/python scripts/evaluate_unified.py --model active",
+  "artifacts": {
+    "config": "config.yaml",
+    "metrics": "metrics.json",
+    "predictions": "predictions.parquet",
+    "fold_metrics": "fold_metrics.csv",
+    "log": "run.log",
+    "model": "model",
+    "model_manifest": "model/manifest.json"
+  },
+  "dataset_version": "v0.0.1",
+  "protocol_version": "v1.0",
+  "results_version": "v0.0.11",
+  "metrics": {
+    "openplastic_score": 57.0903
+  },
+  "summary": {
+    "directory": "openplastic_reg_kernel",
+    "name": "LightGBM\u2013Residual Kernel",
+    "version": "1.0.0",
+    "author": "OpenPlastic",
+    "affiliation": "OpenPlastic",
+    "description": "LightGBM L1 regressor whose point prediction is spread over the candidate grid by its own residual distribution, measured on held-back training papers. This is the model the OpenPlastic website serves.",
+    "architecture": "LightGBM L1 point regressor with an empirical residual kernel",
+    "inputs": "Pre-experiment temperature schema features (42, including shipped ESM-2 principal components), plus polymer, organism and enzyme identity",
+    "prediction": "The regressor predicts one temperature; residuals measured on held-back training papers spread that point over the 20-90 C grid, and the three highest-probability candidates are returned.",
+    "github_url": "https://github.com/thisishaoqian/openplastic_page",
+    "publication_url": null,
+    "license": "MIT",
+    "external_data": [],
+    "pretrained_models": [
+      "ESM-2 (facebook/esm2_t12_35M_UR50D) \u2014 used upstream to compute the sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."
+    ],
+    "implements_score_temperature": true
+  }
+}

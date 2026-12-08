@@ -1,5 +1,13 @@
 {
   "name": "SeqPoly-Duo",
+  "display_name": "LightGBM–Pairwise Ensemble",
+  "canonical_id": "seqpoly_duo",
+  "architecture": "Bagged LightGBM L1 regressor + residual spread + per-polymer kernel prior + pair-trained preference model",
+  "inputs": "42 schema features including ESM-2 principal components, raw amino-acid composition, polymer identity, and within-setting temperature comparisons",
+  "prediction": "Blends four grid distributions whose weights are selected on paper-disjoint inner folds; returns the top three temperatures.",
+  "aliases": [
+    "SeqPoly-Duo"
+  ],
   "version": "1.0.0",
   "author": "OpenPlastic benchmark",
   "affiliation": "OpenPlastic",

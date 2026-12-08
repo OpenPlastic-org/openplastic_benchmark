@@ -16,7 +16,7 @@ tend to get wrong.
 
 - Tests: `.venv/bin/python -m pytest tests/ -q`
 - Validate a submission exactly as CI does (synthetic fixtures, no real labels):
-  `.venv/bin/python tools/validate_submission.py --model submissions/<name>`
+  `.venv/bin/python scripts/validate_submission.py --model submissions/<name>`
 - Official evaluation: `.venv/bin/python -m benchmark.evaluate --model submissions/<name>`
   - Add `--limit-folds 2` to smoke-test quickly — its scores are not comparable to the
     leaderboard and are rejected at publication.
@@ -59,8 +59,8 @@ weights, splits, or past results to move a number.
   (fixtures only, read-only). Merge to `main` under `submissions/**` triggers
   `evaluate.yml`: the `evaluate` job runs the full 3 repeats × 5 folds with no
   credentials on disk, then the separate `publish` job re-verifies every result file
-  (`tools/verify_results.py`), rebuilds statistics and leaderboard
-  (`tools/make_statistics.py`, `tools/make_leaderboard.py --version <v>`), and commits.
+  (`scripts/verify_results.py`), rebuilds statistics and leaderboard
+  (`scripts/make_statistics.py`, `scripts/make_leaderboard.py --version <v>`), and commits.
 - Only changed submissions are re-evaluated; existing results keep their scores.
 
 ## Gotchas
@@ -74,12 +74,18 @@ weights, splits, or past results to move a number.
   `results_version` from `benchmark/ph_config.yaml` (currently `v0.5.0`), and a protocol
   change means a new results directory, not a rewrite. Same rule for datasets:
   `dataset/ph/v0.1.0/` is frozen; corrections land in a new version with its own
-  anchored splits (`tools/make_ph_splits.py --anchor-from <old>` keeps every existing
+  anchored splits (`scripts/make_ph_splits.py --anchor-from <old>` keeps every existing
   paper's fold).
 - pH inputs use `benchmark/ph_feature_schema.json`, enforced for optimal and pairwise
   training and prediction. Never expose buffer text/type/concentration/derived pH.
   The dataset files and their archival schemas stay unchanged; `results/ph/v0.4.0/`
   is archived and buffer-free evaluations live in `results/ph/v0.5.0/`.
+- Unified degradation results live in `results/biodegradation/v0.0.11/`;
+  `results/biodegradation/v0.1.0/` is the frozen Data 1.6 archive. Evaluate with
+  `scripts/evaluate_unified_degradation.py`, and pass `--version` explicitly to the
+  degradation verifier and leaderboard builder. Mass loss, depolymerization and
+  conversion are fitted and scored separately and must never be averaged; conversion
+  has six papers, so four shared folds carry no labels for that endpoint.
 - Missing values are `null`, never zero-filled. PAZY assays in `combined.jsonl` are
   excluded from training and scoring. Pairwise comparisons are not optima (12,418 pairs
   from 1,588 experiments). Field semantics, including which features are known before an

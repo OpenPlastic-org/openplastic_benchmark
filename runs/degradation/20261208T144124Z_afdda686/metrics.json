@@ -1,0 +1,45 @@
+{
+  "endpoints": {
+    "mass_loss_percent": {
+      "mae": 27.948971,
+      "mae_sd": 0.773499,
+      "rmse": 33.66192,
+      "rmse_sd": 0.911027,
+      "r2": -0.077421,
+      "r2_sd": 0.058716,
+      "score": 72.051029,
+      "score_sd": 0.773499,
+      "paper_macro_mae": 26.815013,
+      "paper_macro_mae_sd": 0.382891
+    },
+    "depolymerization_percent": {
+      "mae": 28.926416,
+      "mae_sd": 0.442816,
+      "rmse": 34.21071,
+      "rmse_sd": 0.308695,
+      "r2": -0.066205,
+      "r2_sd": 0.01921,
+      "score": 71.073584,
+      "score_sd": 0.442816,
+      "paper_macro_mae": 28.652516,
+      "paper_macro_mae_sd": 0.200038
+    },
+    "conversion_percent": {
+      "mae": 33.75345,
+      "mae_sd": 7.327833,
+      "rmse": 34.032806,
+      "rmse_sd": 7.3159,
+      "r2": -55.400111,
+      "r2_sd": 23.070919,
+      "score": 66.24655,
+      "score_sd": 7.327833,
+      "paper_macro_mae": 33.252471,
+      "paper_macro_mae_sd": 9.672774
+    }
+  },
+  "n_samples_per_repeat": 5243,
+  "train_seconds": 6.144,
+  "predict_seconds": 2.775,
+  "peak_memory_mb": 199.9,
+  "combined_endpoint_scores": false
+}

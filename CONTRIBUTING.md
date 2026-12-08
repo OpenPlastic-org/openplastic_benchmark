@@ -15,9 +15,17 @@ name becomes your submission id, so use lowercase with underscores.
 
 **Targeting the optimal-pH task instead?** Copy `submissions/ph_baseline_prior`, set
 `"task": "optimal_ph"` in `metadata.json`, and validate/evaluate with
-`tools/validate_ph_submission.py` and `python -m benchmark.ph_evaluate` (below). The
+`scripts/validate_ph_submission.py` and `python -m benchmark.ph_evaluate` (below). The
 interface is identical; `predict` returns one continuous optimal-pH value (any finite
 value in the physical pH scale [0, 14] — no grid, no rounding).
+
+**Targeting biodegradation percentage instead?** Copy
+`submissions/biodegradation_baseline_polymer_only`, set
+`"task": "biodegradation_percentage"` in `metadata.json`, and validate/evaluate with
+`scripts/validate_biodegradation_submission.py` and
+`scripts/evaluate_unified_degradation.py` (below). `predict` returns one percentage in
+[0, 100]. The evaluator fits and scores mass loss, depolymerization and conversion
+separately; never average the three endpoint scores.
 
 ## 2. Implement two functions
 
@@ -88,17 +96,19 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 Then:
 
 ```bash
-.venv/bin/python tools/validate_submission.py --model submissions/my_model
+.venv/bin/python scripts/validate_submission.py --model submissions/my_model
 ```
 
 ```bash
 .venv/bin/python -m benchmark.evaluate --model submissions/my_model
 ```
 
-For an optimal-pH submission the pair is `tools/validate_ph_submission.py` and
-`python -m benchmark.ph_evaluate`. The first of each pair is what CI runs on your pull
-request and uses no real labels. The second is the official evaluation and takes a few
-minutes for a light model.
+For an optimal-pH submission the pair is `scripts/validate_ph_submission.py` and
+`python -m benchmark.ph_evaluate`. For a biodegradation submission the pair is
+`scripts/validate_biodegradation_submission.py` and
+`scripts/evaluate_unified_degradation.py --model submissions/my_model`. The first of
+each pair is what CI runs on your pull request and uses no real labels. The second is
+the official evaluation and takes a few minutes for a light model.
 
 Useful while iterating:
 

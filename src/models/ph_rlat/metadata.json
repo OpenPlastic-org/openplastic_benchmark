@@ -4,12 +4,22 @@
   "version": "0.2.0",
   "author": "OpenPlastic benchmark",
   "affiliation": "OpenPlastic",
-  "description": "EpHod-inspired Residual Light Attention (RLAT) regressor. A frozen ESM-2 35M encoder's per-residue embeddings (shipped as a deterministic cache built from this benchmark's own sequences) pass through a freshly initialised light-attention + residual-dense network with a learned polymer-identity input, trained from scratch per fold on the benchmark's continuous optimal-pH labels with early stopping and hyperparameter selection on held-back training papers. Only the EpHod architecture is reused: no EpHod weights, training data, test sequences, or pipeline.",
+  "description": "An EpHod-inspired attention regressor trained from scratch on the benchmark's pH labels. Only the architecture is reused; no EpHod weights or data are loaded.",
   "external_data": [],
   "pretrained_models": [
-    "ESM-2 (facebook/esm2_t12_35M_UR50D) \u2014 frozen feature extractor applied to this benchmark's own enzyme sequences to precompute the shipped residue-embedding cache; no pH-regression weights from EpHod or any other source are loaded at training or evaluation time."
+    "ESM-2 (facebook/esm2_t12_35M_UR50D) — frozen feature extractor applied to this benchmark's own enzyme sequences to precompute the shipped residue-embedding cache; no pH-regression weights from EpHod or any other source are loaded at training or evaluation time."
   ],
   "github_url": null,
   "publication_url": "https://www.nature.com/articles/s42256-025-01026-6",
-  "license": "MIT"
+  "license": "MIT",
+  "display_name": "LightAttention–Residual Network",
+  "canonical_id": "ph_rlat",
+  "architecture": "Residual LightAttention network over frozen ESM-2 35M per-residue embeddings with a learned polymer embedding",
+  "inputs": "Raw enzyme sequence, the shipped frozen ESM-2 35M per-residue embedding cache, polymer identity, and optional within-setting pH comparisons.",
+  "prediction": "One continuous optimal pH from the attention-pooled sequence representation.",
+  "limitations": "Neural model trained from scratch per fold (~12 min per fold on CPU/MPS). Sequences missing from the cache or absent from the record fall back to a zero embedding; PAZY rows without an enzyme_id rely on raw sequence only.",
+  "aliases": [
+    "OpenPlastic-RLAT",
+    "RLAT"
+  ]
 }

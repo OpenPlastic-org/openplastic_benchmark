@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "run_id": "20261208T143510Z_c6c42e13",
+  "task": "degradation",
+  "model": "biodegradation_baseline_polymer_only",
+  "model_source": "/Users/cola/GitHub/openplastic_benchmark/src/models/biodegradation_baseline_polymer_only",
+  "project_version": "v0.0.1",
+  "status": "completed",
+  "legacy": false,
+  "created_utc": "2026-12-08T14:35:10Z",
+  "started_utc": "2026-12-08T14:35:10Z",
+  "finished_utc": "2026-12-08T14:35:11Z",
+  "command": "/Users/cola/GitHub/openplastic_benchmark/.venv/bin/python scripts/evaluate_unified_degradation.py --model biodegradation_baseline_polymer_only --quiet",
+  "artifacts": {
+    "config": "config.yaml",
+    "metrics": "metrics.json",
+    "predictions": "predictions.parquet",
+    "fold_metrics": "fold_metrics.csv",
+    "log": "run.log",
+    "model": "model",
+    "model_manifest": "model/manifest.json"
+  },
+  "dataset_version": "v0.0.1",
+  "protocol_version": "biodegradation_v0.1",
+  "results_version": "v0.0.11",
+  "metrics": {
+    "endpoints": {
+      "mass_loss_percent": {
+        "mae": 27.932911,
+        "rmse": 33.946685,
+        "r2": -0.095482,
+        "score": 72.067089
+      },
+      "depolymerization_percent": {
+        "mae": 31.269924,
+        "rmse": 36.351417,
+        "r2": -0.204601,
+        "score": 68.730076
+      },
+      "conversion_percent": {
+        "mae": 26.580462,
+        "rmse": 26.73821,
+        "r2": -37.467617,
+        "score": 73.419538
+      }
+    }
+  },
+  "summary": {
+    "directory": "biodegradation_baseline_polymer_only",
+    "name": "Polymer Median Prior (degradation)",
+    "version": "1.0.0",
+    "author": "OpenPlastic benchmark",
+    "affiliation": "OpenPlastic",
+    "description": "The degradation reference baseline. It predicts the median reported percentage for the polymer in the training fold and never mixes endpoints.",
+    "architecture": "Per-polymer median per endpoint with a global fallback",
+    "inputs": "Polymer identity only",
+    "prediction": "Separate mass-loss, depolymerization and conversion percentages; each endpoint has its own model.",
+    "limitations": "Gives every enzyme on a polymer the same answer and ignores sequence, polymer class and assay conditions. Conversion's six-paper label concentration makes that endpoint's score unstable.",
+    "github_url": null,
+    "publication_url": null,
+    "license": "MIT",
+    "external_data": [],
+    "pretrained_models": []
+  }
+}

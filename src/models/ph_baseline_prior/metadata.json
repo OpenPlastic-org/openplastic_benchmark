@@ -9,5 +9,14 @@
   "pretrained_models": [],
   "github_url": null,
   "publication_url": null,
-  "license": "MIT"
+  "license": "MIT",
+  "display_name": "Polymer Median Prior",
+  "canonical_id": "ph_baseline_prior",
+  "architecture": "Per-polymer median of training best-pH labels with a global-median fallback",
+  "inputs": "Polymer identity only",
+  "prediction": "One continuous optimal pH: the median of the polymer's training labels, or the global median when the polymer has fewer than eight labels.",
+  "limitations": "Cannot distinguish enzymes or assay conditions that share a polymer and ignores the 21,443 pairwise comparisons. The PET-heavy label distribution means many predictions reduce to the PET median.",
+  "aliases": [
+    "pH-Baseline-Prior"
+  ]
 }

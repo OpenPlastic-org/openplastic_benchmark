@@ -5,8 +5,17 @@
   "description": "Sequence-only Extra Trees using amino-acid composition, sequence length and supplied ESM-2 components; no polymer, organism, assay conditions or measured melting temperature. All fitting is fold-local.",
   "external_data": [],
   "pretrained_models": [
-    "ESM-2 (facebook/esm2_t12_35M_UR50D), https://huggingface.co/facebook/esm2_t12_35M_UR50D \u2014 only the precomputed benchmark components are reused; no model weights downloaded or loaded."
+    "ESM-2 (facebook/esm2_t12_35M_UR50D), https://huggingface.co/facebook/esm2_t12_35M_UR50D — only the precomputed benchmark components are reused; no model weights downloaded or loaded."
   ],
   "license": "MIT",
-  "task": "optimal_ph"
+  "task": "optimal_ph",
+  "display_name": "pH-EnzymeOnly",
+  "canonical_id": "ph_enzyme_only",
+  "architecture": "ExtraTrees regressor over sequence and ESM-2 features",
+  "inputs": "Sequence amino-acid composition and length plus shipped ESM-2 principal components; no polymer or assay context.",
+  "prediction": "One continuous optimal pH.",
+  "limitations": "Sequence-only ablation: it cannot distinguish polymers degraded by the same enzyme and ignores assay conditions. Excluded from the active roster.",
+  "aliases": [
+    "pH-EnzymeOnly"
+  ]
 }

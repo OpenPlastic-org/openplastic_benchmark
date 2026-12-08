@@ -6,9 +6,13 @@ on:
     paths:
       - 'submissions/biodegradation_*/**'
       - 'benchmark/biodegradation*'
+      - 'configs/biodegradation_config.yaml'
+      - 'data/master/**'
       - 'dataset/biodegradation/**'
       - 'splits/biodegradation/**'
-      - 'tools/*biodegradation*'
+      - 'scripts/evaluate_unified_degradation.py'
+      - 'scripts/verify_biodegradation_results.py'
+      - 'scripts/make_biodegradation_leaderboard.py'
       - '.github/workflows/biodegradation.yml'
 permissions:
   contents: read
@@ -51,7 +55,7 @@ jobs:
             dirs=$(printf '%s\n' "$changed" | grep '^submissions/' \
                    | cut -d/ -f1,2 | sort -u || true)
             # Evaluator, dataset, split or tool changes invalidate every published result.
-            if printf '%s\n' "$changed" | grep -Eq '^(benchmark/biodegradation|dataset/biodegradation|splits/biodegradation|tools/[^/]*biodegradation)'; then
+            if printf '%s\n' "$changed" | grep -Eq '^(benchmark/biodegradation|configs/biodegradation_config.yaml|data/master|dataset/biodegradation|splits/biodegradation|scripts/(evaluate_unified_degradation|verify_biodegradation_results|make_biodegradation_leaderboard))'; then
               dirs=$(find submissions -mindepth 1 -maxdepth 1 -type d | sort)
             fi
           fi
@@ -78,7 +82,7 @@ jobs:
         run: |
           for d in ${{ steps.pick.outputs.dirs }}; do
             echo "::group::validate $d"
-            python tools/validate_biodegradation_submission.py --model "$d"
+            python scripts/validate_biodegradation_submission.py --model "$d"
             echo "::endgroup::"
           done
 
@@ -91,7 +95,7 @@ jobs:
           for d in ${{ steps.pick.outputs.dirs }}; do
             name=$(basename "$d")
             echo "::group::$name"
-            python -m benchmark.biodegradation_evaluate --model "$d"
+            python scripts/evaluate_unified_degradation.py --model "$d" --no-track --overwrite --quiet
             echo "::endgroup::"
             names="$names $name"
           done
@@ -101,7 +105,7 @@ jobs:
         if: steps.run.outputs.evaluated != ''
         with:
           name: biodegradation-results
-          path: results/biodegradation/v0.1.0/models/*.json
+          path: results/biodegradation/v0.0.11/models/*.json
           if-no-files-found: error
   publish:
     needs: evaluate
@@ -121,9 +125,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: biodegradation-results
-          path: results/biodegradation/v0.1.0/models/
-      - run: python tools/verify_biodegradation_results.py
-      - run: python tools/make_biodegradation_leaderboard.py
+          path: results/biodegradation/v0.0.11/models/
+      - run: python scripts/verify_biodegradation_results.py --version v0.0.11
+      - run: python scripts/make_biodegradation_leaderboard.py --version v0.0.11
       - name: Publish verified percentage results only
         run: |
           git config user.name 'github-actions[bot]'

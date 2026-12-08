@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "run_id": "20261207T201336Z_8e18383c",
+  "task": "temperature",
+  "model": "baseline_plastic_only",
+  "model_source": "/Users/cola/GitHub/openplastic_benchmark/src/models/baseline_plastic_only",
+  "project_version": "v0.0.1",
+  "status": "completed",
+  "legacy": false,
+  "created_utc": "2026-12-07T20:13:36Z",
+  "started_utc": "2026-12-07T20:13:36Z",
+  "finished_utc": "2026-12-07T20:13:37Z",
+  "command": "/Users/cola/GitHub/openplastic_benchmark/.venv/bin/python scripts/evaluate_unified.py --model active",
+  "artifacts": {
+    "config": "config.yaml",
+    "metrics": "metrics.json",
+    "predictions": "predictions.parquet",
+    "fold_metrics": "fold_metrics.csv",
+    "log": "run.log",
+    "model": "model",
+    "model_manifest": "model/manifest.json"
+  },
+  "dataset_version": "v0.0.1",
+  "protocol_version": "v1.0",
+  "results_version": "v0.0.11",
+  "metrics": {
+    "openplastic_score": 41.1804
+  },
+  "summary": {
+    "directory": "baseline_plastic_only",
+    "name": "Polymer Prior",
+    "version": "1.0.0",
+    "author": "OpenPlastic benchmark",
+    "affiliation": "OpenPlastic",
+    "description": "Uses only the polymer. Greedy coverage of the training labels for that polymer, falling back to the global order when a polymer has fewer than eight training labels.",
+    "architecture": "Per-polymer greedy label-coverage prior with a global fallback",
+    "inputs": "Polymer identity only",
+    "prediction": "Three distinct temperatures from the 20-90 C grid, best first, chosen to cover that polymer's training labels within 5 C; global coverage order when a polymer has fewer than eight labels.",
+    "github_url": null,
+    "publication_url": null,
+    "license": "MIT",
+    "external_data": [],
+    "pretrained_models": [],
+    "implements_score_temperature": false
+  }
+}

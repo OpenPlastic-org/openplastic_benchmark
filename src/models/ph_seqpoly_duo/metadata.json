@@ -4,12 +4,21 @@
   "version": "1.0.0",
   "author": "OpenPlastic benchmark",
   "affiliation": "OpenPlastic",
-  "description": "Sequence+polymer optimal-pH model (ph_v0.5 continuous contract): bagged LightGBM L1 point regressor over schema features (incl. shipped ESM-2 PCs) plus a training-fitted engineered block (raw-sequence composition descriptors that also cover the enzyme_id-less PAZY rows, per-polymer centred ESM PCs, shrunk per-polymer target encoding), its residual spread, a shrunk per-polymer kernel prior, and a pair-trained utility from the 21,443 within-setting comparisons. The blend's expected value is returned as one continuous pH. Blend weights and the regressor configuration are selected per fold on held-back training papers (MAE proxy); final components are refitted on all training rows.",
+  "description": "The strongest LightGBM pH model. It fuses sequence composition, shipped ESM-2 components, polymer identity and pairwise ordering evidence, and selects its configuration inside each training fold.",
   "external_data": [],
   "pretrained_models": [
     "ESM-2 (facebook/esm2_t12_35M_UR50D) — used upstream to compute the sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."
   ],
   "github_url": null,
   "publication_url": null,
-  "license": "MIT"
+  "license": "MIT",
+  "display_name": "LightGBM–Sequence–Polymer Ensemble (pH)",
+  "canonical_id": "ph_seqpoly_duo",
+  "architecture": "Bagged LightGBM L1 regressor + residual-density spread + per-polymer kernel prior + pair-trained utility, with raw-sequence composition and per-polymer ESM/target encodings",
+  "inputs": "The 42 pH schema features including ESM-2 principal components, raw amino-acid composition and length, polymer identity, and the 21,443 within-setting pH comparisons.",
+  "prediction": "Expected value of the blended pH distribution, one continuous optimal pH; blend weights and regressor configuration selected on paper-disjoint inner folds.",
+  "limitations": "The most expensive LightGBM model (~70 s per fold). Configuration and blend selection use an MAE proxy because the official measured-activity score depends on curves the model never sees; it still inherits the dataset's PET-heavy label distribution.",
+  "aliases": [
+    "pH-SeqPoly-Duo"
+  ]
 }

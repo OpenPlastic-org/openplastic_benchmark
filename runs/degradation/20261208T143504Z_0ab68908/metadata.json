@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "run_id": "20261208T143504Z_0ab68908",
+  "task": "degradation",
+  "model": "identity_polymer_baseline",
+  "model_source": "/Users/cola/GitHub/openplastic_benchmark/src/models/identity_polymer_baseline",
+  "project_version": "v0.0.1",
+  "status": "completed",
+  "legacy": false,
+  "created_utc": "2026-12-08T14:35:04Z",
+  "started_utc": "2026-12-08T14:35:04Z",
+  "finished_utc": "2026-12-08T14:35:04Z",
+  "command": "/Users/cola/GitHub/openplastic_benchmark/.venv/bin/python scripts/evaluate_unified_degradation.py --model identity_polymer_baseline --quiet",
+  "artifacts": {
+    "config": "config.yaml",
+    "metrics": "metrics.json",
+    "predictions": "predictions.parquet",
+    "fold_metrics": "fold_metrics.csv",
+    "log": "run.log",
+    "model": "model",
+    "model_manifest": "model/manifest.json"
+  },
+  "dataset_version": "v0.0.1",
+  "protocol_version": "biodegradation_v0.1",
+  "results_version": "v0.0.11",
+  "metrics": {
+    "endpoints": {
+      "mass_loss_percent": {
+        "mae": 28.186081,
+        "rmse": 33.918733,
+        "r2": -0.09358,
+        "score": 71.813919
+      },
+      "depolymerization_percent": {
+        "mae": 28.935235,
+        "rmse": 34.692081,
+        "r2": -0.096422,
+        "score": 71.064765
+      },
+      "conversion_percent": {
+        "mae": 15.918863,
+        "rmse": 17.01198,
+        "r2": -30.548437,
+        "score": 84.081137
+      }
+    }
+  },
+  "summary": {
+    "directory": "identity_polymer_baseline",
+    "name": "Enzyme\u2013Polymer Lookup",
+    "version": "1.0.0",
+    "author": "OpenPlastic benchmark",
+    "affiliation": "OpenPlastic",
+    "description": "The degradation instance of the shared lookup baseline. It fits one lookup table per endpoint, so mass loss, depolymerization and conversion never share a model or a score.",
+    "architecture": "Four-tier hierarchical lookup: enzyme x polymer -> enzyme -> polymer -> global",
+    "inputs": "Enzyme identity (enzyme_id, or the SHA-256 of a confirmed sequence) and polymer identity",
+    "prediction": "Tier-weighted mean per endpoint. Mass loss, depolymerization and conversion are fitted and reported separately.",
+    "limitations": "Falls back to broader enzyme or polymer groups when an exact pair is unseen, so rare combinations inherit the polymer average. It uses no sequence embeddings or assay features, and conversion remains exploratory because only six papers label it.",
+    "github_url": null,
+    "publication_url": null,
+    "license": "MIT",
+    "external_data": [],
+    "pretrained_models": []
+  }
+}

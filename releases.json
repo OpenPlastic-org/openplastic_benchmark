@@ -1,0 +1,748 @@
+{
+  "schema_version": "1.0",
+  "updated_utc": "2026-12-08T00:00:00Z",
+  "description": "Chronological benchmark releases and the datasets they evaluated. Benchmark releases have stable labels (v0.0.1, v0.0.2, ...); datasets are named chronologically (Data 1.0, Data 1.1, ...) with the unified master as Data 2.0. Every original version name, path and file SHA is preserved. Result directories are never renamed: historical releases keep their published paths.",
+  "dataset_naming": {
+    "scheme": "Data <major>.<minor>",
+    "historical_range": "Data 1.0 - Data 1.6",
+    "current": "Data 2.0",
+    "rule": "Data labels are chronological presentation names, not replacement ids. The dataset_version, path and file SHA remain the immutable identifiers. Two datasets can share an old version number (for example Data 1.1 and Data 1.2 are both dataset_version v1.0.1; Data 1.3 and Data 2.0 are both v0.0.1), so use the path, data label or task-prefixed alias to disambiguate."
+  },
+  "latest": {
+    "temperature": "v0.0.11",
+    "optimal_ph": "v0.0.11",
+    "degradation": "v0.0.11"
+  },
+  "datasets": [
+    {
+      "data_label": "Data 1.0",
+      "status": "archived",
+      "task": "temperature",
+      "dataset_version": "v1.0",
+      "path": "data/dataset/v1.0",
+      "metadata": "data/dataset/v1.0/metadata.json",
+      "dataset_card": "data/dataset/v1.0/README.md",
+      "released_utc": "2026-11-30T11:17:15Z",
+      "first_release": "v0.0.1",
+      "aliases": [
+        "dataset/v1.0",
+        "temperature/v1.0",
+        "v1.0"
+      ],
+      "original_name": "PlasticDB temperature corpus v1.0",
+      "description": "First PlasticDB-derived temperature release: 20-90 C grid, three recommendations, 5 C tolerance and the frozen OpenPlastic Score.",
+      "content_note": "Original benchmark corpus. No PAZY-derived optimum or comparison labels.",
+      "counts": {
+        "optimal_records": 899,
+        "pairwise_records": 12427,
+        "papers_union": 387,
+        "enzymes": 1456,
+        "polymers": 22
+      },
+      "files_sha256": {
+        "optimal_temperature.jsonl": "35bc0cca6c5ba9fe7e8769f910d81081a2eeab3e76bd273ed5f74e6d9c8756b5",
+        "temperature_pairs.jsonl": "77ae835edf15e67ef8d1160e7043b6e27eec9e4cad742ef3d9090a45db381265",
+        "feature_schema.json": "5306a724239fc8522a51e9ef0550d6959d3a18d0e0146c960fc87347423e9ea3"
+      },
+      "shared_files_sha256": {
+        "data/features/enzyme_embeddings.parquet": "715f7a636c40bb1fe89520048f4bc4936c4034128f3a5952ff2d8fb492befa81"
+      },
+      "provenance": {
+        "metadata": "data/dataset/v1.0/metadata.json",
+        "source": "PlasticDB release 2026.48",
+        "builder": "scripts/build_data.py"
+      }
+    },
+    {
+      "data_label": "Data 1.1",
+      "status": "archived",
+      "task": "temperature",
+      "dataset_version": "v1.0.1",
+      "path": "data/dataset/v1.0.1-prepazy",
+      "metadata": "data/dataset/v1.0.1-prepazy/metadata.json",
+      "dataset_card": "data/dataset/v1.0.1-prepazy/README.md",
+      "released_utc": "2026-11-30T15:16:35Z",
+      "first_release": "v0.0.2",
+      "aliases": [
+        "dataset/v1.0.1-prepazy",
+        "temperature/v1.0.1-prepazy",
+        "v1.0.1-prepazy"
+      ],
+      "original_name": "PlasticDB temperature corpus v1.0.1 (pre-PAZy)",
+      "description": "Pre-PAZy snapshot of v1.0.1: PAZY evidence present only as supplementary assays; labels and protocol unchanged.",
+      "content_note": "Same dataset_version (v1.0.1) as Data 1.2 but different content: 899 optima and 12,418 comparisons, with no PAZY series optima or comparisons. The path and file SHAs are the distinguishing identifiers.",
+      "counts": {
+        "optimal_records": 899,
+        "pairwise_records": 12418,
+        "papers_union": 387,
+        "enzymes": 1456,
+        "polymers": 22,
+        "pazy_supplementary_assays": 1489
+      },
+      "files_sha256": {
+        "README.md": "b3edecec3823716c1c711377af4158cdb06d83c993d94190b40a0fe00db37563",
+        "combined.jsonl": "211961964c45b1c6dee24555256f68c967ddd5a2b5ef2cce5599666cfa16339e",
+        "feature_schema.json": "19b624562860abbd228f16992701bd561bae81aab35d21703418bddb4c948896",
+        "optimal_temperature.jsonl": "f3528375d2235d5d4981a315f3e24b2094eca7129e74ad943f10968eb83c920e",
+        "pazy_assays.jsonl": "314298d9c9129d207d33e8efda0c7ffc93a96ff55aae98e58e140fbab00fe7dd",
+        "temperature_pairs.jsonl": "6d6b6c5fec0cd4d60369683f706302a9caccc1df5dfe9846c2596b3d59e3e8e8"
+      },
+      "shared_files_sha256": {
+        "data/features/enzyme_embeddings.parquet": "715f7a636c40bb1fe89520048f4bc4936c4034128f3a5952ff2d8fb492befa81"
+      },
+      "provenance": {
+        "metadata": "data/dataset/v1.0.1-prepazy/metadata.json",
+        "source": "PlasticDB release 2026.48 + supplementary PAZY assays",
+        "builder": "scripts/build_v1_0_1.py"
+      }
+    },
+    {
+      "data_label": "Data 1.2",
+      "status": "archived",
+      "task": "temperature",
+      "dataset_version": "v1.0.1",
+      "path": "data/dataset/v1.0.1",
+      "metadata": "data/dataset/v1.0.1/metadata.json",
+      "dataset_card": "data/dataset/v1.0.1/README.md",
+      "released_utc": "2026-12-01T18:18:00Z",
+      "first_release": "v0.0.3",
+      "aliases": [
+        "dataset/v1.0.1",
+        "temperature/v1.0.1",
+        "v1.0.1"
+      ],
+      "original_name": "PlasticDB + PAZY temperature corpus v1.0.1",
+      "description": "Combined PlasticDB v1.0 labels with validated PAZY activity-series optima and comparisons; protocol v1.0 unchanged.",
+      "content_note": "Same dataset_version (v1.0.1) as Data 1.1 but different content: adds 4 PAZY series optima and 26 comparisons (903 optima, 12,444 comparisons). The path and file SHAs are the distinguishing identifiers.",
+      "counts": {
+        "optimal_records": 903,
+        "pairwise_records": 12444,
+        "pazy_series_optima_added": 4,
+        "pazy_series_comparisons_added": 26,
+        "pazy_supplementary_assays": 1489
+      },
+      "files_sha256": {
+        "README.md": "345905a5e2c2977133d5534aa117f30d3e004cec6846f315612d60ce32beb8c4",
+        "combined.jsonl": "4713ba5a3954d256d7548cce3e058f9b6635c84cf937442776f481aa1c98308b",
+        "feature_schema.json": "3c61625652ba6cf5989a03d19e14304cb4d8dcef42a4c387198a375d8e0c10dd",
+        "optimal_temperature.jsonl": "a706315e7c981a57550d0d52bc89537b2d2eda72198ffc87b2d855a82d78f3c6",
+        "pazy_assays.jsonl": "314298d9c9129d207d33e8efda0c7ffc93a96ff55aae98e58e140fbab00fe7dd",
+        "temperature_pairs.jsonl": "b95bc04ffb9279808100d485c3f9c378f19bc7390191a6cf51895d7ce65a9f89"
+      },
+      "provenance": {
+        "metadata": "data/dataset/v1.0.1/metadata.json",
+        "source": "PlasticDB release 2026.48 + PAZY activity series",
+        "builder": "scripts/build_v1_0_1_pazy.py"
+      }
+    },
+    {
+      "data_label": "Data 1.3",
+      "status": "archived",
+      "task": "temperature",
+      "dataset_version": "v0.0.1",
+      "path": "data/dataset/v0.0.1",
+      "metadata": "data/dataset/v0.0.1/metadata.json",
+      "dataset_card": "data/dataset/v0.0.1/README.md",
+      "released_utc": "2026-12-01T23:09:59Z",
+      "first_release": "v0.0.4",
+      "aliases": [
+        "dataset/v0.0.1",
+        "temperature/v0.0.1",
+        "v0.0.1"
+      ],
+      "original_name": "PAZY-expanded temperature corpus v0.0.1",
+      "description": "PAZY-expanded, condition-aware temperature corpus published under a 0.x trial designation; extends v1.0.1-prepazy with the v2 PAZY standard.",
+      "content_note": "Same dataset_version (v0.0.1) as Data 2.0 but a different object: this is the historical temperature-only corpus (925 optima, 12,803 comparisons), not the unified master. Use the path and SHA, never the bare version, to disambiguate.",
+      "counts": {
+        "optimal_records": 925,
+        "pairwise_records": 12803,
+        "pazy_series_optima_added": 26,
+        "pazy_series_comparisons_added": 385,
+        "pazy_series_experiments": 60,
+        "pazy_supplementary_assays": 1489
+      },
+      "files_sha256": {
+        "README.md": "2a9d1513ab29a57c53b4670372171fa7af1f10f1220ac9ec2f3ddfd7db485073",
+        "combined.jsonl": "b37df8c0c07a1e35ad9cd4a620af4823700c682a21e8e9846dd508a71ebcd5cc",
+        "feature_schema.json": "673b550bdbfd763578bf0737cd3ebb4152213335948a077e13d9260c7e5e6529",
+        "optimal_temperature.jsonl": "832b8fff1a06db86474e5d0be1a3d12d057234eae6658ba7e35008f81bdf5d63",
+        "pazy_assays.jsonl": "314298d9c9129d207d33e8efda0c7ffc93a96ff55aae98e58e140fbab00fe7dd",
+        "temperature_pairs.jsonl": "3fbb9601bacae7bc6b7e8d288ac52239309f65d03e154d4db10e6801f8763b07"
+      },
+      "shared_files_sha256": {
+        "data/features/enzyme_embeddings.parquet": "715f7a636c40bb1fe89520048f4bc4936c4034128f3a5952ff2d8fb492befa81"
+      },
+      "provenance": {
+        "metadata": "data/dataset/v0.0.1/metadata.json",
+        "source": "PlasticDB release 2026.48 + PAZY v2 activity series",
+        "builder": "scripts/build_v0_0_1.py"
+      }
+    },
+    {
+      "data_label": "Data 1.4",
+      "status": "archived",
+      "task": "optimal_ph",
+      "dataset_version": "v0.1.0",
+      "path": "data/dataset/ph/v0.1.0",
+      "metadata": "data/dataset/ph/v0.1.0/metadata.json",
+      "dataset_card": "data/dataset/ph/v0.1.0/dataset_card.md",
+      "released_utc": "2026-12-02T12:19:01Z",
+      "first_release": "v0.0.5",
+      "aliases": [
+        "dataset/ph/v0.1.0",
+        "ph/v0.1.0",
+        "v0.1.0"
+      ],
+      "original_name": "Optimal-pH trial corpus v0.1.0",
+      "description": "First optimal-pH trial: PlasticDB reported optima, PAZY series optima and within-experiment pH comparisons; soft-blend scoring.",
+      "content_note": "This is the pH dataset v0.1.0, not the results directory results/ph/v0.1.0. It was also the dataset actually scored for release v0.0.6 (results directory results/ph/v0.2.0), whose result files record dataset_sha256 621fbf1d... .",
+      "counts": {
+        "optimal_records": 834,
+        "pairwise_records": 3491,
+        "optimal_A_reported": 469,
+        "optimal_C_pazy_series": 365,
+        "papers_optimal": 224,
+        "papers_pairs": 28,
+        "papers_union": 228
+      },
+      "files_sha256": {
+        "optimal_ph.jsonl": "621fbf1dc1128a86f62bdfc37891fb8f4fd0e10b5646cf605d137bb637816b1f",
+        "ph_pairs.jsonl": "93e51c25a74ff2b54a6d2e46090c5a6742b89a29624d8a1203e061ada5b2572b",
+        "ph_assays.jsonl": "9bae12657293519f06d29fbb44cd0f2ec7613c27a8c668ba13a4e880ce26a9e8",
+        "feature_schema.json": "a95611f78d3798c749e21ab51a54df8dc280e182810807ac97f52a98da580597"
+      },
+      "provenance": {
+        "metadata": "data/dataset/ph/v0.1.0/metadata.json",
+        "source": "PlasticDB release 2026.48 + PAZY activity-vs-pH sweeps",
+        "builder": "scripts/build_ph_dataset.py"
+      }
+    },
+    {
+      "data_label": "Data 1.5",
+      "status": "archived",
+      "task": "optimal_ph",
+      "dataset_version": "v0.2.0",
+      "path": "data/dataset/ph/v0.2.0",
+      "metadata": "data/dataset/ph/v0.2.0/metadata.json",
+      "dataset_card": "data/dataset/ph/v0.2.0/dataset_card.md",
+      "released_utc": "2026-12-02T15:54:50Z",
+      "first_release": "v0.0.7",
+      "aliases": [
+        "dataset/ph/v0.2.0",
+        "ph/v0.2.0",
+        "v0.2.0"
+      ],
+      "original_name": "Optimal-pH complete-source corpus v0.2.0",
+      "description": "Complete-source optimal-pH release adding PlasticDB series optima and 21,443 within-setting comparisons.",
+      "content_note": "This is the pH dataset v0.2.0, not the results directory results/ph/v0.2.0. Its first evaluation was release v0.0.7 (results/ph/v0.3.0); the earlier results/ph/v0.2.0 directory scored Data 1.4 instead.",
+      "counts": {
+        "optimal_records": 1983,
+        "pairwise_records": 21443,
+        "optimal_A_reported": 469,
+        "optimal_B_plasticdb_series": 1149,
+        "optimal_C_pazy_series": 365,
+        "activity_records": 47979,
+        "papers_optimal": 265,
+        "papers_pairs": 142,
+        "papers_union": 301
+      },
+      "files_sha256": {
+        "optimal_ph.jsonl": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+        "ph_pairs.jsonl": "770c617df71c5f13d392b41a92eecac5e8ff62755cd72db7417b84c797ecc7ea",
+        "ph_assays.jsonl": "9bae12657293519f06d29fbb44cd0f2ec7613c27a8c668ba13a4e880ce26a9e8",
+        "ph_activity.jsonl": "14d55e286c858518c71460e24cdbf2fd5ee7837b820b72b6633fdf0a295b4d1f",
+        "feature_schema.json": "eb506ed31a3b3f5e77df7384d9e46dff98c685ac7a05d15e191e318c071d0242"
+      },
+      "provenance": {
+        "metadata": "data/dataset/ph/v0.2.0/metadata.json",
+        "source": "PlasticDB release 2026.48 + PAZY activity-vs-pH sweeps",
+        "builder": "scripts/build_ph_dataset.py"
+      }
+    },
+    {
+      "data_label": "Data 1.6",
+      "status": "archived",
+      "task": "degradation",
+      "dataset_version": "v0.1.0",
+      "path": "data/dataset/biodegradation/v0.1.0",
+      "metadata": "data/dataset/biodegradation/v0.1.0/metadata.json",
+      "dataset_card": "data/dataset/biodegradation/v0.1.0/dataset_card.md",
+      "released_utc": "2026-12-04T20:42:45Z",
+      "first_release": "v0.0.10",
+      "aliases": [
+        "dataset/biodegradation/v0.1.0",
+        "degradation/v0.1.0",
+        "biodegradation/v0.1.0",
+        "v0.1.0"
+      ],
+      "original_name": "Biodegradation corpus v0.1.0",
+      "description": "Per-endpoint biodegradation measurements for mass loss, depolymerization and conversion; endpoint scores are never averaged.",
+      "content_note": "This is the degradation dataset v0.1.0. The bare version v0.1.0 is shared with the independent pH dataset Data 1.4, so use the task-prefixed alias, path or SHA.",
+      "counts": {
+        "records": 5243,
+        "papers": 241,
+        "endpoints": {
+          "mass_loss_percent": 2151,
+          "depolymerization_percent": 1782,
+          "conversion_percent": 1310
+        }
+      },
+      "files_sha256": {
+        "measurements.jsonl": "35d49e6a42dec6c20e11aa609885a43db904fb43c610a0ea7829d02e41854606",
+        "exclusions.jsonl": "464ce066c3c0f5fb6ce75a4d6491aa2ec0471848dd3f7399b6f9db11b8ba63bc"
+      },
+      "provenance": {
+        "metadata": "data/dataset/biodegradation/v0.1.0/metadata.json",
+        "source": "PlasticDB release 2026.48 + PAZY assays",
+        "builder": "scripts/build_biodegradation_dataset.py"
+      }
+    },
+    {
+      "data_label": "Data 2.0",
+      "status": "current",
+      "task": "master",
+      "dataset_version": "v0.0.1",
+      "path": "data/master/v0.0.1",
+      "metadata": "data/master/v0.0.1/metadata.json",
+      "dataset_card": "data/master/v0.0.1/README.md",
+      "released_utc": "2026-12-07T17:10:58Z",
+      "first_release": "v0.0.11",
+      "aliases": [
+        "dataset/master/v0.0.1",
+        "temperature/master-v0.0.1",
+        "ph/master-v0.0.1",
+        "degradation/master-v0.0.1",
+        "unified/master-v0.0.1",
+        "master/v0.0.1"
+      ],
+      "original_name": "Unified OpenPlastic master dataset v0.0.1",
+      "description": "Unified temperature, pH and degradation views projected from one paper/experiment/label database and evaluated on one shared paper-level split.",
+      "content_note": "Same dataset_version (v0.0.1) as Data 1.3 but a different object: this is the unified master (1,148 papers, 42,397 label records), not the historical temperature-only corpus. It supersedes Data 1.0-Data 1.6 as the current data source while preserving them as immutable inputs.",
+      "counts": {
+        "papers": 1148,
+        "benchmark_papers": 554,
+        "evidence_only_papers": 594,
+        "experiments": 5766,
+        "label_records": 42397,
+        "evidence_records": 64224,
+        "label_counts": {
+          "temperature": 13728,
+          "ph": 23426,
+          "degradation": 5243
+        },
+        "shared_split_papers": 554,
+        "shared_split_repeats": 3,
+        "shared_split_folds": 5
+      },
+      "files_sha256": {
+        "README.md": "7aaa217100c7cee9fdeacbf66931d7309a3d3e0cb7ac0c805e9611ce90af4d96",
+        "database/evidence.jsonl": "1b24643f326d1d5c884b91302c574cf017661611114c7eefe547b9fbaf175e2e",
+        "database/experiments.jsonl": "af11384bf393198d82b86ba718d361b91d58403e09131ac19982588109ed6d87",
+        "database/labels.jsonl": "1898bc607049a6901d33f501e35bf107731a23035f70b362469f90cc4bd7a00e",
+        "database/papers.jsonl": "21aae971e5245055ff6e421df76ae879f5d6ce8806238360370eb6e678946c33",
+        "database/sources.jsonl": "5e4e7d792c9f6161079ea27a349e196ca47d3342d9fb4963dcd8053d3788a43d",
+        "splits/cross_paper.json": "d96e0d5ded4ed2867c025e96a1af56dd2873e1fbe6f14726ded9d415ff9d1155",
+        "views/degradation/dataset_card.md": "53a8e57e9dc912084e571b480f75c8c6033960b3be5c9c5ecbe707cceecc1017",
+        "views/degradation/exclusions.jsonl": "464ce066c3c0f5fb6ce75a4d6491aa2ec0471848dd3f7399b6f9db11b8ba63bc",
+        "views/degradation/feature_schema.json": "c5d6c157ae4ea5dd08ee53612b5b4706a4ac62ad62ece35d04b157d29440eb6f",
+        "views/degradation/measurements.jsonl": "9a43220b2a6c5513f09729ad7e0a2956b069db8f2fcaf8f7d29de479904b042e",
+        "views/ph/dataset_card.md": "48adaadcb1ec6d5415492f10cf48d8789cc8a78ba6c76d4bb79641354024deff",
+        "views/ph/feature_schema.json": "eb506ed31a3b3f5e77df7384d9e46dff98c685ac7a05d15e191e318c071d0242",
+        "views/ph/model_feature_schema.json": "824780e3978b213045a067579a3d8e606ab137e3d0a66dd8bfca7102926a7bd3",
+        "views/ph/optimal_ph.jsonl": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+        "views/ph/ph_pairs.jsonl": "770c617df71c5f13d392b41a92eecac5e8ff62755cd72db7417b84c797ecc7ea",
+        "views/temperature/feature_schema.json": "673b550bdbfd763578bf0737cd3ebb4152213335948a077e13d9260c7e5e6529",
+        "views/temperature/optimal_temperature.jsonl": "832b8fff1a06db86474e5d0be1a3d12d057234eae6658ba7e35008f81bdf5d63",
+        "views/temperature/temperature_pairs.jsonl": "3fbb9601bacae7bc6b7e8d288ac52239309f65d03e154d4db10e6801f8763b07"
+      },
+      "provenance": {
+        "metadata": "data/master/v0.0.1/metadata.json",
+        "sources": {
+          "temperature": "Data 1.3 (v0.0.1)",
+          "ph": "Data 1.5 (v0.2.0)",
+          "degradation": "Data 1.6 (v0.1.0)"
+        },
+        "builder": "scripts/build_data.py"
+      }
+    }
+  ],
+  "releases": [
+    {
+      "release": "v0.0.1",
+      "released_utc": "2026-11-30T11:17:15Z",
+      "status": "archived",
+      "aliases": [
+        "temperature/v1.0",
+        "dataset/v1.0"
+      ],
+      "version_aliases": [
+        "v1.0"
+      ],
+      "tasks": {
+        "temperature": {
+          "results_dir": "results/v1.0",
+          "dataset_name": "Data 1.0 - PlasticDB temperature corpus",
+          "dataset_version": "v1.0",
+          "dataset_path": "data/dataset/v1.0",
+          "protocol_version": "v1.0",
+          "major_changes": "First PlasticDB-derived temperature release: three distinct temperatures from a 20-90 C grid, 5 C tolerance, frozen OpenPlastic Score weights.",
+          "dataset_card": "data/dataset/v1.0/README.md",
+          "original_dataset_name": "PlasticDB temperature corpus v1.0",
+          "data_label": "Data 1.0",
+          "dataset_aliases": [
+            "dataset/v1.0",
+            "temperature/v1.0",
+            "v1.0"
+          ]
+        }
+      }
+    },
+    {
+      "release": "v0.0.2",
+      "released_utc": "2026-11-30T15:16:35Z",
+      "status": "archived",
+      "aliases": [
+        "temperature/v1.0.1-prepazy",
+        "dataset/v1.0.1-prepazy"
+      ],
+      "version_aliases": [
+        "v1.0.1-prepazy"
+      ],
+      "tasks": {
+        "temperature": {
+          "results_dir": "results/v1.0.1-prepazy",
+          "dataset_name": "Data 1.1 - PlasticDB temperature corpus (pre-PAZy snapshot)",
+          "dataset_version": "v1.0.1",
+          "dataset_path": "data/dataset/v1.0.1-prepazy",
+          "protocol_version": "v1.0",
+          "major_changes": "Pre-PAZy snapshot of v1.0.1: PAZY evidence present only as supplementary assays; labels and protocol unchanged.",
+          "dataset_card": "data/dataset/v1.0.1-prepazy/README.md",
+          "original_dataset_name": "PlasticDB temperature corpus v1.0.1 (pre-PAZy)",
+          "data_label": "Data 1.1",
+          "dataset_aliases": [
+            "dataset/v1.0.1-prepazy",
+            "temperature/v1.0.1-prepazy",
+            "v1.0.1-prepazy"
+          ]
+        }
+      }
+    },
+    {
+      "release": "v0.0.3",
+      "released_utc": "2026-12-01T18:18:00Z",
+      "status": "archived",
+      "aliases": [
+        "temperature/v1.0.1",
+        "dataset/v1.0.1"
+      ],
+      "version_aliases": [
+        "v1.0.1"
+      ],
+      "tasks": {
+        "temperature": {
+          "results_dir": "results/v1.0.1",
+          "dataset_name": "Data 1.2 - PlasticDB + PAZY temperature corpus",
+          "dataset_version": "v1.0.1",
+          "dataset_path": "data/dataset/v1.0.1",
+          "protocol_version": "v1.0",
+          "major_changes": "Combined PlasticDB v1.0 labels with validated PAZY activity-series optima and comparisons; protocol v1.0 unchanged.",
+          "dataset_card": "data/dataset/v1.0.1/README.md",
+          "original_dataset_name": "PlasticDB + PAZY temperature corpus v1.0.1",
+          "data_label": "Data 1.2",
+          "dataset_aliases": [
+            "dataset/v1.0.1",
+            "temperature/v1.0.1",
+            "v1.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "release": "v0.0.4",
+      "released_utc": "2026-12-01T23:09:59Z",
+      "status": "archived",
+      "aliases": [
+        "temperature/v0.0.1",
+        "dataset/v0.0.1"
+      ],
+      "version_aliases": [
+        "v0.0.1"
+      ],
+      "tasks": {
+        "temperature": {
+          "results_dir": "results/v0.0.1",
+          "dataset_name": "Data 1.3 - PAZY-expanded temperature corpus",
+          "dataset_version": "v0.0.1",
+          "dataset_path": "data/dataset/v0.0.1",
+          "protocol_version": "v1.0",
+          "major_changes": "PAZY-expanded, condition-aware temperature corpus published under a 0.x trial designation; extends v1.0.1-prepazy. Three published models.",
+          "dataset_card": "data/dataset/v0.0.1/README.md",
+          "original_dataset_name": "PAZY-expanded temperature corpus v0.0.1",
+          "data_label": "Data 1.3",
+          "dataset_aliases": [
+            "dataset/v0.0.1",
+            "temperature/v0.0.1",
+            "v0.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "release": "v0.0.5",
+      "released_utc": "2026-12-02T12:19:01Z",
+      "status": "archived",
+      "aliases": [
+        "ph/v0.1.0",
+        "dataset/ph/v0.1.0"
+      ],
+      "version_aliases": [
+        "v0.1.0"
+      ],
+      "tasks": {
+        "optimal_ph": {
+          "results_dir": "results/ph/v0.1.0",
+          "dataset_name": "Data 1.4 - Optimal-pH trial corpus",
+          "dataset_version": "v0.1.0",
+          "dataset_path": "data/dataset/ph/v0.1.0",
+          "protocol_version": "ph_v0.2",
+          "major_changes": "First optimal-pH trial: PlasticDB reported optima, PAZY series optima and within-experiment pH comparisons; soft-blend scoring.",
+          "dataset_card": "data/dataset/ph/v0.1.0/dataset_card.md",
+          "original_dataset_name": "Optimal-pH trial corpus v0.1.0",
+          "data_label": "Data 1.4",
+          "dataset_aliases": [
+            "dataset/ph/v0.1.0",
+            "ph/v0.1.0",
+            "v0.1.0"
+          ]
+        }
+      }
+    },
+    {
+      "release": "v0.0.6",
+      "released_utc": "2026-12-02T14:12:40Z",
+      "status": "archived",
+      "aliases": [
+        "ph/v0.2.0",
+        "dataset/ph/v0.2.0"
+      ],
+      "version_aliases": [
+        "v0.2.0"
+      ],
+      "tasks": {
+        "optimal_ph": {
+          "results_dir": "results/ph/v0.2.0",
+          "dataset_name": "Data 1.4 - Optimal-pH trial corpus",
+          "dataset_version": "v0.1.0",
+          "dataset_path": "data/dataset/ph/v0.1.0",
+          "protocol_version": "ph_v0.3",
+          "major_changes": "ph_v0.3 scoring revision on the Data 1.4 trial corpus; labels and splits unchanged. The results directory is named v0.2.0, but the scored dataset is v0.1.0 (SHA 621fbf1d... recorded in every result file).",
+          "dataset_card": "data/dataset/ph/v0.1.0/dataset_card.md",
+          "original_dataset_name": "Optimal-pH complete-source corpus v0.2.0",
+          "data_label": "Data 1.4",
+          "dataset_aliases": [
+            "dataset/ph/v0.1.0",
+            "ph/v0.1.0",
+            "v0.1.0"
+          ]
+        }
+      }
+    },
+    {
+      "release": "v0.0.7",
+      "released_utc": "2026-12-02T15:54:50Z",
+      "status": "archived",
+      "aliases": [
+        "ph/v0.3.0",
+        "dataset/ph/v0.3.0"
+      ],
+      "version_aliases": [
+        "v0.3.0"
+      ],
+      "tasks": {
+        "optimal_ph": {
+          "results_dir": "results/ph/v0.3.0",
+          "dataset_name": "Data 1.5 - Optimal-pH complete-source corpus",
+          "dataset_version": "v0.2.0",
+          "dataset_path": "data/dataset/ph/v0.2.0",
+          "protocol_version": "ph_v0.4",
+          "major_changes": "First evaluation on the complete-source Data 1.5 corpus (v0.2.0): adds PlasticDB series optima and 21,443 within-setting comparisons; ph_v0.4 measured-activity retention.",
+          "dataset_card": "data/dataset/ph/v0.2.0/dataset_card.md",
+          "original_dataset_name": "Optimal-pH complete-source corpus v0.2.0",
+          "data_label": "Data 1.5",
+          "dataset_aliases": [
+            "dataset/ph/v0.2.0",
+            "ph/v0.2.0",
+            "v0.2.0"
+          ]
+        }
+      }
+    },
+    {
+      "release": "v0.0.8",
+      "released_utc": "2026-12-03T16:19:05Z",
+      "status": "archived",
+      "aliases": [
+        "ph/v0.4.0",
+        "dataset/ph/v0.4.0"
+      ],
+      "version_aliases": [
+        "v0.4.0"
+      ],
+      "tasks": {
+        "optimal_ph": {
+          "results_dir": "results/ph/v0.4.0",
+          "dataset_name": "Data 1.5 - Optimal-pH complete-source corpus",
+          "dataset_version": "v0.2.0",
+          "dataset_path": "data/dataset/ph/v0.2.0",
+          "protocol_version": "ph_v0.5",
+          "major_changes": "ph_v0.5 continuous single-value contract and measured-activity retention; buffer inputs still present in this archived board.",
+          "dataset_card": "data/dataset/ph/v0.2.0/dataset_card.md",
+          "original_dataset_name": "Optimal-pH complete-source corpus v0.2.0",
+          "data_label": "Data 1.5",
+          "dataset_aliases": [
+            "dataset/ph/v0.2.0",
+            "ph/v0.2.0",
+            "v0.2.0"
+          ]
+        }
+      }
+    },
+    {
+      "release": "v0.0.9",
+      "released_utc": "2026-12-04T14:49:48Z",
+      "status": "archived",
+      "aliases": [
+        "ph/v0.5.0",
+        "dataset/ph/v0.5.0"
+      ],
+      "version_aliases": [
+        "v0.5.0"
+      ],
+      "tasks": {
+        "optimal_ph": {
+          "results_dir": "results/ph/v0.5.0",
+          "dataset_name": "Data 1.5 - Optimal-pH complete-source corpus",
+          "dataset_version": "v0.2.0",
+          "dataset_path": "data/dataset/ph/v0.2.0",
+          "protocol_version": "ph_v0.5",
+          "major_changes": "Input-leakage fix only: buffer text/type/concentration and derived pH removed from model inputs under the same labels, splits and ph_v0.5 scoring.",
+          "dataset_card": "data/dataset/ph/v0.2.0/dataset_card.md",
+          "original_dataset_name": "Optimal-pH complete-source corpus v0.2.0",
+          "data_label": "Data 1.5",
+          "dataset_aliases": [
+            "dataset/ph/v0.2.0",
+            "ph/v0.2.0",
+            "v0.2.0"
+          ]
+        }
+      }
+    },
+    {
+      "release": "v0.0.10",
+      "released_utc": "2026-12-04T20:42:45Z",
+      "status": "archived",
+      "aliases": [
+        "degradation/v0.1.0",
+        "biodegradation/v0.1.0"
+      ],
+      "version_aliases": [
+        "v0.1.0"
+      ],
+      "tasks": {
+        "degradation": {
+          "results_dir": "results/biodegradation/v0.1.0",
+          "dataset_name": "Data 1.6 - Biodegradation corpus",
+          "dataset_version": "v0.1.0",
+          "dataset_path": "data/dataset/biodegradation/v0.1.0",
+          "protocol_version": "biodegradation_v0.1",
+          "major_changes": "Per-endpoint biodegradation models for mass loss, depolymerization and conversion; endpoint scores are never averaged.",
+          "dataset_card": "data/dataset/biodegradation/v0.1.0/dataset_card.md",
+          "original_dataset_name": "Biodegradation corpus v0.1.0",
+          "data_label": "Data 1.6",
+          "dataset_aliases": [
+            "dataset/biodegradation/v0.1.0",
+            "degradation/v0.1.0",
+            "biodegradation/v0.1.0",
+            "v0.1.0"
+          ]
+        }
+      }
+    },
+    {
+      "release": "v0.0.11",
+      "released_utc": "2026-12-08T14:41:24Z",
+      "status": "current",
+      "aliases": [
+        "unified/master-v0.0.1",
+        "temperature/master-v0.0.1",
+        "ph/master-v0.0.1",
+        "ph/v0.0.1",
+        "temperature/v0.0.11",
+        "ph/v0.0.11",
+        "degradation/master-v0.0.1",
+        "degradation/v0.0.11",
+        "biodegradation/v0.0.11"
+      ],
+      "version_aliases": [],
+      "tasks": {
+        "temperature": {
+          "results_dir": "results/v0.0.11",
+          "dataset_name": "Data 2.0 - Unified OpenPlastic master dataset",
+          "dataset_version": "v0.0.1",
+          "dataset_path": "data/master/v0.0.1",
+          "protocol_version": "v1.0",
+          "major_changes": "First unified release on data/master/v0.0.1: temperature models evaluated on the shared paper-level 3x5 cross-paper split with the canonical five-model roster.",
+          "dataset_card": "data/master/v0.0.1/README.md",
+          "original_dataset_name": "Unified OpenPlastic master dataset v0.0.1",
+          "data_label": "Data 2.0",
+          "dataset_aliases": [
+            "dataset/master/v0.0.1",
+            "temperature/master-v0.0.1",
+            "ph/master-v0.0.1",
+            "degradation/master-v0.0.1",
+            "unified/master-v0.0.1",
+            "master/v0.0.1"
+          ]
+        },
+        "optimal_ph": {
+          "results_dir": "results/ph/v0.0.11",
+          "dataset_name": "Data 2.0 - Unified OpenPlastic master dataset",
+          "dataset_version": "v0.0.1",
+          "dataset_path": "data/master/v0.0.1",
+          "protocol_version": "ph_v0.5",
+          "major_changes": "First unified optimal-pH release on data/master/v0.0.1: buffer-free single-value pH models evaluated on the shared 3x5 cross-paper split with the canonical five-model roster.",
+          "dataset_card": "data/master/v0.0.1/README.md",
+          "original_dataset_name": "Unified OpenPlastic master dataset v0.0.1",
+          "data_label": "Data 2.0",
+          "dataset_aliases": [
+            "dataset/master/v0.0.1",
+            "temperature/master-v0.0.1",
+            "ph/master-v0.0.1",
+            "degradation/master-v0.0.1",
+            "unified/master-v0.0.1",
+            "master/v0.0.1"
+          ]
+        },
+        "degradation": {
+          "results_dir": "results/biodegradation/v0.0.11",
+          "dataset_name": "Data 2.0 - Unified OpenPlastic master dataset",
+          "dataset_version": "v0.0.1",
+          "dataset_path": "data/master/v0.0.1",
+          "protocol_version": "biodegradation_v0.1",
+          "major_changes": "First unified biodegradation release on data/master/v0.0.1: mass loss, depolymerization and conversion are fitted and scored separately on the shared paper-level 3x5 cross-paper split, with a three-model representative roster. Endpoint scores are never averaged.",
+          "dataset_card": "data/master/v0.0.1/README.md",
+          "original_dataset_name": "Unified OpenPlastic master dataset v0.0.1",
+          "data_label": "Data 2.0",
+          "dataset_aliases": [
+            "dataset/master/v0.0.1",
+            "temperature/master-v0.0.1",
+            "ph/master-v0.0.1",
+            "degradation/master-v0.0.1",
+            "unified/master-v0.0.1",
+            "master/v0.0.1"
+          ]
+        }
+      }
+    }
+  ]
+}

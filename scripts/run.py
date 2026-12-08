@@ -50,7 +50,7 @@ MODEL_NAME = "identity_polymer_baseline"
 MASTER_VERSION = "v0.0.1"
 MASTER = ROOT / "data" / "master" / MASTER_VERSION
 DATASET_VERSION = MASTER_VERSION
-RESULTS_VERSION = MASTER_VERSION
+RESULTS_VERSION = "v0.0.11"
 PROTOCOLS = {
     "temperature": "v1.0",
     "ph": "ph_v0.5",

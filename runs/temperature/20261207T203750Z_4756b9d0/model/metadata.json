@@ -1,0 +1,21 @@
+{
+  "name": "OpenPlastic-CoverageEnsemble",
+  "display_name": "LightGBM–Multi-Strategy Ensemble",
+  "canonical_id": "openplastic_coverage_ensemble",
+  "architecture": "Multi-strategy outcome ensemble: LightGBM classifiers, regressors and ordinal models, plus ExtraTrees and RandomForest alternatives, followed by a greedy coverage decoder",
+  "inputs": "Schema features plus polymer, organism and enzyme identity, amino-acid composition, and optional pairwise comparisons",
+  "prediction": "Paper-disjoint inner folds select a forward mixture of outcome distributions; greedy marginal coverage then returns three temperatures.",
+  "aliases": [
+    "OpenPlastic-CoverageEnsemble",
+    "OpenPlastic-CoverageEnsemble-v1.0.0"
+  ],
+  "version": "1.0.0",
+  "author": "OpenPlastic",
+  "affiliation": "OpenPlastic",
+  "description": "Paper-validated ensemble of outcome-distribution trees, regression densities and weak ordinal pairwise supervision; recommends three temperatures by marginal coverage under the benchmark tolerance.",
+  "external_data": [],
+  "pretrained_models": ["ESM-2 (facebook/esm2_t12_35M_UR50D), upstream feature components supplied by the benchmark; no additional weights loaded."],
+  "github_url": "https://github.com/OpenPlastic-org/openplastic_benchmark",
+  "publication_url": null,
+  "license": "MIT"
+}

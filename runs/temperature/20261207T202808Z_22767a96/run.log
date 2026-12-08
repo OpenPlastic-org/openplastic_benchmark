@@ -1,0 +1,2 @@
+[2026-12-07T20:28:08Z] task=temperature dataset=v0.0.1 split=cross_paper 3x5 model=seqpoly_duo
+[2026-12-07T20:28:08Z] metrics: openplastic_score=56.0441

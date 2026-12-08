@@ -14,7 +14,7 @@ split:
   n_folds: 5
   base_seed: 0
 protocol_version: ph_v0.5
-results_version: v0.0.1
+results_version: v0.0.11
 parameters:
   tier_order:
   - enzyme_polymer

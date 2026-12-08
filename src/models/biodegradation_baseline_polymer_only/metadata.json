@@ -9,5 +9,14 @@
   "pretrained_models": [],
   "github_url": null,
   "publication_url": null,
-  "license": "MIT"
+  "license": "MIT",
+  "display_name": "Polymer Median Prior (degradation)",
+  "canonical_id": "biodegradation_baseline_polymer_only",
+  "architecture": "Per-polymer median per endpoint with a global fallback",
+  "inputs": "Polymer identity only",
+  "prediction": "Separate mass-loss, depolymerization and conversion percentages; each endpoint has its own model.",
+  "limitations": "Gives every enzyme on a polymer the same answer and ignores sequence, polymer class and assay conditions. Conversion's six-paper label concentration makes that endpoint's score unstable.",
+  "aliases": [
+    "Baseline-PolymerOnly"
+  ]
 }

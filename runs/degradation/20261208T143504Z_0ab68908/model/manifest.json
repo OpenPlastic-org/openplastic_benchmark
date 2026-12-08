@@ -1,0 +1,22 @@
+{
+  "source": "/Users/cola/GitHub/openplastic_benchmark/src/models/identity_polymer_baseline",
+  "kind": "source_snapshot",
+  "files": {
+    "README.md": {
+      "sha256": "03b866ea3f2d8a341b947a95dc70bdeb8953f3bc22f5a7ffd196017fa02db3fa",
+      "bytes": 836
+    },
+    "metadata.json": {
+      "sha256": "c48f1b46baf5d4323eeb41d769dabaf67fe100ebef744a2cb10e172fa59630b8",
+      "bytes": 1231
+    },
+    "model.py": {
+      "sha256": "f29a9e86e59e23d47f2b6195ed0bb298ab61fc03dfa0a097e16fb0db13775872",
+      "bytes": 2215
+    },
+    "requirements.txt": {
+      "sha256": "dd601f11bd7a4504fbade082f6e41a90522a3af6d976614b061b1cff7cfea3a0",
+      "bytes": 85
+    }
+  }
+}

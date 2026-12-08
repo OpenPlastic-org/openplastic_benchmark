@@ -116,6 +116,7 @@ def main() -> int:
     model_dir = ROOT / "results" / "ph" / version / "models"
     files = sorted(model_dir.glob("*.json")) if model_dir.exists() else []
     entries, skipped = [], []
+    schema_ids = set()
     for f in files:
         try:
             result = json.loads(f.read_text())
@@ -130,10 +131,20 @@ def main() -> int:
                 skipped.append((f.name, "partial run (fewer than 15 evaluations)"))
                 continue
             entries.append(flatten(result))
+            schema = result["evaluation"].get("input_schema")
+            schema_ids.add(json.dumps(schema, sort_keys=True) if schema is not None else None)
         except Exception as exc:
             skipped.append((f.name, str(exc)))
 
     entries = select_entries(entries, 'optimal_ph', version)
+
+    # Stamp the input-schema identity declared by the result files. Archived boards
+    # scored before the buffer-free schema legitimately declare no identity.
+    schema_key = (next(iter(schema_ids))
+                  if len(schema_ids) == 1 and None not in schema_ids else None)
+    board_schema = json.loads(schema_key) if schema_key else None
+    if board_schema is None and version == config["results_version"]:
+        board_schema = ph_input_schema_identity()
 
     # Skill vs. the declared reference baseline ('par'): the polymer-only prior.
     # lift = score difference on the same folds; skill = lift as a share of the
@@ -183,7 +194,7 @@ def main() -> int:
         "task": "optimal_ph",
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "results_version": version,
-        "input_schema": ph_input_schema_identity() if version == config["results_version"] else None,
+        "input_schema": board_schema,
         "dataset_version": dataset_version,
         "protocol_version": config["protocol_version"],
         "score_definition": {

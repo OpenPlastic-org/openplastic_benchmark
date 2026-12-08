@@ -20,7 +20,7 @@ on:
         required: true
         default: 'temperature'
         type: choice
-        options: [temperature, optimal_ph]
+        options: [temperature, optimal_ph, degradation]
 
 permissions:
   contents: read
@@ -47,19 +47,23 @@ jobs:
       - name: Verify committed results
         run: |
           if [ "${{ github.event.inputs.task }}" = "optimal_ph" ]; then
-            python tools/verify_ph_results.py --version "${{ github.event.inputs.dataset_version }}"
+            python scripts/verify_ph_results.py --version "${{ github.event.inputs.dataset_version }}"
+          elif [ "${{ github.event.inputs.task }}" = "degradation" ]; then
+            python scripts/verify_biodegradation_results.py --version "${{ github.event.inputs.dataset_version }}"
           else
-            python tools/verify_results.py --version "${{ github.event.inputs.dataset_version }}"
+            python scripts/verify_results.py --version "${{ github.event.inputs.dataset_version }}"
           fi
 
       - name: Rebuild
         run: |
           if [ "${{ github.event.inputs.task }}" = "optimal_ph" ]; then
-            python tools/make_ph_statistics.py --version "${{ github.event.inputs.dataset_version }}"
-            python tools/make_ph_leaderboard.py --version "${{ github.event.inputs.dataset_version }}"
+            python scripts/make_ph_statistics.py --results-version "${{ github.event.inputs.dataset_version }}"
+            python scripts/make_ph_leaderboard.py --version "${{ github.event.inputs.dataset_version }}"
+          elif [ "${{ github.event.inputs.task }}" = "degradation" ]; then
+            python scripts/make_biodegradation_leaderboard.py --version "${{ github.event.inputs.dataset_version }}"
           else
-            python tools/make_statistics.py --version "${{ github.event.inputs.dataset_version }}"
-            python tools/make_leaderboard.py --version "${{ github.event.inputs.dataset_version }}"
+            python scripts/make_statistics.py --version "${{ github.event.inputs.dataset_version }}"
+            python scripts/make_leaderboard.py --version "${{ github.event.inputs.dataset_version }}"
           fi
 
       - name: Self-test

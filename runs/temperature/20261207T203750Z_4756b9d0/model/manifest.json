@@ -1,0 +1,22 @@
+{
+  "source": "/Users/cola/GitHub/openplastic_benchmark/src/models/openplastic_coverage_ensemble",
+  "kind": "source_snapshot",
+  "files": {
+    "README.md": {
+      "sha256": "8acb2ab466e7a3c013624a1e8dca08a53318f76c698541762786fb0b4910efb9",
+      "bytes": 2258
+    },
+    "metadata.json": {
+      "sha256": "e5c037981a390eb40cba89a9f2d8189456515b0173758b759a8c0fc24826c054",
+      "bytes": 1325
+    },
+    "model.py": {
+      "sha256": "0bcf824319a35fc1972186c100f45088e2da9e1c63f93f9058db3d36212ba0f7",
+      "bytes": 10993
+    },
+    "requirements.txt": {
+      "sha256": "6fcb9055915d610e7061f0202765eb850c79f931a8cbb859c1e31285b41f0a5c",
+      "bytes": 62
+    }
+  }
+}

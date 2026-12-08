@@ -1,5 +1,14 @@
 {
   "name": "OpenPlastic-CoverageEnsemble",
+  "display_name": "LightGBM–Multi-Strategy Ensemble",
+  "canonical_id": "openplastic_coverage_ensemble",
+  "architecture": "Multi-strategy outcome ensemble: LightGBM classifiers, regressors and ordinal models, plus ExtraTrees and RandomForest alternatives, followed by a greedy coverage decoder",
+  "inputs": "Schema features plus polymer, organism and enzyme identity, amino-acid composition, and optional pairwise comparisons",
+  "prediction": "Paper-disjoint inner folds select a forward mixture of outcome distributions; greedy marginal coverage then returns three temperatures.",
+  "aliases": [
+    "OpenPlastic-CoverageEnsemble",
+    "OpenPlastic-CoverageEnsemble-v1.0.0"
+  ],
   "version": "1.0.0",
   "author": "OpenPlastic",
   "affiliation": "OpenPlastic",
