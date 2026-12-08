@@ -57,7 +57,9 @@ def test_excluded_variants_are_preserved_but_not_active():
         assert (ROOT / "src" / "models" / model_id / "model.py").is_file()
     placeholder = C.entry("structure_aware_pazy_ensemble")
     assert placeholder["status"] == "placeholder"
-    assert (ROOT / "src" / "models" / "structure_aware_pazy_ensemble").is_dir()
+    # Git cannot store empty directories, so the placeholder exists only in a
+    # developer checkout. The catalog entry, not the filesystem, is authoritative.
+    assert placeholder["implementation"] == "src/models/structure_aware_pazy_ensemble/"
 
 
 def test_each_canonical_model_has_display_metadata():
