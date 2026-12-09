@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T211027Z_c5cbc90b",
+  "task": "degradation",
+  "model": "enzyme_prior",
+  "model_source": "/Users/cola/GitHub/openplastic_benchmark/src/models/enzyme_prior",
+  "project_version": "v0.0.1",
+  "status": "completed",
+  "legacy": false,
+  "created_utc": "2026-12-09T21:10:27Z",
+  "started_utc": "2026-12-09T21:10:27Z",
+  "finished_utc": "2026-12-09T21:10:27Z",
+  "command": "/Users/cola/GitHub/openplastic_benchmark/.venv/bin/python scripts/evaluate_unified_degradation.py --model active",
+  "artifacts": {
+    "config": "config.yaml",
+    "metrics": "metrics.json",
+    "predictions": "predictions.parquet",
+    "fold_metrics": "fold_metrics.csv",
+    "log": "run.log",
+    "model": "model",
+    "model_manifest": "model/manifest.json"
+  },
+  "dataset_version": "v0.0.1",
+  "protocol_version": "biodegradation_v0.2",
+  "results_version": "v0.0.13",
+  "metrics": {
+    "endpoints": {
+      "mass_loss_percent": {
+        "mae": 29.11968,
+        "rmse": 34.108143,
+        "r2": -0.105652,
+        "score": 70.88032
+      },
+      "depolymerization_percent": {
+        "mae": 29.215333,
+        "rmse": 34.555586,
+        "r2": -0.087987,
+        "score": 70.784667
+      },
+      "conversion_percent": {
+        "mae": 34.29244,
+        "rmse": 34.41916,
+        "r2": -57.734633,
+        "score": 65.70756
+      }
+    }
+  },
+  "summary": {
+    "directory": "enzyme_prior",
+    "name": "Enzyme Prior",
+    "version": "1.0.0",
+    "author": "OpenPlastic benchmark",
+    "affiliation": "OpenPlastic",
+    "description": "The degradation instance of the identity-only prior. It keeps one table per endpoint and never pools raw labels; an unseen enzyme falls back to the global endpoint prior. Conversion remains exploratory because only six papers label it.",
+    "architecture": "Per-enzyme identity prior with a global fallback",
+    "inputs": "Enzyme identity only (enzyme_id, or the SHA-256 of a confirmed sequence); no polymer, sequence features or assay fields",
+    "prediction": "The mean percentage for the requested endpoint among that enzyme's training labels; an unseen enzyme uses the global fold mean for that endpoint.",
+    "limitations": "One identity carries every polymer and assay condition, so a versatile enzyme receives one shared answer. An enzyme absent from the training fold cannot be distinguished from any other unseen enzyme and inherits the global prior; the model has no sequence or structure signal.",
+    "github_url": null,
+    "publication_url": null,
+    "license": "MIT",
+    "external_data": [],
+    "pretrained_models": []
+  }
+}

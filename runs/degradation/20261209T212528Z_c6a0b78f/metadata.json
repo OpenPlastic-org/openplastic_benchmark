@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T212528Z_c6a0b78f",
+  "task": "degradation",
+  "model": "biodegradation_reg_kernel",
+  "model_source": "/Users/cola/GitHub/openplastic_benchmark/src/models/biodegradation_reg_kernel",
+  "project_version": "v0.0.1",
+  "status": "completed",
+  "legacy": false,
+  "created_utc": "2026-12-09T21:25:28Z",
+  "started_utc": "2026-12-09T21:25:28Z",
+  "finished_utc": "2026-12-09T21:25:28Z",
+  "command": "/Users/cola/GitHub/openplastic_benchmark/.venv/bin/python scripts/evaluate_unified_degradation.py --model active",
+  "artifacts": {
+    "config": "config.yaml",
+    "metrics": "metrics.json",
+    "predictions": "predictions.parquet",
+    "fold_metrics": "fold_metrics.csv",
+    "log": "run.log",
+    "model": "model",
+    "model_manifest": "model/manifest.json"
+  },
+  "dataset_version": "v0.0.1",
+  "protocol_version": "biodegradation_v0.2",
+  "results_version": "v0.0.13",
+  "metrics": {
+    "endpoints": {
+      "mass_loss_percent": {
+        "mae": 28.42002,
+        "rmse": 34.533977,
+        "r2": -0.134579,
+        "score": 71.57998
+      },
+      "depolymerization_percent": {
+        "mae": 29.387879,
+        "rmse": 35.930158,
+        "r2": -0.176018,
+        "score": 70.612121
+      },
+      "conversion_percent": {
+        "mae": 26.620695,
+        "rmse": 26.82223,
+        "r2": -37.651303,
+        "score": 73.379305
+      }
+    }
+  },
+  "summary": {
+    "directory": "biodegradation_reg_kernel",
+    "name": "LightGBM\u2013Residual Kernel (degradation)",
+    "version": "1.0.0",
+    "author": "OpenPlastic benchmark",
+    "affiliation": "OpenPlastic",
+    "description": "The degradation counterpart of the temperature/pH RegKernel. One endpoint-aware model is trained per fold with a separate LightGBM L1 regressor for each endpoint, then scored by one 45/45/10 Degradation Index.",
+    "architecture": "Endpoint-aware LightGBM L1 point regressors over sequence composition, shipped ESM-2 components, polymer and polymer class",
+    "inputs": "Amino-acid and dipeptide composition, the 16 shipped ESM-2 sequence components, polymer identity and polymer class",
+    "prediction": "One percentage per requested endpoint; the three endpoint estimates produce one weighted Degradation Index. Endpoint identity is used for routing, never as a feature.",
+    "limitations": "Returns a conditional median and cannot express uncertainty. Sequence and polymer inputs cannot recover omitted assay conditions, so cross-paper generalization is weak. Conversion is exploratory: six papers, dominated by one.",
+    "github_url": null,
+    "publication_url": null,
+    "license": "MIT",
+    "external_data": [],
+    "pretrained_models": [
+      "ESM-2 (facebook/esm2_t12_35M_UR50D) \u2014 used upstream to compute the 16 sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."
+    ]
+  }
+}

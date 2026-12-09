@@ -1,4 +1,4 @@
-"""The active temperature board is the five canonical models; archives are untouched."""
+"""The active boards are the six canonical models; archives are untouched."""
 from scripts.leaderboard_selection import select_entries
 
 
@@ -7,8 +7,8 @@ def rows(ids):
             for name in ids]
 
 
-def test_temperature_roster_is_exactly_the_five_canonical_models():
-    keep = ["baseline_plastic_only", "identity_polymer_baseline",
+def test_temperature_roster_is_exactly_the_six_canonical_models():
+    keep = ["baseline_plastic_only", "identity_polymer_baseline", "enzyme_prior",
             "openplastic_reg_kernel", "seqpoly_duo",
             "openplastic_coverage_ensemble"]
     extras = ["enzyme_only", "enzyme_only_ridge",
@@ -19,20 +19,21 @@ def test_temperature_roster_is_exactly_the_five_canonical_models():
               "openplastic_coverage_ensemble_pazy",
               "openplastic_coverage_ensemble_v2"]
     original = rows(keep + extras)
-    selected = select_entries(original, "temperature", "v0.0.11")
+    selected = select_entries(original, "temperature", "v0.0.13")
     assert [r["submission_id"] for r in selected] == keep
     assert [r["submission_name"] for r in selected] == [
-        "Polymer Prior", "Enzyme–Polymer Lookup", "LightGBM–Residual Kernel",
-        "LightGBM–Pairwise Ensemble", "LightGBM–Multi-Strategy Ensemble"]
+        "Polymer Prior", "Enzyme–Polymer Lookup", "Enzyme Prior",
+        "LightGBM–Residual Kernel", "LightGBM–Pairwise Ensemble",
+        "LightGBM–Multi-Strategy Ensemble"]
     assert original[0]["submission_name"] == "baseline_plastic_only"  # no mutation
     assert all(r["openplastic_score"] == 42.0 for r in selected)
 
 
 def test_temperature_unified_board_uses_the_same_roster():
-    keep = ["baseline_plastic_only", "identity_polymer_baseline",
+    keep = ["baseline_plastic_only", "identity_polymer_baseline", "enzyme_prior",
             "openplastic_reg_kernel", "seqpoly_duo",
             "openplastic_coverage_ensemble"]
-    selected = select_entries(rows(keep + ["enzyme_only"]), "temperature", "v0.0.11")
+    selected = select_entries(rows(keep + ["enzyme_only"]), "temperature", "v0.0.13")
     assert [r["submission_id"] for r in selected] == keep
 
 
@@ -50,15 +51,15 @@ def test_ph_keeps_its_published_lineup():
     assert names["ph_baseline_prior"] == "pH-Baseline-Prior"
 
 
-def test_ph_unified_board_is_the_five_canonical_models():
-    keep = ["ph_baseline_prior", "identity_polymer_baseline", "ph_reg_kernel",
-            "ph_seqpoly_duo", "ph_rlat"]
+def test_ph_unified_board_is_the_six_canonical_models():
+    keep = ["ph_baseline_prior", "identity_polymer_baseline", "enzyme_prior",
+            "ph_reg_kernel", "ph_seqpoly_duo", "ph_rlat"]
     extras = ["ph_pairs_ensemble", "ph_enzyme_only", "ph_enzyme_only_ridge",
               "ph_enzyme_only_gradient_boosting", "ph_enzyme_only_mlp"]
-    selected = select_entries(rows(keep + extras), "optimal_ph", "v0.0.11")
+    selected = select_entries(rows(keep + extras), "optimal_ph", "v0.0.13")
     assert [r["submission_id"] for r in selected] == keep
     assert [r["submission_name"] for r in selected] == [
-        "Polymer Median Prior", "Enzyme–Polymer Lookup",
+        "Polymer Median Prior", "Enzyme–Polymer Lookup", "Enzyme Prior",
         "LightGBM–Residual Kernel (pH)",
         "LightGBM–Sequence–Polymer Ensemble (pH)",
         "LightAttention–Residual Network"]
@@ -84,15 +85,25 @@ def test_historical_archives_are_not_filtered():
         assert select_entries(original, task, version) is original
 
 
-def test_degradation_index_board_uses_the_five_endpoint_aware_models():
+def test_degradation_index_board_uses_the_six_endpoint_aware_models():
     keep = ["biodegradation_baseline_polymer_only", "identity_polymer_baseline",
-            "biodegradation_seqpoly", "biodegradation_reg_kernel",
-            "biodegradation_seqpoly_duo"]
+            "enzyme_prior", "biodegradation_seqpoly",
+            "biodegradation_reg_kernel", "biodegradation_seqpoly_duo"]
     selected = select_entries(rows(keep + ["biodegradation_old_variant"]),
-                              "degradation", "v0.2.0")
+                              "degradation", "v0.0.13")
     assert [r["submission_id"] for r in selected] == keep
     assert [r["submission_name"] for r in selected] == [
         "Polymer Median Prior (degradation)", "Enzyme–Polymer Lookup",
+        "Enzyme Prior",
         "Ridge–Forest–Boosting Ensemble (degradation)",
         "LightGBM–Residual Kernel (degradation)",
         "LightGBM–Sequence–Polymer Ensemble (degradation)"]
+
+
+def test_archived_v0_0_11_boards_keep_their_five_models():
+    keep = ["baseline_plastic_only", "identity_polymer_baseline",
+            "openplastic_reg_kernel", "seqpoly_duo",
+            "openplastic_coverage_ensemble"]
+    selected = select_entries(rows(keep + ["enzyme_prior"]), "temperature",
+                              "v0.0.11")
+    assert [r["submission_id"] for r in selected] == keep

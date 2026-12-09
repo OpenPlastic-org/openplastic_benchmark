@@ -1,0 +1,22 @@
+{
+  "source": "/Users/cola/GitHub/openplastic_benchmark/src/models/biodegradation_baseline_polymer_only",
+  "kind": "source_snapshot",
+  "files": {
+    "README.md": {
+      "sha256": "7049b864475b191c044f4661c5730c957f32e4e12119f897440ca41da2ad5871",
+      "bytes": 3332
+    },
+    "metadata.json": {
+      "sha256": "c46c5d45eed83bc9e8335de22a6b9e6fa8ec7c2c46344e6d3fbf3c6705a09cdf",
+      "bytes": 1220
+    },
+    "model.py": {
+      "sha256": "21bf1ab29b85714964608ac4d93ad5da8d2c5b7e9f4f4a84ad1622c29dbd2713",
+      "bytes": 6612
+    },
+    "requirements.txt": {
+      "sha256": "f7c7dbf4ef41bc7b7949967b58680bb3aa414a59e68a777244e9c18e1cf2193b",
+      "bytes": 54
+    }
+  }
+}

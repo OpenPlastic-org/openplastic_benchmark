@@ -14,24 +14,29 @@ Everything is public: the data, the splits, the evaluator, the submitted models 
 results. No server, no database, no paid infrastructure — GitHub repositories, Actions
 and Pages only.
 
-## Current release (v0.0.12)
+## Current release (v0.0.13)
 
-The current release changes only **biodegradation**. It applies the endpoint-aware
-`biodegradation_v0.2` protocol to **Data 2.0**, the unified master dataset (`v0.0.1`),
-on its shared paper-level split: one model is fitted per fold with mass loss,
-depolymerization and conversion kept distinct inside it, and every model receives one
-**Degradation Index** (`45% mass loss + 45% depolymerization + 10% conversion`, each
-endpoint score being `100 − MAE`). Temperature and optimal pH keep their `v0.0.11`
-boards unchanged. Every earlier release, dataset and result directory is preserved
-under its original immutable path.
+The current release adds one shared reference model, **Enzyme Prior**, to all three
+tasks. It uses **enzyme identity only** (`enzyme_id`, or the SHA-256 of a confirmed
+sequence) and deliberately ignores the polymer, sequence composition and assay fields.
+It fits one table per enzyme inside the training fold; an enzyme that never appears in
+that fold falls back to the **global training prior** (fold-wide label counts for
+temperature, fold-wide means for pH and for each degradation endpoint). It never falls
+back to a polymer group.
 
-Machine-readable: the degradation board at
-[`results/biodegradation/v0.2.0/leaderboard.json`](results/biodegradation/v0.2.0/leaderboard.json)
-and [`leaderboard.csv`](results/biodegradation/v0.2.0/leaderboard.csv); temperature at
-[`results/v0.0.11/leaderboard.json`](results/v0.0.11/leaderboard.json) and
-[`leaderboard.csv`](results/v0.0.11/leaderboard.csv); pH at
-[`results/ph/v0.0.11/leaderboard.json`](results/ph/v0.0.11/leaderboard.json). The
-previous endpoint-only Data 2.0 degradation board remains archived at
+Every task is re-evaluated on the unchanged **Data 2.0** master dataset (`v0.0.1`), the
+same shared 3 × 5 cross-paper split, and the same protocols (`v1.0`, `ph_v0.5`,
+`biodegradation_v0.2`). The boards now list six models. No label, split, grid, tolerance,
+weight or metric changed. The `v0.0.12` degradation board and every earlier release,
+dataset and result directory remain preserved under their original immutable paths.
+
+Machine-readable: temperature at
+[`results/v0.0.13/leaderboard.json`](results/v0.0.13/leaderboard.json), pH at
+[`results/ph/v0.0.13/leaderboard.json`](results/ph/v0.0.13/leaderboard.json), and
+degradation at
+[`results/biodegradation/v0.0.13/leaderboard.json`](results/biodegradation/v0.0.13/leaderboard.json)
+(with `leaderboard.csv` beside each). The previous boards remain archived, including the
+endpoint-aware `v0.0.12`/`v0.2.0` degradation board and the endpoint-only
 [`results/biodegradation/v0.0.11/leaderboard.json`](results/biodegradation/v0.0.11/leaderboard.json),
 the Data 1.6 degradation board at
 [`results/biodegradation/v0.1.0/leaderboard.json`](results/biodegradation/v0.1.0/leaderboard.json),
@@ -65,6 +70,7 @@ catalog is [`releases.json`](releases.json); the table below is generated from i
 | `v0.0.10` | 2026-12-04 | degradation | `results/biodegradation/v0.1.0` | Data 1.6 | `biodegradation_v0.1` | `v0.1.0` |
 | `v0.0.11` | 2026-12-08 | temperature + optimal pH + degradation | `results/v0.0.11`, `results/ph/v0.0.11`, `results/biodegradation/v0.0.11` | Data 2.0 | `v1.0`, `ph_v0.5`, `biodegradation_v0.1` | `v0.0.1` (master) |
 | `v0.0.12` | 2026-12-08 | degradation | `results/biodegradation/v0.2.0` | Data 2.0 | `biodegradation_v0.2` | `v0.0.1` (master) |
+| `v0.0.13` | 2026-12-09 | temperature + optimal pH + degradation | `results/v0.0.13`, `results/ph/v0.0.13`, `results/biodegradation/v0.0.13` | Data 2.0 | `v1.0`, `ph_v0.5`, `biodegradation_v0.2` | `v0.0.1` (master) |
 
 Each release records its dataset name, dataset version, evaluation protocol and major
 changes in [`releases.json`](releases.json). A release that changes labels, splits,
@@ -103,19 +109,22 @@ the `datasets` array in [`releases.json`](releases.json).
 
 ### Canonical model roster
 
-The temperature board is standardized on five canonical models. Directory names, result
+The temperature board is standardized on six canonical models. Directory names, result
 files and run IDs stay stable; the display names are presentation only.
 
 | Canonical ID | Display name |
 | --- | --- |
 | `baseline_plastic_only` | Polymer Prior |
 | `identity_polymer_baseline` | Enzyme–Polymer Lookup |
+| `enzyme_prior` | Enzyme Prior |
 | `openplastic_reg_kernel` | LightGBM–Residual Kernel |
 | `seqpoly_duo` | LightGBM–Pairwise Ensemble |
 | `openplastic_coverage_ensemble` | LightGBM–Multi-Strategy Ensemble |
 
-Enzyme-only ablations and the later coverage-ensemble variants remain implemented and
-preserved in the run history, but are excluded from the active board. Display names,
+`Enzyme Prior` is the identity-only reference: it reads no polymer or sequence features,
+and an enzyme unseen in the training fold uses the global fold prior. Its README documents
+that fallback explicitly. Enzyme-only ablations and the later coverage-ensemble variants
+remain implemented and preserved in the run history, but are excluded from the active board. Display names,
 aliases and one reusable description per model live in
 [`model_catalog.json`](model_catalog.json); the temperature, pH and biodegradation pages
 all read that file, so a description is never duplicated in HTML. The same catalog also
@@ -124,7 +133,7 @@ drives the per-model metadata in each `src/models/<id>/metadata.json`.
 The unified master dataset `v0.0.1` projects temperature, pH and degradation labels from
 the same papers onto one paper-level split. `scripts/evaluate_unified.py` applies the
 frozen temperature protocol to that shared split, verifies that the test ids are
-identical across models, and writes the usual `results/v0.0.11/models/<id>.json` input for
+identical across models, and writes the usual `results/v0.0.13/models/<id>.json` input for
 the leaderboard builder. It never rebuilds data or changes a dataset version:
 
 ```bash
@@ -133,7 +142,7 @@ the leaderboard builder. It never rebuilds data or changes a dataset version:
     --no-track --out /tmp/seqpoly_duo_smoke.json
 ```
 
-A `--limit-folds` run is partial, is written under `results/v0.0.11/smoke/` by default,
+A `--limit-folds` run is partial, is written under `results/v0.0.13/smoke/` by default,
 and is never publishable. Existing result files are never overwritten without an
 explicit `--overwrite`.
 
@@ -155,14 +164,14 @@ with the temperature and degradation tasks; the older pH-only dataset and split 
 remain archived. No temperature file, split, score or workflow default is modified. On
 the site, switch tasks with the pills next to the logo (`?task=ph`, `?task=biodegradation`).
 Results are versioned independently of the dataset (as with temperature): the current
-unified board is `results/ph/v0.0.11/` — the master pH views on the shared 3 × 5
+unified board is `results/ph/v0.0.13/` — the master pH views on the shared 3 × 5
 cross-paper split, scored with protocol `ph_v0.5` and buffer-free inputs. The published
 buffer-free `results/ph/v0.5.0/` board, the earlier `results/ph/v0.4.0/` board and the
 ph_v0.4 (`results/ph/v0.3.0/`), ph_v0.3 (`results/ph/v0.2.0/`) and ph_v0.2
 (`results/ph/v0.1.0/`) results are frozen archives (each still verified under its own
 protocol).
 
-The unified pH board is standardized on five canonical models, mirroring the temperature
+The unified pH board is standardized on six canonical models, mirroring the temperature
 roster. Directory names, result files and run IDs stay stable; display names are
 presentation only.
 
@@ -170,6 +179,7 @@ presentation only.
 | --- | --- |
 | `ph_baseline_prior` | Polymer Median Prior |
 | `identity_polymer_baseline` | Enzyme–Polymer Lookup |
+| `enzyme_prior` | Enzyme Prior |
 | `ph_reg_kernel` | LightGBM–Residual Kernel (pH) |
 | `ph_seqpoly_duo` | LightGBM–Sequence–Polymer Ensemble (pH) |
 | `ph_rlat` | LightAttention–Residual Network |
@@ -178,16 +188,16 @@ Enzyme-only ablations and `ph_pairs_ensemble` (a redundant, weaker predecessor o
 `ph_seqpoly_duo`) remain implemented and preserved in the run history, but are excluded
 from the active board. `scripts/evaluate_unified_ph.py` applies the frozen pH protocol to
 the shared split, verifies that every model sees the same held-out ids, and writes the
-`results/ph/v0.0.11/models/<id>.json` inputs for `scripts/make_ph_leaderboard.py`:
+`results/ph/v0.0.13/models/<id>.json` inputs for `scripts/make_ph_leaderboard.py`:
 
 ```bash
 .venv/bin/python scripts/evaluate_unified_ph.py --model active
 .venv/bin/python scripts/evaluate_unified_ph.py --model ph_rlat --limit-folds 1 \
     --out /tmp/ph_rlat_smoke.json
-.venv/bin/python scripts/make_ph_leaderboard.py --version v0.0.11
+.venv/bin/python scripts/make_ph_leaderboard.py --version v0.0.13
 ```
 
-A `--limit-folds` run is partial, is written under `results/ph/v0.0.11/smoke/` by default,
+A `--limit-folds` run is partial, is written under `results/ph/v0.0.13/smoke/` by default,
 and is never publishable. Existing result files are never overwritten without an
 explicit `--overwrite`.
 
@@ -195,7 +205,7 @@ The model-facing [pH feature schema](configs/ph_feature_schema.json) excludes al
 buffer information: raw text, type, composition, concentration and buffer-derived
 pH. Both optimal-label and pairwise training inputs, plus prediction inputs, pass
 through the same allowlist. Stored datasets, experimental labels, paper splits and
-scoring are unchanged. The active unified board retrains five canonical models on all
+scoring are unchanged. The active unified board retrains six canonical models on all
 15 folds; the other configurations stay archived. Previous results remain archived.
 
 Trial status (protocol `ph_v0.5`, dataset master `v0.0.1`, whose pH views equal
@@ -480,7 +490,7 @@ R² is reported, and Score = 100 − MAE. Conversion receives only 10% of the in
 because just six papers label it and it is exploratory; four shared folds carry no
 conversion labels.
 
-The current board is `results/biodegradation/v0.2.0/`, evaluated on the Data 2.0
+The current board is `results/biodegradation/v0.0.13/`, evaluated on the Data 2.0
 master degradation view (`data/master/v0.0.1/views/degradation/`) with the same shared
 paper-level split as temperature and pH (5,243 labels over 241 papers; 2,151 mass loss,
 1,782 depolymerization and 1,310 conversion). `leaderboard.json` and `leaderboard.csv`
@@ -494,29 +504,33 @@ endpoint-only board remains at `results/biodegradation/v0.0.11/` with its declar
 | --- | --- |
 | `biodegradation_baseline_polymer_only` | Polymer Median Prior (degradation) |
 | `identity_polymer_baseline` | Enzyme–Polymer Lookup |
+| `enzyme_prior` | Enzyme Prior |
 | `biodegradation_seqpoly` | Ridge–Forest–Boosting Ensemble (degradation) |
 | `biodegradation_reg_kernel` | LightGBM–Residual Kernel (degradation) |
 | `biodegradation_seqpoly_duo` | LightGBM–Sequence–Polymer Ensemble (degradation) |
 
-`train(optimal_data, pairwise_data)` is called once per fold with every endpoint;
+`Enzyme Prior` is the identity-only endpoint-aware reference: it keeps one mean per
+endpoint and sends an unseen enzyme to that endpoint's global fold mean, never to
+another endpoint or a polymer group. `train(optimal_data, pairwise_data)` is called
+once per fold with every endpoint;
 `predict(model, sample, endpoint)` is asked for the held-out record's endpoint and
 returns one percentage. The endpoint routes the prediction exactly as the old
 separate per-endpoint models did, but it is not in `sample`.
 `scripts/evaluate_unified_degradation.py` applies the frozen `biodegradation_v0.2`
 protocol to the shared split, verifies that no outcome field reaches the inputs, and
-writes the `results/biodegradation/v0.2.0/models/<id>.json` inputs for
+writes the `results/biodegradation/v0.0.13/models/<id>.json` inputs for
 `scripts/make_biodegradation_leaderboard.py`:
 
 ```bash
 .venv/bin/python scripts/evaluate_unified_degradation.py --model active
 .venv/bin/python scripts/evaluate_unified_degradation.py --model biodegradation_seqpoly \
     --limit-folds 1 --no-track --out /tmp/seqpoly_smoke.json
-.venv/bin/python scripts/verify_biodegradation_results.py --version v0.2.0
-.venv/bin/python scripts/make_biodegradation_leaderboard.py --version v0.2.0
+.venv/bin/python scripts/verify_biodegradation_results.py --version v0.0.13
+.venv/bin/python scripts/make_biodegradation_leaderboard.py --version v0.0.13
 ```
 
 A `--limit-folds` run is partial, is written under
-`results/biodegradation/v0.2.0/smoke/` by default, and is never publishable. A model is
+`results/biodegradation/v0.0.13/smoke/` by default, and is never publishable. A model is
 still fitted on folds where one endpoint has no labels; that endpoint is reported as
 empty for the fold rather than silently fitted, and every endpoint still covers all of
 its papers in every repeat. Existing result files are never overwritten without an

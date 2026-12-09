@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T202845Z_7536e0bb",
+  "task": "temperature",
+  "model": "enzyme_prior",
+  "model_source": "/Users/cola/GitHub/openplastic_benchmark/src/models/enzyme_prior",
+  "project_version": "v0.0.1",
+  "status": "completed",
+  "legacy": false,
+  "created_utc": "2026-12-09T20:28:45Z",
+  "started_utc": "2026-12-09T20:28:45Z",
+  "finished_utc": "2026-12-09T20:28:45Z",
+  "command": "/Users/cola/GitHub/openplastic_benchmark/.venv/bin/python scripts/evaluate_unified.py --model active",
+  "artifacts": {
+    "config": "config.yaml",
+    "metrics": "metrics.json",
+    "predictions": "predictions.parquet",
+    "fold_metrics": "fold_metrics.csv",
+    "log": "run.log",
+    "model": "model",
+    "model_manifest": "model/manifest.json"
+  },
+  "dataset_version": "v0.0.1",
+  "protocol_version": "v1.0",
+  "results_version": "v0.0.13",
+  "metrics": {
+    "openplastic_score": 45.1452
+  },
+  "summary": {
+    "directory": "enzyme_prior",
+    "name": "Enzyme Prior",
+    "version": "1.0.0",
+    "author": "OpenPlastic benchmark",
+    "affiliation": "OpenPlastic",
+    "description": "A transparent identity-only reference: it learns what was reported for each enzyme in the training fold and reuses it. Unlike the Enzyme-Polymer Lookup there is no enzyme-polymer or polymer tier, so an unseen enzyme goes straight to the global prior.",
+    "architecture": "Per-enzyme identity prior with a global fallback",
+    "inputs": "Enzyme identity only (enzyme_id, or the SHA-256 of a confirmed sequence); no polymer, sequence features or assay fields",
+    "prediction": "That enzyme's training labels: three temperatures by greedy coverage, one mean optimal pH, or one mean percentage for the requested degradation endpoint. An enzyme never seen in the training fold falls back to the global training prior.",
+    "github_url": null,
+    "publication_url": null,
+    "license": "MIT",
+    "external_data": [],
+    "pretrained_models": [],
+    "implements_score_temperature": false
+  }
+}

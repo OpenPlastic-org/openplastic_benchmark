@@ -1,0 +1,22 @@
+{
+  "source": "/Users/cola/GitHub/openplastic_benchmark/src/models/biodegradation_reg_kernel",
+  "kind": "source_snapshot",
+  "files": {
+    "README.md": {
+      "sha256": "4430fdab1ff5bf0cf46d624edcde8d56ce6a254fe47c9cee05fac6030f929e12",
+      "bytes": 1363
+    },
+    "metadata.json": {
+      "sha256": "dde10f6f8dd0abeffe2cd17b1941356f55882e4a69e2e499ac380ef7c9064fa4",
+      "bytes": 1628
+    },
+    "model.py": {
+      "sha256": "9bbacd396e7f58a106489303ea2d7d2783fab7de49fda208bd830603962a881e",
+      "bytes": 4775
+    },
+    "requirements.txt": {
+      "sha256": "a18c9f9a44fd1b0e34e4dacc4b2bd656457911c7e22b09796f73d8c42040186f",
+      "bytes": 47
+    }
+  }
+}

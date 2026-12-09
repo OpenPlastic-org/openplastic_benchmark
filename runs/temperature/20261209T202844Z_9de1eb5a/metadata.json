@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T202844Z_9de1eb5a",
+  "task": "temperature",
+  "model": "identity_polymer_baseline",
+  "model_source": "/Users/cola/GitHub/openplastic_benchmark/src/models/identity_polymer_baseline",
+  "project_version": "v0.0.1",
+  "status": "completed",
+  "legacy": false,
+  "created_utc": "2026-12-09T20:28:44Z",
+  "started_utc": "2026-12-09T20:28:44Z",
+  "finished_utc": "2026-12-09T20:28:44Z",
+  "command": "/Users/cola/GitHub/openplastic_benchmark/.venv/bin/python scripts/evaluate_unified.py --model active",
+  "artifacts": {
+    "config": "config.yaml",
+    "metrics": "metrics.json",
+    "predictions": "predictions.parquet",
+    "fold_metrics": "fold_metrics.csv",
+    "log": "run.log",
+    "model": "model",
+    "model_manifest": "model/manifest.json"
+  },
+  "dataset_version": "v0.0.1",
+  "protocol_version": "v1.0",
+  "results_version": "v0.0.13",
+  "metrics": {
+    "openplastic_score": 48.2612
+  },
+  "summary": {
+    "directory": "identity_polymer_baseline",
+    "name": "Enzyme\u2013Polymer Lookup",
+    "version": "1.0.0",
+    "author": "OpenPlastic benchmark",
+    "affiliation": "OpenPlastic",
+    "description": "Reuses evidence from the closest enzyme/polymer group seen in the training fold and falls back through enzyme, polymer, then global. No embeddings, no fitted weights, no imputation.",
+    "architecture": "Four-tier hierarchical lookup: enzyme x polymer -> enzyme -> polymer -> global",
+    "inputs": "Enzyme identity (enzyme_id, or the SHA-256 of a confirmed sequence) and polymer identity",
+    "prediction": "The mean of the most specific available training group, returned as three temperatures, one optimal pH or one degradation percentage for the requested endpoint. Degradation keeps one lookup table per endpoint and reports one weighted Degradation Index.",
+    "github_url": null,
+    "publication_url": null,
+    "license": "MIT",
+    "external_data": [],
+    "pretrained_models": [],
+    "implements_score_temperature": false
+  }
+}

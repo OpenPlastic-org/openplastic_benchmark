@@ -1,0 +1,21 @@
+{
+  "name": "Baseline-PlasticOnly",
+  "display_name": "Polymer Prior",
+  "canonical_id": "baseline_plastic_only",
+  "architecture": "Per-polymer greedy label-coverage prior with a global fallback",
+  "inputs": "Polymer identity only",
+  "prediction": "Three distinct temperatures from the 20-90 C grid, best first, chosen to cover that polymer's training labels within 5 C; global coverage order when a polymer has fewer than eight labels.",
+  "aliases": [
+    "Baseline-PlasticOnly",
+    "polymer_prior"
+  ],
+  "version": "1.0.0",
+  "author": "OpenPlastic benchmark",
+  "affiliation": "OpenPlastic",
+  "description": "Uses only the polymer. Greedy coverage of the training labels for that polymer, falling back to the global order when a polymer has fewer than eight training labels.",
+  "external_data": [],
+  "pretrained_models": [],
+  "github_url": null,
+  "publication_url": null,
+  "license": "MIT"
+}

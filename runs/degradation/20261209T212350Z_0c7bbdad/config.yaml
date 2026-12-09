@@ -1,0 +1,43 @@
+model: biodegradation_seqpoly
+task: degradation
+dataset:
+  namespace: master
+  version: v0.0.1
+  path: data/master/v0.0.1
+  views:
+  - data/master/v0.0.1/views/degradation/measurements.jsonl
+split:
+  name: cross_paper
+  path: data/master/v0.0.1/splits/cross_paper.json
+  group_by: paper_id
+  n_repeats: 3
+  n_folds: 5
+  base_seed: 0
+protocol_version: biodegradation_v0.2
+results_version: v0.0.13
+model_source: src/models/biodegradation_seqpoly
+parameters:
+  endpoints:
+  - mass_loss_percent
+  - depolymerization_percent
+  - conversion_percent
+  endpoint_aware_training: true
+  separate_endpoint_models: false
+  score:
+    name: Degradation Index
+    scale: 100
+    unit: percent
+    formula: 0.45 * mass_loss_score + 0.45 * depolymerization_score + 0.10 * conversion_score
+    weights:
+      mass_loss_percent: 0.45
+      depolymerization_percent: 0.45
+      conversion_percent: 0.1
+    combine_endpoints: true
+  prediction:
+    min: 0.0
+    max: 100.0
+  inputs:
+  - enzyme_sequence
+  - sequence_embedding
+  - polymer
+  - polymer_class

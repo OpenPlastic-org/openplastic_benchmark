@@ -20,11 +20,13 @@ protocol_version: ph_v0.5
 # changes, and each directory is self-describing via the JSON inside it. Published
 # directories are immutable. results/ph/v0.1.0/ holds the frozen ph_v0.2 results;
 # results/ph/v0.2.0/ the frozen ph_v0.3 results; results/ph/v0.3.0/ the frozen ph_v0.4
-# results; ph_v0.5 results live in results/ph/v0.4.0/ (same dataset, protocol change
+# results; ph_v0.5 results live in results/ph/v0.5.0/ (same dataset, protocol change
 # only).
 # Input-leakage correction only: same data, labels, splits and ph_v0.5 scoring.
 # v0.4.0 is preserved; v0.5.0 uses benchmark/ph_feature_schema.json (no buffers).
-results_version: v0.5.0
+# The current board (v0.0.13) re-evaluates the canonical roster on the same
+# protocol and split; v0.5.0 remains the earlier buffer-free archive.
+results_version: v0.0.13
 
 # ---------------------------------------------------------------- prediction task
 task:

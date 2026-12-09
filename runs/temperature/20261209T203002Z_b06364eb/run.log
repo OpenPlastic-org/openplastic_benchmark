@@ -1,0 +1,2 @@
+[2026-12-09T20:30:02Z] task=temperature dataset=v0.0.1 split=cross_paper 3x5 model=openplastic_reg_kernel
+[2026-12-09T20:30:02Z] metrics: openplastic_score=57.0903

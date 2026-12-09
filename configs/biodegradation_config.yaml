@@ -20,7 +20,9 @@
 # the v0.2 evaluator reads the Data 2.0 master degradation view and records
 # dataset_version v0.0.1 in every result file.
 dataset_version: v0.1.0
-results_version: v0.2.0
+# Results dir for the current unified board (v0.0.13). The earlier v0.0.11 and
+# v0.2.0 boards are preserved under their own immutable paths.
+results_version: v0.0.13
 protocol_version: biodegradation_v0.2
 task:
   name: biodegradation_percentage

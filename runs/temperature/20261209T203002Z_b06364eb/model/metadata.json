@@ -1,0 +1,22 @@
+{
+  "name": "OpenPlastic-RegKernel",
+  "display_name": "LightGBM–Residual Kernel",
+  "canonical_id": "openplastic_reg_kernel",
+  "architecture": "LightGBM L1 point regressor with an empirical residual kernel",
+  "inputs": "Pre-experiment temperature schema features (42, including shipped ESM-2 principal components), plus polymer, organism and enzyme identity",
+  "prediction": "The regressor predicts one temperature; residuals measured on held-back training papers spread that point over the 20-90 C grid, and the three highest-probability candidates are returned.",
+  "aliases": [
+    "OpenPlastic-RegKernel"
+  ],
+  "version": "1.0.0",
+  "author": "OpenPlastic",
+  "affiliation": "OpenPlastic",
+  "description": "LightGBM L1 regressor whose point prediction is spread over the candidate grid by its own residual distribution, measured on held-back training papers. This is the model the OpenPlastic website serves.",
+  "external_data": [],
+  "pretrained_models": [
+    "ESM-2 (facebook/esm2_t12_35M_UR50D) — used upstream to compute the sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."
+  ],
+  "github_url": "https://github.com/thisishaoqian/openplastic_page",
+  "publication_url": null,
+  "license": "MIT"
+}

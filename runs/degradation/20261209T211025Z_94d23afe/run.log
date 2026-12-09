@@ -1,0 +1,2 @@
+[2026-12-09T21:10:25Z] task=degradation dataset=v0.0.1 split=cross_paper 3x5 model=biodegradation_baseline_polymer_only protocol=biodegradation_v0.2
+[2026-12-09T21:10:25Z] degradation_index=70.701; endpoint scores: mass_loss_percent=72.067, depolymerization_percent=68.730, conversion_percent=73.420

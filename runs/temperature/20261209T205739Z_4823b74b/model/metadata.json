@@ -1,0 +1,22 @@
+{
+  "name": "SeqPoly-Duo",
+  "display_name": "LightGBM–Pairwise Ensemble",
+  "canonical_id": "seqpoly_duo",
+  "architecture": "Bagged LightGBM L1 regressor + residual spread + per-polymer kernel prior + pair-trained preference model",
+  "inputs": "42 schema features including ESM-2 principal components, raw amino-acid composition, polymer identity, and within-setting temperature comparisons",
+  "prediction": "Blends four grid distributions whose weights are selected on paper-disjoint inner folds; returns the top three temperatures.",
+  "aliases": [
+    "SeqPoly-Duo"
+  ],
+  "version": "1.0.0",
+  "author": "OpenPlastic benchmark",
+  "affiliation": "OpenPlastic",
+  "description": "Sequence+polymer temperature model: bagged LightGBM L1 point regressor over schema features (incl. shipped ESM-2 PCs) plus a training-fitted engineered block (raw-sequence composition descriptors, per-polymer centred ESM PCs, shrunk per-polymer target encoding), its residual spread over the candidate grid, a shrunk per-polymer kernel prior, the greedy per-polymer label-coverage set as a soft distribution, and a pair-trained utility from the within-setting comparisons. Blend weights and the regressor configuration are selected per fold on held-back training papers by the official top-3 score; final components are refitted on all training rows.",
+  "external_data": [],
+  "pretrained_models": [
+    "ESM-2 (facebook/esm2_t12_35M_UR50D) — used upstream to compute the sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."
+  ],
+  "github_url": null,
+  "publication_url": null,
+  "license": "MIT"
+}

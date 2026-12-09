@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-08T14:41:24Z",
+  "updated_utc": "2026-12-09T21:35:08Z",
   "runs": [
     {
       "run_id": "legacy-temperature-v1.0-baseline_plastic_only",
@@ -1155,6 +1155,312 @@
             "rmse": 34.032806,
             "r2": -55.400111,
             "score": 66.24655
+          }
+        }
+      }
+    },
+    {
+      "run_id": "20261209T202843Z_93ee1c74",
+      "task": "temperature",
+      "model": "baseline_plastic_only",
+      "status": "completed",
+      "legacy": false,
+      "path": "runs/temperature/20261209T202843Z_93ee1c74",
+      "created_utc": "2026-12-09T20:28:43Z",
+      "finished_utc": "2026-12-09T20:28:44Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v0.0.13",
+      "metrics": {
+        "openplastic_score": 41.1804
+      }
+    },
+    {
+      "run_id": "20261209T202844Z_9de1eb5a",
+      "task": "temperature",
+      "model": "identity_polymer_baseline",
+      "status": "completed",
+      "legacy": false,
+      "path": "runs/temperature/20261209T202844Z_9de1eb5a",
+      "created_utc": "2026-12-09T20:28:44Z",
+      "finished_utc": "2026-12-09T20:28:44Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v0.0.13",
+      "metrics": {
+        "openplastic_score": 48.2612
+      }
+    },
+    {
+      "run_id": "20261209T202845Z_7536e0bb",
+      "task": "temperature",
+      "model": "enzyme_prior",
+      "status": "completed",
+      "legacy": false,
+      "path": "runs/temperature/20261209T202845Z_7536e0bb",
+      "created_utc": "2026-12-09T20:28:45Z",
+      "finished_utc": "2026-12-09T20:28:45Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v0.0.13",
+      "metrics": {
+        "openplastic_score": 45.1452
+      }
+    },
+    {
+      "run_id": "20261209T203002Z_b06364eb",
+      "task": "temperature",
+      "model": "openplastic_reg_kernel",
+      "status": "completed",
+      "legacy": false,
+      "path": "runs/temperature/20261209T203002Z_b06364eb",
+      "created_utc": "2026-12-09T20:30:02Z",
+      "finished_utc": "2026-12-09T20:30:02Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v0.0.13",
+      "metrics": {
+        "openplastic_score": 57.0903
+      }
+    },
+    {
+      "run_id": "20261209T205739Z_4823b74b",
+      "task": "temperature",
+      "model": "seqpoly_duo",
+      "status": "completed",
+      "legacy": false,
+      "path": "runs/temperature/20261209T205739Z_4823b74b",
+      "created_utc": "2026-12-09T20:57:39Z",
+      "finished_utc": "2026-12-09T20:57:39Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v0.0.13",
+      "metrics": {
+        "openplastic_score": 56.0441
+      }
+    },
+    {
+      "run_id": "20261209T210848Z_dd4ffa63",
+      "task": "temperature",
+      "model": "openplastic_coverage_ensemble",
+      "status": "completed",
+      "legacy": false,
+      "path": "runs/temperature/20261209T210848Z_dd4ffa63",
+      "created_utc": "2026-12-09T21:08:48Z",
+      "finished_utc": "2026-12-09T21:08:48Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "v1.0",
+      "results_version": "v0.0.13",
+      "metrics": {
+        "openplastic_score": 58.8123
+      }
+    },
+    {
+      "run_id": "20261209T211025Z_94d23afe",
+      "task": "degradation",
+      "model": "biodegradation_baseline_polymer_only",
+      "status": "completed",
+      "legacy": false,
+      "path": "runs/degradation/20261209T211025Z_94d23afe",
+      "created_utc": "2026-12-09T21:10:25Z",
+      "finished_utc": "2026-12-09T21:10:25Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "biodegradation_v0.2",
+      "results_version": "v0.0.13",
+      "metrics": {
+        "endpoints": {
+          "mass_loss_percent": {
+            "mae": 27.932911,
+            "rmse": 33.946685,
+            "r2": -0.095482,
+            "score": 72.067089
+          },
+          "depolymerization_percent": {
+            "mae": 31.269924,
+            "rmse": 36.351417,
+            "r2": -0.204601,
+            "score": 68.730076
+          },
+          "conversion_percent": {
+            "mae": 26.580462,
+            "rmse": 26.73821,
+            "r2": -37.467617,
+            "score": 73.419538
+          }
+        }
+      }
+    },
+    {
+      "run_id": "20261209T211026Z_05ad85ae",
+      "task": "degradation",
+      "model": "identity_polymer_baseline",
+      "status": "completed",
+      "legacy": false,
+      "path": "runs/degradation/20261209T211026Z_05ad85ae",
+      "created_utc": "2026-12-09T21:10:26Z",
+      "finished_utc": "2026-12-09T21:10:26Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "biodegradation_v0.2",
+      "results_version": "v0.0.13",
+      "metrics": {
+        "endpoints": {
+          "mass_loss_percent": {
+            "mae": 28.186081,
+            "rmse": 33.918733,
+            "r2": -0.09358,
+            "score": 71.813919
+          },
+          "depolymerization_percent": {
+            "mae": 28.935235,
+            "rmse": 34.692081,
+            "r2": -0.096422,
+            "score": 71.064765
+          },
+          "conversion_percent": {
+            "mae": 15.918863,
+            "rmse": 17.01198,
+            "r2": -30.548437,
+            "score": 84.081137
+          }
+        }
+      }
+    },
+    {
+      "run_id": "20261209T211027Z_c5cbc90b",
+      "task": "degradation",
+      "model": "enzyme_prior",
+      "status": "completed",
+      "legacy": false,
+      "path": "runs/degradation/20261209T211027Z_c5cbc90b",
+      "created_utc": "2026-12-09T21:10:27Z",
+      "finished_utc": "2026-12-09T21:10:27Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "biodegradation_v0.2",
+      "results_version": "v0.0.13",
+      "metrics": {
+        "endpoints": {
+          "mass_loss_percent": {
+            "mae": 29.11968,
+            "rmse": 34.108143,
+            "r2": -0.105652,
+            "score": 70.88032
+          },
+          "depolymerization_percent": {
+            "mae": 29.215333,
+            "rmse": 34.555586,
+            "r2": -0.087987,
+            "score": 70.784667
+          },
+          "conversion_percent": {
+            "mae": 34.29244,
+            "rmse": 34.41916,
+            "r2": -57.734633,
+            "score": 65.70756
+          }
+        }
+      }
+    },
+    {
+      "run_id": "20261209T212350Z_0c7bbdad",
+      "task": "degradation",
+      "model": "biodegradation_seqpoly",
+      "status": "completed",
+      "legacy": false,
+      "path": "runs/degradation/20261209T212350Z_0c7bbdad",
+      "created_utc": "2026-12-09T21:23:50Z",
+      "finished_utc": "2026-12-09T21:23:50Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "biodegradation_v0.2",
+      "results_version": "v0.0.13",
+      "metrics": {
+        "endpoints": {
+          "mass_loss_percent": {
+            "mae": 27.948971,
+            "rmse": 33.66192,
+            "r2": -0.077421,
+            "score": 72.051029
+          },
+          "depolymerization_percent": {
+            "mae": 28.926416,
+            "rmse": 34.21071,
+            "r2": -0.066205,
+            "score": 71.073584
+          },
+          "conversion_percent": {
+            "mae": 33.75345,
+            "rmse": 34.032806,
+            "r2": -55.400111,
+            "score": 66.24655
+          }
+        }
+      }
+    },
+    {
+      "run_id": "20261209T212528Z_c6a0b78f",
+      "task": "degradation",
+      "model": "biodegradation_reg_kernel",
+      "status": "completed",
+      "legacy": false,
+      "path": "runs/degradation/20261209T212528Z_c6a0b78f",
+      "created_utc": "2026-12-09T21:25:28Z",
+      "finished_utc": "2026-12-09T21:25:28Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "biodegradation_v0.2",
+      "results_version": "v0.0.13",
+      "metrics": {
+        "endpoints": {
+          "mass_loss_percent": {
+            "mae": 28.42002,
+            "rmse": 34.533977,
+            "r2": -0.134579,
+            "score": 71.57998
+          },
+          "depolymerization_percent": {
+            "mae": 29.387879,
+            "rmse": 35.930158,
+            "r2": -0.176018,
+            "score": 70.612121
+          },
+          "conversion_percent": {
+            "mae": 26.620695,
+            "rmse": 26.82223,
+            "r2": -37.651303,
+            "score": 73.379305
+          }
+        }
+      }
+    },
+    {
+      "run_id": "20261209T213508Z_eabe4238",
+      "task": "degradation",
+      "model": "biodegradation_seqpoly_duo",
+      "status": "completed",
+      "legacy": false,
+      "path": "runs/degradation/20261209T213508Z_eabe4238",
+      "created_utc": "2026-12-09T21:35:08Z",
+      "finished_utc": "2026-12-09T21:35:08Z",
+      "dataset_version": "v0.0.1",
+      "protocol_version": "biodegradation_v0.2",
+      "results_version": "v0.0.13",
+      "metrics": {
+        "endpoints": {
+          "mass_loss_percent": {
+            "mae": 27.428302,
+            "rmse": 33.138302,
+            "r2": -0.044476,
+            "score": 72.571698
+          },
+          "depolymerization_percent": {
+            "mae": 30.001017,
+            "rmse": 34.078809,
+            "r2": -0.058074,
+            "score": 69.998983
+          },
+          "conversion_percent": {
+            "mae": 26.620935,
+            "rmse": 26.8206,
+            "r2": -37.640638,
+            "score": 73.379065
           }
         }
       }

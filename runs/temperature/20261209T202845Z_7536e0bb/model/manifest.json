@@ -1,0 +1,22 @@
+{
+  "source": "/Users/cola/GitHub/openplastic_benchmark/src/models/enzyme_prior",
+  "kind": "source_snapshot",
+  "files": {
+    "README.md": {
+      "sha256": "c369ce23c9452c5840e1fe699b330e33b1f7eec60d7d0cb54f1c8de1b6667b8e",
+      "bytes": 1781
+    },
+    "metadata.json": {
+      "sha256": "9711c7c6bb713a9dd4eeb47945fc3bef9455789c796d72ea6da3e7140a1726d7",
+      "bytes": 1413
+    },
+    "model.py": {
+      "sha256": "f7604683158f973ff2abff47aed21aa37923ba034e51b3542dd0081ea6e19bfe",
+      "bytes": 9739
+    },
+    "requirements.txt": {
+      "sha256": "3214476f20a2f1323a8cc9bcb4be8c1f3a3d337c6361b4c37f8c5f257c1717b5",
+      "bytes": 60
+    }
+  }
+}

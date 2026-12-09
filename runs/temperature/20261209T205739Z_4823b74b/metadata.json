@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T205739Z_4823b74b",
+  "task": "temperature",
+  "model": "seqpoly_duo",
+  "model_source": "/Users/cola/GitHub/openplastic_benchmark/src/models/seqpoly_duo",
+  "project_version": "v0.0.1",
+  "status": "completed",
+  "legacy": false,
+  "created_utc": "2026-12-09T20:57:39Z",
+  "started_utc": "2026-12-09T20:57:39Z",
+  "finished_utc": "2026-12-09T20:57:39Z",
+  "command": "/Users/cola/GitHub/openplastic_benchmark/.venv/bin/python scripts/evaluate_unified.py --model active",
+  "artifacts": {
+    "config": "config.yaml",
+    "metrics": "metrics.json",
+    "predictions": "predictions.parquet",
+    "fold_metrics": "fold_metrics.csv",
+    "log": "run.log",
+    "model": "model",
+    "model_manifest": "model/manifest.json"
+  },
+  "dataset_version": "v0.0.1",
+  "protocol_version": "v1.0",
+  "results_version": "v0.0.13",
+  "metrics": {
+    "openplastic_score": 56.0441
+  },
+  "summary": {
+    "directory": "seqpoly_duo",
+    "name": "LightGBM\u2013Pairwise Ensemble",
+    "version": "1.0.0",
+    "author": "OpenPlastic benchmark",
+    "affiliation": "OpenPlastic",
+    "description": "Sequence+polymer temperature model: bagged LightGBM L1 point regressor over schema features (incl. shipped ESM-2 PCs) plus a training-fitted engineered block (raw-sequence composition descriptors, per-polymer centred ESM PCs, shrunk per-polymer target encoding), its residual spread over the candidate grid, a shrunk per-polymer kernel prior, the greedy per-polymer label-coverage set as a soft distribution, and a pair-trained utility from the within-setting comparisons. Blend weights and the regressor configuration are selected per fold on held-back training papers by the official top-3 score; final components are refitted on all training rows.",
+    "architecture": "Bagged LightGBM L1 regressor + residual spread + per-polymer kernel prior + pair-trained preference model",
+    "inputs": "42 schema features including ESM-2 principal components, raw amino-acid composition, polymer identity, and within-setting temperature comparisons",
+    "prediction": "Blends four grid distributions whose weights are selected on paper-disjoint inner folds; returns the top three temperatures.",
+    "github_url": null,
+    "publication_url": null,
+    "license": "MIT",
+    "external_data": [],
+    "pretrained_models": [
+      "ESM-2 (facebook/esm2_t12_35M_UR50D) \u2014 used upstream to compute the sequence embedding components that ship as benchmark features; no additional weights are loaded at evaluation time."
+    ],
+    "implements_score_temperature": true
+  }
+}

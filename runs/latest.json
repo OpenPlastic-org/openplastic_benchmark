@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-08T14:41:24Z",
+  "generated_utc": "2026-12-09T21:35:08Z",
   "project_version": "v0.0.1",
   "latest": {
     "temperature": {
-      "run_id": "20261207T203750Z_4756b9d0",
+      "run_id": "20261209T210848Z_dd4ffa63",
       "task": "temperature",
       "model": "openplastic_coverage_ensemble",
       "status": "completed",
       "legacy": false,
-      "path": "runs/temperature/20261207T203750Z_4756b9d0",
-      "created_utc": "2026-12-07T20:37:50Z",
-      "finished_utc": "2026-12-07T20:37:50Z",
+      "path": "runs/temperature/20261209T210848Z_dd4ffa63",
+      "created_utc": "2026-12-09T21:08:48Z",
+      "finished_utc": "2026-12-09T21:08:48Z",
       "dataset_version": "v0.0.1",
       "protocol_version": "v1.0",
-      "results_version": "v0.0.11",
+      "results_version": "v0.0.13",
       "metrics": {
         "openplastic_score": 58.8123
       }
@@ -36,36 +36,36 @@
       }
     },
     "degradation": {
-      "run_id": "20261208T144124Z_afdda686",
+      "run_id": "20261209T213508Z_eabe4238",
       "task": "degradation",
-      "model": "biodegradation_seqpoly",
+      "model": "biodegradation_seqpoly_duo",
       "status": "completed",
       "legacy": false,
-      "path": "runs/degradation/20261208T144124Z_afdda686",
-      "created_utc": "2026-12-08T14:41:24Z",
-      "finished_utc": "2026-12-08T14:41:24Z",
+      "path": "runs/degradation/20261209T213508Z_eabe4238",
+      "created_utc": "2026-12-09T21:35:08Z",
+      "finished_utc": "2026-12-09T21:35:08Z",
       "dataset_version": "v0.0.1",
-      "protocol_version": "biodegradation_v0.1",
-      "results_version": "v0.0.11",
+      "protocol_version": "biodegradation_v0.2",
+      "results_version": "v0.0.13",
       "metrics": {
         "endpoints": {
           "mass_loss_percent": {
-            "mae": 27.948971,
-            "rmse": 33.66192,
-            "r2": -0.077421,
-            "score": 72.051029
+            "mae": 27.428302,
+            "rmse": 33.138302,
+            "r2": -0.044476,
+            "score": 72.571698
           },
           "depolymerization_percent": {
-            "mae": 28.926416,
-            "rmse": 34.21071,
-            "r2": -0.066205,
-            "score": 71.073584
+            "mae": 30.001017,
+            "rmse": 34.078809,
+            "r2": -0.058074,
+            "score": 69.998983
           },
           "conversion_percent": {
-            "mae": 33.75345,
-            "rmse": 34.032806,
-            "r2": -55.400111,
-            "score": 66.24655
+            "mae": 26.620935,
+            "rmse": 26.8206,
+            "r2": -37.640638,
+            "score": 73.379065
           }
         }
       }
@@ -281,7 +281,7 @@
     }
   },
   "counts": {
-    "tracked_completed": 11,
+    "tracked_completed": 23,
     "legacy_completed": 51,
     "failed": 0
   }

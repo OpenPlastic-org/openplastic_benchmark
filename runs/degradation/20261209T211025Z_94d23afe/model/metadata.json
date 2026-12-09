@@ -1,0 +1,22 @@
+{
+  "task": "biodegradation_percentage",
+  "name": "Baseline-PolymerOnly",
+  "version": "1.0.0",
+  "author": "OpenPlastic benchmark",
+  "affiliation": "OpenPlastic",
+  "description": "The degradation reference baseline. One endpoint-aware model is trained per fold with a separate polymer-median table for mass loss, depolymerization and conversion, and the leaderboard reports one 45/45/10 Degradation Index.",
+  "external_data": [],
+  "pretrained_models": [],
+  "github_url": null,
+  "publication_url": null,
+  "license": "MIT",
+  "display_name": "Polymer Median Prior (degradation)",
+  "canonical_id": "biodegradation_baseline_polymer_only",
+  "architecture": "Endpoint-aware per-polymer median prior with a global fallback",
+  "inputs": "Polymer identity only",
+  "prediction": "One percentage for the requested endpoint; the three endpoint estimates form one weighted Degradation Index. Endpoint identity is preserved during training but is never a feature.",
+  "limitations": "Gives every enzyme on a polymer the same answer and ignores sequence, polymer class and assay conditions. Conversion's six-paper label concentration makes that endpoint's score unstable.",
+  "aliases": [
+    "Baseline-PolymerOnly"
+  ]
+}

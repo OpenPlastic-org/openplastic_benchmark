@@ -19,7 +19,7 @@ apart datasets that share an old version number (Data 1.1/1.2 and Data 1.3/Data 
 The release `v0.0.6` provenance now points at Data 1.4, the dataset its result files
 actually scored, even though its results directory is named `results/ph/v0.2.0`.
 
-## Benchmark releases (v0.0.1 – v0.0.11)
+## Benchmark releases (v0.0.1 – v0.0.13)
 
 Benchmark releases are now numbered chronologically and catalogued in
 [`releases.json`](releases.json). The repository `VERSION` file stays `v0.0.1` (the
@@ -38,6 +38,13 @@ repository layout version); the benchmark release labels are separate.
 - `v0.0.11` – temperature + optimal pH + degradation on the unified master dataset
   `v0.0.1` (`results/v0.0.11`, `results/ph/v0.0.11`,
   `results/biodegradation/v0.0.11`)
+- `v0.0.12` – endpoint-aware degradation index on the same Data 2.0 master
+  (`results/biodegradation/v0.2.0`)
+- `v0.0.13` – adds the identity-only **Enzyme Prior** to all three tasks and
+  re-evaluates six models per task on the unchanged Data 2.0 master, shared split
+  and protocols (`results/v0.0.13`, `results/ph/v0.0.13`,
+  `results/biodegradation/v0.0.13`). An unseen enzyme falls back to the global
+  training prior, never to a polymer group.
 
 The unified results were re-homed from the colliding `results/v0.0.1` path to
 `results/v0.0.11` (temperature), `results/ph/v0.0.11` (pH) and

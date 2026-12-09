@@ -1,0 +1,22 @@
+{
+  "source": "/Users/cola/GitHub/openplastic_benchmark/src/models/seqpoly_duo",
+  "kind": "source_snapshot",
+  "files": {
+    "README.md": {
+      "sha256": "538dd6dee238fe712932e0830bf199155ce379b849b5db04e7377120707d0d3b",
+      "bytes": 3267
+    },
+    "metadata.json": {
+      "sha256": "393f280155d1512f937a8063298beb15f2f2f5349ec054a3d61d17a6be78c71e",
+      "bytes": 1656
+    },
+    "model.py": {
+      "sha256": "5cbefc416bd67701eb04461d31131820faeb73dcf0cd26817c53a50e5f024797",
+      "bytes": 30068
+    },
+    "requirements.txt": {
+      "sha256": "b415c719d533bca21e6ebf3a2db433d870cc2152909788be4c525db18e907884",
+      "bytes": 26
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "degradation_index": 71.494713,
+  "degradation_index_sd": 1.627907,
+  "overall_score": 71.494713,
+  "score": 71.494713,
+  "weights": {
+    "mass_loss_percent": 0.45,
+    "depolymerization_percent": 0.45,
+    "conversion_percent": 0.1
+  },
+  "formula": "0.45 * mass_loss_score + 0.45 * depolymerization_score + 0.10 * conversion_score",
+  "endpoint_scores": {
+    "mass_loss_percent": 72.571698,
+    "depolymerization_percent": 69.998983,
+    "conversion_percent": 73.379065
+  },
+  "endpoints": {
+    "mass_loss_percent": {
+      "mae": 27.428302,
+      "mae_sd": 1.08357,
+      "rmse": 33.138302,
+      "rmse_sd": 1.139365,
+      "r2": -0.044476,
+      "r2_sd": 0.071141,
+      "score": 72.571698,
+      "score_sd": 1.08357,
+      "paper_macro_mae": 27.432439,
+      "paper_macro_mae_sd": 0.805168
+    },
+    "depolymerization_percent": {
+      "mae": 30.001017,
+      "mae_sd": 0.281318,
+      "rmse": 34.078809,
+      "rmse_sd": 0.46742,
+      "r2": -0.058074,
+      "r2_sd": 0.029029,
+      "score": 69.998983,
+      "score_sd": 0.281318,
+      "paper_macro_mae": 30.037818,
+      "paper_macro_mae_sd": 0.673698
+    },
+    "conversion_percent": {
+      "mae": 26.620935,
+      "mae_sd": 12.267,
+      "rmse": 26.8206,
+      "rmse_sd": 12.16296,
+      "r2": -37.640638,
+      "r2_sd": 34.678411,
+      "score": 73.379065,
+      "score_sd": 12.267,
+      "paper_macro_mae": 32.184001,
+      "paper_macro_mae_sd": 8.544028
+    }
+  },
+  "per_repeat": [
+    {
+      "repeat": 0,
+      "endpoints": {
+        "mass_loss_percent": 71.78845709049877,
+        "depolymerization_percent": 69.75858473953929,
+        "conversion_percent": 59.28948411847933
+      },
+      "degradation_index": 69.625117
+    },
+    {
+      "repeat": 1,
+      "endpoints": {
+        "mass_loss_percent": 73.80831762393443,
+        "depolymerization_percent": 69.92998277901674,
+        "conversion_percent": 79.1620853388076
+      },
+      "degradation_index": 72.598444
+    },
+    {
+      "repeat": 2,
+      "endpoints": {
+        "mass_loss_percent": 72.11832003011175,
+        "depolymerization_percent": 70.30838132160449,
+        "conversion_percent": 81.68562634424784
+      },
+      "degradation_index": 72.260578
+    }
+  ],
+  "n_samples_per_repeat": 5243,
+  "train_seconds": 34.739,
+  "predict_seconds": 1.399,
+  "peak_memory_mb": 202.1,
+  "combined_endpoint_scores": true
+}

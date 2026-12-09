@@ -1,12 +1,13 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-08T14:32:31Z",
+  "updated_utc": "2026-12-09T00:00:00Z",
   "description": "Canonical model metadata and per-task rosters. Canonical IDs are the stable keys used by results, runs and model directories. Historical display names are kept as aliases. The website reads this file to expand model descriptions without a build step.",
   "tasks": {
     "temperature": {
       "active": [
         "baseline_plastic_only",
         "identity_polymer_baseline",
+        "enzyme_prior",
         "openplastic_reg_kernel",
         "seqpoly_duo",
         "openplastic_coverage_ensemble"
@@ -41,6 +42,14 @@
           "openplastic_reg_kernel",
           "seqpoly_duo",
           "openplastic_coverage_ensemble"
+        ],
+        "v0.0.13": [
+          "baseline_plastic_only",
+          "identity_polymer_baseline",
+          "enzyme_prior",
+          "openplastic_reg_kernel",
+          "seqpoly_duo",
+          "openplastic_coverage_ensemble"
         ]
       },
       "excluded": [
@@ -55,7 +64,7 @@
         "openplastic_coverage_ensemble_v2",
         "structure_aware_pazy_ensemble"
       ],
-      "note": "Active roster is the five canonical temperature models. EnzymeOnly ablations and coverage-ensemble variants remain implemented and preserved in history, but are excluded from the active board.",
+      "note": "Active roster is the six canonical temperature models, including the identity-only Enzyme Prior. EnzymeOnly ablations and coverage-ensemble variants remain implemented and preserved in history, but are excluded from the active board.",
       "version_names": {
         "v1.0": {
           "openplastic_reg_kernel": "OpenPlastic-RegKernel",
@@ -86,6 +95,7 @@
       "active": [
         "ph_baseline_prior",
         "identity_polymer_baseline",
+        "enzyme_prior",
         "ph_reg_kernel",
         "ph_seqpoly_duo",
         "ph_rlat"
@@ -133,9 +143,17 @@
           "ph_reg_kernel",
           "ph_seqpoly_duo",
           "ph_rlat"
+        ],
+        "v0.0.13": [
+          "ph_baseline_prior",
+          "identity_polymer_baseline",
+          "enzyme_prior",
+          "ph_reg_kernel",
+          "ph_seqpoly_duo",
+          "ph_rlat"
         ]
       },
-      "note": "The active optimal-pH roster is five canonical models mirroring the temperature roster: two statistical baselines (polymer-only and enzyme-polymer lookup) and three learned enzyme+polymer models spanning LightGBM regression, a LightGBM sequence-polymer ensemble and a LightAttention network. EnzymeOnly ablations and the weaker ph_pairs_ensemble (a redundant predecessor of ph_seqpoly_duo) remain implemented and preserved in history but are excluded from the active board. Archived v0.4.0/v0.5.0 boards keep their published lineups and original names.",
+      "note": "The active optimal-pH roster is six canonical models mirroring the temperature roster: three statistical baselines (polymer-only, enzyme-polymer lookup and identity-only enzyme prior) and three learned enzyme+polymer models. EnzymeOnly ablations and the weaker ph_pairs_ensemble remain implemented and preserved in history but are excluded from the active board.",
       "excluded": [
         "ph_enzyme_only",
         "ph_enzyme_only_gradient_boosting",
@@ -186,11 +204,12 @@
       "active": [
         "biodegradation_baseline_polymer_only",
         "identity_polymer_baseline",
+        "enzyme_prior",
         "biodegradation_seqpoly",
         "biodegradation_reg_kernel",
         "biodegradation_seqpoly_duo"
       ],
-      "note": "Five representative endpoint-aware models. One model is fitted per fold with endpoint identity preserved for training/routing, and the board ranks one weighted Degradation Index (45% mass loss, 45% depolymerization, 10% conversion). Endpoint metrics stay in each model detail. Archived v0.0.11 and v0.1.0 boards keep their original schema.",
+      "note": "Six representative endpoint-aware models, including the identity-only Enzyme Prior. One model is fitted per fold with endpoint identity preserved for training/routing, and the board ranks one weighted Degradation Index (45% mass loss, 45% depolymerization, 10% conversion). Endpoint metrics stay in each model detail. Archived v0.0.11 and v0.1.0 boards keep their original schema.",
       "versions": {
         "v0.1.0": [
           "biodegradation_baseline_polymer_only",
@@ -204,6 +223,14 @@
         "v0.2.0": [
           "biodegradation_baseline_polymer_only",
           "identity_polymer_baseline",
+          "biodegradation_seqpoly",
+          "biodegradation_reg_kernel",
+          "biodegradation_seqpoly_duo"
+        ],
+        "v0.0.13": [
+          "biodegradation_baseline_polymer_only",
+          "identity_polymer_baseline",
+          "enzyme_prior",
           "biodegradation_seqpoly",
           "biodegradation_reg_kernel",
           "biodegradation_seqpoly_duo"
@@ -317,7 +344,7 @@
       "architecture": "ExtraTrees classifier over temperature labels with greedy coverage decoding",
       "inputs": "Sequence amino-acid composition and length plus 21 shipped ESM-2 principal components; no polymer",
       "prediction": "Top three temperatures from the predicted outcome distribution.",
-      "description": "An enzyme-only ablation. It is preserved for historical comparison but is not part of the active five-model temperature roster.",
+      "description": "An enzyme-only ablation. It is preserved for historical comparison but is not part of the active temperature roster.",
       "implementation": "src/models/enzyme_only/model.py",
       "aliases": [
         "EnzymeOnly"
@@ -331,7 +358,7 @@
       "architecture": "GradientBoosting scalar regressor with nearest-grid decoding",
       "inputs": "Sequence amino-acid composition and length plus 21 shipped ESM-2 principal components; no polymer",
       "prediction": "Three nearest grid temperatures around the scalar prediction.",
-      "description": "An enzyme-only ablation. It is preserved for historical comparison but is not part of the active five-model temperature roster.",
+      "description": "An enzyme-only ablation. It is preserved for historical comparison but is not part of the active temperature roster.",
       "implementation": "src/models/enzyme_only_gradient_boosting/model.py",
       "status": "excluded"
     },
@@ -342,7 +369,7 @@
       "architecture": "32 x 16 multilayer perceptron with nearest-grid decoding",
       "inputs": "Sequence amino-acid composition and length plus 21 shipped ESM-2 principal components; no polymer",
       "prediction": "Three nearest grid temperatures around the scalar prediction.",
-      "description": "An enzyme-only ablation. It is preserved for historical comparison but is not part of the active five-model temperature roster.",
+      "description": "An enzyme-only ablation. It is preserved for historical comparison but is not part of the active temperature roster.",
       "implementation": "src/models/enzyme_only_mlp/model.py",
       "status": "excluded"
     },
@@ -353,7 +380,7 @@
       "architecture": "Ridge regression with nearest-grid decoding",
       "inputs": "Sequence amino-acid composition and length plus 21 shipped ESM-2 principal components; no polymer",
       "prediction": "Three nearest grid temperatures around the scalar prediction.",
-      "description": "An enzyme-only ablation. It is preserved for historical comparison but is not part of the active five-model temperature roster.",
+      "description": "An enzyme-only ablation. It is preserved for historical comparison but is not part of the active temperature roster.",
       "implementation": "src/models/enzyme_only_ridge/model.py",
       "status": "excluded"
     },
@@ -408,7 +435,7 @@
       "architecture": "Coverage ensemble with a shared dense design matrix, candidate-cover kinds and per-record feature cache",
       "inputs": "Schema features plus identity and amino-acid composition; optional pairwise rows",
       "prediction": "Inner-CV mixture selection followed by greedy coverage.",
-      "description": "A later experimental coverage architecture. It is preserved for history but excluded from the active five-model roster.",
+      "description": "A later experimental coverage architecture. It is preserved for history but excluded from the active roster.",
       "implementation": "src/models/openplastic_coverage_ensemble_v2/model.py",
       "status": "excluded"
     },
@@ -618,6 +645,36 @@
       ],
       "status": "active",
       "limitations": "Still limited by omitted assay conditions; cross-paper R2 remains weak. Configuration selection uses a training-only MAE proxy. Conversion is exploratory: six papers, dominated by one."
+    },
+    "enzyme_prior": {
+      "canonical_id": "enzyme_prior",
+      "display_name": "Enzyme Prior",
+      "task": [
+        "temperature",
+        "optimal_ph",
+        "degradation"
+      ],
+      "architecture": "Per-enzyme identity prior with a global fallback",
+      "inputs": "Enzyme identity only (enzyme_id, or the SHA-256 of a confirmed sequence); no polymer, sequence features or assay fields",
+      "prediction": "Three distinct temperatures from the 20-90 C grid, chosen by greedy coverage of that enzyme's training labels within 5 C; an enzyme unseen in training uses the global fold prior.",
+      "description": "An identity-only reference model: it learns what was reported for each enzyme in the training fold and reuses it. There is no enzyme-polymer or polymer tier, so an unseen enzyme goes straight to the global prior.",
+      "implementation": "src/models/enzyme_prior/model.py",
+      "aliases": [
+        "Enzyme-Identity Prior",
+        "enzyme_identity_prior"
+      ],
+      "status": "active",
+      "task_overrides": {
+        "optimal_ph": {
+          "prediction": "The mean reported best pH for that enzyme in the training fold, returned as one continuous value; an unseen enzyme uses the global fold mean.",
+          "description": "The optimal-pH instance of the identity-only prior. It uses the enzyme's mean training pH and falls back to the global fold mean when the enzyme is unseen; no polymer, sequence features or fitted weights."
+        },
+        "degradation": {
+          "prediction": "The mean percentage for the requested endpoint among that enzyme's training labels; an unseen enzyme uses the global fold mean for that endpoint.",
+          "description": "The degradation instance of the identity-only prior. It keeps one table per endpoint and never pools raw labels; an unseen enzyme falls back to the global endpoint prior. Conversion remains exploratory because only six papers label it."
+        }
+      },
+      "limitations": "One identity carries every polymer and assay condition, so a versatile enzyme receives one shared answer. An enzyme absent from the training fold cannot be distinguished from any other unseen enzyme and inherits the global prior; the model has no sequence or structure signal."
     }
   }
 }

@@ -105,7 +105,7 @@ jobs:
         if: steps.run.outputs.evaluated != ''
         with:
           name: biodegradation-results
-          path: results/biodegradation/v0.2.0/models/*.json
+          path: results/biodegradation/v0.0.13/models/*.json
           if-no-files-found: error
   publish:
     needs: evaluate
@@ -125,9 +125,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: biodegradation-results
-          path: results/biodegradation/v0.2.0/models/
-      - run: python scripts/verify_biodegradation_results.py --version v0.2.0
-      - run: python scripts/make_biodegradation_leaderboard.py --version v0.2.0
+          path: results/biodegradation/v0.0.13/models/
+      - run: python scripts/verify_biodegradation_results.py --version v0.0.13
+      - run: python scripts/make_biodegradation_leaderboard.py --version v0.0.13
       - name: Publish verified percentage results only
         run: |
           git config user.name 'github-actions[bot]'

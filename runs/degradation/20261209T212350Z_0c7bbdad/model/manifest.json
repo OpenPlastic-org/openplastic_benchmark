@@ -1,0 +1,22 @@
+{
+  "source": "/Users/cola/GitHub/openplastic_benchmark/src/models/biodegradation_seqpoly",
+  "kind": "source_snapshot",
+  "files": {
+    "README.md": {
+      "sha256": "bf1d11cf45776a1d260beae93c3ca7cded8dc999e1d71e71e45f9f31f6a20cc3",
+      "bytes": 3135
+    },
+    "metadata.json": {
+      "sha256": "d75328fc50ca1cd3137b4b1c3aa2af6148970de309f8bfc6b4b45d0809463d82",
+      "bytes": 1432
+    },
+    "model.py": {
+      "sha256": "715bb4d4b270dffa5baebf0ccb18d36cb027bb5adfca6b2fa74185e6ea3e79cf",
+      "bytes": 7823
+    },
+    "requirements.txt": {
+      "sha256": "99c880dad0db94f078051a047d68399306d02a63c5599b870d9c8f28f733faed",
+      "bytes": 52
+    }
+  }
+}

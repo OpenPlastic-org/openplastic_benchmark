@@ -29,6 +29,14 @@
       "openplastic_reg_kernel",
       "seqpoly_duo",
       "openplastic_coverage_ensemble"
+    ],
+    "v0.0.13": [
+      "baseline_plastic_only",
+      "identity_polymer_baseline",
+      "enzyme_prior",
+      "openplastic_reg_kernel",
+      "seqpoly_duo",
+      "openplastic_coverage_ensemble"
     ]
   },
   "optimal_ph": {
@@ -74,6 +82,14 @@
       "ph_reg_kernel",
       "ph_seqpoly_duo",
       "ph_rlat"
+    ],
+    "v0.0.13": [
+      "ph_baseline_prior",
+      "identity_polymer_baseline",
+      "enzyme_prior",
+      "ph_reg_kernel",
+      "ph_seqpoly_duo",
+      "ph_rlat"
     ]
   },
   "degradation": {
@@ -89,6 +105,14 @@
     "v0.2.0": [
       "biodegradation_baseline_polymer_only",
       "identity_polymer_baseline",
+      "biodegradation_seqpoly",
+      "biodegradation_reg_kernel",
+      "biodegradation_seqpoly_duo"
+    ],
+    "v0.0.13": [
+      "biodegradation_baseline_polymer_only",
+      "identity_polymer_baseline",
+      "enzyme_prior",
       "biodegradation_seqpoly",
       "biodegradation_reg_kernel",
       "biodegradation_seqpoly_duo"

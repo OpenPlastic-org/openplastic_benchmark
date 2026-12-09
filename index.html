@@ -213,7 +213,7 @@ const UNIT = TASK === 'ph' ? 'pH' : TASK === 'degradation' ? '%' : '°C';
 const GROUP_KEY = TASK === 'ph' ? 'by_ph_group' : 'by_temperature_group';
 
 // releases.json is the single source of truth for the chronological release labels
-// (v0.0.1 ... v0.0.11). Each release maps to an immutable results directory and keeps
+// (v0.0.1 ... v0.0.13). Each release maps to an immutable results directory and keeps
 // the original version names as aliases, so old ?dataset= links still resolve.
 let RELEASES = null;
 const RELEASES_READY = fetch('releases.json', {cache: 'no-cache'})
@@ -226,8 +226,8 @@ function releaseTask(r, task = TASK_KEY) {
   return (r && r.tasks && r.tasks[task]) || null;
 }
 // releases.json marks the newest release overall as current. A task can still be
-// current on an earlier release (temperature and pH stay on v0.0.11 while a
-// degradation-only release is published), so the UI asks per task instead.
+// current on an earlier release when only one task is re-evaluated, so the UI asks
+// per task instead of assuming the newest label covers every board.
 function releaseIsCurrent(r = RELEASE) {
   return !!r && !!RELEASES && (RELEASES.latest || {})[TASK_KEY] === r.release;
 }
@@ -403,8 +403,8 @@ const COPY = {
       training while the optimum those comparisons produced sat in the test fold. The
       evaluator asserts this on every fold rather than assuming it.`,
     dataSub: 'Real published experiments from PlasticDB. Nothing synthetic.',
-    emptyCmds: `<code>python -m benchmark.evaluate --model submissions/baseline_plastic_only</code><br>
-      <code>python scripts/make_leaderboard.py</code>`,
+    emptyCmds: `<code>.venv/bin/python scripts/evaluate_unified.py --model baseline_plastic_only</code><br>
+      <code>.venv/bin/python scripts/make_leaderboard.py --version v0.0.13</code>`,
   },
   ph: {
     heroTitle: 'Which pH values<br>should I <em>try?</em>',
@@ -442,7 +442,7 @@ const COPY = {
       evaluator asserts this on every fold rather than assuming it.`,
     dataSub: 'PlasticDB reported optima + condition-matched pH series, plus PAZY activity-vs-pH sweeps (labelled per row).',
     emptyCmds: `<code>.venv/bin/python scripts/evaluate_unified_ph.py --model ph_baseline_prior</code><br>
-      <code>.venv/bin/python scripts/make_ph_leaderboard.py --version v0.0.11</code>`,
+      <code>.venv/bin/python scripts/make_ph_leaderboard.py --version v0.0.13</code>`,
   },
   degradation: {
     heroTitle: 'How much polymer<br>is <em>degraded?</em>',
@@ -473,7 +473,7 @@ const COPY = {
       scored on the held-out papers that carry its labels.`,
     dataSub: 'PlasticDB and PAZY quantitative percentage labels, with assay conditions excluded from model inputs.',
     emptyCmds: `<code>.venv/bin/python scripts/evaluate_unified_degradation.py --model biodegradation_baseline_polymer_only</code><br>
-      <code>.venv/bin/python scripts/make_biodegradation_leaderboard.py --version v0.2.0</code>`,
+      <code>.venv/bin/python scripts/make_biodegradation_leaderboard.py --version v0.0.13</code>`,
   },
 }[TASK];
 
@@ -502,13 +502,15 @@ function otherTaskLinks() {
 function renderReleaseLinks() {
   if (!RELEASES || !RELEASE) {
     const fallback = TASK === 'ph'
-      ? `<a href="?task=ph&amp;dataset=v0.5.0">v0.5.0 published (buffer-free)</a>`
+      ? `<a href="?task=ph&amp;dataset=v0.0.13">v0.0.13 (current)</a> ·
+         <a href="?task=ph&amp;dataset=v0.5.0">v0.5.0 published (buffer-free)</a>`
       : TASK === 'degradation'
-        ? `<a href="?task=biodegradation&amp;dataset=v0.2.0">v0.2.0 (current)</a> ·
+        ? `<a href="?task=biodegradation&amp;dataset=v0.0.13">v0.0.13 (current)</a> ·
+           <a href="?task=biodegradation&amp;dataset=v0.2.0">v0.2.0 archive</a> ·
            <a href="?task=biodegradation&amp;dataset=v0.0.11">v0.0.11 archive</a> ·
            <a href="?task=biodegradation&amp;dataset=v0.1.0">v0.1.0 archive</a>`
-        : `<a href="?task=temperature&amp;dataset=v1.0.1">v1.0.1 (current)</a> ·
-           <a href="?task=temperature&amp;dataset=v0.0.1">v0.0.1 archive</a> ·
+        : `<a href="?task=temperature&amp;dataset=v0.0.13">v0.0.13 (current)</a> ·
+           <a href="?task=temperature&amp;dataset=v0.0.11">v0.0.11 archive</a> ·
            <a href="?task=temperature&amp;dataset=v1.0">v1.0 archive</a>`;
     document.getElementById('dataset-links').innerHTML =
       `${fallback} · ${otherTaskLinks()}`;
@@ -774,9 +776,10 @@ const endpointLabel = name => ENDPOINT_LABELS[name] || String(name).replace(/_pe
 
 // ------------------------------------------------- degradation board rendering
 // The degradation task shares the page skeleton with temperature and pH but publishes a
-// different board schema: v0.2 ranks one Degradation Index per endpoint-aware model,
-// v0.0.11 keeps endpoint-only models plus a declared weighted summary, and v0.1.0 is an
-// endpoint-only board with no weighted index. All three render through the same table.
+// different board schema: v0.0.13/v0.2 rank one Degradation Index per endpoint-aware
+// model, v0.0.11 keeps endpoint-only models plus a declared weighted summary, and
+// v0.1.0 is an endpoint-only board with no weighted index. All render through the same
+// table.
 const DEGRADATION_ENDPOINTS = ['mass_loss_percent', 'depolymerization_percent', 'conversion_percent'];
 const DEGRADATION_SHORT_LABELS = {
   mass_loss_percent: 'Mass loss',
@@ -1017,8 +1020,8 @@ function renderMasterStats(meta) {
          <a href="data/master/v0.0.1/views/degradation/dataset_card.md">Dataset card</a> ·
          <a href="data/master/v0.0.1/views/degradation/measurements.jsonl">Measurements</a> ·
          <a href="data/master/v0.0.1/views/degradation/feature_schema.json">Input schema</a> ·
-         <a href="results/biodegradation/${esc(DATASET || 'v0.2.0')}/leaderboard.json">Leaderboard JSON</a> ·
-         <a href="results/biodegradation/${esc(DATASET || 'v0.2.0')}/leaderboard.csv">CSV</a>`
+         <a href="results/biodegradation/${esc(DATASET || 'v0.0.13')}/leaderboard.json">Leaderboard JSON</a> ·
+         <a href="results/biodegradation/${esc(DATASET || 'v0.0.13')}/leaderboard.csv">CSV</a>`
       : `<a href="data/master/v0.0.1/README.md">Data 2.0 master dataset</a> ·
          <a href="data/master/v0.0.1/splits/cross_paper.json">Shared cross-paper split</a> ·
          <a href="data/master/v0.0.1/views/temperature/optimal_temperature.jsonl">Optimum labels</a> ·
@@ -1221,7 +1224,7 @@ async function main() {
     RELEASE = resolveRelease();
     const releaseInfo = releaseTask(RELEASE) || {};
     DATASET = resultsDirName(releaseInfo) || PARAMS.get('dataset')
-      || (TASK === 'degradation' ? 'v0.2.0' : 'v0.0.11');
+      || 'v0.0.13';
     DATA_VERSION = releaseInfo.dataset_version || DATASET;
     renderUnified();
     renderReleaseLinks();
