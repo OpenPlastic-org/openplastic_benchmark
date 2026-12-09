@@ -11,6 +11,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Libre+Caslon+Display&display=swap');
 :root{--paper:#f8f8f0;--card:#fdfdf7;--green:#183e32;--muted:#667269;--line:#d9ded2;--lime:#d7e8a6;--leaf:#75924e;--warm:#f3efe0}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--green);font-family:'DM Sans',Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
 .wrap{width:min(1180px,calc(100% - 56px));margin-inline:auto}
 a{color:inherit}
@@ -70,6 +71,10 @@ td.num{font-variant-numeric:tabular-nums}
 .detail dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px}
 .detail dt{color:var(--muted)}
 .detail dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.detail table{font-size:12px;margin-top:6px}
+.detail table th,.detail table td{padding:7px 9px}
+.deg-table .mname{white-space:normal;max-width:260px}
+.deg-table th,.deg-table td{padding-inline:10px}
 .detail .about{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:13px 15px}
 .detail .about p{margin:8px 0 0;max-width:86ch}
 .detail .about .alias{color:var(--muted);font-size:12px;margin-top:7px}
@@ -96,7 +101,7 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
   <nav>
     <a href="?task=temperature" class="tasklink" data-task="temperature">Temperature</a>
     <a href="?task=ph" class="tasklink" data-task="ph">Optimal pH</a>
-    <a href="biodegradation.html">Biodegradation</a>
+    <a href="?task=biodegradation" class="tasklink" data-task="degradation">Biodegradation</a>
     <a href="#leaderboard">Leaderboard</a>
     <a href="#unified">Run history</a>
     <a href="#data">Data</a>
@@ -124,6 +129,8 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
     <h2 id="leaderboard-title">Current leaderboard</h2>
     <p class="sub" id="leaderboard-caption">Loading release…</p>
     <p class="sub" id="lb-sub">Loading…</p>
+    <div class="cards" id="lb-stats" style="margin:0 0 18px" hidden></div>
+    <p id="lb-warning" class="caveat" style="margin:0 0 18px" hidden></p>
     <div class="controls" id="lb-controls" hidden>
       <label for="metric">Rank by</label>
       <select id="metric"></select>
@@ -179,9 +186,7 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
           folds, and <em>headroom captured</em> shows that lift as a share of what is
           left — 100% would mean a perfect model. <span id="weights-why"></span></li>
       </ul>
-      <p><strong>Both datasets are split jointly.</strong> <span id="split-note">Splitting them independently would put a paper's pairwise
-        comparisons in training while the optimum those comparisons produced sat in the
-        test fold. The evaluator asserts this on every fold rather than assuming it.</span></p>
+      <p id="split-para"></p>
       <p class="caveat" id="caveat"></p>
     </div>
   </section>
@@ -195,11 +200,16 @@ footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:12px;c
 
 <script>
 const PARAMS = new URLSearchParams(location.search);
-const TASK = PARAMS.get('task') === 'ph' ? 'ph' : 'temperature';
-const TASK_KEY = TASK === 'ph' ? 'optimal_ph' : 'temperature';
-const TASK_ALIAS = TASK === 'ph' ? 'ph' : 'temperature';
-const RESULTS_BASE = TASK === 'ph' ? 'results/ph' : 'results';
-const UNIT = TASK === 'ph' ? 'pH' : '°C';
+const TASK_PARAM = PARAMS.get('task');
+const TASK = TASK_PARAM === 'ph' ? 'ph'
+  : (TASK_PARAM === 'biodegradation' || TASK_PARAM === 'degradation') ? 'degradation'
+  : 'temperature';
+const TASK_KEY = TASK === 'ph' ? 'optimal_ph' : TASK === 'degradation' ? 'degradation' : 'temperature';
+const TASK_ALIAS = TASK === 'ph' ? 'ph' : TASK === 'degradation' ? 'biodegradation' : 'temperature';
+const TASK_LINK = TASK === 'ph' ? 'ph' : TASK === 'degradation' ? 'biodegradation' : 'temperature';
+const RESULTS_BASE = TASK === 'ph' ? 'results/ph'
+  : TASK === 'degradation' ? 'results/biodegradation' : 'results';
+const UNIT = TASK === 'ph' ? 'pH' : TASK === 'degradation' ? '%' : '°C';
 const GROUP_KEY = TASK === 'ph' ? 'by_ph_group' : 'by_temperature_group';
 
 // releases.json is the single source of truth for the chronological release labels
@@ -240,6 +250,7 @@ function resolveRelease() {
       if (!task) continue;
       if (resultsDirName(task) === dataset) return r;
       if ((r.aliases || []).includes(`${TASK_ALIAS}/${dataset}`)) return r;
+      if ((r.aliases || []).includes(`${TASK_KEY}/${dataset}`)) return r;
     }
   }
   const latest = (RELEASES.latest || {})[TASK_KEY];
@@ -249,7 +260,7 @@ function releaseCaption(r) {
   const task = releaseTask(r);
   if (!task) return r.release;
   const dir = resultsDirName(task);
-  const prefix = TASK === 'ph' ? 'ph ' : 'temp ';
+  const prefix = TASK === 'ph' ? 'ph ' : TASK === 'degradation' ? 'deg ' : 'temp ';
   const data = task.data_label ? ` · ${task.data_label}` : '';
   return dir && dir !== r.release
     ? `${r.release} (${prefix}${dir})${data}` : `${r.release}${data}`;
@@ -339,7 +350,7 @@ async function hydrateActiveResults(lb) {
   // Only the current release may add rows from standalone result files. Archived
   // boards are shown exactly as published — probing them for models that were never
   // evaluated there produced spurious 404s and "pending" rows.
-  if (TASK === 'ph' || !releaseIsCurrent(RELEASE)) return lb;
+  if (TASK !== 'temperature' || !releaseIsCurrent(RELEASE)) return lb;
   const version = lb.results_version || lb.dataset_version || DATASET;
   const taskCatalog = (CATALOG && CATALOG.tasks && CATALOG.tasks[TASK_KEY]) || {};
   const active = (taskCatalog.versions && taskCatalog.versions[version]) || [];
@@ -387,6 +398,10 @@ const COPY = {
     excludedBullet: `MAE, runtime and pairwise accuracy are reported but excluded from the score.`,
     groupsHeading: 'Macro temperature groups',
     groupBarsTitle: 'Top-3 by temperature group',
+    splitTitle: 'Both datasets are split jointly.',
+    splitNote: `Splitting them independently would put a paper's pairwise comparisons in
+      training while the optimum those comparisons produced sat in the test fold. The
+      evaluator asserts this on every fold rather than assuming it.`,
     dataSub: 'Real published experiments from PlasticDB. Nothing synthetic.',
     emptyCmds: `<code>python -m benchmark.evaluate --model submissions/baseline_plastic_only</code><br>
       <code>python scripts/make_leaderboard.py</code>`,
@@ -421,9 +436,44 @@ const COPY = {
       is scored.`,
     groupsHeading: 'pH groups (error diagnostics)',
     groupBarsTitle: 'MAE by pH group',
+    splitTitle: 'Both datasets are split jointly.',
+    splitNote: `Splitting them independently would put a paper's pairwise comparisons in
+      training while the optimum those comparisons produced sat in the test fold. The
+      evaluator asserts this on every fold rather than assuming it.`,
     dataSub: 'PlasticDB reported optima + condition-matched pH series, plus PAZY activity-vs-pH sweeps (labelled per row).',
     emptyCmds: `<code>.venv/bin/python scripts/evaluate_unified_ph.py --model ph_baseline_prior</code><br>
       <code>.venv/bin/python scripts/make_ph_leaderboard.py --version v0.0.11</code>`,
+  },
+  degradation: {
+    heroTitle: 'How much polymer<br>is <em>degraded?</em>',
+    heroLede: `Given an enzyme and a polymer, a model predicts <strong>mass loss,
+      depolymerization and conversion</strong>. It scores well when its percentages are
+      close to the values the original study reported.`,
+    heroCaveat: `<strong>The target is a reported outcome, not an intrinsic rate.</strong>
+      Assay duration, temperature, pH, buffer and enzyme concentration are omitted, so the
+      number reflects varying experimental conditions. Paper-level splits can still share
+      identical or homologous sequences.`,
+    scoringIntro: `Three repeated splits × five folds — <strong>15 train/test
+      evaluations</strong> — grouped by paper. Each fold fits <strong>one endpoint-aware
+      model</strong> with all three endpoints together. The endpoint is a task selector,
+      never a feature; predictions are routed by the held-out record's endpoint.`,
+    microBullet: `<strong>Mass loss and depolymerization</strong> each contribute 45% of
+      the index and keep their own labels, training signal and published metrics.`,
+    macroBullet: `<strong>Conversion</strong> contributes the remaining 10% and is
+      exploratory: six papers label it and four shared folds carry no conversion labels.
+      It is never pooled with the other endpoints.`,
+    excludedBullet: `Raw percentage labels are never pooled across endpoints. MAE, RMSE,
+      R², runtime and per-paper error are reported but only the endpoint scores enter the
+      index.`,
+    groupsHeading: 'Degradation endpoints',
+    groupBarsTitle: 'Endpoint scores',
+    splitTitle: 'One shared paper-level split.',
+    splitNote: `The master dataset holds out whole papers once for all three tasks, so a
+      paper cannot be in training for one task and in test for another. Each endpoint is
+      scored on the held-out papers that carry its labels.`,
+    dataSub: 'PlasticDB and PAZY quantitative percentage labels, with assay conditions excluded from model inputs.',
+    emptyCmds: `<code>.venv/bin/python scripts/evaluate_unified_degradation.py --model biodegradation_baseline_polymer_only</code><br>
+      <code>.venv/bin/python scripts/make_biodegradation_leaderboard.py --version v0.2.0</code>`,
   },
 }[TASK];
 
@@ -434,34 +484,47 @@ document.getElementById('scoring-intro').innerHTML = COPY.scoringIntro;
 document.getElementById('bullet-micro').innerHTML = COPY.microBullet;
 document.getElementById('bullet-macro').innerHTML = COPY.macroBullet;
 document.getElementById('bullet-excluded').innerHTML = COPY.excludedBullet;
+document.getElementById('split-para').innerHTML =
+  `<strong>${COPY.splitTitle}</strong> ${COPY.splitNote}`;
 document.getElementById('dataset-links').innerHTML = 'Loading releases…';
 document.getElementById('release-note').textContent = '';
 
+function otherTaskLinks() {
+  const links = {
+    temperature: `<a href="?task=temperature">temperature task</a>`,
+    ph: `<a href="?task=ph">optimal-pH task</a>`,
+    degradation: `<a href="?task=biodegradation">biodegradation task</a>`,
+  };
+  return Object.entries(links).filter(([task]) => task !== TASK)
+    .map(([, link]) => link).join(' · ');
+}
+
 function renderReleaseLinks() {
   if (!RELEASES || !RELEASE) {
-    document.getElementById('dataset-links').innerHTML = (TASK === 'ph'
-      ? `<a href="?task=ph&amp;dataset=v0.5.0">v0.5.0 published (buffer-free)</a> ·
-         <a href="?task=temperature">← temperature task</a>`
-      : `<a href="?dataset=v1.0.1">v1.0.1 (current)</a> ·
-         <a href="?dataset=v0.0.1">v0.0.1 archive</a> ·
-         <a href="?dataset=v1.0">v1.0 archive</a> ·
-         <a href="?task=ph">optimal-pH task →</a>`);
+    const fallback = TASK === 'ph'
+      ? `<a href="?task=ph&amp;dataset=v0.5.0">v0.5.0 published (buffer-free)</a>`
+      : TASK === 'degradation'
+        ? `<a href="?task=biodegradation&amp;dataset=v0.2.0">v0.2.0 (current)</a> ·
+           <a href="?task=biodegradation&amp;dataset=v0.0.11">v0.0.11 archive</a> ·
+           <a href="?task=biodegradation&amp;dataset=v0.1.0">v0.1.0 archive</a>`
+        : `<a href="?task=temperature&amp;dataset=v1.0.1">v1.0.1 (current)</a> ·
+           <a href="?task=temperature&amp;dataset=v0.0.1">v0.0.1 archive</a> ·
+           <a href="?task=temperature&amp;dataset=v1.0">v1.0 archive</a>`;
+    document.getElementById('dataset-links').innerHTML =
+      `${fallback} · ${otherTaskLinks()}`;
     return;
   }
   const available = (RELEASES.releases || []).filter(r => releaseTask(r));
   const links = available.slice().reverse().map(r => {
     const task = releaseTask(r);
-    const current = r.release === RELEASE.release;
+    const current = releaseIsCurrent(r);
     const title = `${task.dataset_name || task.dataset_version || ''} · ${task.protocol_version || ''}`;
     const label = `${esc(releaseCaption(r))}${current ? ' · current' : ''}`;
     const cls = current ? ' class="active"' : '';
-    return `<a${cls} href="?task=${TASK === 'ph' ? 'ph' : 'temperature'}&amp;release=${encodeURIComponent(r.release)}" title="${esc(title)}">${label}</a>`;
+    return `<a${cls} href="?task=${TASK_LINK}&amp;release=${encodeURIComponent(r.release)}" title="${esc(title)}">${label}</a>`;
   });
-  const other = TASK === 'ph'
-    ? `<a href="?task=temperature">← temperature task</a>`
-    : `<a href="?task=ph">optimal-pH task →</a>`;
   document.getElementById('dataset-links').innerHTML =
-    `<strong>Releases:</strong> ${links.join(' · ')} · ${other}`;
+    `<strong>Releases:</strong> ${links.join(' · ')} · ${otherTaskLinks()}`;
 }
 
 function renderReleaseNote() {
@@ -491,6 +554,7 @@ document.getElementById('weights-why').textContent = TASK === 'ph'
 // Percentages for accuracies, task units for errors, seconds for timings.
 function fmt(metric, v) {
   if (v == null || Number.isNaN(v)) return '—';
+  if (/^(degradation_index|weighted_score|score|weighted_mae)$/.test(metric)) return v.toFixed(2);
   if (/^(r2|pearson|spearman)$/.test(metric)) return v.toFixed(3);
   if (/mae|rmse/.test(metric)) return deg(v) + ' ' + UNIT;
   if (/seconds/.test(metric)) return v.toFixed(1) + ' s';
@@ -708,6 +772,215 @@ const ENDPOINT_LABELS = {
 };
 const endpointLabel = name => ENDPOINT_LABELS[name] || String(name).replace(/_percent$/, '');
 
+// ------------------------------------------------- degradation board rendering
+// The degradation task shares the page skeleton with temperature and pH but publishes a
+// different board schema: v0.2 ranks one Degradation Index per endpoint-aware model,
+// v0.0.11 keeps endpoint-only models plus a declared weighted summary, and v0.1.0 is an
+// endpoint-only board with no weighted index. All three render through the same table.
+const DEGRADATION_ENDPOINTS = ['mass_loss_percent', 'depolymerization_percent', 'conversion_percent'];
+const DEGRADATION_SHORT_LABELS = {
+  mass_loss_percent: 'Mass loss',
+  depolymerization_percent: 'Depolymerization',
+  conversion_percent: 'Conversion',
+};
+
+function degradationDisplayName(id, fallback, version) {
+  const entry = modelEntry(id);
+  const canonical = (entry && entry.canonical_id) || id;
+  const taskCatalog = (CATALOG && CATALOG.tasks && CATALOG.tasks[TASK_KEY]) || {};
+  const versionNames = version && taskCatalog.version_names && taskCatalog.version_names[version];
+  if (versionNames && versionNames[canonical]) return versionNames[canonical];
+  return (entry && entry.display_name) || fallback || id;
+}
+
+function degradationIsWeighted(board) {
+  return Array.isArray(board.models) || !!board.weighted_score;
+}
+
+function degradationRows(board) {
+  if (Array.isArray(board.models)) return board.models;
+  if (board.weighted_score && Array.isArray(board.weighted_score.models)) {
+    return board.weighted_score.models;
+  }
+  // v0.1.0 endpoint-only archive: one published array per endpoint. Merge them by model
+  // so the page keeps every endpoint score without inventing a weighted index.
+  const rows = new Map();
+  for (const endpoint of DEGRADATION_ENDPOINTS) {
+    for (const item of board.endpoints?.[endpoint] || []) {
+      const id = item.submission_id || item.name;
+      if (!rows.has(id)) {
+        rows.set(id, {
+          submission_id: item.submission_id,
+          submission_name: item.name || item.submission_id,
+          name: item.name || item.submission_id,
+          endpoints: {},
+        });
+      }
+      rows.get(id).endpoints[endpoint] = item;
+    }
+  }
+  return [...rows.values()];
+}
+
+function degradationIndexValue(board, row) {
+  if (!degradationIsWeighted(board)) return null;
+  if (row.degradation_index != null) return row.degradation_index;
+  return row.score == null ? null : row.score;
+}
+
+function degradationFormula(board) {
+  return (board.score && board.score.formula)
+    || (board.weighted_score && board.weighted_score.formula)
+    || (typeof board.score_definition === 'string' ? board.score_definition : '');
+}
+
+function degradationWeights(board) {
+  return (board.score && board.score.weights)
+    || (board.weighted_score && board.weighted_score.weights)
+    || null;
+}
+
+function degradationEndpointTable(row) {
+  const header = ['Endpoint', 'Weight', 'Score', 'MAE', 'RMSE', 'R²',
+                  'Paper-macro MAE', 'Records', 'Papers', 'Folds'];
+  const lines = DEGRADATION_ENDPOINTS.map(endpoint => {
+    const d = row.endpoints && row.endpoints[endpoint];
+    if (!d) return '';
+    const folds = d.expected_evaluations == null
+      ? (d.evaluations_run == null ? '—' : String(d.evaluations_run))
+      : `${d.evaluations_run ?? '—'} / ${d.expected_evaluations}`;
+    return `<tr><td class="l">${esc(DEGRADATION_SHORT_LABELS[endpoint])}</td>
+      <td>${d.weight == null ? '—' : fmt('score', d.weight)}</td>
+      <td class="score">${fmt('score', d.score)}</td>
+      <td>${fmt('mae', d.mae)}</td><td>${fmt('rmse', d.rmse)}</td>
+      <td>${fmt('r2', d.r2)}</td><td>${fmt('mae', d.paper_macro_mae)}</td>
+      <td>${d.n_records == null ? '—' : Number(d.n_records).toLocaleString()}</td>
+      <td>${d.n_papers ?? '—'}</td><td>${folds}</td></tr>`;
+  }).join('');
+  const conversion = row.endpoints && row.endpoints.conversion_percent;
+  const conversionNote = conversion && conversion.empty_folds
+    ? ` Conversion has ${conversion.empty_folds} shared folds without labels.` : '';
+  return `<div class="table-scroll"><table>
+    <thead><tr>${header.map((h, i) => `<th class="${i === 0 ? 'l' : ''}">${h}</th>`).join('')}</tr></thead>
+    <tbody>${lines}</tbody></table></div>
+    <p class="sub" style="margin:9px 0 0">Folds shows completed / expected endpoint
+      evaluations.${conversionNote}</p>`;
+}
+
+function degradationDetail(row, board, colspan) {
+  const timing = [];
+  if (row.train_seconds != null) timing.push(`train ${Number(row.train_seconds).toFixed(1)} s`);
+  if (row.predict_seconds != null) timing.push(`predict ${Number(row.predict_seconds).toFixed(1)} s`);
+  if (row.n_samples_per_repeat != null) {
+    timing.push(`${Number(row.n_samples_per_repeat).toLocaleString()} labels per repeat`);
+  }
+  return `<tr class="det"><td colspan="${colspan}"><div class="detail">
+    ${modelAbout(row)}
+    <div style="grid-column:1/-1"><h4>Endpoint metrics</h4>
+      ${degradationEndpointTable(row)}</div>
+    <div><h4>Provenance</h4><dl>
+      <dt>Version</dt><dd>${esc(board.results_version || DATASET)}</dd>
+      <dt>Evaluated</dt><dd>${esc(String(board.generated_utc || '').slice(0, 10))}</dd>
+      <dt>Protocol</dt><dd>${esc(board.protocol_version)}</dd>
+      <dt>Dataset</dt><dd>${esc(board.dataset_version || '—')}</dd>
+      <dt>Timing</dt><dd>${esc(timing.join(' · ') || '—')}</dd>
+    </dl></div>
+  </div></td></tr>`;
+}
+
+function renderDegradationTable(board) {
+  const rows = degradationRows(board);
+  const weighted = degradationIsWeighted(board);
+  const version = board.results_version || DATASET;
+  const columns = weighted
+    ? [{key: 'index', label: board.models ? 'Degradation Index ↑' : 'Weighted score ↑'}]
+    : [];
+  for (const endpoint of DEGRADATION_ENDPOINTS) {
+    columns.push({key: endpoint, label: `${DEGRADATION_SHORT_LABELS[endpoint]} score`});
+  }
+  const colspan = columns.length + 2;
+  const body = rows.map((row, i) => {
+    const top = i === 0;
+    const values = weighted
+      ? [degradationIndexValue(board, row),
+         ...DEGRADATION_ENDPOINTS.map(ep => row.endpoints?.[ep]?.score)]
+      : DEGRADATION_ENDPOINTS.map(ep => row.endpoints?.[ep]?.score);
+    const cells = values.map((value, j) =>
+      `<td class="num ${j === 0 && weighted ? 'score' : ''}">${fmt('score', value)}</td>`).join('');
+    return `<tr class="${top ? 'top1' : ''}">
+      <td class="rank ${top ? 'gold' : ''}">${row.rank ?? i + 1}</td>
+      <td class="l mname"><button data-id="${esc(row.submission_id || row.name)}">${esc(
+        degradationDisplayName(row.submission_id || row.name,
+                               row.submission_name || row.name, version))}</button>
+      </td>${cells}</tr>`;
+  }).join('');
+  const head = columns.map(c => `<th>${esc(c.label)}</th>`).join('');
+  document.getElementById('lb-body').innerHTML =
+    `<div class="table-scroll"><table class="deg-table"><thead><tr><th class="rank">#</th>
+      <th class="l">Model</th>${head}</tr></thead><tbody>${body}</tbody></table></div>
+     <p class="sub" style="margin-top:12px">Click a model name for its architecture,
+      inputs, limitations and the complete endpoint metrics. Endpoint scores are
+      <code>100 − MAE</code> in percentage points; the Degradation Index is their declared
+      weighted mean.</p>`;
+
+  document.querySelectorAll('.mname button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tr = btn.closest('tr');
+      if (tr.nextElementSibling?.classList.contains('det')) {
+        tr.nextElementSibling.remove();
+        return;
+      }
+      const row = rows.find(x => (x.submission_id || x.name) === btn.dataset.id);
+      tr.insertAdjacentHTML('afterend', degradationDetail(row || {}, board, colspan));
+    });
+  });
+}
+
+function renderDegradationStats(board, rows) {
+  const mass = (board.endpoints?.mass_loss_percent || [])[0] || {};
+  const depoly = (board.endpoints?.depolymerization_percent || [])[0] || {};
+  const conversion = (board.endpoints?.conversion_percent || [])[0] || {};
+  const total = [mass, depoly, conversion]
+    .reduce((sum, item) => sum + (item.n_records || 0), 0);
+  const weights = degradationWeights(board);
+  const weightText = weights
+    ? DEGRADATION_ENDPOINTS.map(ep =>
+        weights[ep] == null ? null : Math.round(weights[ep] * 100)).filter(v => v != null).join(' / ')
+    : '—';
+  const items = [
+    [rows.length || '—', 'competing models'],
+    [total ? total.toLocaleString() : '—', 'degradation labels'],
+    [mass.n_papers ?? '—', 'mass-loss papers'],
+    ['3 × 5', 'repeats × shared folds'],
+    [weightText, 'endpoint weights'],
+  ];
+  const stats = document.getElementById('lb-stats');
+  stats.hidden = false;
+  stats.innerHTML = items.map(([value, label]) =>
+    `<div class="stat"><b>${esc(String(value))}</b><span>${esc(label)}</span></div>`).join('');
+
+  const runs = mass.evaluations_run == null
+    ? '—' : `${mass.evaluations_run}${mass.expected_evaluations == null ? '' : ' / ' + mass.expected_evaluations} fold evaluations`;
+  document.getElementById('lb-sub').textContent =
+    `${board.dataset_version} · results ${board.results_version || DATASET} · ` +
+    `protocol ${board.protocol_version} · ` +
+    (board.models ? 'one endpoint-aware model per fold'
+      : board.weighted_score ? 'endpoint-only models with a declared weighted summary'
+      : 'published endpoint-only board') + '. ' +
+    `${mass.n_records == null ? '—' : Number(mass.n_records).toLocaleString()} mass-loss labels · ` +
+    `${mass.n_papers ?? '—'} papers · ${runs}. Conversion: ${conversion.n_papers ?? '—'} papers, ` +
+    `${conversion.empty_folds || 0} shared folds without labels.`;
+  document.getElementById('lb-count').textContent = `${rows.length} model${rows.length === 1 ? '' : 's'}`;
+  const warning = document.getElementById('lb-warning');
+  warning.hidden = !conversion.exploratory;
+  if (conversion.exploratory) {
+    warning.textContent = `Conversion is exploratory: only ${conversion.n_papers} papers label it and the largest paper supplies ` +
+      `${((conversion.largest_paper_fraction || 0) * 100).toFixed(1)}% of its records. It carries a declared 10% weight; ` +
+      `inspect the per-endpoint metrics before interpreting it.`;
+  }
+}
+
+
 function renderMasterStats(meta) {
   const c = meta.counts;
   const lc = c.label_counts || {};
@@ -738,13 +1011,39 @@ function renderMasterStats(meta) {
        <a href="data/master/v0.0.1/views/ph/optimal_ph.jsonl">Optimal-pH labels</a> ·
        <a href="data/master/v0.0.1/views/ph/ph_pairs.jsonl">pH comparisons</a> ·
        <a href="data/master/v0.0.1/views/ph/model_feature_schema.json">Model input schema</a>`
-    : `<a href="data/master/v0.0.1/README.md">Data 2.0 master dataset</a> ·
-       <a href="data/master/v0.0.1/splits/cross_paper.json">Shared cross-paper split</a> ·
-       <a href="data/master/v0.0.1/views/temperature/optimal_temperature.jsonl">Optimum labels</a> ·
-       <a href="data/master/v0.0.1/views/temperature/temperature_pairs.jsonl">Temperature comparisons</a> ·
-       <a href="data/master/v0.0.1/views/temperature/feature_schema.json">Feature schema</a>`;
+    : TASK === 'degradation'
+      ? `<a href="data/master/v0.0.1/README.md">Data 2.0 master dataset</a> ·
+         <a href="data/master/v0.0.1/splits/cross_paper.json">Shared cross-paper split</a> ·
+         <a href="data/master/v0.0.1/views/degradation/dataset_card.md">Dataset card</a> ·
+         <a href="data/master/v0.0.1/views/degradation/measurements.jsonl">Measurements</a> ·
+         <a href="data/master/v0.0.1/views/degradation/feature_schema.json">Input schema</a> ·
+         <a href="results/biodegradation/${esc(DATASET || 'v0.2.0')}/leaderboard.json">Leaderboard JSON</a> ·
+         <a href="results/biodegradation/${esc(DATASET || 'v0.2.0')}/leaderboard.csv">CSV</a>`
+      : `<a href="data/master/v0.0.1/README.md">Data 2.0 master dataset</a> ·
+         <a href="data/master/v0.0.1/splits/cross_paper.json">Shared cross-paper split</a> ·
+         <a href="data/master/v0.0.1/views/temperature/optimal_temperature.jsonl">Optimum labels</a> ·
+         <a href="data/master/v0.0.1/views/temperature/temperature_pairs.jsonl">Temperature comparisons</a> ·
+         <a href="data/master/v0.0.1/views/temperature/feature_schema.json">Feature schema</a>`;
 
-  const view = TASK === 'ph' ? 'ph' : 'temperature';
+  const view = TASK === 'ph' ? 'ph' : TASK === 'degradation' ? 'degradation' : 'temperature';
+  if (TASK === 'degradation') {
+    const endpoints = (lc.degradation && lc.degradation.endpoints) || {};
+    const totalEndpoints = Object.values(endpoints).reduce((a, b) => a + b, 0) || 1;
+    document.getElementById('groups').innerHTML = `
+      <h4 style="font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 9px">
+        Degradation label records by endpoint</h4>
+      <div class="bars" style="max-width:620px">${DEGRADATION_ENDPOINTS.map(ep => {
+        const n = endpoints[ep] || 0;
+        return `<div class="bar" style="grid-template-columns:132px 1fr 112px">
+          <span>${esc(DEGRADATION_SHORT_LABELS[ep])}</span>
+          <i><b style="width:${(n / totalEndpoints * 100).toFixed(1)}%"></b></i>
+          <em>${n.toLocaleString()} records</em></div>`;
+      }).join('')}</div>
+      <p class="sub" style="margin-top:12px">The shared split holds out whole papers; each
+        endpoint is trained and scored on the held-out papers that carry its labels. Raw
+        percentages are never pooled across endpoints.</p>`;
+    return;
+  }
   const taskCounts = (lc[view] && lc[view].record_types) || {};
   const total = Object.values(taskCounts).reduce((a, b) => a + b, 0) || 1;
   document.getElementById('groups').innerHTML = `
@@ -771,11 +1070,12 @@ function latestCards(task, m) {
     ];
   }
   if (task === 'degradation') {
-    return [
-      [fmt('degradation_index', m.degradation_index), 'Degradation Index'],
-      ...Object.entries(m.endpoints || {}).map(([name, v]) =>
-        [fmt('score', v.score), `${endpointLabel(name)} score`]),
-    ];
+    const cards = [];
+    if (m.degradation_index != null) {
+      cards.push([fmt('degradation_index', m.degradation_index), 'Degradation Index']);
+    }
+    return cards.concat(Object.entries(m.endpoints || {}).map(([name, v]) =>
+      [fmt('score', v.score), `${endpointLabel(name)} score`]));
   }
   return [
     [fmt('openplastic_score', m.openplastic_score), 'OpenPlastic score'],
@@ -914,15 +1214,16 @@ async function renderUnified() {
       `registry: ${esc(err.message)}. Serve the repository over HTTP.</span>`;
   }
 }
-renderUnified();
 
 async function main() {
   try {
     await RELEASES_READY;
     RELEASE = resolveRelease();
     const releaseInfo = releaseTask(RELEASE) || {};
-    DATASET = resultsDirName(releaseInfo) || PARAMS.get('dataset') || 'v0.0.11';
+    DATASET = resultsDirName(releaseInfo) || PARAMS.get('dataset')
+      || (TASK === 'degradation' ? 'v0.2.0' : 'v0.0.11');
     DATA_VERSION = releaseInfo.dataset_version || DATASET;
+    renderUnified();
     renderReleaseLinks();
     renderReleaseNote();
     const status = releaseIsCurrent() ? 'Current' : 'Archived';
@@ -934,9 +1235,44 @@ async function main() {
                            {cache: 'no-cache'}).then(r => r.json());
     CATALOG = await CATALOG_READY;
     await hydrateActiveResults(lb);
+    const taskName = TASK === 'ph' ? 'OPTIMAL-PH TASK'
+      : TASK === 'degradation' ? 'BIODEGRADATION TASK' : 'TEMPERATURE TASK';
+    document.title = `OpenPlastic Benchmark · ${
+      TASK === 'ph' ? 'Optimal pH' : TASK === 'degradation' ? 'Biodegradation' : 'Temperature'}`;
     document.getElementById('eyebrow').textContent =
-      `OPEN BENCHMARK · ${TASK === 'ph' ? 'OPTIMAL-PH TASK' : 'TEMPERATURE TASK'} · RELEASE ${(RELEASE ? RELEASE.release : DATASET).toUpperCase()} · DATASET ${lb.dataset_version.toUpperCase()} · PROTOCOL ${lb.protocol_version.toUpperCase()}`;
-    DATA_VERSION = lb.dataset_version;
+      `OPEN BENCHMARK · ${taskName} · RELEASE ${(RELEASE ? RELEASE.release : DATASET).toUpperCase()} · DATASET ${String(lb.dataset_version).toUpperCase()} · PROTOCOL ${String(lb.protocol_version).toUpperCase()}`;
+    DATA_VERSION = lb.dataset_version || DATA_VERSION;
+
+    if (TASK === 'degradation') {
+      // Degradation boards publish a different schema from temperature/pH: a list of
+      // endpoint-aware models, an endpoint-only archive, or an endpoint-only board with a
+      // declared weighted summary. Render all three without reinterpreting the labels.
+      document.getElementById('formula').textContent = degradationFormula(lb);
+      const weights = degradationWeights(lb);
+      document.getElementById('weights-note').textContent = weights
+        ? DEGRADATION_ENDPOINTS.map(ep =>
+            `${DEGRADATION_SHORT_LABELS[ep].toLowerCase()} ${weights[ep]}`).join(', ') +
+          `. Each endpoint score is 100 − MAE in percentage points; the ` +
+          `${lb.models ? 'Degradation Index' : 'weighted score'} is their declared ` +
+          `weighted mean. Raw labels are never pooled.`
+        : `Each endpoint score is 100 − MAE in percentage points. This archived board ` +
+          `keeps endpoint scores separate; no weighted index was published for it.`;
+      document.getElementById('caveat').textContent = lb.caveat || '';
+      document.getElementById('generated').textContent =
+        `Leaderboard generated ${lb.generated_utc}`;
+      const rows = degradationRows(lb);
+      if (!rows.length) {
+        document.getElementById('lb-sub').textContent =
+          'Dataset and evaluator are published; no models have been evaluated yet.';
+        renderEmpty();
+      } else {
+        document.getElementById('lb-controls').hidden = true;
+        renderDegradationStats(lb, rows);
+        renderDegradationTable(lb);
+      }
+      return;
+    }
+
     if (TASK === 'ph' && lb.score_definition.kind === 'activity_retention_macro') {
       COLUMNS = ACTIVITY_COLUMNS;
     }

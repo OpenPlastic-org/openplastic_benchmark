@@ -153,7 +153,7 @@ The task keeps its own protocol and scoring (`configs/ph_config.yaml`,
 board evaluates the master pH views on the shared paper-level split, so its folds line up
 with the temperature and degradation tasks; the older pH-only dataset and split results
 remain archived. No temperature file, split, score or workflow default is modified. On
-the site, switch tasks with the pills next to the logo (`?task=ph`).
+the site, switch tasks with the pills next to the logo (`?task=ph`, `?task=biodegradation`).
 Results are versioned independently of the dataset (as with temperature): the current
 unified board is `results/ph/v0.0.11/` — the master pH views on the shared 3 × 5
 cross-paper split, scored with protocol `ph_v0.5` and buffer-free inputs. The published
@@ -363,7 +363,8 @@ cold and very hot cases are often the interesting ones.
 
 `index.html` at the repository root renders the leaderboard, dataset statistics and the
 scoring method, reading `results/<version>/leaderboard.json` over a relative path — no
-build step, no backend, and no dependency on an external host.
+build step, no backend, and no dependency on an external host. The same page renders all
+three tasks: `?task=temperature` (the default), `?task=ph` and `?task=biodegradation`.
 
 Enable it once, under **Settings → Pages**:
 
@@ -464,7 +465,7 @@ PAZY export has no licence declaration; no combined licence is asserted —
 
 ## Biodegradation percentage task
 
-The independent [biodegradation leaderboard](biodegradation.html) asks a third
+The unified [biodegradation leaderboard](index.html?task=biodegradation) asks a third
 question: **how much of a plastic degrades**, measured as mass loss, depolymerization
 or conversion percentage. Under `biodegradation_v0.2`, one endpoint-aware model is
 fitted per fold and every model receives one **Degradation Index**: 45% mass-loss score
