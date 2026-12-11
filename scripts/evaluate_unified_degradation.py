@@ -25,10 +25,10 @@ Examples
         --model biodegradation_reg_kernel --limit-folds 1 \
         --no-track --out runs/_smoke/biodegradation_reg_kernel.json
 
-A full run writes ``results/biodegradation/v0.0.13/models/<canonical_id>.json`` (the
+A full run writes ``results/biodegradation/v0.0.14/models/<canonical_id>.json`` (the
 input used by ``scripts/make_biodegradation_leaderboard.py``) and, unless
 ``--no-track`` is given, a tracked run under ``runs/degradation/``. A ``--limit-folds``
-run is marked partial and writes under ``results/biodegradation/v0.0.13/smoke/`` so it
+run is marked partial and writes under ``results/biodegradation/v0.0.14/smoke/`` so it
 can never enter a published leaderboard. Existing result files are never overwritten
 without an explicit ``--overwrite``.
 """
@@ -81,7 +81,7 @@ from scripts.run import (  # noqa: E402
 from src import tracking  # noqa: E402
 
 TASK = "degradation"
-RESULTS_VERSION = "v0.0.13"
+RESULTS_VERSION = "v0.0.14"
 DATASET_VERSION = MASTER_VERSION
 SPLIT_NAME = "cross_paper"
 VIEW_PATH = MASTER / "views/degradation/measurements.jsonl"
@@ -638,7 +638,7 @@ def main() -> int:
                     help="run only the first N fold evaluations (smoke test; never published)")
     ap.add_argument("--out", type=Path, default=None,
                     help="result JSON path "
-                         "(default: results/biodegradation/v0.0.13/models/<id>.json)")
+                         "(default: results/biodegradation/v0.0.14/models/<id>.json)")
     ap.add_argument("--no-track", action="store_true",
                     help="write the result JSON but do not create a tracked run")
     ap.add_argument("--overwrite", action="store_true",

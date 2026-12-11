@@ -3,7 +3,7 @@
 Reads every results/ph/<version>/models/*.json and writes leaderboard.json and
 leaderboard.csv under results/ph/<version>/. Pure aggregation: it never runs a model.
 
-    python scripts/make_ph_leaderboard.py --version v0.0.13
+    python scripts/make_ph_leaderboard.py --version v0.0.14
 
 pH analogue of scripts/make_leaderboard.py, bound to configs/ph_config.yaml (the
 ph_v0.5 measured-activity score, retention breakdowns, prediction contract). The

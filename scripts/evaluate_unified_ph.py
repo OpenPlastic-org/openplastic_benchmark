@@ -13,9 +13,9 @@ Examples
     .venv/bin/python scripts/evaluate_unified_ph.py --model ph_reg_kernel \
         --limit-folds 1 --out runs/_smoke/ph_reg_kernel.json
 
-A full run writes ``results/ph/v0.0.13/models/<canonical_id>.json`` (the input used by
+A full run writes ``results/ph/v0.0.14/models/<canonical_id>.json`` (the input used by
 ``scripts/make_ph_leaderboard.py``). A ``--limit-folds`` run is marked partial and writes
-under ``results/ph/v0.0.13/smoke/`` so it can never enter a published leaderboard.
+under ``results/ph/v0.0.14/smoke/`` so it can never enter a published leaderboard.
 Existing result files are never overwritten without an explicit ``--overwrite``.
 
 Scoring is unchanged from ``benchmark.ph_evaluate``: each prediction is snapped to the
@@ -68,7 +68,7 @@ from scripts import model_catalog as CATALOG  # noqa: E402
 from scripts.run import MASTER, MASTER_VERSION, SPLIT_FILE  # noqa: E402
 
 TASK = "optimal_ph"
-RESULTS_VERSION = "v0.0.13"
+RESULTS_VERSION = "v0.0.14"
 DATASET_VERSION = MASTER_VERSION
 SPLIT_NAME = "cross_paper"
 
@@ -477,7 +477,7 @@ def main() -> int:
                     help="run only the first N evaluations (smoke test; never published)")
     ap.add_argument("--out", type=Path, default=None,
                     help="result JSON path "
-                         "(default: results/ph/v0.0.13/models/<id>.json)")
+                         "(default: results/ph/v0.0.14/models/<id>.json)")
     ap.add_argument("--overwrite", action="store_true",
                     help="replace an existing result file (refused by default)")
     ap.add_argument("--quiet", action="store_true")

@@ -57,7 +57,7 @@ class TestPhConfig:
         # change bumps results even on an unchanged dataset).
         assert CFG["results_version"] != CFG["dataset_version"]
         assert CFG["protocol_version"] == "ph_v0.5"
-        assert CFG["results_version"] == "v0.0.13"
+        assert CFG["results_version"] == "v0.0.14"
 
     def test_published_archives_are_immutable(self):
         for version, protocol in PUBLISHED_PROTOCOLS.items():

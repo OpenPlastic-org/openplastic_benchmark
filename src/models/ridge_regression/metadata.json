@@ -1,0 +1,36 @@
+{
+  "name": "Ridge Regression",
+  "display_name": "Ridge Regression",
+  "canonical_id": "ridge_regression",
+  "version": "1.0.0",
+  "author": "OpenPlastic benchmark",
+  "affiliation": "OpenPlastic",
+  "architecture": "L2-regularised linear regression over schema features, sequence composition and run context",
+  "inputs": "Model-facing numeric and categorical features (including shipped ESM-2 components, polymer and polymer class), plus amino-acid composition, log sequence length and hashed dipeptide fractions computed from the raw sequence. No identifiers, labels or provenance.",
+  "prediction": "Temperature: three nearest grid points to one scalar prediction. Optimal pH: one continuous pH value. Degradation: one percentage per requested endpoint.",
+  "description": "The canonical linear baseline. One Ridge model per task with training-fold median imputation, missingness indicators, one-hot categories, standardisation and a fixed L2 penalty. Degradation fits one regressor per endpoint.",
+  "limitations": "Linear in the supplied features, so it cannot represent interactions such as polymer-specific sequence effects. Temperature decodes a scalar to the nearest grid points rather than modelling the full label distribution.",
+  "external_data": [],
+  "pretrained_models": [
+    "ESM-2 (facebook/esm2_t12_35M_UR50D), https://huggingface.co/facebook/esm2_t12_35M_UR50D — only the precomputed benchmark components are reused; no model weights are downloaded or loaded."
+  ],
+  "license": "MIT",
+  "aliases": [
+    "Ridge",
+    "Ridge-Regression"
+  ],
+  "task_overrides": {
+    "temperature": {
+      "prediction": "Three distinct 20-90 C grid points, best first, from the nearest grid points to one scalar prediction.",
+      "limitations": "Linear in the supplied features and decodes a scalar to the nearest grid, so it cannot model a multimodal temperature distribution."
+    },
+    "optimal_ph": {
+      "prediction": "One continuous optimal-pH value, clipped to [0, 14].",
+      "limitations": "Linear in the supplied features; the score is measured-activity retention, while training minimises squared pH error."
+    },
+    "degradation": {
+      "prediction": "One percentage in [0, 100] for the endpoint requested by the evaluator.",
+      "limitations": "Linear per endpoint; endpoint identity is a selector, never a feature, and raw percentages are not pooled."
+    }
+  }
+}

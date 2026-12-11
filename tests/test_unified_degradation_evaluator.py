@@ -53,7 +53,7 @@ def test_polymer_prior_smoke_runs_one_endpoint_aware_model_per_fold():
         limit_folds=1, verbose=False)
     ev = result["evaluation"]
     assert ev["status"] == "partial"
-    assert ev["results_version"] == "v0.0.13"
+    assert ev["results_version"] == "v0.0.14"
     assert ev["dataset_version"] == "v0.0.1"
     assert ev["protocol_version"] == "biodegradation_v0.2"
     assert ev["evaluations_run"] == 1

@@ -24,9 +24,9 @@ protocol_version: ph_v0.5
 # only).
 # Input-leakage correction only: same data, labels, splits and ph_v0.5 scoring.
 # v0.4.0 is preserved; v0.5.0 uses benchmark/ph_feature_schema.json (no buffers).
-# The current board (v0.0.13) re-evaluates the canonical roster on the same
+# The current board (v0.0.14) re-evaluates the canonical roster on the same
 # protocol and split; v0.5.0 remains the earlier buffer-free archive.
-results_version: v0.0.13
+results_version: v0.0.14
 
 # ---------------------------------------------------------------- prediction task
 task:

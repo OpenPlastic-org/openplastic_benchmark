@@ -37,6 +37,11 @@
       "openplastic_reg_kernel",
       "seqpoly_duo",
       "openplastic_coverage_ensemble"
+    ],
+    "v0.0.14": [
+      "enzyme_prior",
+      "ridge_regression",
+      "openplastic_reg_kernel"
     ]
   },
   "optimal_ph": {
@@ -90,6 +95,11 @@
       "ph_reg_kernel",
       "ph_seqpoly_duo",
       "ph_rlat"
+    ],
+    "v0.0.14": [
+      "enzyme_prior",
+      "ridge_regression",
+      "ph_reg_kernel"
     ]
   },
   "degradation": {
@@ -116,6 +126,11 @@
       "biodegradation_seqpoly",
       "biodegradation_reg_kernel",
       "biodegradation_seqpoly_duo"
+    ],
+    "v0.0.14": [
+      "enzyme_prior",
+      "ridge_regression",
+      "biodegradation_reg_kernel"
     ]
   }
 }

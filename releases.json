@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_utc": "2026-12-09T20:22:28Z",
+  "updated_utc": "2026-12-10T00:00:00Z",
   "description": "Chronological benchmark releases and the datasets they evaluated. Benchmark releases have stable labels (v0.0.1, v0.0.2, ...); datasets are named chronologically (Data 1.0, Data 1.1, ...) with the unified master as Data 2.0. Every original version name, path and file SHA is preserved. Result directories are never renamed: historical releases keep their published paths.",
   "dataset_naming": {
     "scheme": "Data <major>.<minor>",
@@ -9,9 +9,9 @@
     "rule": "Data labels are chronological presentation names, not replacement ids. The dataset_version, path and file SHA remain the immutable identifiers. Two datasets can share an old version number (for example Data 1.1 and Data 1.2 are both dataset_version v1.0.1; Data 1.3 and Data 2.0 are both v0.0.1), so use the path, data label or task-prefixed alias to disambiguate."
   },
   "latest": {
-    "temperature": "v0.0.13",
-    "optimal_ph": "v0.0.13",
-    "degradation": "v0.0.13"
+    "temperature": "v0.0.14",
+    "optimal_ph": "v0.0.14",
+    "degradation": "v0.0.14"
   },
   "datasets": [
     {
@@ -780,7 +780,7 @@
     {
       "release": "v0.0.13",
       "released_utc": "2026-12-09T20:22:28Z",
-      "status": "current",
+      "status": "archived",
       "aliases": [
         "temperature/v0.0.13",
         "ph/v0.0.13",
@@ -834,6 +834,77 @@
           "dataset_path": "data/master/v0.0.1",
           "protocol_version": "biodegradation_v0.2",
           "major_changes": "Adds the identity-only Enzyme Prior to the six-model endpoint-aware degradation roster and re-evaluates every model on the same Data 2.0 shared 3x5 split under biodegradation_v0.2. Data, split, endpoint weights and scoring are unchanged.",
+          "dataset_card": "data/master/v0.0.1/README.md",
+          "original_dataset_name": "Unified OpenPlastic master dataset v0.0.1",
+          "data_label": "Data 2.0",
+          "dataset_aliases": [
+            "dataset/master/v0.0.1",
+            "temperature/master-v0.0.1",
+            "ph/master-v0.0.1",
+            "degradation/master-v0.0.1",
+            "unified/master-v0.0.1",
+            "master/v0.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "release": "v0.0.14",
+      "released_utc": "2026-12-10T00:00:00Z",
+      "status": "current",
+      "aliases": [
+        "temperature/v0.0.14",
+        "ph/v0.0.14",
+        "degradation/v0.0.14",
+        "biodegradation/v0.0.14"
+      ],
+      "version_aliases": [],
+      "tasks": {
+        "temperature": {
+          "results_dir": "results/v0.0.14",
+          "dataset_name": "Data 2.0 - Unified OpenPlastic master dataset",
+          "dataset_version": "v0.0.1",
+          "dataset_path": "data/master/v0.0.1",
+          "protocol_version": "v1.0",
+          "major_changes": "Three-model comparison on the unchanged Data 2.0 paper-level 3x5 split: Enzyme Prior, Ridge Regression and LightGBM. Polymer Prior, Enzyme-Polymer Lookup, pH/sequence-polymer ensembles and the coverage ensemble are removed from the active board but preserved in every historical result. Data, grid, tolerance, macro groups and scoring are unchanged.",
+          "dataset_card": "data/master/v0.0.1/README.md",
+          "original_dataset_name": "Unified OpenPlastic master dataset v0.0.1",
+          "data_label": "Data 2.0",
+          "dataset_aliases": [
+            "dataset/master/v0.0.1",
+            "temperature/master-v0.0.1",
+            "ph/master-v0.0.1",
+            "degradation/master-v0.0.1",
+            "unified/master-v0.0.1",
+            "master/v0.0.1"
+          ]
+        },
+        "optimal_ph": {
+          "results_dir": "results/ph/v0.0.14",
+          "dataset_name": "Data 2.0 - Unified OpenPlastic master dataset",
+          "dataset_version": "v0.0.1",
+          "dataset_path": "data/master/v0.0.1",
+          "protocol_version": "ph_v0.5",
+          "major_changes": "Three-model comparison on the unchanged buffer-free Data 2.0 paper-level 3x5 split: Enzyme Prior, Ridge Regression and LightGBM. Polymer Prior, Enzyme-Polymer Lookup, the pH sequence-polymer ensemble and LightAttention are removed from the active board but preserved in every historical result. Data, input schema and ph_v0.5 activity-retention scoring are unchanged.",
+          "dataset_card": "data/master/v0.0.1/README.md",
+          "original_dataset_name": "Unified OpenPlastic master dataset v0.0.1",
+          "data_label": "Data 2.0",
+          "dataset_aliases": [
+            "dataset/master/v0.0.1",
+            "temperature/master-v0.0.1",
+            "ph/master-v0.0.1",
+            "degradation/master-v0.0.1",
+            "unified/master-v0.0.1",
+            "master/v0.0.1"
+          ]
+        },
+        "degradation": {
+          "results_dir": "results/biodegradation/v0.0.14",
+          "dataset_name": "Data 2.0 - Unified OpenPlastic master dataset",
+          "dataset_version": "v0.0.1",
+          "dataset_path": "data/master/v0.0.1",
+          "protocol_version": "biodegradation_v0.2",
+          "major_changes": "Three-model endpoint-aware comparison on the unchanged Data 2.0 paper-level 3x5 split: Enzyme Prior, Ridge Regression and LightGBM. Polymer Prior, Enzyme-Polymer Lookup and the sequence-polymer ensemble are removed from the active board but preserved in every historical result. Data, endpoint weights and biodegradation_v0.2 scoring are unchanged.",
           "dataset_card": "data/master/v0.0.1/README.md",
           "original_dataset_name": "Unified OpenPlastic master dataset v0.0.1",
           "data_label": "Data 2.0",

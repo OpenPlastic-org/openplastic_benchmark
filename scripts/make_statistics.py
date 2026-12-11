@@ -4,8 +4,8 @@
         ->  results/v1.0/statistics.json
 
     python scripts/make_statistics.py --dataset-path data/master/v0.0.1 \
-        --results-version v0.0.13
-        ->  results/v0.0.13/statistics.json (Data 2.0)
+        --results-version v0.0.14
+        ->  results/v0.0.14/statistics.json (Data 2.0)
 """
 from __future__ import annotations
 

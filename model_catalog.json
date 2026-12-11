@@ -1,16 +1,13 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-09T00:00:00Z",
+  "updated_utc": "2026-12-10T00:00:00Z",
   "description": "Canonical model metadata and per-task rosters. Canonical IDs are the stable keys used by results, runs and model directories. Historical display names are kept as aliases. The website reads this file to expand model descriptions without a build step.",
   "tasks": {
     "temperature": {
       "active": [
-        "baseline_plastic_only",
-        "identity_polymer_baseline",
         "enzyme_prior",
-        "openplastic_reg_kernel",
-        "seqpoly_duo",
-        "openplastic_coverage_ensemble"
+        "ridge_regression",
+        "openplastic_reg_kernel"
       ],
       "versions": {
         "v0.0.1": [
@@ -50,6 +47,11 @@
           "openplastic_reg_kernel",
           "seqpoly_duo",
           "openplastic_coverage_ensemble"
+        ],
+        "v0.0.14": [
+          "enzyme_prior",
+          "ridge_regression",
+          "openplastic_reg_kernel"
         ]
       },
       "excluded": [
@@ -64,7 +66,7 @@
         "openplastic_coverage_ensemble_v2",
         "structure_aware_pazy_ensemble"
       ],
-      "note": "Active roster is the six canonical temperature models, including the identity-only Enzyme Prior. EnzymeOnly ablations and coverage-ensemble variants remain implemented and preserved in history, but are excluded from the active board.",
+      "note": "Active roster for v0.0.14 is the three-model comparison: Enzyme Prior (identity only), Ridge Regression (linear schema model) and LightGBM (the LightGBM point regressor with residual calibration). Polymer prior, enzyme-polymer lookup and the sequence-polymer / coverage ensembles remain implemented and preserved in history but are not on the active board.",
       "version_names": {
         "v1.0": {
           "openplastic_reg_kernel": "OpenPlastic-RegKernel",
@@ -88,17 +90,19 @@
           "openplastic_coverage_ensemble_v1_0_1": "OpenPlastic-CoverageEnsemble",
           "openplastic_reg_kernel": "OpenPlastic-RegKernel",
           "baseline_plastic_only": "Baseline-PlasticOnly"
+        },
+        "v0.0.14": {
+          "enzyme_prior": "Enzyme Prior",
+          "ridge_regression": "Ridge Regression",
+          "openplastic_reg_kernel": "LightGBM"
         }
       }
     },
     "optimal_ph": {
       "active": [
-        "ph_baseline_prior",
-        "identity_polymer_baseline",
         "enzyme_prior",
-        "ph_reg_kernel",
-        "ph_seqpoly_duo",
-        "ph_rlat"
+        "ridge_regression",
+        "ph_reg_kernel"
       ],
       "versions": {
         "v0.1.0": [
@@ -151,9 +155,14 @@
           "ph_reg_kernel",
           "ph_seqpoly_duo",
           "ph_rlat"
+        ],
+        "v0.0.14": [
+          "enzyme_prior",
+          "ridge_regression",
+          "ph_reg_kernel"
         ]
       },
-      "note": "The active optimal-pH roster is six canonical models mirroring the temperature roster: three statistical baselines (polymer-only, enzyme-polymer lookup and identity-only enzyme prior) and three learned enzyme+polymer models. EnzymeOnly ablations and the weaker ph_pairs_ensemble remain implemented and preserved in history but are excluded from the active board.",
+      "note": "Active roster for v0.0.14 is the three-model comparison: Enzyme Prior (identity only), Ridge Regression (linear schema model) and LightGBM (continuous LightGBM point regressor). Polymer prior, enzyme-polymer lookup, the pH sequence-polymer ensemble and the LightAttention network remain implemented and preserved in history but are not on the active board.",
       "excluded": [
         "ph_enzyme_only",
         "ph_enzyme_only_gradient_boosting",
@@ -197,19 +206,21 @@
           "ph_enzyme_only_ridge": "pH-EnzymeOnly-Ridge",
           "ph_enzyme_only_gradient_boosting": "pH-EnzymeOnly-GradientBoosting",
           "ph_enzyme_only_mlp": "pH-EnzymeOnly-MLP"
+        },
+        "v0.0.14": {
+          "enzyme_prior": "Enzyme Prior",
+          "ridge_regression": "Ridge Regression",
+          "ph_reg_kernel": "LightGBM"
         }
       }
     },
     "degradation": {
       "active": [
-        "biodegradation_baseline_polymer_only",
-        "identity_polymer_baseline",
         "enzyme_prior",
-        "biodegradation_seqpoly",
-        "biodegradation_reg_kernel",
-        "biodegradation_seqpoly_duo"
+        "ridge_regression",
+        "biodegradation_reg_kernel"
       ],
-      "note": "Six representative endpoint-aware models, including the identity-only Enzyme Prior. One model is fitted per fold with endpoint identity preserved for training/routing, and the board ranks one weighted Degradation Index (45% mass loss, 45% depolymerization, 10% conversion). Endpoint metrics stay in each model detail. Archived v0.0.11 and v0.1.0 boards keep their original schema.",
+      "note": "Active roster for v0.0.14 is the three-model comparison: Enzyme Prior (identity only), Ridge Regression (linear per-endpoint model) and LightGBM (per-endpoint LightGBM point regressors). Polymer prior, enzyme-polymer lookup and the sequence-polymer ensemble remain implemented and preserved in history but are not on the active board.",
       "versions": {
         "v0.1.0": [
           "biodegradation_baseline_polymer_only",
@@ -234,12 +245,22 @@
           "biodegradation_seqpoly",
           "biodegradation_reg_kernel",
           "biodegradation_seqpoly_duo"
+        ],
+        "v0.0.14": [
+          "enzyme_prior",
+          "ridge_regression",
+          "biodegradation_reg_kernel"
         ]
       },
       "version_names": {
         "v0.1.0": {
           "biodegradation_seqpoly": "Biodegradation-SeqPoly",
           "biodegradation_baseline_polymer_only": "Baseline-PolymerOnly"
+        },
+        "v0.0.14": {
+          "enzyme_prior": "Enzyme Prior",
+          "ridge_regression": "Ridge Regression",
+          "biodegradation_reg_kernel": "LightGBM"
         }
       },
       "excluded": []
@@ -675,6 +696,36 @@
         }
       },
       "limitations": "One identity carries every polymer and assay condition, so a versatile enzyme receives one shared answer. An enzyme absent from the training fold cannot be distinguished from any other unseen enzyme and inherits the global prior; the model has no sequence or structure signal."
+    },
+    "ridge_regression": {
+      "canonical_id": "ridge_regression",
+      "display_name": "Ridge Regression",
+      "task": [
+        "temperature",
+        "optimal_ph",
+        "degradation"
+      ],
+      "architecture": "L2-regularised linear regression over schema features, sequence composition and run context",
+      "inputs": "Model-facing numeric and categorical features (including shipped ESM-2 components, polymer and polymer class), plus amino-acid composition, log sequence length and hashed dipeptide fractions computed from the raw sequence. No identifiers, labels or provenance.",
+      "prediction": "Three distinct temperatures from the 20-90 C grid, nearest to one scalar prediction; one continuous optimal pH; or one percentage for the requested degradation endpoint.",
+      "description": "The canonical linear baseline: one Ridge model per task with training-fold median imputation, missingness indicators, one-hot categories, standardisation and a fixed L2 penalty. Degradation fits one regressor per endpoint.",
+      "implementation": "src/models/ridge_regression/model.py",
+      "aliases": [
+        "Ridge",
+        "Ridge-Regression"
+      ],
+      "status": "active",
+      "task_overrides": {
+        "optimal_ph": {
+          "prediction": "One continuous optimal-pH value, clipped to [0, 14].",
+          "description": "The optimal-pH instance of the linear baseline. It uses the buffer-free model schema, fits all preprocessing inside the fold, and returns the scalar prediction without rounding."
+        },
+        "degradation": {
+          "prediction": "One percentage in [0, 100] for the endpoint requested by the evaluator.",
+          "description": "The degradation instance of the linear baseline. One Ridge regressor is fitted per endpoint, endpoint identity is a task selector rather than a feature, and raw percentages are never pooled."
+        }
+      },
+      "limitations": "Linear in the supplied features, so it cannot represent interactions such as polymer-specific sequence effects. Temperature decodes a scalar to the nearest grid points rather than modelling the full label distribution."
     }
   }
 }

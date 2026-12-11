@@ -13,7 +13,7 @@ Archived Data 1.6 and unified ``v0.0.11`` boards keep their original endpoint-on
 weighted-summary schema exactly as published; the builder still rebuilds them from their
 own result files when asked.
 
-    python scripts/make_biodegradation_leaderboard.py --version v0.0.13
+    python scripts/make_biodegradation_leaderboard.py --version v0.0.14
 """
 from __future__ import annotations
 

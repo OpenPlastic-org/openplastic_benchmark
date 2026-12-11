@@ -25,12 +25,17 @@ NAMES = [
     "LightGBM–Multi-Strategy Ensemble",
 ]
 
+THREE = ["enzyme_prior", "ridge_regression", "openplastic_reg_kernel"]
+THREE_NAMES = ["Enzyme Prior", "Ridge Regression", "LightGBM"]
 
-def test_temperature_roster_is_exactly_six_for_the_active_versions():
+
+def test_temperature_roster_is_the_three_active_models():
     archived_five = ["baseline_plastic_only", "identity_polymer_baseline",
                      "openplastic_reg_kernel", "seqpoly_duo",
                      "openplastic_coverage_ensemble"]
-    assert C.active_ids("temperature") == SIX
+    assert C.active_ids("temperature") == THREE
+    assert C.active_ids("temperature", "v0.0.14") == THREE
+    # v0.0.13 and older are history; their six-model rosters must never change.
     assert C.active_ids("temperature", "v0.0.13") == SIX
     assert C.active_ids("temperature", "v0.0.11") == archived_five
     assert C.active_ids("temperature", "v1.0.1") == [
@@ -38,6 +43,8 @@ def test_temperature_roster_is_exactly_six_for_the_active_versions():
         "seqpoly_duo", "enzyme_only_mlp", "enzyme_only_gradient_boosting",
         "enzyme_only_ridge", "baseline_plastic_only"]
     assert [C.display_name(model_id) for model_id in SIX] == NAMES
+    assert [C.version_display_name(model_id, "temperature", "v0.0.14")
+            for model_id in THREE] == THREE_NAMES
 
 
 def test_historical_display_names_still_resolve():
@@ -96,15 +103,21 @@ PH_NAMES = [
     "LightGBM–Sequence–Polymer Ensemble (pH)",
     "LightAttention–Residual Network",
 ]
+PH_THREE = ["enzyme_prior", "ridge_regression", "ph_reg_kernel"]
 
 
-def test_ph_roster_is_the_six_canonical_models():
+def test_ph_roster_is_the_three_active_models():
     archived_five = ["ph_baseline_prior", "identity_polymer_baseline",
                      "ph_reg_kernel", "ph_seqpoly_duo", "ph_rlat"]
-    assert C.active_ids("optimal_ph") == PH_SIX
+    assert C.active_ids("optimal_ph") == PH_THREE
+    assert C.active_ids("optimal_ph", "v0.0.14") == PH_THREE
+    # v0.0.13 keeps its six-model roster.
     assert C.active_ids("optimal_ph", "v0.0.13") == PH_SIX
     assert C.active_ids("optimal_ph", "v0.0.11") == archived_five
     assert [C.display_name(model_id, task="optimal_ph") for model_id in PH_SIX] == PH_NAMES
+    assert [C.version_display_name(model_id, "optimal_ph", "v0.0.14")
+            for model_id in PH_THREE] == ["Enzyme Prior", "Ridge Regression",
+                                          "LightGBM"]
 
 
 def test_ph_redundant_configurations_are_excluded_but_preserved():
@@ -179,13 +192,17 @@ DEGRADATION_NAMES = [
     "LightGBM–Residual Kernel (degradation)",
     "LightGBM–Sequence–Polymer Ensemble (degradation)",
 ]
+DEGRADATION_THREE = ["enzyme_prior", "ridge_regression",
+                     "biodegradation_reg_kernel"]
 
 
 def test_degradation_roster_is_endpoint_aware_and_versioned():
     archived_five = ["biodegradation_baseline_polymer_only",
                      "identity_polymer_baseline", "biodegradation_seqpoly",
                      "biodegradation_reg_kernel", "biodegradation_seqpoly_duo"]
-    assert C.active_ids("degradation") == DEGRADATION
+    assert C.active_ids("degradation") == DEGRADATION_THREE
+    assert C.active_ids("degradation", "v0.0.14") == DEGRADATION_THREE
+    # v0.0.13 keeps its six-endpoint-aware roster.
     assert C.active_ids("degradation", "v0.0.13") == DEGRADATION
     assert C.active_ids("degradation", "v0.2.0") == archived_five
     assert C.active_ids("degradation", "v0.0.11") == [
@@ -254,12 +271,13 @@ def test_active_evaluators_select_the_results_version_roster():
     from scripts import evaluate_unified, evaluate_unified_ph
     from scripts import evaluate_unified_degradation
 
-    assert evaluate_unified.RESULTS_VERSION == "v0.0.13"
-    assert evaluate_unified_ph.RESULTS_VERSION == "v0.0.13"
-    assert evaluate_unified_degradation.RESULTS_VERSION == "v0.0.13"
+    assert evaluate_unified.RESULTS_VERSION == "v0.0.14"
+    assert evaluate_unified_ph.RESULTS_VERSION == "v0.0.14"
+    assert evaluate_unified_degradation.RESULTS_VERSION == "v0.0.14"
     assert evaluate_unified.CATALOG.active_ids(
-        "temperature", evaluate_unified.RESULTS_VERSION) == SIX
+        "temperature", evaluate_unified.RESULTS_VERSION) == THREE
     assert evaluate_unified_ph.CATALOG.active_ids(
-        "optimal_ph", evaluate_unified_ph.RESULTS_VERSION) == PH_SIX
+        "optimal_ph", evaluate_unified_ph.RESULTS_VERSION) == PH_THREE
     assert evaluate_unified_degradation.CATALOG.active_ids(
-        "degradation", evaluate_unified_degradation.RESULTS_VERSION) == DEGRADATION
+        "degradation", evaluate_unified_degradation.RESULTS_VERSION) == \
+        DEGRADATION_THREE

@@ -51,9 +51,9 @@ MASTER_VERSION = "v0.0.1"
 MASTER = ROOT / "data" / "master" / MASTER_VERSION
 DATASET_VERSION = MASTER_VERSION
 RESULTS_VERSIONS = {
-    "temperature": "v0.0.13",
-    "ph": "v0.0.13",
-    "degradation": "v0.0.13",
+    "temperature": "v0.0.14",
+    "ph": "v0.0.14",
+    "degradation": "v0.0.14",
 }
 PROTOCOLS = {
     "temperature": "v1.0",

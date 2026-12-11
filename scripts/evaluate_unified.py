@@ -12,10 +12,10 @@ Examples
     .venv/bin/python scripts/evaluate_unified.py --model seqpoly_duo --limit-folds 1 \
         --out runs/_smoke/seqpoly_duo.json
 
-A full run writes ``results/v0.0.13/models/<canonical_id>.json`` (the input used by
+A full run writes ``results/v0.0.14/models/<canonical_id>.json`` (the input used by
 ``scripts/make_leaderboard.py``) and, unless ``--no-track`` is given, a tracked run under
 ``runs/temperature/``. A ``--limit-folds`` run is marked partial and writes under
-``results/v0.0.13/smoke/`` so it can never enter a published leaderboard. Existing result
+``results/v0.0.14/smoke/`` so it can never enter a published leaderboard. Existing result
 files are never overwritten without an explicit ``--overwrite``.
 """
 from __future__ import annotations
@@ -51,7 +51,7 @@ from scripts.run import (MASTER, MASTER_VERSION, PROTOCOLS, SPLIT_FILE,  # noqa:
 from src import tracking  # noqa: E402
 
 DATASET_VERSION = MASTER_VERSION
-RESULTS_VERSION = "v0.0.13"
+RESULTS_VERSION = "v0.0.14"
 PROTOCOL_VERSION = PROTOCOLS["temperature"]
 TASK = "temperature"
 SPLIT_NAME = "cross_paper"
@@ -435,7 +435,7 @@ def main() -> int:
     ap.add_argument("--limit-folds", type=int, default=None,
                     help="run only the first N evaluations (smoke test; never published)")
     ap.add_argument("--out", type=Path, default=None,
-                    help="result JSON path (default: results/v0.0.13/models/<id>.json)")
+                    help="result JSON path (default: results/v0.0.14/models/<id>.json)")
     ap.add_argument("--no-track", action="store_true",
                     help="write the result JSON but do not create a tracked run")
     ap.add_argument("--overwrite", action="store_true",

@@ -1,6 +1,6 @@
 # Changelog
 
-## Dataset names (Data 1.0 – Data 2.0)
+## Dataset names (Data 1.0 – Data 2.1)
 
 Datasets are now named chronologically, independent of benchmark release labels:
 
@@ -12,6 +12,12 @@ Datasets are now named chronologically, independent of benchmark release labels:
 - `Data 1.5` – optimal pH `v0.2.0`
 - `Data 1.6` – degradation `v0.1.0`
 - `Data 2.0` – unified master `v0.0.1` (`data/master/v0.0.1`)
+- `Data 2.1` – additive unified audit `v0.1.0` (`data/master/v0.1.0`), not scored
+
+Data 2.1 keeps the Data 2.0 labels, pair weights and shared split and adds recovered
+conditions, standardised identities, field-level provenance and sequence features. Its
+audit is in `data/master/v0.1.0/reports/data_2_1_audit.md`; no leaderboard has been
+rebuilt on it.
 
 The labels are presentation names. Original versions, paths, aliases and file SHAs stay
 unchanged and are catalogued in `releases.json` together with the note needed to tell
@@ -19,7 +25,7 @@ apart datasets that share an old version number (Data 1.1/1.2 and Data 1.3/Data 
 The release `v0.0.6` provenance now points at Data 1.4, the dataset its result files
 actually scored, even though its results directory is named `results/ph/v0.2.0`.
 
-## Benchmark releases (v0.0.1 – v0.0.13)
+## Benchmark releases (v0.0.1 – v0.0.14)
 
 Benchmark releases are now numbered chronologically and catalogued in
 [`releases.json`](releases.json). The repository `VERSION` file stays `v0.0.1` (the
@@ -45,6 +51,16 @@ repository layout version); the benchmark release labels are separate.
   and protocols (`results/v0.0.13`, `results/ph/v0.0.13`,
   `results/biodegradation/v0.0.13`). An unseen enzyme falls back to the global
   training prior, never to a polymer group.
+- `v0.0.14` – simplifies every active board to **Enzyme Prior**, **Ridge Regression**
+  and **LightGBM**, re-evaluated on the unchanged Data 2.0 master, shared split and
+  protocols (`results/v0.0.14`, `results/ph/v0.0.14`,
+  `results/biodegradation/v0.0.14`). Polymer Prior, Enzyme–Polymer Lookup, the
+  sequence–polymer / coverage ensembles and LightAttention are removed from the active
+  boards but remain implemented and preserved in every historical result. A new
+  canonical `ridge_regression` submission provides the linear model for all three
+  tasks, including a pure per-endpoint degradation Ridge. No label, split, grid,
+  tolerance, weight or metric changed. Feature-contribution and prediction-error
+  audits are under `analysis/v0.0.14/`.
 
 The unified results were re-homed from the colliding `results/v0.0.1` path to
 `results/v0.0.11` (temperature), `results/ph/v0.0.11` (pH) and

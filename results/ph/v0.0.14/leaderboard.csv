@@ -1,0 +1,4 @@
+rank,submission_id,submission_name,model_version,author,affiliation,dataset_version,protocol_version,evaluated_utc,lift_over_prior,skill_vs_prior,openplastic_score,macro_retention,micro_retention,n_scored,macro_retention_sd_papers,mae,rmse,balanced_mae,r2,pearson,spearman,train_seconds,predict_seconds,peak_memory_mb
+1,ph_reg_kernel,LightGBM,0.2.0,OpenPlastic benchmark,OpenPlastic,v0.0.1,ph_v0.5,2026-12-10T20:26:35Z,,,73.1922,0.731922,0.72058,1514.0,0.25889,0.906198,1.162084,2.26106,-0.11728,0.159682,0.135944,0.639,0.154,729.3
+2,ridge_regression,Ridge Regression,1.0.0,OpenPlastic benchmark,OpenPlastic,v0.0.1,ph_v0.5,2026-12-10T20:27:46Z,,,68.7668,0.687668,0.689537,1514.0,0.275528,1.1449,1.46455,2.561206,-0.780128,0.052861,0.058048,0.084,0.312,593.7
+3,enzyme_prior,Enzyme Prior,1.0.0,OpenPlastic benchmark,OpenPlastic,v0.0.1,ph_v0.5,2026-12-10T20:26:03Z,,,68.0277,0.680277,0.717604,1514.0,0.274315,0.91065,1.173612,2.373603,-0.13834,-0.020155,-0.135524,0.001,0.004,415.2

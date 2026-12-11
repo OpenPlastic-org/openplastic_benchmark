@@ -1,10 +1,40 @@
-"""The active boards are the six canonical models; archives are untouched."""
+"""The active v0.0.14 boards are three models; archives keep their published rosters."""
 from scripts.leaderboard_selection import select_entries
 
 
 def rows(ids):
     return [{"submission_id": name, "submission_name": name, "openplastic_score": 42.0}
             for name in ids]
+
+
+def test_temperature_active_board_is_the_three_models():
+    keep = ["enzyme_prior", "ridge_regression", "openplastic_reg_kernel"]
+    extras = ["baseline_plastic_only", "identity_polymer_baseline", "seqpoly_duo",
+              "openplastic_coverage_ensemble", "enzyme_only_ridge"]
+    selected = select_entries(rows(keep + extras), "temperature", "v0.0.14")
+    assert [r["submission_id"] for r in selected] == keep
+    assert [r["submission_name"] for r in selected] == [
+        "Enzyme Prior", "Ridge Regression", "LightGBM"]
+
+
+def test_ph_active_board_is_the_three_models():
+    keep = ["enzyme_prior", "ridge_regression", "ph_reg_kernel"]
+    extras = ["ph_baseline_prior", "identity_polymer_baseline", "ph_seqpoly_duo",
+              "ph_rlat"]
+    selected = select_entries(rows(keep + extras), "optimal_ph", "v0.0.14")
+    assert [r["submission_id"] for r in selected] == keep
+    assert [r["submission_name"] for r in selected] == [
+        "Enzyme Prior", "Ridge Regression", "LightGBM"]
+
+
+def test_degradation_active_board_is_the_three_models():
+    keep = ["enzyme_prior", "ridge_regression", "biodegradation_reg_kernel"]
+    extras = ["biodegradation_baseline_polymer_only", "identity_polymer_baseline",
+              "biodegradation_seqpoly", "biodegradation_seqpoly_duo"]
+    selected = select_entries(rows(keep + extras), "degradation", "v0.0.14")
+    assert [r["submission_id"] for r in selected] == keep
+    assert [r["submission_name"] for r in selected] == [
+        "Enzyme Prior", "Ridge Regression", "LightGBM"]
 
 
 def test_temperature_roster_is_exactly_the_six_canonical_models():

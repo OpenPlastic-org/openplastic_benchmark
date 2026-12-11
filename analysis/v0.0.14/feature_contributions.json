@@ -1,0 +1,837 @@
+{
+  "generated_utc": "2026-12-10T21:12:00Z",
+  "results_version": "v0.0.14",
+  "tasks": {
+    "temperature": {
+      "first_fold": {
+        "repeat": 0,
+        "fold": 0,
+        "n_train": 741,
+        "n_test": 184
+      },
+      "models": {
+        "enzyme_prior": {
+          "model": "enzyme_prior",
+          "display_name": "Enzyme Prior",
+          "kind": "identity_prior",
+          "identity": {
+            "train_identities": 394,
+            "test_records": 184,
+            "test_with_identity": 170,
+            "seen_identity_records": 40,
+            "seen_identity_fraction": 0.21739130434782608,
+            "fallback_records": 144,
+            "fallback_fraction": 0.782608695652174
+          }
+        },
+        "ridge_regression": {
+          "model": "ridge_regression",
+          "display_name": "Ridge Regression",
+          "kind": "linear",
+          "total_importance": 9.018317068792411,
+          "groups": {
+            "organism and taxonomy": 0.3359196929902067,
+            "other schema features": 0.21507158940219298,
+            "ESM-2 sequence embedding": 0.17344225932842622,
+            "polymer identity": 0.09585580045159099,
+            "assay conditions": 0.08886898725988762,
+            "missingness indicator": 0.056876395412524657,
+            "melting-temperature context": 0.03396527515517071
+          },
+          "top_features": [
+            {
+              "feature": "f:family_29",
+              "importance": 0.02293889909453061
+            },
+            {
+              "feature": "f:measurement_type_clear_zone_diameter",
+              "importance": 0.017990625126442082
+            },
+            {
+              "feature": "f:genus_Cladosporium",
+              "importance": 0.017015978080162145
+            },
+            {
+              "feature": "top:polymer_PBAT",
+              "importance": 0.01644559100307186
+            },
+            {
+              "feature": "f:esm_delta_norm",
+              "importance": 0.015943779065272206
+            },
+            {
+              "feature": "f:genus___missing__",
+              "importance": 0.015707079362100446
+            },
+            {
+              "feature": "f:tm_self",
+              "importance": 0.015084803579861205
+            },
+            {
+              "feature": "missing:f:thermo_lineage",
+              "importance": 0.014959414786695758
+            },
+            {
+              "feature": "f:esm_pc2",
+              "importance": 0.014812423107021818
+            },
+            {
+              "feature": "f:esm_pc1",
+              "importance": 0.01441754360195589
+            },
+            {
+              "feature": "f:esm_pc6",
+              "importance": 0.013279233292055135
+            },
+            {
+              "feature": "f:esm_pc4",
+              "importance": 0.013050603322420477
+            },
+            {
+              "feature": "f:esm_dpc2",
+              "importance": 0.012854636036147674
+            },
+            {
+              "feature": "f:plastic_PBAT",
+              "importance": 0.012846392485195542
+            },
+            {
+              "feature": "f:log_time_h",
+              "importance": 0.012716677610920721
+            }
+          ]
+        },
+        "openplastic_reg_kernel": {
+          "model": "openplastic_reg_kernel",
+          "display_name": "LightGBM",
+          "kind": "lightgbm",
+          "total_importance": 34300.21982550621,
+          "groups": {
+            "ESM-2 sequence embedding": 0.6380254249877747,
+            "melting-temperature context": 0.1516070450223249,
+            "assay conditions": 0.12178408088385652,
+            "other schema features": 0.05402146628158618,
+            "organism and taxonomy": 0.029681422330084698,
+            "polymer identity": 0.004880560494372976
+          },
+          "top_features": [
+            {
+              "feature": "tm_filled",
+              "importance": 0.08888008116446824
+            },
+            {
+              "feature": "log_time_h",
+              "importance": 0.06961747896316889
+            },
+            {
+              "feature": "ph",
+              "importance": 0.050422144283891336
+            },
+            {
+              "feature": "esm_pc11",
+              "importance": 0.04753566377298454
+            },
+            {
+              "feature": "esm_pc10",
+              "importance": 0.04616005428843557
+            },
+            {
+              "feature": "esm_pc14",
+              "importance": 0.04278972755180053
+            },
+            {
+              "feature": "esm_pc6",
+              "importance": 0.04090106562764565
+            },
+            {
+              "feature": "esm_pc8",
+              "importance": 0.038558270025508136
+            },
+            {
+              "feature": "esm_pc3",
+              "importance": 0.037716042663494445
+            },
+            {
+              "feature": "esm_pc12",
+              "importance": 0.037436632135961365
+            },
+            {
+              "feature": "esm_pc9",
+              "importance": 0.03743181570837477
+            },
+            {
+              "feature": "esm_pc13",
+              "importance": 0.03721270983367441
+            },
+            {
+              "feature": "esm_pc1",
+              "importance": 0.03587368049655278
+            },
+            {
+              "feature": "esm_pc7",
+              "importance": 0.03543193648384947
+            },
+            {
+              "feature": "esm_pc0",
+              "importance": 0.03524131003332228
+            }
+          ]
+        }
+      }
+    },
+    "optimal_ph": {
+      "first_fold": {
+        "repeat": 0,
+        "fold": 0,
+        "n_train": 1813,
+        "n_test": 170
+      },
+      "models": {
+        "enzyme_prior": {
+          "model": "enzyme_prior",
+          "display_name": "Enzyme Prior",
+          "kind": "identity_prior",
+          "identity": {
+            "train_identities": 1047,
+            "test_records": 170,
+            "test_with_identity": 157,
+            "seen_identity_records": 41,
+            "seen_identity_fraction": 0.2411764705882353,
+            "fallback_records": 129,
+            "fallback_fraction": 0.7588235294117647
+          }
+        },
+        "ridge_regression": {
+          "model": "ridge_regression",
+          "display_name": "Ridge Regression",
+          "kind": "linear",
+          "total_importance": 9.108985906379313,
+          "groups": {
+            "organism and taxonomy": 0.31250200626353686,
+            "other schema features": 0.24809591495430738,
+            "ESM-2 sequence embedding": 0.13936143805469484,
+            "assay conditions": 0.10892165470355836,
+            "missingness indicator": 0.0983787785127147,
+            "polymer identity": 0.06062220362139107,
+            "melting-temperature context": 0.03211800388979663
+          },
+          "top_features": [
+            {
+              "feature": "missing:f:seq_len",
+              "importance": 0.028877451474245405
+            },
+            {
+              "feature": "f:esm_delta_norm",
+              "importance": 0.022563015138822327
+            },
+            {
+              "feature": "f:method_category_chromatography",
+              "importance": 0.019615630791291673
+            },
+            {
+              "feature": "f:log_time_h",
+              "importance": 0.018477625803622295
+            },
+            {
+              "feature": "missing:f:log_time_h",
+              "importance": 0.015253618188476694
+            },
+            {
+              "feature": "f:esm_pc9",
+              "importance": 0.015189987107187171
+            },
+            {
+              "feature": "f:substrate_form_ground/shredded material",
+              "importance": 0.014668639874323684
+            },
+            {
+              "feature": "f:genus_Rhodococcus",
+              "importance": 0.01434739050638395
+            },
+            {
+              "feature": "f:genus___missing__",
+              "importance": 0.013413270642590406
+            },
+            {
+              "feature": "missing:f:tm_parent",
+              "importance": 0.01316900652748751
+            },
+            {
+              "feature": "f:assay_temperature_c",
+              "importance": 0.012107154250000656
+            },
+            {
+              "feature": "f:esm_pc0",
+              "importance": 0.011955573193276678
+            },
+            {
+              "feature": "f:seq_len",
+              "importance": 0.011853388823207153
+            },
+            {
+              "feature": "f:esm_pc5",
+              "importance": 0.011483261874185895
+            },
+            {
+              "feature": "f:family_61",
+              "importance": 0.011129269319890002
+            }
+          ]
+        },
+        "ph_reg_kernel": {
+          "model": "ph_reg_kernel",
+          "display_name": "LightGBM",
+          "kind": "lightgbm",
+          "total_importance": 45754.29750585556,
+          "groups": {
+            "ESM-2 sequence embedding": 0.6201287324262947,
+            "assay conditions": 0.1861834636933295,
+            "other schema features": 0.10122365759195848,
+            "melting-temperature context": 0.0676084491573081,
+            "organism and taxonomy": 0.02247435884344396,
+            "polymer identity": 0.0023813382876652746
+          },
+          "top_features": [
+            {
+              "feature": "assay_temperature_c",
+              "importance": 0.12873411333201581
+            },
+            {
+              "feature": "esm_pc7",
+              "importance": 0.07639575490275978
+            },
+            {
+              "feature": "log_time_h",
+              "importance": 0.05744935036131368
+            },
+            {
+              "feature": "seq_len",
+              "importance": 0.04345658191364061
+            },
+            {
+              "feature": "esm_pc14",
+              "importance": 0.041878759396847216
+            },
+            {
+              "feature": "esm_dpc0",
+              "importance": 0.03467566185101814
+            },
+            {
+              "feature": "esm_pc10",
+              "importance": 0.03460268749678016
+            },
+            {
+              "feature": "esm_pc8",
+              "importance": 0.03390534152181773
+            },
+            {
+              "feature": "esm_pc4",
+              "importance": 0.03319677795113308
+            },
+            {
+              "feature": "esm_pc5",
+              "importance": 0.03297537458324052
+            },
+            {
+              "feature": "esm_pc9",
+              "importance": 0.030483884731018946
+            },
+            {
+              "feature": "esm_pc15",
+              "importance": 0.030281899641724834
+            },
+            {
+              "feature": "esm_pc12",
+              "importance": 0.030189971118061182
+            },
+            {
+              "feature": "esm_pc0",
+              "importance": 0.02896194998172765
+            },
+            {
+              "feature": "esm_dpc1",
+              "importance": 0.026832684301319878
+            }
+          ]
+        }
+      }
+    },
+    "degradation": {
+      "first_fold": {
+        "repeat": 0,
+        "fold": 0,
+        "n_train": 4708,
+        "n_test": 535
+      },
+      "models": {
+        "enzyme_prior": {
+          "model": "enzyme_prior",
+          "display_name": "Enzyme Prior",
+          "kind": "identity_prior",
+          "identity": {
+            "train_identities": 539,
+            "test_records": 535,
+            "test_with_identity": 535,
+            "seen_identity_records": 387,
+            "seen_identity_fraction": 0.7233644859813084,
+            "fallback_records": 148,
+            "fallback_fraction": 0.2766355140186916
+          }
+        },
+        "ridge_regression": {
+          "model": "ridge_regression",
+          "display_name": "Ridge Regression",
+          "kind": "linear",
+          "endpoints": {
+            "conversion_percent": {
+              "total_importance": 5.057973490411674,
+              "groups": {
+                "sequence composition": 0.5442841614214355,
+                "ESM-2 sequence embedding": 0.316984997933401,
+                "polymer identity": 0.1305240215076704,
+                "missingness indicator": 0.008206819137494126
+              },
+              "top_features": [
+                {
+                  "feature": "top:polymer_PLA",
+                  "importance": 0.06376086409332338
+                },
+                {
+                  "feature": "emb:00",
+                  "importance": 0.05461612247000931
+                },
+                {
+                  "feature": "top:polymer_PET",
+                  "importance": 0.05435201476937563
+                },
+                {
+                  "feature": "emb:12",
+                  "importance": 0.05086694560715038
+                },
+                {
+                  "feature": "emb:07",
+                  "importance": 0.028684003268398223
+                },
+                {
+                  "feature": "seq:aa_E",
+                  "importance": 0.026771664469023473
+                },
+                {
+                  "feature": "emb:08",
+                  "importance": 0.025581358306439296
+                },
+                {
+                  "feature": "emb:06",
+                  "importance": 0.024287402131389312
+                },
+                {
+                  "feature": "emb:10",
+                  "importance": 0.023321631659665706
+                },
+                {
+                  "feature": "emb:14",
+                  "importance": 0.019681728124822256
+                },
+                {
+                  "feature": "seq:aa_F",
+                  "importance": 0.018819504260889342
+                },
+                {
+                  "feature": "seq:dp_33",
+                  "importance": 0.016882597435836026
+                },
+                {
+                  "feature": "seq:dp_17",
+                  "importance": 0.016049541514677603
+                },
+                {
+                  "feature": "seq:dp_14",
+                  "importance": 0.015356240815459343
+                },
+                {
+                  "feature": "seq:dp_45",
+                  "importance": 0.01509977645340458
+                }
+              ]
+            },
+            "depolymerization_percent": {
+              "total_importance": 14.60942121584642,
+              "groups": {
+                "sequence composition": 0.8236705230132662,
+                "ESM-2 sequence embedding": 0.08685904385378349,
+                "polymer identity": 0.07023134729763046,
+                "polymer class": 0.016950395683332484,
+                "missingness indicator": 0.0022886901519881334
+              },
+              "top_features": [
+                {
+                  "feature": "seq:dp_23",
+                  "importance": 0.04389750608876389
+                },
+                {
+                  "feature": "seq:dp_42",
+                  "importance": 0.02763351492448012
+                },
+                {
+                  "feature": "seq:dp_46",
+                  "importance": 0.026224469273413414
+                },
+                {
+                  "feature": "seq:aa_F",
+                  "importance": 0.022825506606377496
+                },
+                {
+                  "feature": "seq:dp_32",
+                  "importance": 0.021558843883253017
+                },
+                {
+                  "feature": "seq:aa_I",
+                  "importance": 0.020673954653492622
+                },
+                {
+                  "feature": "seq:dp_38",
+                  "importance": 0.020612842084771325
+                },
+                {
+                  "feature": "seq:dp_28",
+                  "importance": 0.01927238661685506
+                },
+                {
+                  "feature": "seq:dp_24",
+                  "importance": 0.019200562845745454
+                },
+                {
+                  "feature": "seq:dp_02",
+                  "importance": 0.019186631631490505
+                },
+                {
+                  "feature": "seq:dp_48",
+                  "importance": 0.019131235516743623
+                },
+                {
+                  "feature": "seq:aa_W",
+                  "importance": 0.016781317963201207
+                },
+                {
+                  "feature": "seq:aa_H",
+                  "importance": 0.01571074216382783
+                },
+                {
+                  "feature": "seq:dp_44",
+                  "importance": 0.015482136701956358
+                },
+                {
+                  "feature": "seq:dp_17",
+                  "importance": 0.015465276986468357
+                }
+              ]
+            },
+            "mass_loss_percent": {
+              "total_importance": 14.286251253200218,
+              "groups": {
+                "sequence composition": 0.735416270394401,
+                "polymer identity": 0.128087766232193,
+                "ESM-2 sequence embedding": 0.11021814507090742,
+                "missingness indicator": 0.014800275045341128,
+                "polymer class": 0.011477543257157222
+              },
+              "top_features": [
+                {
+                  "feature": "seq:dp_43",
+                  "importance": 0.02944723950233302
+                },
+                {
+                  "feature": "seq:aa_L",
+                  "importance": 0.0258418016845732
+                },
+                {
+                  "feature": "seq:aa_C",
+                  "importance": 0.024402289934223113
+                },
+                {
+                  "feature": "seq:dp_00",
+                  "importance": 0.024003527704383763
+                },
+                {
+                  "feature": "seq:dp_45",
+                  "importance": 0.023607985842306858
+                },
+                {
+                  "feature": "seq:dp_22",
+                  "importance": 0.02138793338880521
+                },
+                {
+                  "feature": "seq:dp_27",
+                  "importance": 0.020475848877676898
+                },
+                {
+                  "feature": "top:polymer_PCL",
+                  "importance": 0.0202452537767173
+                },
+                {
+                  "feature": "seq:dp_05",
+                  "importance": 0.02022644697648868
+                },
+                {
+                  "feature": "seq:dp_54",
+                  "importance": 0.02012959991852145
+                },
+                {
+                  "feature": "seq:dp_62",
+                  "importance": 0.017519495804800653
+                },
+                {
+                  "feature": "seq:dp_21",
+                  "importance": 0.016839264647033482
+                },
+                {
+                  "feature": "seq:aa_H",
+                  "importance": 0.016762855675564032
+                },
+                {
+                  "feature": "seq:dp_61",
+                  "importance": 0.016325507543680052
+                },
+                {
+                  "feature": "seq:dp_16",
+                  "importance": 0.016269213585042987
+                }
+              ]
+            }
+          },
+          "groups": {
+            "sequence composition": 0.7011236516097009,
+            "ESM-2 sequence embedding": 0.17135406228603065,
+            "polymer identity": 0.10961437834583128,
+            "polymer class": 0.009475979646829903,
+            "missingness indicator": 0.008431928111607796
+          }
+        },
+        "biodegradation_reg_kernel": {
+          "model": "biodegradation_reg_kernel",
+          "display_name": "LightGBM",
+          "kind": "lightgbm",
+          "endpoints": {
+            "conversion_percent": {
+              "total_importance": 41711.62343132496,
+              "groups": {
+                "sequence composition": 0.9643066497072771,
+                "ESM-2 sequence embedding": 0.03569335029272289
+              },
+              "top_features": [
+                {
+                  "feature": "seq:dp_16",
+                  "importance": 0.080133099062936
+                },
+                {
+                  "feature": "seq:dp_06",
+                  "importance": 0.05604006609892303
+                },
+                {
+                  "feature": "seq:dp_31",
+                  "importance": 0.045971830173843056
+                },
+                {
+                  "feature": "seq:dp_36",
+                  "importance": 0.0345404152367776
+                },
+                {
+                  "feature": "seq:aa_G",
+                  "importance": 0.03268506864477595
+                },
+                {
+                  "feature": "seq:dp_37",
+                  "importance": 0.030269850867202457
+                },
+                {
+                  "feature": "seq:dp_02",
+                  "importance": 0.026731246014166092
+                },
+                {
+                  "feature": "seq:dp_14",
+                  "importance": 0.026008016164796213
+                },
+                {
+                  "feature": "seq:dp_41",
+                  "importance": 0.025590958997406304
+                },
+                {
+                  "feature": "seq:dp_07",
+                  "importance": 0.021775965368622863
+                },
+                {
+                  "feature": "seq:aa_T",
+                  "importance": 0.01989012769330414
+                },
+                {
+                  "feature": "seq:log_length",
+                  "importance": 0.01729241132922927
+                },
+                {
+                  "feature": "emb:04",
+                  "importance": 0.014720538887633408
+                },
+                {
+                  "feature": "seq:dp_13",
+                  "importance": 0.01438069393005114
+                },
+                {
+                  "feature": "seq:dp_17",
+                  "importance": 0.014092518869567836
+                }
+              ]
+            },
+            "depolymerization_percent": {
+              "total_importance": 27669.753208100796,
+              "groups": {
+                "sequence composition": 0.7901080000800398,
+                "ESM-2 sequence embedding": 0.1665191601371754,
+                "polymer identity": 0.04112228380895925,
+                "polymer class": 0.0022505559738255536
+              },
+              "top_features": [
+                {
+                  "feature": "seq:dp_19",
+                  "importance": 0.09070144693692435
+                },
+                {
+                  "feature": "seq:dp_56",
+                  "importance": 0.05738061735281911
+                },
+                {
+                  "feature": "seq:dp_42",
+                  "importance": 0.05010794201477508
+                },
+                {
+                  "feature": "cat:polymer_PET",
+                  "importance": 0.0301147782411977
+                },
+                {
+                  "feature": "seq:dp_14",
+                  "importance": 0.027019385911632537
+                },
+                {
+                  "feature": "seq:dp_40",
+                  "importance": 0.025798056365098205
+                },
+                {
+                  "feature": "seq:dp_52",
+                  "importance": 0.025597071324929107
+                },
+                {
+                  "feature": "emb:04",
+                  "importance": 0.02495877437599111
+                },
+                {
+                  "feature": "seq:dp_10",
+                  "importance": 0.020227795067704515
+                },
+                {
+                  "feature": "emb:00",
+                  "importance": 0.019423399538128615
+                },
+                {
+                  "feature": "emb:11",
+                  "importance": 0.018149623287017864
+                },
+                {
+                  "feature": "seq:aa_G",
+                  "importance": 0.01670432895531122
+                },
+                {
+                  "feature": "seq:dp_05",
+                  "importance": 0.016382681811167716
+                },
+                {
+                  "feature": "emb:14",
+                  "importance": 0.01523603204036211
+                },
+                {
+                  "feature": "seq:aa_F",
+                  "importance": 0.01464141428168527
+                }
+              ]
+            },
+            "mass_loss_percent": {
+              "total_importance": 24347.341558277607,
+              "groups": {
+                "sequence composition": 0.61316624872191,
+                "polymer identity": 0.20715790462126882,
+                "ESM-2 sequence embedding": 0.16273633723930664,
+                "polymer class": 0.016939509417514653
+              },
+              "top_features": [
+                {
+                  "feature": "cat:polymer_PU",
+                  "importance": 0.06249587398329798
+                },
+                {
+                  "feature": "seq:dp_48",
+                  "importance": 0.049472397110058484
+                },
+                {
+                  "feature": "cat:polymer_PCL",
+                  "importance": 0.04428224039106771
+                },
+                {
+                  "feature": "seq:dp_33",
+                  "importance": 0.03917154598518696
+                },
+                {
+                  "feature": "seq:dp_51",
+                  "importance": 0.03348911796643306
+                },
+                {
+                  "feature": "cat:polymer_PCL Copolymer",
+                  "importance": 0.027119807343547596
+                },
+                {
+                  "feature": "cat:polymer_PEF",
+                  "importance": 0.024980013849964636
+                },
+                {
+                  "feature": "seq:aa_T",
+                  "importance": 0.022407043739466677
+                },
+                {
+                  "feature": "seq:aa_S",
+                  "importance": 0.019196033044732896
+                },
+                {
+                  "feature": "emb:11",
+                  "importance": 0.015261417268243406
+                },
+                {
+                  "feature": "seq:log_length",
+                  "importance": 0.01458773774863966
+                },
+                {
+                  "feature": "seq:dp_19",
+                  "importance": 0.013928276671432666
+                },
+                {
+                  "feature": "seq:dp_60",
+                  "importance": 0.01387835790519694
+                },
+                {
+                  "feature": "cat:polymer_class_",
+                  "importance": 0.013519809942315759
+                },
+                {
+                  "feature": "emb:02",
+                  "importance": 0.013380043880394843
+                }
+              ]
+            }
+          },
+          "groups": {
+            "sequence composition": 0.789193632836409,
+            "ESM-2 sequence embedding": 0.12164961588973498,
+            "polymer identity": 0.08276006281007602,
+            "polymer class": 0.006396688463780068
+          }
+        }
+      }
+    }
+  }
+}
