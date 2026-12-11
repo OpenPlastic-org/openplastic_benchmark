@@ -125,7 +125,7 @@ number (`Data 1.1` and `Data 1.2` are both `v1.0.1`; `Data 1.3` and `Data 2.0` a
 | Data 1.5 | `v0.2.0` | optimal pH | `data/dataset/ph/v0.2.0` | `v0.0.7` | Complete-source pH corpus: 1,983 optima, 21,443 comparisons. |
 | Data 1.6 | `v0.1.0` | degradation | `data/dataset/biodegradation/v0.1.0` | `v0.0.10` | Per-endpoint degradation measurements. |
 | Data 2.0 | `v0.0.1` (master) | unified | `data/master/v0.0.1` | `v0.0.11` | One paper/experiment/label database and one shared split. |
-| Data 2.1 | `v0.1.0` (master) | unified | `data/master/v0.1.0` | not released | Additive quality audit and feature enrichment; same labels and split, no scores yet. Full tree is a [release asset](https://github.com/OpenPlastic-org/openplastic_benchmark/releases/tag/data-2.1). |
+| Data 2.1 | `v0.1.0` (master) | unified | `data/master/v0.1.0` | not scored | Additive quality audit and feature enrichment; same labels and split, no scores yet. Full tree is a [release asset](https://github.com/OpenPlastic-org/openplastic_benchmark/releases/tag/data-2.1). |
 
 The machine-readable catalog of published datasets, including every alias, provenance
 pointer and file SHA, is the `datasets` array in [`releases.json`](releases.json).
