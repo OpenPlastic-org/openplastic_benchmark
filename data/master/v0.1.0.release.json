@@ -8,7 +8,7 @@
   "size_bytes": 14635746,
   "compression": "gzip",
   "archive_root": "data/master/v0.1.0",
-  "source_commit": null,
+  "source_commit": "cd45aca0502ced1dea07c2e11bb245db33810409",
   "created_utc": "2026-12-11",
   "fetch_script": "scripts/fetch_data_2_1.py",
   "required_files": [
