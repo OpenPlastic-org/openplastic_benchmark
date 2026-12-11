@@ -1,0 +1,574 @@
+{
+  "data_label": "Data 2.1",
+  "task": "degradation",
+  "target": "degradation_percent",
+  "missing_value": null,
+  "note": "Data 2.1 enriched feature contract. The legacy Data 2.0 model contract remains valid; new fields are optional and must be selected by a future protocol version.",
+  "legacy_input_fields": [
+    "enzyme_sequence",
+    "polymer",
+    "polymer_class",
+    "sequence_embedding"
+  ],
+  "input_fields": {
+    "seq_len": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "molecular_weight_da": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "gravy": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aromaticity": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aliphatic_index": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "isoelectric_point": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "net_charge_ph7": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_A": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_C": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_D": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_E": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_F": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_G": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_H": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_I": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_K": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_L": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_M": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_N": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_P": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_Q": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_R": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_S": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_T": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_V": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_W": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aa_fraction_Y": {
+      "n_present": 5243,
+      "coverage": 1.0,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "esm_pc0": {
+      "n_present": 4403,
+      "coverage": 0.8398,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "esm_pc1": {
+      "n_present": 4403,
+      "coverage": 0.8398,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "esm_pc2": {
+      "n_present": 4403,
+      "coverage": 0.8398,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "esm_pc3": {
+      "n_present": 4403,
+      "coverage": 0.8398,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "esm_pc4": {
+      "n_present": 4403,
+      "coverage": 0.8398,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "esm_pc5": {
+      "n_present": 4403,
+      "coverage": 0.8398,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "esm_pc6": {
+      "n_present": 4403,
+      "coverage": 0.8398,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "esm_pc7": {
+      "n_present": 4403,
+      "coverage": 0.8398,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "esm_pc8": {
+      "n_present": 4403,
+      "coverage": 0.8398,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "esm_pc9": {
+      "n_present": 4403,
+      "coverage": 0.8398,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "esm_pc10": {
+      "n_present": 4403,
+      "coverage": 0.8398,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "esm_pc11": {
+      "n_present": 4403,
+      "coverage": 0.8398,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "esm_pc12": {
+      "n_present": 4403,
+      "coverage": 0.8398,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "esm_pc13": {
+      "n_present": 4403,
+      "coverage": 0.8398,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "esm_pc14": {
+      "n_present": 4403,
+      "coverage": 0.8398,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "esm_pc15": {
+      "n_present": 4403,
+      "coverage": 0.8398,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "polymer_class": {
+      "n_present": 5050,
+      "coverage": 0.9632,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "crystallinity_pct": {
+      "n_present": 3331,
+      "coverage": 0.6353,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "crystallinity": {
+      "n_present": 3331,
+      "coverage": 0.6353,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "ph": {
+      "n_present": 4697,
+      "coverage": 0.8959,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "temperature_c": {
+      "n_present": 5090,
+      "coverage": 0.9708,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "log_time_h": {
+      "n_present": 5134,
+      "coverage": 0.9792,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "buffer": {
+      "n_present": 2041,
+      "coverage": 0.3893,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "substrate_form": {
+      "n_present": 5219,
+      "coverage": 0.9954,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "enzyme_concentration_value": {
+      "n_present": 1315,
+      "coverage": 0.2508,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "enzyme_concentration_unit": {
+      "n_present": 1315,
+      "coverage": 0.2508,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "substrate_concentration_value": {
+      "n_present": 1305,
+      "coverage": 0.2489,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "substrate_concentration_unit": {
+      "n_present": 1305,
+      "coverage": 0.2489,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "substrate_amount_value": {
+      "n_present": 1308,
+      "coverage": 0.2495,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "substrate_amount_unit": {
+      "n_present": 1308,
+      "coverage": 0.2495,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "morphology": {
+      "n_present": 1301,
+      "coverage": 0.2481,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "thickness_value": {
+      "n_present": 4,
+      "coverage": 0.0008,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "thickness_unit": {
+      "n_present": 4,
+      "coverage": 0.0008,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "particle_size_value": {
+      "n_present": 3,
+      "coverage": 0.0006,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "particle_size_unit": {
+      "n_present": 3,
+      "coverage": 0.0006,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "polymer_mw_da": {
+      "n_present": 887,
+      "coverage": 0.1692,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "analytical_grade": {
+      "n_present": 3259,
+      "coverage": 0.6216,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "polymer_kind": {
+      "n_present": 844,
+      "coverage": 0.161,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "aerobicity": {
+      "n_present": 263,
+      "coverage": 0.0502,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "culture_medium": {
+      "n_present": 228,
+      "coverage": 0.0435,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "sole_carbon_source": {
+      "n_present": 87,
+      "coverage": 0.0166,
+      "missing_value": null,
+      "available_before_experiment": true
+    },
+    "initial_mass_g": {
+      "n_present": 408,
+      "coverage": 0.0778,
+      "missing_value": null,
+      "available_before_experiment": true
+    }
+  },
+  "excluded_fields": [
+    "degradation_percent",
+    "endpoint",
+    "provenance",
+    "paper_id",
+    "doi",
+    "source",
+    "record_uid",
+    "text_description",
+    "measurement_type",
+    "qualifier"
+  ],
+  "conditions_are_metadata": false,
+  "condition_fields": {
+    "aerobicity": {
+      "coverage": 0.0502,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "agitation_mode": {
+      "coverage": 0.2491,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "analytical_grade": {
+      "coverage": 0.6216,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "buffer": {
+      "coverage": 0.3893,
+      "available_before_experiment": true,
+      "note": "paper-constant in many papers; treat as a context feature, not a causal signal"
+    },
+    "crystallinity_pct": {
+      "coverage": 0.6353,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "culture_medium": {
+      "coverage": 0.0435,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "enzyme_concentration_unit": {
+      "coverage": 0.2508,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "enzyme_concentration_value": {
+      "coverage": 0.2508,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "enzyme_preparation": {
+      "coverage": 1.0,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "experimental_system": {
+      "coverage": 0.749,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "initial_mass_g": {
+      "coverage": 0.0778,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "morphology": {
+      "coverage": 0.2481,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "particle_size_unit": {
+      "coverage": 0.0006,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "particle_size_value": {
+      "coverage": 0.0006,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "ph": {
+      "coverage": 0.8959,
+      "available_before_experiment": true,
+      "note": "paper-constant in many papers; treat as a context feature, not a causal signal"
+    },
+    "polymer_mw_da": {
+      "coverage": 0.1692,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "sole_carbon_source": {
+      "coverage": 0.0166,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "substrate_amount_unit": {
+      "coverage": 0.2495,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "substrate_amount_value": {
+      "coverage": 0.2495,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "substrate_concentration_unit": {
+      "coverage": 0.2489,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "substrate_concentration_value": {
+      "coverage": 0.2489,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "substrate_form": {
+      "coverage": 0.9954,
+      "available_before_experiment": true,
+      "note": "paper-constant in many papers; treat as a context feature, not a causal signal"
+    },
+    "temperature_c": {
+      "coverage": 0.9708,
+      "available_before_experiment": true,
+      "note": "paper-constant in many papers; treat as a context feature, not a causal signal"
+    },
+    "thickness_unit": {
+      "coverage": 0.0008,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "thickness_value": {
+      "coverage": 0.0008,
+      "available_before_experiment": true,
+      "note": null
+    },
+    "time_h": {
+      "coverage": 0.98,
+      "available_before_experiment": true,
+      "note": "paper-constant in many papers; treat as a context feature, not a causal signal"
+    }
+  }
+}

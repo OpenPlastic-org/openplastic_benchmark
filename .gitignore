@@ -7,3 +7,20 @@ venv/
 # Evaluation artifacts from local runs land in results/<version>/models/ and are
 # committed only by the publication workflow, after verification.
 .pytest_cache/
+# Restored PlasticDB CSVs are hash-verified local inputs, not repository content.
+data/raw/
+# Data 2.1 payload. The complete tree is ~419 MB of highly repetitive JSONL, so it is
+# published as a compressed release asset (see data/master/v0.1.0.release.json). Only
+# the manifest, audit reports, schemas and shared split are committed.
+# Restore the full tree with: .venv/bin/python scripts/fetch_data_2_1.py
+data/master/v0.1.0/database/labels.jsonl
+data/master/v0.1.0/database/evidence.jsonl
+data/master/v0.1.0/database/experiments.jsonl
+data/master/v0.1.0/database/papers.jsonl
+data/master/v0.1.0/database/readout_disagreements.jsonl
+data/master/v0.1.0/views/degradation/exclusions.jsonl
+data/master/v0.1.0/views/degradation/measurements.jsonl
+data/master/v0.1.0/views/ph/optimal_ph.jsonl
+data/master/v0.1.0/views/ph/ph_pairs.jsonl
+data/master/v0.1.0/views/temperature/optimal_temperature.jsonl
+data/master/v0.1.0/views/temperature/temperature_pairs.jsonl

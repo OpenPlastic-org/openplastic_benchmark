@@ -1,0 +1,62 @@
+{"label":"(PCL)2-b-PEG-b-(PCL)2","n_records":15,"polymer_id":"plasticdb:143","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"Aliphatic polycarbonate (other)","n_records":1,"polymer_id":"plasticdb:172","polymer_class":"polycarbonate","mapping_status":"exact_alias"}
+{"label":"Aliphatic polyester (other)","n_records":3,"polymer_id":"plasticdb:131","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"Aromatic polyester (other)","n_records":26,"polymer_id":"plasticdb:132","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"CA","n_records":2,"polymer_id":"plasticdb:89","polymer_class":"cellulosic","mapping_status":"exact_alias"}
+{"label":"Cellulose butyrate","n_records":2,"polymer_id":"plasticdb:162","polymer_class":"cellulosic","mapping_status":"exact_alias"}
+{"label":"HDPE","n_records":1,"polymer_id":"plasticdb:1","polymer_class":"polyolefin","mapping_status":"exact_alias"}
+{"label":"IR","n_records":8,"polymer_id":"plasticdb:94","polymer_class":"polydiene","mapping_status":"exact_alias"}
+{"label":"Impranil","n_records":144,"polymer_id":"plasticdb:51","polymer_class":"polyurethane","mapping_status":"exact_alias"}
+{"label":"LDPE","n_records":26,"polymer_id":"plasticdb:2","polymer_class":"polyolefin","mapping_status":"exact_alias"}
+{"label":"NR","n_records":115,"polymer_id":"plasticdb:29","polymer_class":"polydiene","mapping_status":"exact_alias"}
+{"label":"Nylon 6","n_records":181,"polymer_id":"plasticdb:85","polymer_class":"polyamide","mapping_status":"exact_alias"}
+{"label":"Nylon 66","n_records":59,"polymer_id":"plasticdb:86","polymer_class":"polyamide","mapping_status":"exact_alias"}
+{"label":"Nylon oligomer","n_records":137,"polymer_id":"plasticdb:87","polymer_class":"polyamide","mapping_status":"exact_alias"}
+{"label":"P(3HB-co-3HV)","n_records":4,"polymer_id":"plasticdb:40","polymer_class":null,"mapping_status":"exact_alias"}
+{"label":"P(3HB-co-4HB)","n_records":2,"polymer_id":"plasticdb:41","polymer_class":null,"mapping_status":"exact_alias"}
+{"label":"P3HV","n_records":1,"polymer_id":"plasticdb:34","polymer_class":null,"mapping_status":"exact_alias"}
+{"label":"PA","n_records":57,"polymer_id":"plasticdb:26","polymer_class":null,"mapping_status":"curated_alias"}
+{"label":"PBA","n_records":4,"polymer_id":"plasticdb:104","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PBAT","n_records":375,"polymer_id":"plasticdb:49","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PBAT-Blend","n_records":12,"polymer_id":"plasticdb:56","polymer_class":null,"mapping_status":"exact_alias"}
+{"label":"PBCn","n_records":6,"polymer_id":"plasticdb:109","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PBS","n_records":242,"polymer_id":"plasticdb:47","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PBSA","n_records":315,"polymer_id":"plasticdb:48","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PBSc-D","n_records":1,"polymer_id":"plasticdb:189","polymer_class":"aliphatic polyester","mapping_status":"exact_alias"}
+{"label":"PBSeT","n_records":3,"polymer_id":"plasticdb:59","polymer_class":null,"mapping_status":"exact_alias"}
+{"label":"PBT","n_records":1,"polymer_id":"plasticdb:18","polymer_class":null,"mapping_status":"exact_alias"}
+{"label":"PC","n_records":83,"polymer_id":"plasticdb:25","polymer_class":"polycarbonate","mapping_status":"exact_alias"}
+{"label":"PCL","n_records":478,"polymer_id":"plasticdb:19","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PCL Blend","n_records":33,"polymer_id":"plasticdb:21","polymer_class":null,"mapping_status":"exact_alias"}
+{"label":"PCL Copolymer","n_records":64,"polymer_id":"plasticdb:149","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PCL-b-PEG","n_records":11,"polymer_id":"plasticdb:141","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PCL-b-PEG-b-PCL","n_records":5,"polymer_id":"plasticdb:142","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PCL-b-PLLA","n_records":8,"polymer_id":"plasticdb:147","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PDLA","n_records":18,"polymer_id":"plasticdb:79","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PE","n_records":41,"polymer_id":"plasticdb:4","polymer_class":"polyolefin","mapping_status":"exact_alias"}
+{"label":"PEF","n_records":297,"polymer_id":"plasticdb:62","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PEG-b-(PCL)2","n_records":5,"polymer_id":"plasticdb:144","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PES","n_records":29,"polymer_id":"plasticdb:63","polymer_class":null,"mapping_status":"exact_alias"}
+{"label":"PET","n_records":36310,"polymer_id":"plasticdb:16","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PET Blend","n_records":104,"polymer_id":"plasticdb:114","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PET oligomer","n_records":6,"polymer_id":"plasticdb:177","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PHA","n_records":94,"polymer_id":"plasticdb:30","polymer_class":"polyhydroxyalkanoate","mapping_status":"exact_alias"}
+{"label":"PHA Blend","n_records":51,"polymer_id":"plasticdb:39","polymer_class":null,"mapping_status":"exact_alias"}
+{"label":"PHB","n_records":684,"polymer_id":"plasticdb:31","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PHBH","n_records":16,"polymer_id":"plasticdb:38","polymer_class":null,"mapping_status":"exact_alias"}
+{"label":"PHBV","n_records":8,"polymer_id":"plasticdb:36","polymer_class":null,"mapping_status":"exact_alias"}
+{"label":"PHBVH","n_records":2,"polymer_id":"plasticdb:45","polymer_class":null,"mapping_status":"exact_alias"}
+{"label":"PHO","n_records":15,"polymer_id":"plasticdb:37","polymer_class":null,"mapping_status":"exact_alias"}
+{"label":"PLA","n_records":477,"polymer_id":"plasticdb:20","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PLA Blend","n_records":39,"polymer_id":"plasticdb:22","polymer_class":null,"mapping_status":"exact_alias"}
+{"label":"PLA-b-PEG-b-PLA","n_records":7,"polymer_id":"plasticdb:146","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PLGA","n_records":2,"polymer_id":"plasticdb:77","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PLLA","n_records":62,"polymer_id":"plasticdb:78","polymer_class":"polyester","mapping_status":"exact_alias"}
+{"label":"PP","n_records":40,"polymer_id":"plasticdb:8","polymer_class":null,"mapping_status":"exact_alias"}
+{"label":"PS","n_records":10,"polymer_id":"plasticdb:9","polymer_class":null,"mapping_status":"exact_alias"}
+{"label":"PU","n_records":507,"polymer_id":"plasticdb:23","polymer_class":"polyurethane","mapping_status":"exact_alias"}
+{"label":"PU-ester","n_records":24,"polymer_id":"plasticdb:168","polymer_class":"polyurethane","mapping_status":"exact_alias"}
+{"label":"PU-ether","n_records":2,"polymer_id":"plasticdb:169","polymer_class":"polyurethane","mapping_status":"exact_alias"}
+{"label":"PVC","n_records":56,"polymer_id":"plasticdb:13","polymer_class":null,"mapping_status":"exact_alias"}
+{"label":"Poly(ethylene carbonate)","n_records":1,"polymer_id":"plasticdb:175","polymer_class":"polycarbonate","mapping_status":"exact_alias"}
+{"label":"other","n_records":877,"polymer_id":"unmapped:other","polymer_class":null,"mapping_status":"generic_other"}

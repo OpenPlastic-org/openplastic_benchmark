@@ -125,7 +125,7 @@ number (`Data 1.1` and `Data 1.2` are both `v1.0.1`; `Data 1.3` and `Data 2.0` a
 | Data 1.5 | `v0.2.0` | optimal pH | `data/dataset/ph/v0.2.0` | `v0.0.7` | Complete-source pH corpus: 1,983 optima, 21,443 comparisons. |
 | Data 1.6 | `v0.1.0` | degradation | `data/dataset/biodegradation/v0.1.0` | `v0.0.10` | Per-endpoint degradation measurements. |
 | Data 2.0 | `v0.0.1` (master) | unified | `data/master/v0.0.1` | `v0.0.11` | One paper/experiment/label database and one shared split. |
-| Data 2.1 | `v0.1.0` (master) | unified | `data/master/v0.1.0` | not released | Additive quality audit and feature enrichment; same labels and split, no scores yet. |
+| Data 2.1 | `v0.1.0` (master) | unified | `data/master/v0.1.0` | not released | Additive quality audit and feature enrichment; same labels and split, no scores yet. Full tree is a [release asset](https://github.com/OpenPlastic-org/openplastic_benchmark/releases/tag/data-2.1). |
 
 The machine-readable catalog of published datasets, including every alias, provenance
 pointer and file SHA, is the `datasets` array in [`releases.json`](releases.json).
@@ -323,6 +323,11 @@ deleted. No model has been retrained on it, so every leaderboard below still rep
 Data 2.0. See the [Data 2.1 README](data/master/v0.1.0/README.md) and
 [data audit](data/master/v0.1.0/reports/data_2_1_audit.md).
 
+The uncompressed tree is ~419 MB, so it is published as a compressed release asset
+rather than Git history. Restore it with
+`.venv/bin/python scripts/fetch_data_2_1.py`; the manifest, audit reports, feature
+schemas and shared split remain in the repository.
+
 v1.0.1 adds **1,489 supplementary PAZY assays** and removes nine exact duplicate
 OpenPlastic comparisons. The [combined evidence file](dataset/v1.0.1/combined.jsonl)
 contains **14,806 records**. PAZY assays are excluded from benchmark training and
@@ -459,7 +464,7 @@ committing.
 
 ```
 data/dataset/     historical datasets; Data 1.0-Data 1.6 keep their original paths
-data/master/      Data 2.0 unified master plus the additive Data 2.1 audit, views and shared split
+data/master/      Data 2.0 unified master plus the Data 2.1 manifest/audit (payload via release asset)
 data/features/    precomputed enzyme embeddings, keyed by enzyme_id
 data/splits/      frozen historical folds; the unified master uses its own shared split
 src/benchmark/    dataset loading, splitting, metrics, scoring, validation, evaluator

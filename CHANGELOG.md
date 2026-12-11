@@ -17,7 +17,10 @@ Datasets are now named chronologically, independent of benchmark release labels:
 Data 2.1 keeps the Data 2.0 labels, pair weights and shared split and adds recovered
 conditions, standardised identities, field-level provenance and sequence features. Its
 audit is in `data/master/v0.1.0/reports/data_2_1_audit.md`; no leaderboard has been
-rebuilt on it.
+rebuilt on it. The full 419 MB tree is published as `data-2.1-v0.1.0.tar.gz` on the
+[`data-2.1` release](https://github.com/OpenPlastic-org/openplastic_benchmark/releases/tag/data-2.1);
+`scripts/fetch_data_2_1.py` downloads, verifies and extracts it. Only the manifest,
+audit reports, feature schemas and shared split are committed.
 
 The labels are presentation names. Original versions, paths, aliases and file SHAs stay
 unchanged and are catalogued in `releases.json` together with the note needed to tell

@@ -1,0 +1,1489 @@
+{
+  "dataset_version": "v0.1.0",
+  "dataset_label": "Data 2.1",
+  "namespace": "master",
+  "created_utc": "2026-12-10T19:53:13Z",
+  "builder": "scripts/build_data_2_1.py",
+  "description": "Data 2.1 is an additive, quality-corrected and feature-enriched successor to Data 2.0. It preserves the frozen Data 2.0 master, recovers conditions from hash-verified raw PlasticDB tables and PAzY assays, standardises polymer and enzyme identities, audits duplicate and conflicting labels without deleting valid records, and keeps one shared paper-level split.",
+  "frozen_inputs": {
+    "data_2_0_master": "data/master/v0.0.1",
+    "data_2_0_label": "Data 2.0",
+    "plasticdb_raw": "data/raw/plasticdb/2026.48",
+    "plasticdb_raw_provenance": "OpenPlastic git commit 368a27f:dataset"
+  },
+  "sources": [
+    {
+      "role": "data_2.0_view:temperature",
+      "path": "data/master/v0.0.1/views/temperature/optimal_temperature.jsonl",
+      "sha256": "832b8fff1a06db86474e5d0be1a3d12d057234eae6658ba7e35008f81bdf5d63",
+      "bytes": 1479878
+    },
+    {
+      "role": "data_2.0_view:temperature",
+      "path": "data/master/v0.0.1/views/temperature/temperature_pairs.jsonl",
+      "sha256": "3fbb9601bacae7bc6b7e8d288ac52239309f65d03e154d4db10e6801f8763b07",
+      "bytes": 20263487
+    },
+    {
+      "role": "data_2.0_view:ph",
+      "path": "data/master/v0.0.1/views/ph/optimal_ph.jsonl",
+      "sha256": "5223017f3dd05a8b105e72e6e8cf7f456a5469bfcb3fa1999af88fdb8d57987e",
+      "bytes": 3817032
+    },
+    {
+      "role": "data_2.0_view:ph",
+      "path": "data/master/v0.0.1/views/ph/ph_pairs.jsonl",
+      "sha256": "770c617df71c5f13d392b41a92eecac5e8ff62755cd72db7417b84c797ecc7ea",
+      "bytes": 42386022
+    },
+    {
+      "role": "data_2.0_view:degradation",
+      "path": "data/master/v0.0.1/views/degradation/exclusions.jsonl",
+      "sha256": "464ce066c3c0f5fb6ce75a4d6491aa2ec0471848dd3f7399b6f9db11b8ba63bc",
+      "bytes": 684257
+    },
+    {
+      "role": "data_2.0_view:degradation",
+      "path": "data/master/v0.0.1/views/degradation/measurements.jsonl",
+      "sha256": "9a43220b2a6c5513f09729ad7e0a2956b069db8f2fcaf8f7d29de479904b042e",
+      "bytes": 6103488
+    },
+    {
+      "role": "data_2.0",
+      "path": "data/master/v0.0.1/metadata.json",
+      "sha256": "24ad0627cd7e816c129ab92afc42c7ecd5bae86a6b41743ea834deef8c19dd0a",
+      "bytes": 7920
+    },
+    {
+      "role": "data_2.0",
+      "path": "data/master/v0.0.1/database/papers.jsonl",
+      "sha256": "21aae971e5245055ff6e421df76ae879f5d6ce8806238360370eb6e678946c33",
+      "bytes": 577579
+    },
+    {
+      "role": "data_2.0",
+      "path": "data/master/v0.0.1/database/experiments.jsonl",
+      "sha256": "af11384bf393198d82b86ba718d361b91d58403e09131ac19982588109ed6d87",
+      "bytes": 5281413
+    },
+    {
+      "role": "data_2.0",
+      "path": "data/master/v0.0.1/database/labels.jsonl",
+      "sha256": "1898bc607049a6901d33f501e35bf107731a23035f70b362469f90cc4bd7a00e",
+      "bytes": 42243888
+    },
+    {
+      "role": "data_2.0",
+      "path": "data/master/v0.0.1/database/evidence.jsonl",
+      "sha256": "1b24643f326d1d5c884b91302c574cf017661611114c7eefe547b9fbaf175e2e",
+      "bytes": 43819807
+    },
+    {
+      "role": "data_2.0",
+      "path": "data/master/v0.0.1/splits/cross_paper.json",
+      "sha256": "d96e0d5ded4ed2867c025e96a1af56dd2873e1fbe6f14726ded9d415ff9d1155",
+      "bytes": 51991
+    },
+    {
+      "role": "plasticdb_raw",
+      "path": "data/raw/plasticdb/2026.48/experiments.csv",
+      "sha256": "5f9adcd04c5bbb9bc158f75ab729303f8b9548d7aadee2ffb844ef68a5786a49",
+      "bytes": 47392009
+    },
+    {
+      "role": "plasticdb_raw",
+      "path": "data/raw/plasticdb/2026.48/interactions.csv",
+      "sha256": "dccbe6f9d988980b8ed2b795bf2910bf8a62b29e85a22b9948b60df95daaa38f",
+      "bytes": 1286049
+    },
+    {
+      "role": "plasticdb_raw",
+      "path": "data/raw/plasticdb/2026.48/observations.csv",
+      "sha256": "2e3644a8c7ebe553afbf36a7bc553e3dca36b1ed25c56464fc96562536dc92f0",
+      "bytes": 29335804
+    },
+    {
+      "role": "plasticdb_raw",
+      "path": "data/raw/plasticdb/2026.48/plastics.csv",
+      "sha256": "4366bb08d90f5842565dd77958cc771355dafc348be965281eb78aeb6994b03f",
+      "bytes": 18307
+    },
+    {
+      "role": "plasticdb_raw",
+      "path": "data/raw/plasticdb/2026.48/protein_variants.csv",
+      "sha256": "af4a2af5f5dd805d96f6c8a773e30bfa7ed17b9da508b3bb5091ab2bdc3f978c",
+      "bytes": 4477709
+    },
+    {
+      "role": "plasticdb_raw",
+      "path": "data/raw/plasticdb/2026.48/proteins.csv",
+      "sha256": "b7f21b744216564ef6798163dd915985239fa1b7fde0842105ff7f96744299de",
+      "bytes": 7024027
+    },
+    {
+      "role": "plasticdb_raw",
+      "path": "data/raw/plasticdb/2026.48/references.csv",
+      "sha256": "5aa7938627b2ca083cb9b48f9ed81277c89c74ad54bfe2f8a2d88bba005369ea",
+      "bytes": 822520
+    },
+    {
+      "role": "pazy_assays",
+      "path": "data/dataset/ph/v0.2.0/ph_assays.jsonl",
+      "sha256": "9bae12657293519f06d29fbb44cd0f2ec7613c27a8c668ba13a4e880ce26a9e8",
+      "bytes": 25077068
+    },
+    {
+      "role": "pazy_series_v2",
+      "path": "data/dataset/pazy_openplastic_candidate/pazy_series_labels_v2.json",
+      "sha256": "235f226373f6f46c8651babdc9eb3f7af76777cc3e0ca7ade29e410d122fb2a7",
+      "bytes": 1233273
+    },
+    {
+      "role": "enzyme_embeddings",
+      "path": "data/features/enzyme_embeddings.parquet",
+      "sha256": "715f7a636c40bb1fe89520048f4bc4936c4034128f3a5952ff2d8fb492befa81",
+      "bytes": 285329
+    }
+  ],
+  "counts": {
+    "papers": 1148,
+    "papers_with_doi": 615,
+    "papers_without_doi": 533,
+    "label_records": 42397,
+    "evidence_records": 64224,
+    "experiments": 5766,
+    "view_records": {
+      "views/temperature/optimal_temperature.jsonl": 925,
+      "views/temperature/temperature_pairs.jsonl": 12803,
+      "views/ph/optimal_ph.jsonl": 1983,
+      "views/ph/ph_pairs.jsonl": 21443,
+      "views/degradation/measurements.jsonl": 5243,
+      "views/degradation/exclusions.jsonl": 7016
+    },
+    "tasks": {
+      "temperature": {
+        "before_records": 13728,
+        "after_records": 13728,
+        "excluded_records": 0,
+        "before_papers": 394,
+        "after_papers": 394,
+        "record_types_before": {
+          "temperature_optimum": 925,
+          "temperature_pair": 12803
+        },
+        "record_types_after": {
+          "temperature_optimum": 925,
+          "temperature_pair": 12803
+        },
+        "exclusion_reasons": {},
+        "candidate_duplicate_records": 38,
+        "candidate_conflicting_records": 112,
+        "boundary_records": 56,
+        "records_with_experimental_conditions": 13728,
+        "provenance_fields": 41184,
+        "feature_fields_with_provenance": 53739,
+        "label_validation_before": {
+          "records": 13728,
+          "optima": 925,
+          "pairs": 12803,
+          "flags": {},
+          "optimum_value_min": 4.4,
+          "optimum_value_max": 90.0,
+          "optimum_distinct_values": 45,
+          "missing_optimum_value": 0,
+          "boundary_optima": 0,
+          "pair_endpoint_optima": 0,
+          "interior_optima": 0,
+          "unknown_range_optima": 0,
+          "off_grid_optima": 270,
+          "off_grid_pair_values": 4436,
+          "missing_pair_value": 0,
+          "invalid_pair_preference": 0
+        },
+        "label_validation_after": {
+          "records": 13728,
+          "optima": 925,
+          "pairs": 12803,
+          "flags": {
+            "boundary_optimum": 56,
+            "candidate_conflicting_optimum": 28,
+            "candidate_conflicting_pair": 84,
+            "candidate_duplicate_context": 38,
+            "pair_endpoint_optimum": 35
+          },
+          "optimum_value_min": 4.4,
+          "optimum_value_max": 90.0,
+          "optimum_distinct_values": 45,
+          "missing_optimum_value": 0,
+          "boundary_optima": 56,
+          "pair_endpoint_optima": 35,
+          "interior_optima": 549,
+          "unknown_range_optima": 285,
+          "off_grid_optima": 270,
+          "off_grid_pair_values": 4436,
+          "missing_pair_value": 0,
+          "invalid_pair_preference": 0
+        },
+        "feature_coverage_before": {
+          "enzyme_sequence": {
+            "n": 12899,
+            "of": 13728,
+            "missing": 829,
+            "fraction": 0.9396
+          },
+          "sequence_embedding": {
+            "n": 12899,
+            "of": 13728,
+            "missing": 829,
+            "fraction": 0.9396
+          },
+          "polymer_class": {
+            "n": 0,
+            "of": 13728,
+            "missing": 13728,
+            "fraction": 0.0
+          },
+          "polymer_kind": {
+            "n": 0,
+            "of": 13728,
+            "missing": 13728,
+            "fraction": 0.0
+          },
+          "polymer_mw_da": {
+            "n": 0,
+            "of": 13728,
+            "missing": 13728,
+            "fraction": 0.0
+          },
+          "crystallinity_pct": {
+            "n": 0,
+            "of": 13728,
+            "missing": 13728,
+            "fraction": 0.0
+          },
+          "temperature_c": {
+            "n": 0,
+            "of": 13728,
+            "missing": 13728,
+            "fraction": 0.0
+          },
+          "ph": {
+            "n": 12364,
+            "of": 13728,
+            "missing": 1364,
+            "fraction": 0.9006
+          },
+          "log_time_h": {
+            "n": 12536,
+            "of": 13728,
+            "missing": 1192,
+            "fraction": 0.9132
+          },
+          "buffer": {
+            "n": 0,
+            "of": 13728,
+            "missing": 13728,
+            "fraction": 0.0
+          },
+          "substrate_form": {
+            "n": 13311,
+            "of": 13728,
+            "missing": 417,
+            "fraction": 0.9696
+          },
+          "seq_len": {
+            "n": 12899,
+            "of": 13728,
+            "missing": 829,
+            "fraction": 0.9396
+          },
+          "molecular_weight_da": {
+            "n": 0,
+            "of": 13728,
+            "missing": 13728,
+            "fraction": 0.0
+          },
+          "gravy": {
+            "n": 0,
+            "of": 13728,
+            "missing": 13728,
+            "fraction": 0.0
+          },
+          "isoelectric_point": {
+            "n": 0,
+            "of": 13728,
+            "missing": 13728,
+            "fraction": 0.0
+          },
+          "net_charge_ph7": {
+            "n": 0,
+            "of": 13728,
+            "missing": 13728,
+            "fraction": 0.0
+          },
+          "aromaticity": {
+            "n": 0,
+            "of": 13728,
+            "missing": 13728,
+            "fraction": 0.0
+          },
+          "aliphatic_index": {
+            "n": 0,
+            "of": 13728,
+            "missing": 13728,
+            "fraction": 0.0
+          }
+        },
+        "feature_coverage_after": {
+          "enzyme_sequence": {
+            "n": 13147,
+            "of": 13728,
+            "missing": 581,
+            "fraction": 0.9577
+          },
+          "sequence_embedding": {
+            "n": 12958,
+            "of": 13728,
+            "missing": 770,
+            "fraction": 0.9439
+          },
+          "polymer_class": {
+            "n": 13227,
+            "of": 13728,
+            "missing": 501,
+            "fraction": 0.9635
+          },
+          "polymer_kind": {
+            "n": 1107,
+            "of": 13728,
+            "missing": 12621,
+            "fraction": 0.0806
+          },
+          "polymer_mw_da": {
+            "n": 0,
+            "of": 13728,
+            "missing": 13728,
+            "fraction": 0.0
+          },
+          "crystallinity_pct": {
+            "n": 8516,
+            "of": 13728,
+            "missing": 5212,
+            "fraction": 0.6203
+          },
+          "temperature_c": {
+            "n": 0,
+            "of": 13728,
+            "missing": 13728,
+            "fraction": 0.0
+          },
+          "ph": {
+            "n": 12775,
+            "of": 13728,
+            "missing": 953,
+            "fraction": 0.9306
+          },
+          "log_time_h": {
+            "n": 12932,
+            "of": 13728,
+            "missing": 796,
+            "fraction": 0.942
+          },
+          "buffer": {
+            "n": 411,
+            "of": 13728,
+            "missing": 13317,
+            "fraction": 0.0299
+          },
+          "substrate_form": {
+            "n": 13722,
+            "of": 13728,
+            "missing": 6,
+            "fraction": 0.9996
+          },
+          "seq_len": {
+            "n": 13147,
+            "of": 13728,
+            "missing": 581,
+            "fraction": 0.9577
+          },
+          "molecular_weight_da": {
+            "n": 13147,
+            "of": 13728,
+            "missing": 581,
+            "fraction": 0.9577
+          },
+          "gravy": {
+            "n": 13147,
+            "of": 13728,
+            "missing": 581,
+            "fraction": 0.9577
+          },
+          "isoelectric_point": {
+            "n": 13147,
+            "of": 13728,
+            "missing": 581,
+            "fraction": 0.9577
+          },
+          "net_charge_ph7": {
+            "n": 13147,
+            "of": 13728,
+            "missing": 581,
+            "fraction": 0.9577
+          },
+          "aromaticity": {
+            "n": 13147,
+            "of": 13728,
+            "missing": 581,
+            "fraction": 0.9577
+          },
+          "aliphatic_index": {
+            "n": 13147,
+            "of": 13728,
+            "missing": 581,
+            "fraction": 0.9577
+          }
+        },
+        "missingness_after": {
+          "enzyme_sequence": 581,
+          "sequence_embedding": 770,
+          "polymer_class": 501,
+          "polymer_kind": 12621,
+          "polymer_mw_da": 13728,
+          "crystallinity_pct": 5212,
+          "temperature_c": 13728,
+          "ph": 953,
+          "log_time_h": 796,
+          "buffer": 13317,
+          "substrate_form": 6,
+          "seq_len": 581,
+          "molecular_weight_da": 581,
+          "gravy": 581,
+          "isoelectric_point": 581,
+          "net_charge_ph7": 581,
+          "aromaticity": 581,
+          "aliphatic_index": 581
+        },
+        "boundary_optima": 56,
+        "condition_paper_confounded": 0
+      },
+      "ph": {
+        "before_records": 23426,
+        "after_records": 23426,
+        "excluded_records": 0,
+        "before_papers": 301,
+        "after_papers": 301,
+        "record_types_before": {
+          "ph_optimum": 1983,
+          "ph_pair": 21443
+        },
+        "record_types_after": {
+          "ph_optimum": 1983,
+          "ph_pair": 21443
+        },
+        "exclusion_reasons": {},
+        "candidate_duplicate_records": 0,
+        "candidate_conflicting_records": 4,
+        "boundary_records": 838,
+        "records_with_experimental_conditions": 23426,
+        "provenance_fields": 70278,
+        "feature_fields_with_provenance": 91077,
+        "label_validation_before": {
+          "records": 23426,
+          "optima": 1983,
+          "pairs": 21443,
+          "flags": {},
+          "optimum_value_min": 2.5,
+          "optimum_value_max": 11.0,
+          "optimum_distinct_values": 35,
+          "missing_optimum_value": 0,
+          "boundary_optima": 0,
+          "pair_endpoint_optima": 0,
+          "interior_optima": 0,
+          "unknown_range_optima": 0,
+          "missing_pair_value": 0,
+          "invalid_pair_preference": 0
+        },
+        "label_validation_after": {
+          "records": 23426,
+          "optima": 1983,
+          "pairs": 21443,
+          "flags": {
+            "boundary_optimum": 838,
+            "candidate_conflicting_optimum": 4,
+            "pair_endpoint_optimum": 17,
+            "readout_direction_disagreement": 1827
+          },
+          "optimum_value_min": 2.5,
+          "optimum_value_max": 11.0,
+          "optimum_distinct_values": 35,
+          "missing_optimum_value": 0,
+          "boundary_optima": 838,
+          "pair_endpoint_optima": 17,
+          "interior_optima": 762,
+          "unknown_range_optima": 366,
+          "missing_pair_value": 0,
+          "invalid_pair_preference": 0
+        },
+        "feature_coverage_before": {
+          "enzyme_sequence": {
+            "n": 20138,
+            "of": 23426,
+            "missing": 3288,
+            "fraction": 0.8596
+          },
+          "sequence_embedding": {
+            "n": 17335,
+            "of": 23426,
+            "missing": 6091,
+            "fraction": 0.74
+          },
+          "polymer_class": {
+            "n": 0,
+            "of": 23426,
+            "missing": 23426,
+            "fraction": 0.0
+          },
+          "polymer_kind": {
+            "n": 0,
+            "of": 23426,
+            "missing": 23426,
+            "fraction": 0.0
+          },
+          "polymer_mw_da": {
+            "n": 0,
+            "of": 23426,
+            "missing": 23426,
+            "fraction": 0.0
+          },
+          "crystallinity_pct": {
+            "n": 0,
+            "of": 23426,
+            "missing": 23426,
+            "fraction": 0.0
+          },
+          "temperature_c": {
+            "n": 0,
+            "of": 23426,
+            "missing": 23426,
+            "fraction": 0.0
+          },
+          "ph": {
+            "n": 0,
+            "of": 23426,
+            "missing": 23426,
+            "fraction": 0.0
+          },
+          "log_time_h": {
+            "n": 22452,
+            "of": 23426,
+            "missing": 974,
+            "fraction": 0.9584
+          },
+          "buffer": {
+            "n": 19452,
+            "of": 23426,
+            "missing": 3974,
+            "fraction": 0.8304
+          },
+          "substrate_form": {
+            "n": 23294,
+            "of": 23426,
+            "missing": 132,
+            "fraction": 0.9944
+          },
+          "seq_len": {
+            "n": 20138,
+            "of": 23426,
+            "missing": 3288,
+            "fraction": 0.8596
+          },
+          "molecular_weight_da": {
+            "n": 0,
+            "of": 23426,
+            "missing": 23426,
+            "fraction": 0.0
+          },
+          "gravy": {
+            "n": 0,
+            "of": 23426,
+            "missing": 23426,
+            "fraction": 0.0
+          },
+          "isoelectric_point": {
+            "n": 0,
+            "of": 23426,
+            "missing": 23426,
+            "fraction": 0.0
+          },
+          "net_charge_ph7": {
+            "n": 0,
+            "of": 23426,
+            "missing": 23426,
+            "fraction": 0.0
+          },
+          "aromaticity": {
+            "n": 0,
+            "of": 23426,
+            "missing": 23426,
+            "fraction": 0.0
+          },
+          "aliphatic_index": {
+            "n": 0,
+            "of": 23426,
+            "missing": 23426,
+            "fraction": 0.0
+          }
+        },
+        "feature_coverage_after": {
+          "enzyme_sequence": {
+            "n": 20138,
+            "of": 23426,
+            "missing": 3288,
+            "fraction": 0.8596
+          },
+          "sequence_embedding": {
+            "n": 19189,
+            "of": 23426,
+            "missing": 4237,
+            "fraction": 0.8191
+          },
+          "polymer_class": {
+            "n": 22676,
+            "of": 23426,
+            "missing": 750,
+            "fraction": 0.968
+          },
+          "polymer_kind": {
+            "n": 916,
+            "of": 23426,
+            "missing": 22510,
+            "fraction": 0.0391
+          },
+          "polymer_mw_da": {
+            "n": 0,
+            "of": 23426,
+            "missing": 23426,
+            "fraction": 0.0
+          },
+          "crystallinity_pct": {
+            "n": 18779,
+            "of": 23426,
+            "missing": 4647,
+            "fraction": 0.8016
+          },
+          "temperature_c": {
+            "n": 22881,
+            "of": 23426,
+            "missing": 545,
+            "fraction": 0.9767
+          },
+          "ph": {
+            "n": 0,
+            "of": 23426,
+            "missing": 23426,
+            "fraction": 0.0
+          },
+          "log_time_h": {
+            "n": 22452,
+            "of": 23426,
+            "missing": 974,
+            "fraction": 0.9584
+          },
+          "buffer": {
+            "n": 19452,
+            "of": 23426,
+            "missing": 3974,
+            "fraction": 0.8304
+          },
+          "substrate_form": {
+            "n": 23294,
+            "of": 23426,
+            "missing": 132,
+            "fraction": 0.9944
+          },
+          "seq_len": {
+            "n": 20138,
+            "of": 23426,
+            "missing": 3288,
+            "fraction": 0.8596
+          },
+          "molecular_weight_da": {
+            "n": 20138,
+            "of": 23426,
+            "missing": 3288,
+            "fraction": 0.8596
+          },
+          "gravy": {
+            "n": 20138,
+            "of": 23426,
+            "missing": 3288,
+            "fraction": 0.8596
+          },
+          "isoelectric_point": {
+            "n": 20138,
+            "of": 23426,
+            "missing": 3288,
+            "fraction": 0.8596
+          },
+          "net_charge_ph7": {
+            "n": 20138,
+            "of": 23426,
+            "missing": 3288,
+            "fraction": 0.8596
+          },
+          "aromaticity": {
+            "n": 20138,
+            "of": 23426,
+            "missing": 3288,
+            "fraction": 0.8596
+          },
+          "aliphatic_index": {
+            "n": 20138,
+            "of": 23426,
+            "missing": 3288,
+            "fraction": 0.8596
+          }
+        },
+        "missingness_after": {
+          "enzyme_sequence": 3288,
+          "sequence_embedding": 4237,
+          "polymer_class": 750,
+          "polymer_kind": 22510,
+          "polymer_mw_da": 23426,
+          "crystallinity_pct": 4647,
+          "temperature_c": 545,
+          "ph": 23426,
+          "log_time_h": 974,
+          "buffer": 3974,
+          "substrate_form": 132,
+          "seq_len": 3288,
+          "molecular_weight_da": 3288,
+          "gravy": 3288,
+          "isoelectric_point": 3288,
+          "net_charge_ph7": 3288,
+          "aromaticity": 3288,
+          "aliphatic_index": 3288
+        },
+        "boundary_optima": 838,
+        "condition_paper_confounded": 0
+      },
+      "degradation": {
+        "before_records": 5243,
+        "after_records": 5243,
+        "excluded_records": 0,
+        "before_papers": 241,
+        "after_papers": 241,
+        "record_types_before": {
+          "degradation_measurement": 5243
+        },
+        "record_types_after": {
+          "degradation_measurement": 5243
+        },
+        "exclusion_reasons": {},
+        "candidate_duplicate_records": 0,
+        "candidate_conflicting_records": 0,
+        "boundary_records": 794,
+        "records_with_experimental_conditions": 5243,
+        "provenance_fields": 15729,
+        "feature_fields_with_provenance": 29857,
+        "label_validation_before": {
+          "records": 5243,
+          "optima": 0,
+          "pairs": 0,
+          "flags": {},
+          "value_min": 0.0,
+          "value_max": 100.0,
+          "missing_values": 0,
+          "out_of_range_values": 0,
+          "zero_or_hundred_values": 794,
+          "endpoints": {
+            "conversion_percent": 1310,
+            "depolymerization_percent": 1782,
+            "mass_loss_percent": 2151
+          },
+          "endpoint_stats": {
+            "conversion_percent": {
+              "records": 1310,
+              "missing": 0,
+              "out_of_range": 0,
+              "zero_or_hundred": 648
+            },
+            "depolymerization_percent": {
+              "records": 1782,
+              "missing": 0,
+              "out_of_range": 0,
+              "zero_or_hundred": 58
+            },
+            "mass_loss_percent": {
+              "records": 2151,
+              "missing": 0,
+              "out_of_range": 0,
+              "zero_or_hundred": 88
+            }
+          }
+        },
+        "label_validation_after": {
+          "records": 5243,
+          "optima": 0,
+          "pairs": 0,
+          "flags": {
+            "boundary_value": 794,
+            "possible_replicate_measurement": 924
+          },
+          "value_min": 0.0,
+          "value_max": 100.0,
+          "missing_values": 0,
+          "out_of_range_values": 0,
+          "zero_or_hundred_values": 794,
+          "endpoints": {
+            "conversion_percent": 1310,
+            "depolymerization_percent": 1782,
+            "mass_loss_percent": 2151
+          },
+          "endpoint_stats": {
+            "conversion_percent": {
+              "records": 1310,
+              "missing": 0,
+              "out_of_range": 0,
+              "zero_or_hundred": 648
+            },
+            "depolymerization_percent": {
+              "records": 1782,
+              "missing": 0,
+              "out_of_range": 0,
+              "zero_or_hundred": 58
+            },
+            "mass_loss_percent": {
+              "records": 2151,
+              "missing": 0,
+              "out_of_range": 0,
+              "zero_or_hundred": 88
+            }
+          }
+        },
+        "endpoints_before": {
+          "conversion_percent": 1310,
+          "depolymerization_percent": 1782,
+          "mass_loss_percent": 2151
+        },
+        "endpoints_after": {
+          "conversion_percent": 1310,
+          "depolymerization_percent": 1782,
+          "mass_loss_percent": 2151
+        },
+        "feature_coverage_before": {
+          "enzyme_sequence": {
+            "n": 5243,
+            "of": 5243,
+            "missing": 0,
+            "fraction": 1.0
+          },
+          "sequence_embedding": {
+            "n": 2323,
+            "of": 5243,
+            "missing": 2920,
+            "fraction": 0.4431
+          },
+          "polymer_class": {
+            "n": 0,
+            "of": 5243,
+            "missing": 5243,
+            "fraction": 0.0
+          },
+          "polymer_kind": {
+            "n": 0,
+            "of": 5243,
+            "missing": 5243,
+            "fraction": 0.0
+          },
+          "polymer_mw_da": {
+            "n": 0,
+            "of": 5243,
+            "missing": 5243,
+            "fraction": 0.0
+          },
+          "crystallinity_pct": {
+            "n": 0,
+            "of": 5243,
+            "missing": 5243,
+            "fraction": 0.0
+          },
+          "temperature_c": {
+            "n": 0,
+            "of": 5243,
+            "missing": 5243,
+            "fraction": 0.0
+          },
+          "ph": {
+            "n": 0,
+            "of": 5243,
+            "missing": 5243,
+            "fraction": 0.0
+          },
+          "log_time_h": {
+            "n": 0,
+            "of": 5243,
+            "missing": 5243,
+            "fraction": 0.0
+          },
+          "buffer": {
+            "n": 0,
+            "of": 5243,
+            "missing": 5243,
+            "fraction": 0.0
+          },
+          "substrate_form": {
+            "n": 0,
+            "of": 5243,
+            "missing": 5243,
+            "fraction": 0.0
+          },
+          "seq_len": {
+            "n": 0,
+            "of": 5243,
+            "missing": 5243,
+            "fraction": 0.0
+          },
+          "molecular_weight_da": {
+            "n": 0,
+            "of": 5243,
+            "missing": 5243,
+            "fraction": 0.0
+          },
+          "gravy": {
+            "n": 0,
+            "of": 5243,
+            "missing": 5243,
+            "fraction": 0.0
+          },
+          "isoelectric_point": {
+            "n": 0,
+            "of": 5243,
+            "missing": 5243,
+            "fraction": 0.0
+          },
+          "net_charge_ph7": {
+            "n": 0,
+            "of": 5243,
+            "missing": 5243,
+            "fraction": 0.0
+          },
+          "aromaticity": {
+            "n": 0,
+            "of": 5243,
+            "missing": 5243,
+            "fraction": 0.0
+          },
+          "aliphatic_index": {
+            "n": 0,
+            "of": 5243,
+            "missing": 5243,
+            "fraction": 0.0
+          }
+        },
+        "feature_coverage_after": {
+          "enzyme_sequence": {
+            "n": 5243,
+            "of": 5243,
+            "missing": 0,
+            "fraction": 1.0
+          },
+          "sequence_embedding": {
+            "n": 4403,
+            "of": 5243,
+            "missing": 840,
+            "fraction": 0.8398
+          },
+          "polymer_class": {
+            "n": 5050,
+            "of": 5243,
+            "missing": 193,
+            "fraction": 0.9632
+          },
+          "polymer_kind": {
+            "n": 844,
+            "of": 5243,
+            "missing": 4399,
+            "fraction": 0.161
+          },
+          "polymer_mw_da": {
+            "n": 887,
+            "of": 5243,
+            "missing": 4356,
+            "fraction": 0.1692
+          },
+          "crystallinity_pct": {
+            "n": 3331,
+            "of": 5243,
+            "missing": 1912,
+            "fraction": 0.6353
+          },
+          "temperature_c": {
+            "n": 5090,
+            "of": 5243,
+            "missing": 153,
+            "fraction": 0.9708
+          },
+          "ph": {
+            "n": 4697,
+            "of": 5243,
+            "missing": 546,
+            "fraction": 0.8959
+          },
+          "log_time_h": {
+            "n": 5134,
+            "of": 5243,
+            "missing": 109,
+            "fraction": 0.9792
+          },
+          "buffer": {
+            "n": 2041,
+            "of": 5243,
+            "missing": 3202,
+            "fraction": 0.3893
+          },
+          "substrate_form": {
+            "n": 5219,
+            "of": 5243,
+            "missing": 24,
+            "fraction": 0.9954
+          },
+          "seq_len": {
+            "n": 5243,
+            "of": 5243,
+            "missing": 0,
+            "fraction": 1.0
+          },
+          "molecular_weight_da": {
+            "n": 5243,
+            "of": 5243,
+            "missing": 0,
+            "fraction": 1.0
+          },
+          "gravy": {
+            "n": 5243,
+            "of": 5243,
+            "missing": 0,
+            "fraction": 1.0
+          },
+          "isoelectric_point": {
+            "n": 5243,
+            "of": 5243,
+            "missing": 0,
+            "fraction": 1.0
+          },
+          "net_charge_ph7": {
+            "n": 5243,
+            "of": 5243,
+            "missing": 0,
+            "fraction": 1.0
+          },
+          "aromaticity": {
+            "n": 5243,
+            "of": 5243,
+            "missing": 0,
+            "fraction": 1.0
+          },
+          "aliphatic_index": {
+            "n": 5243,
+            "of": 5243,
+            "missing": 0,
+            "fraction": 1.0
+          }
+        },
+        "missingness_after": {
+          "enzyme_sequence": 0,
+          "sequence_embedding": 840,
+          "polymer_class": 193,
+          "polymer_kind": 4399,
+          "polymer_mw_da": 4356,
+          "crystallinity_pct": 1912,
+          "temperature_c": 153,
+          "ph": 546,
+          "log_time_h": 109,
+          "buffer": 3202,
+          "substrate_form": 24,
+          "seq_len": 0,
+          "molecular_weight_da": 0,
+          "gravy": 0,
+          "isoelectric_point": 0,
+          "net_charge_ph7": 0,
+          "aromaticity": 0,
+          "aliphatic_index": 0
+        },
+        "boundary_optima": 0,
+        "condition_paper_confounded": 0
+      }
+    },
+    "shared_split_papers": 554,
+    "shared_split_repeats": 3,
+    "shared_split_folds": 5
+  },
+  "data_quality": {
+    "duplicates": {
+      "policy": "candidate duplicates and conflicts are flagged, not dropped: the available provenance cannot distinguish an independent replicate from a repeated extraction, so deleting records would remove valid task labels",
+      "candidate_duplicate_groups": 19,
+      "candidate_duplicate_records": 38,
+      "candidate_conflict_groups": 55,
+      "candidate_conflict_records": 116,
+      "readout_direction_disagreement_groups": 908,
+      "degradation_possible_replicate_groups": 211,
+      "experiments_with_weight_sum_above_one": 1532,
+      "weight_sum_anomaly_examples": {
+        "ph:plasticdb:interaction_000405": {
+          "n_pairs": 2,
+          "weight_sum": 2.0
+        },
+        "ph:plasticdb:interaction_002394": {
+          "n_pairs": 6,
+          "weight_sum": 1.999998
+        },
+        "ph:plasticdb:interaction_002396": {
+          "n_pairs": 9,
+          "weight_sum": 2.000001
+        },
+        "ph:plasticdb:interaction_002399": {
+          "n_pairs": 10,
+          "weight_sum": 2.0
+        },
+        "ph:plasticdb:interaction_002403": {
+          "n_pairs": 6,
+          "weight_sum": 1.999998
+        },
+        "ph:plasticdb:interaction_002406": {
+          "n_pairs": 6,
+          "weight_sum": 1.999998
+        },
+        "ph:plasticdb:interaction_002411": {
+          "n_pairs": 10,
+          "weight_sum": 2.0
+        },
+        "ph:plasticdb:interaction_002412": {
+          "n_pairs": 6,
+          "weight_sum": 1.999998
+        },
+        "ph:plasticdb:interaction_002413": {
+          "n_pairs": 12,
+          "weight_sum": 2.000004
+        },
+        "ph:plasticdb:interaction_002425": {
+          "n_pairs": 15,
+          "weight_sum": 3.000003
+        }
+      }
+    },
+    "conflicts": 55,
+    "condition_confounding": {
+      "temperature.temperature_c": {
+        "n": 0,
+        "n_papers": 0
+      },
+      "temperature.ph": {
+        "n": 12775,
+        "coverage": 0.9306,
+        "n_papers": 334,
+        "papers_single_valued": 288,
+        "papers_single_valued_fraction": 0.8623
+      },
+      "temperature.time_h": {
+        "n": 12932,
+        "coverage": 0.942,
+        "n_papers": 321,
+        "papers_single_valued": 232,
+        "papers_single_valued_fraction": 0.7227
+      },
+      "temperature.buffer": {
+        "n": 411,
+        "coverage": 0.0299,
+        "n_papers": 12,
+        "papers_single_valued": 10,
+        "papers_single_valued_fraction": 0.8333
+      },
+      "temperature.substrate_form": {
+        "n": 13722,
+        "coverage": 0.9996,
+        "n_papers": 392,
+        "papers_single_valued": 312,
+        "papers_single_valued_fraction": 0.7959
+      },
+      "temperature.crystallinity_pct": {
+        "n": 8516,
+        "coverage": 0.6203,
+        "n_papers": 96,
+        "papers_single_valued": 72,
+        "papers_single_valued_fraction": 0.75
+      },
+      "temperature.polymer_mw_da": {
+        "n": 0,
+        "n_papers": 0
+      },
+      "ph.temperature_c": {
+        "n": 22881,
+        "coverage": 0.9767,
+        "n_papers": 246,
+        "papers_single_valued": 206,
+        "papers_single_valued_fraction": 0.8374
+      },
+      "ph.ph": {
+        "n": 0,
+        "n_papers": 0
+      },
+      "ph.time_h": {
+        "n": 22452,
+        "coverage": 0.9584,
+        "n_papers": 215,
+        "papers_single_valued": 191,
+        "papers_single_valued_fraction": 0.8884
+      },
+      "ph.buffer": {
+        "n": 19452,
+        "coverage": 0.8304,
+        "n_papers": 56,
+        "papers_single_valued": 40,
+        "papers_single_valued_fraction": 0.7143
+      },
+      "ph.substrate_form": {
+        "n": 23294,
+        "coverage": 0.9944,
+        "n_papers": 299,
+        "papers_single_valued": 264,
+        "papers_single_valued_fraction": 0.8829
+      },
+      "ph.crystallinity_pct": {
+        "n": 18779,
+        "coverage": 0.8016,
+        "n_papers": 45,
+        "papers_single_valued": 36,
+        "papers_single_valued_fraction": 0.8
+      },
+      "ph.polymer_mw_da": {
+        "n": 0,
+        "n_papers": 0
+      },
+      "degradation.temperature_c": {
+        "n": 5090,
+        "coverage": 0.9708,
+        "n_papers": 226,
+        "papers_single_valued": 162,
+        "papers_single_valued_fraction": 0.7168
+      },
+      "degradation.ph": {
+        "n": 4697,
+        "coverage": 0.8959,
+        "n_papers": 206,
+        "papers_single_valued": 179,
+        "papers_single_valued_fraction": 0.8689
+      },
+      "degradation.time_h": {
+        "n": 5138,
+        "coverage": 0.98,
+        "n_papers": 237,
+        "papers_single_valued": 139,
+        "papers_single_valued_fraction": 0.5865
+      },
+      "degradation.buffer": {
+        "n": 2041,
+        "coverage": 0.3893,
+        "n_papers": 49,
+        "papers_single_valued": 40,
+        "papers_single_valued_fraction": 0.8163
+      },
+      "degradation.substrate_form": {
+        "n": 5219,
+        "coverage": 0.9954,
+        "n_papers": 239,
+        "papers_single_valued": 187,
+        "papers_single_valued_fraction": 0.7824
+      },
+      "degradation.crystallinity_pct": {
+        "n": 3331,
+        "coverage": 0.6353,
+        "n_papers": 100,
+        "papers_single_valued": 56,
+        "papers_single_valued_fraction": 0.56
+      },
+      "degradation.polymer_mw_da": {
+        "n": 887,
+        "coverage": 0.1692,
+        "n_papers": 75,
+        "papers_single_valued": 51,
+        "papers_single_valued_fraction": 0.68
+      }
+    },
+    "unresolved": {
+      "papers_without_doi": 533,
+      "papers_without_doi_scope": "533 evidence-only PAzY pH/activity papers (paper_0003-paper_1665) have no DOI in any available source; they remain evidence-only and no label was invented for them",
+      "unmapped_polymer_labels": {
+        "other": 1
+      },
+      "temperature_records_without_sequence": 581,
+      "ph_records_without_sequence": 3288,
+      "degradation_records_without_embedding": 840,
+      "conversion_paper_dependence": "conversion is dominated by paper_0205; see endpoints_after",
+      "plasticdb_conditions": "recovered from the hash-verified 2026.48 CSV release",
+      "temperature_ph_polymer_mw": "molecular weight is not recoverable for the temperature and pH views because the Data 2.0 master does not carry an observation-level PlasticDB key",
+      "polymer_kind": "kind is present only when PlasticDB supplies it or the polymer label contains an explicit blend/copolymer/oligomer suffix; missing kind is not guessed",
+      "off_grid_temperature_optima": "reported optima outside 20-90 C are retained; predictions are still scored on the frozen grid with a 5 C tolerance",
+      "condition_fields_below_50pct": {
+        "temperature.buffer": 0.0299,
+        "degradation.buffer": 0.3893,
+        "degradation.polymer_mw_da": 0.1692
+      },
+      "candidate_conflicts_retained": 116
+    },
+    "evidence_only_review": {
+      "n_evidence_only_papers": 594,
+      "n_with_evidence": 594,
+      "n_with_doi": 61,
+      "n_without_doi": 533,
+      "ph_activity_rows": 10135,
+      "ph_experiments_with_ge3_values": 0,
+      "papers_with_a_ph_series": 0,
+      "papers_with_a_temperature_series": 0,
+      "readouts": {
+        "None": 220,
+        "absorbance": 1,
+        "activity_detected": 3074,
+        "adsorption_equilibrium_constant": 1,
+        "clear_zone_diameter": 94,
+        "co2_evolved": 42,
+        "contact_angle_change": 71,
+        "crystallinity_change": 54,
+        "degradation_half_life": 3,
+        "depolymerization_extent": 559,
+        "depolymerization_rate": 594,
+        "elongation_at_break": 40,
+        "functional_group_change": 107,
+        "growth_observed": 1368,
+        "mass_remaining": 206,
+        "molecular_weight_change": 190,
+        "monomer_released": 1684,
+        "o2_consumed": 53,
+        "product_identified": 253,
+        "product_mole_fraction": 12,
+        "relative_lipase_activity": 25,
+        "soluble_carbon_released": 78,
+        "surface_morphology": 54,
+        "surface_roughness": 35,
+        "tensile_strength_change": 92,
+        "thermal_degradation": 30,
+        "turbidity_change": 262,
+        "weight_loss": 933
+      },
+      "conclusion": "evidence-only papers carry single-condition measurements; none contains a pH or temperature series with at least three values, so no additional optimum or pairwise label can be derived from the evidence layer."
+    }
+  },
+  "paper_identity": {
+    "key": "DOI",
+    "canonical_id": "Data 2.0 canonical ids are preserved; new identities are DOI-based.",
+    "doi_missing_papers": 533
+  },
+  "missing_labels": "Missing labels remain null. Data 2.1 never zero-fills conditions, features or labels. Records excluded from a benchmark view are retained in database/labels.jsonl with view_status and canonical_record_id.",
+  "files": {
+    "README.md": {
+      "sha256": "7fd3294ed4db089bea76ac8a5d5e2c5e20eca02b16cdd209c756f430794e8f5e",
+      "bytes": 4295
+    },
+    "database/evidence.jsonl": {
+      "sha256": "90809bb02e9d7a0770cdc7fc6f93f42c954a54884a80139930bc9cc3ff692d4b",
+      "bytes": 43789259
+    },
+    "database/experiments.jsonl": {
+      "sha256": "dd09ba3cb3aca80a146da06fed473399ca17abf960c515c62fdacacf20df88df",
+      "bytes": 9264866
+    },
+    "database/label_conflicts.jsonl": {
+      "sha256": "a1709d06600a8cd0c091988b46fff15f13d48404171e24a082b3b8b5d1a3dfe1",
+      "bytes": 28253
+    },
+    "database/label_duplicates.jsonl": {
+      "sha256": "4b57cae8b697ed02d6aed8867d2819f5424d53edca0cfe5defa5fc99eacd72ac",
+      "bytes": 8927
+    },
+    "database/labels.jsonl": {
+      "sha256": "522712d7273877d6cb0d3b3ef43db3e692a92118fc7bbc067da9e3e8b1ee68f4",
+      "bytes": 130923844
+    },
+    "database/papers.jsonl": {
+      "sha256": "9400f54bd1793034f27dda06f43bf7a1901bd1ab582f26e7d1fbdc88691fb784",
+      "bytes": 1068741
+    },
+    "database/polymer_mapping.jsonl": {
+      "sha256": "2945cd71393e844eaad7e3f89973d18e54074afcc174875148d9f3db7c2624d8",
+      "bytes": 7537
+    },
+    "database/polymer_vocabulary.jsonl": {
+      "sha256": "8c683a4b68bed22bdde5d4481a8c91751475befa0dea1cab2df1ac29079ada29",
+      "bytes": 99124
+    },
+    "database/readout_disagreements.jsonl": {
+      "sha256": "c06f3c9800b60b300969f746c36ad54717a5dbaaeb1e4bc62760b892b802a58b",
+      "bytes": 532330
+    },
+    "database/sources.jsonl": {
+      "sha256": "85966839d4e050ba80705c234e6212ffe7ea17f4c22d40cc21583337a22355e0",
+      "bytes": 3811
+    },
+    "reports/data_2_1_audit.json": {
+      "sha256": "e126b85c21dce6f64152e8f99e000ca7bf1d8bf8da820bb868c55c2c85e03957",
+      "bytes": 35542
+    },
+    "reports/data_2_1_audit.md": {
+      "sha256": "455897183862cbf6f7d6fcbbb06a242b443e040284a5aaff192b7ce435a25091",
+      "bytes": 11421
+    },
+    "splits/cross_paper.json": {
+      "sha256": "c1ac0b8729d9bba76d6cdb878cf7af25b00f71d5ba32e2b58174c8ca7d383d04",
+      "bytes": 52129
+    },
+    "views/degradation/exclusions.jsonl": {
+      "sha256": "464ce066c3c0f5fb6ce75a4d6491aa2ec0471848dd3f7399b6f9db11b8ba63bc",
+      "bytes": 684257
+    },
+    "views/degradation/feature_schema.json": {
+      "sha256": "cbc80abab25b4b3d90750b9a45c1d145ba9981d20c3ca3aec10185366c121b82",
+      "bytes": 14599
+    },
+    "views/degradation/measurements.jsonl": {
+      "sha256": "e0584cd289ab39f6215c13e8748c9e9a5a8821bd04d5c2dab5dfa866ac3a6382",
+      "bytes": 33872119
+    },
+    "views/degradation/view_exclusions.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "views/ph/feature_schema.json": {
+      "sha256": "2728483a7c978b6b154452c90d8be94dfe9668be09b84afe1bfd9a568049e425",
+      "bytes": 13053
+    },
+    "views/ph/optimal_ph.jsonl": {
+      "sha256": "61cfed993af4189d919d16f9e037d5becff7f6f9680fe1ea70d0b14fa3a76f86",
+      "bytes": 12041308
+    },
+    "views/ph/ph_pairs.jsonl": {
+      "sha256": "87207719e855eef90c77c85fc04c86d961582000a99c7092e986e6ec4f30e4ea",
+      "bytes": 129835532
+    },
+    "views/ph/view_exclusions.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "views/temperature/feature_schema.json": {
+      "sha256": "39cfbacf8cad7b9c2fd212d7585058a77746a3fa2bed6c0431beac0424d68856",
+      "bytes": 13039
+    },
+    "views/temperature/optimal_temperature.jsonl": {
+      "sha256": "361fb3c9777a1adae83495d0ae820f22f926d452eae52f031f55306958f1601d",
+      "bytes": 5178929
+    },
+    "views/temperature/temperature_pairs.jsonl": {
+      "sha256": "99010fb767efc63f7f9c4aaf575dc70ffb8a42643d3d99c7fa418cce6831c921",
+      "bytes": 71961811
+    },
+    "views/temperature/view_exclusions.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

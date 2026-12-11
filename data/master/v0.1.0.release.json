@@ -1,0 +1,27 @@
+{
+  "dataset_label": "Data 2.1",
+  "dataset_version": "v0.1.0",
+  "release_tag": "data-2.1",
+  "asset": "data-2.1-v0.1.0.tar.gz",
+  "url": "https://github.com/OpenPlastic-org/openplastic_benchmark/releases/download/data-2.1/data-2.1-v0.1.0.tar.gz",
+  "sha256": "924aaa3edc3eb957b9217e4098a69ac9732070d98787c2da54c74a46888eea5e",
+  "size_bytes": 14635746,
+  "compression": "gzip",
+  "archive_root": "data/master/v0.1.0",
+  "source_commit": null,
+  "created_utc": "2026-12-11",
+  "fetch_script": "scripts/fetch_data_2_1.py",
+  "required_files": [
+    "database/labels.jsonl",
+    "database/evidence.jsonl",
+    "database/experiments.jsonl",
+    "database/papers.jsonl",
+    "database/readout_disagreements.jsonl",
+    "views/degradation/exclusions.jsonl",
+    "views/degradation/measurements.jsonl",
+    "views/ph/optimal_ph.jsonl",
+    "views/ph/ph_pairs.jsonl",
+    "views/temperature/optimal_temperature.jsonl",
+    "views/temperature/temperature_pairs.jsonl"
+  ]
+}
